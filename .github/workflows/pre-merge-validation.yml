@@ -31,6 +31,7 @@ jobs:
           node scripts/codex/check_context.cjs --task docs/tasks/EXPLOIT_BALANCE_HUNT_001.md
           mkdir -p validation-evidence/exploit-balance-hunt
           node tests/behavioral/exploit-balance-hunt.cjs index.html --negative > validation-evidence/exploit-balance-hunt/core.json
+          node tests/behavioral/idle-automation.cjs index.html > validation-evidence/exploit-balance-hunt/idle-automation.json
           node tests/behavioral/exploit-action-ui.cjs index.html validation-evidence/exploit-balance-hunt/browser --negative
 
       - name: Stationary purchases and rejected transaction rollback
