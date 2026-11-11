@@ -7626,6 +7626,7 @@ function renderAutoAscendTarget(control){
   if(!typed) control.value=String(target);
 }
 function setAutoAscendClearedTarget(value){
+  if(!flushLiveProgress())return false;
   var cleared=Number(value);
   if(!state.owned.autoascend || typeof value!=='string' || String(cleared)!==value ||
     !Number.isSafeInteger(cleared) || cleared<15 ||
@@ -7800,6 +7801,7 @@ function selectCometCosmetic(slot,enabled){
   return true;
 }
 function doTap(stageEl){
+  if(!flushLiveProgress())return false;
   var dmg = tapDamage();
   recordCometManualAttack();
   state.totalTaps=Amount.add(state.totalTaps,1);
@@ -7891,6 +7893,7 @@ function buyRarity(sp){
 }
 
 function toggleActive(id){
+  if(!flushLiveProgress())return false;
   if(!SPIRITS.some(function(sp){return sp.id===id;})) return false;
   var members = chosenFormationMembers();
   var idx = members.indexOf(id);
@@ -7948,6 +7951,7 @@ function fieldBestNowFormation(){
   return true;
 }
 function applyFormationPreset(name){
+  if(!flushLiveProgress())return false;
   if(FORMATION_PRESET_IDS.indexOf(name)===-1) return false;
   var members = formationPresetMembers(name);
   // Select the destination before projecting its members. Switching never
@@ -7970,6 +7974,7 @@ function autoEmpowerAllState(){
   return {ids:ids,enabled:enabled,value:enabled===0?'off':(enabled===ids.length?'on':'mixed')};
 }
 function setAutoEmpowerAll(enabled){
+  if(!flushLiveProgress())return false;
   var summary=autoEmpowerAllState();
   summary.ids.forEach(function(id){state.empowerQueue[id]=!!enabled;});
   saveState();
@@ -8539,7 +8544,10 @@ function clearStudySlot(slot){
   var active=state.activeStudies.find(function(a){return a.slot===slot;});
   if(active && LONG_STUDIES.some(function(n){return n.id===active.id && n.retiredTo;}))return false;
   if(!forgeCommitPaidMutation(function(){
-    if(active)storeStudyWork(active);
+    // The transaction owns a cloned state. Resolve its paid record here;
+    // the pre-transaction object is not a member of this activeStudies array.
+    var current=state.activeStudies.find(function(a){return a.slot===slot;});
+    if(current)storeStudyWork(current);
     var id=state.studySlotProjects[slot];if(id)state.studyQueue[id]=false;
     state.studySlotProjects[slot]=null;
   }))return false;
@@ -8622,6 +8630,7 @@ function buyShopItem(item){
 }
 
 function toggleAutoAscend(){
+  if(!flushLiveProgress())return false;
   if(!state.owned.autoascend) return;
   state.autoAscendEnabled = !state.autoAscendEnabled;
   renderShop();
@@ -10186,6 +10195,7 @@ function renderSpirits(keepScroll){
     btn.addEventListener('click', function(e){
       e.stopPropagation();
       var id = btn.getAttribute('data-empower-queue');
+      if(!flushLiveProgress())return;
       state.empowerQueue[id] = state.empowerQueue[id]===false ? true : false;
       saveState();
       renderSpirits();
@@ -10260,6 +10270,7 @@ function renderResearch(){
     btn.addEventListener('click', function(e){
       e.stopPropagation();
       var id = btn.getAttribute('data-queue');
+      if(!flushLiveProgress())return;
       state.researchQueue[id] = !state.researchQueue[id];
       saveState();
       renderResearch();
