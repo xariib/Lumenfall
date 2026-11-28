@@ -211,3 +211,11 @@ units in a pre-update save. The boundary test now seeds half-units, checks one
 displayed rank below each gate, and verifies the 420- and 500-rank late gates.
 Its 2,668 assertions passed across all eight Wisps. The candidate's twelve
 mobile Tree profiles also passed 25,004 assertions locally on a clean retry.
+
+The [full regression](https://github.com/xariib/Lumenfall/actions/runs/46178348602)
+then exposed an invalid synthetic save in the upgrade-state browser suite.
+Its capped Tree fixture assigned display caps directly to paid ownership,
+which correctly triggered the existing Cheaper Recruitment refund guard.
+The browser suite and Workshop forecast now seed capped Tree ownership in
+saved units. The focused Workshop catalogue and Mastery forecasts passed.
+Release remains pending full validation of these test and forecast changes.
