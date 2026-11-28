@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "baseline": "d0340052a4000e5f4ecc8b93f7df0d5db8943c25",
+  "sourceSha256": "1be798f5d590b1f89954adbd674c1a3029bd5d98e300f76bca90c697a6c1cd2d",
+  "runtime": "v24.22.3",
+  "checks": "Real purchases in published source; each save slot independently preserves paid units and Prisms, doubles displayed ranks, and matches the full Prism preview and every Wisp price. New Roster Recall purchase survives restart.",
+  "slots": [
+    {
+      "slot": "lumenfall_save_v2",
+      "paidTracks": 19,
+      "legacyRanks": 28,
+      "legacyPrisms": 99213,
+      "newRecallRank": 3,
+      "newRecallPrice": 92,
+      "remainingPrisms": 99121
+    },
+    {
+      "slot": "lumenfall_save_recovery_v1",
+      "paidTracks": 19,
+      "legacyRanks": 28,
+      "legacyPrisms": 99213,
+      "newRecallRank": 3,
+      "newRecallPrice": 92,
+      "remainingPrisms": 99121
+    }
+  ]
+}

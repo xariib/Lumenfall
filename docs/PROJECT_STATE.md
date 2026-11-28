@@ -1,5 +1,7 @@
 # Lumenfall — current delivery status
 
+[Ascension Tree rank pacing](tasks/ASCENSION_TREE_RANK_PACING_001.md) shipped in [Android 0.2.186](https://github.com/xariib/Lumenfall/releases/tag/android-1000186) through PR #72 at `631347c2`. All 19 purchasable tracks have smaller rank steps. Existing paid units keep their effects and display as two ranks each. Veteran Recruits and Roster Recall have revised prices. All eight PR and nine exact-commit validation workflows passed. The signed Android upgrade retained both save slots and paid Lab progress. [Public APK verification](qa/ascension-tree-rank-pacing-001/android-public.json).
+
 [Repository cleanup and release readiness](tasks/REPOSITORY_READINESS_001.md)
 records a 146,646-byte reduction in the unpublished signed Android candidate, the build dependency audit and the checks
 required by the APK publisher. Public game releases are recorded separately below.

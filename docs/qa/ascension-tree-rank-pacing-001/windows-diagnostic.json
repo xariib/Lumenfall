@@ -1,0 +1,123 @@
+{
+  "node": "v24.22.3",
+  "platform": "win32",
+  "sourceSha256": "1be798f5d590b1f89954adbd674c1a3029bd5d98e300f76bca90c697a6c1cd2d",
+  "scope": "Additional local full-browser run on Windows. The pinned Linux CI runs and the dedicated Windows Wisp gate are recorded separately.",
+  "result": "FAIL",
+  "failed": [
+    {
+      "scenario": "lab-speed-controls",
+      "timedOut": true,
+      "exitCode": null,
+      "diagnostic": "Process exceeded the existing test deadline"
+    },
+    {
+      "scenario": "formation-collapse",
+      "timedOut": true,
+      "exitCode": null,
+      "diagnostic": "Invalid driver JSON: Unexpected end of JSON input"
+    },
+    {
+      "scenario": "wisp-rarity-scroll",
+      "timedOut": true,
+      "exitCode": null,
+      "diagnostic": "Invalid driver JSON: Unexpected end of JSON input"
+    },
+    {
+      "scenario": "upgrade-identity-ui",
+      "timedOut": false,
+      "exitCode": 0,
+      "diagnostic": "requested reduced-motion"
+    },
+    {
+      "scenario": "upgrade-identity-ui",
+      "timedOut": false,
+      "exitCode": 0,
+      "diagnostic": "requested reduced-motion"
+    },
+    {
+      "scenario": "upgrade-identity-ui",
+      "timedOut": false,
+      "exitCode": 0,
+      "diagnostic": "requested reduced-motion"
+    },
+    {
+      "scenario": "offline-12h-ui",
+      "timedOut": false,
+      "exitCode": 1,
+      "diagnostic": "Invalid driver JSON: Unexpected end of JSON input"
+    },
+    {
+      "scenario": "inquiry-ui",
+      "timedOut": false,
+      "exitCode": 0,
+      "diagnostic": "requested motion mode"
+    },
+    {
+      "scenario": "tree-purchase-ui",
+      "timedOut": false,
+      "exitCode": 0,
+      "diagnostic": "requested motion preference"
+    },
+    {
+      "scenario": "tree-purchase-ui",
+      "timedOut": false,
+      "exitCode": 0,
+      "diagnostic": "requested motion preference"
+    },
+    {
+      "scenario": "tree-purchase-ui",
+      "timedOut": false,
+      "exitCode": 0,
+      "diagnostic": "requested motion preference"
+    },
+    {
+      "scenario": "rift-status-reduced-motion",
+      "timedOut": false,
+      "exitCode": 1,
+      "diagnostic": "CDP timeout Input.dispatchTouchEvent "
+    },
+    {
+      "scenario": "research-duration",
+      "timedOut": false,
+      "exitCode": 0,
+      "diagnostic": "requested motion mode"
+    },
+    {
+      "scenario": "p2-06b-live-feedback",
+      "timedOut": false,
+      "exitCode": 0,
+      "diagnostic": "requested motion preference"
+    },
+    {
+      "scenario": "parity-medium-farm",
+      "timedOut": true,
+      "exitCode": null,
+      "diagnostic": "Process exceeded the existing test deadline"
+    },
+    {
+      "scenario": "parity-long-high-power",
+      "timedOut": false,
+      "exitCode": 0,
+      "diagnostic": "representative 4-hour high-power simulation must stay computationally bounded"
+    },
+    {
+      "scenario": "lifecycle-boss-retry",
+      "timedOut": true,
+      "exitCode": null,
+      "diagnostic": "Process exceeded the existing test deadline"
+    },
+    {
+      "scenario": "formation-autosave-native",
+      "timedOut": false,
+      "exitCode": 1,
+      "diagnostic": "browser close timeout 2000ms"
+    },
+    {
+      "scenario": "ascend-prisms-contract",
+      "timedOut": true,
+      "exitCode": null,
+      "diagnostic": "Process exceeded the existing test deadline"
+    }
+  ]
+}

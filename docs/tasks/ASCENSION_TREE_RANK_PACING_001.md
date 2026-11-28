@@ -219,3 +219,30 @@ which correctly triggered the existing Cheaper Recruitment refund guard.
 The browser suite and Workshop forecast now seed capped Tree ownership in
 saved units. The focused Workshop catalogue and Mastery forecasts passed.
 Release remains pending full validation of these test and forecast changes.
+
+## Delivered on 28 November 2026
+
+[PR #72](https://github.com/xariib/Lumenfall/pull/72) merged as `631347c2`.
+[Android 0.2.186](https://github.com/xariib/Lumenfall/releases/tag/android-1000186)
+ships all nineteen split-rank tracks. Both save paths preserved the paid units,
+wallet, Wisp prices and Prism preview from a real purchase sequence executed
+against 0.2.179. [Previous-release save check](../qa/ascension-tree-rank-pacing-001/previous-release-save.json).
+
+All eight PR workflows and nine exact-commit validation workflows passed,
+including the 188-scenario main suite and isolated offline catch-up. The
+dedicated Windows and Linux Wisp checks and all twelve Tree browser profiles
+passed. The PR Lab workflow retried a Chrome startup timeout before any
+assertion. The supplemental local Windows full run had motion-preference,
+browser and timing failures. The Tree motion-preference failure also reproduced
+on 0.2.179. [CI runs](../qa/ascension-tree-rank-pacing-001/integrated-validation.json)
+and [Windows diagnostics](../qa/ascension-tree-rank-pacing-001/windows-diagnostic.json).
+
+The [publisher](https://github.com/xariib/Lumenfall/actions/runs/46187704641)
+verified the signed upgrade, installed updater flow and retail Android launch.
+The versioned and latest public APK downloads were byte-identical. Both saves,
+paid Lab work, package identity and signing certificate were retained. All
+eleven packaged game assets matched the integrated source and the public
+asset manifest. [Public verification](../qa/ascension-tree-rank-pacing-001/android-public.json).
+
+Release acceptance is complete on the emulator. Physical-phone, exact WebView
+60, TalkBack and human pacing checks remain unverified.
