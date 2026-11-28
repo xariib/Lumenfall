@@ -13,7 +13,7 @@ const bridge=String.raw`
 window.upgradeQa={
  seed:function(){var s=freshState();s.totalKills=100;s.maxDepthEver=100000;s.ascendCount=10000;s.questDay=todayStr();s.lastSeen=Date.now();s.activeParty=['ember'];
   SPIRITS.forEach(function(n){s.spirits[n.id]=1000;s.heroRarity[n.id]=5;s.wispModules[n.id]=20;s.wispUltimate[n.id]=true;s.empowerQueue[n.id]=false;});
-  LONG_STUDIES.forEach(function(n){s.longStudyLevels[n.id]=n.levelCap||250;});RESEARCH.forEach(function(n){s.research[n.id]=n.levelCap||300;});NODES.forEach(function(n){s.nodes[n.id]=n.levelCap||100;});return s;},
+  LONG_STUDIES.forEach(function(n){s.longStudyLevels[n.id]=n.levelCap||250;});RESEARCH.forEach(function(n){s.research[n.id]=n.levelCap||300;});NODES.forEach(function(n){s.nodes[n.id]=(n.levelCap||100)*(n.rankStep||1);});return s;},
  set:function(s,tab){state=acceptPersistedState(s);selectedStudySlot=0;renderAll();activateTab(tab);},
  open:function(id){if(managedWispId!==id)openWispManagement(id);},
  patch:function(s){Object.keys(s).forEach(function(k){state[k]=s[k];});lastAffordabilityAt=0;checkAffordability();},
@@ -99,7 +99,7 @@ async function run(){
      const quoted=await observe(card),cost={};for(const p of quoted.prices)cost[p.kind]=p.amount;
      if(Object.keys(cost).length)await walletCheck('[data-'+control+'="'+node.id+'"]',cost,family==='lab'?card:undefined);
     }
-    if(node.levelCap!==undefined||node.cap!==undefined){s[field][node.id]=node.levelCap===undefined?node.cap:node.levelCap;await install(s,tab);const r=await observe(card);ok(r.gold,'maxed gold '+family+' '+node.id+' '+JSON.stringify(r));ok(!r.prices.length,'maxed hides price '+family+' '+node.id);}
+    if(node.levelCap!==undefined||node.cap!==undefined){const cap=node.levelCap===undefined?node.cap:node.levelCap;s[field][node.id]=family==='tree'?cap*(node.rankStep||1):cap;await install(s,tab);const r=await observe(card);ok(r.gold,'maxed gold '+family+' '+node.id+' '+JSON.stringify(r));ok(!r.prices.length,'maxed hides price '+family+' '+node.id);}
    }
   }
   const challenge=copy();challenge.longStudyLevels.labcapacity=0;challenge.ascendCount=0;await install(challenge,'research');const lockedExpansion=await observe('[data-study-card=labcapacity]');ok(!lockedExpansion.prices.length&&lockedExpansion.text.includes('Requires'),'Lab expansion hides price before challenges');

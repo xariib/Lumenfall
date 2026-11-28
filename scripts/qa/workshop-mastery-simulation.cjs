@@ -60,7 +60,7 @@ function cappedFixture(w, depth, formation, mastery = 0) {
   place(s, depth, depth);
   for (const node of w.forge) s.research[node.id] = node.levelCap;
   for (const node of w.lab) s.longStudyLevels[node.id] = node.levelCap;
-  for (const node of w.api.trees()) if (!node.retiredTo) s.nodes[node.id] = node.levelCap;
+  for (const node of w.api.trees()) if (!node.retiredTo) s.nodes[node.id] = node.levelCap * (node.rankStep || 1);
   for (const node of w.api.astrals()) s.astralUpgrades[node.id] = node.cap;
   s.wispMastery.ember = mastery;
   s.ascendRewardedDepth = depth - 1;
