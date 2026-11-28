@@ -56,4 +56,14 @@ The first Forge and Tree runs found test harnesses that still referenced
 the old damage expressions or lacked the shared cleared-Rift helper.
 The isolated Prism probes now load the production helper. The Cadence,
 Support and displayed-Rift controls still introduce and detect the same
-gameplay errors. Signed Android acceptance is pending.
+gameplay errors. The Forge calibration passed 3,424 checks and ten negative
+controls. Prism validation passed 341,654 assertions. The
+[V8 6.0 replay](../qa/endgame-combat-arithmetic-001/legacy-engine.json)
+cleared the last Rift on both clocks and by manual tap.
+
+The source-binding check identified the released HTML hash in the offline
+reference. Running `node scripts/qa/verify-deeds-offline.cjs --write`
+advanced the fixed engine in 115,200 independent one-second calls. All
+four eight-hour reward totals and full saved-state hashes matched the
+released reference. Only the [source binding](../../tests/behavioral/offline-swift-current-golden.json)
+changed. Signed Android acceptance is pending.
