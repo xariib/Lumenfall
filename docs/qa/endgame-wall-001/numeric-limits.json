@@ -7,6 +7,11 @@
     "wispsVerified": 8,
     "lastGateRift": 9007199254740980,
     "nextGateRift": 9007199254741000,
+    "maxedCombat": {
+      "outcome": "RangeError",
+      "message": "Invalid string length",
+      "rift": 9007199254740991
+    },
     "maxedTransitions": [
       {
         "before": 9007199254740991,
@@ -26,6 +31,22 @@
         "before": 9007199254740992,
         "after": 9007199254740992
       }
-    ]
+    ],
+    "fullHpFight": {
+      "combatRank": 42621011,
+      "fullHp": "3873633287917398e1764200",
+      "damagePerHp": 1.169339170429733,
+      "secondsPerAttempt": 1,
+      "transitions": [
+        {
+          "before": 9007199254740991,
+          "after": 9007199254740992
+        },
+        {
+          "before": 9007199254740992,
+          "after": 9007199254740992
+        }
+      ]
+    }
   }
 }

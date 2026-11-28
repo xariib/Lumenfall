@@ -34,8 +34,14 @@ then paid 449 Prisms and 1,959,547,893 Sigils for Ember rank 2,001.
 | Starting account | Simulated time | Result |
 | --- | --- | --- |
 | Fresh save, continuous boss-focused play | 24 hours | Reached Rift 140, made 12 manual Ascensions and maxed Swift Recovery. [Day 1](../qa/endgame-wall-001/fresh-day-1.json) |
+| Same fresh start and policy | 30 days | Reached Rift 210 with 17 manual Ascensions, 176,369 defeats and one maxed Forge track. Farm occupied 667.6 of the 720 hours. [Day 30](../qa/endgame-wall-001/fresh-day-30.json) |
 | Established Rift 10,001 farm, Ember Mastery 388 and Wisp Ascendancy 176 | 1,020 days, about 2.79 years | Finished the full Forge on day 1 and the full Lab on day 1,020. This forecast samples real combat income, budgets 12 productive farming hours per day and pays for 8× boosts when affordable. [Shared-wallet forecast](../qa/endgame-wall-001/workshop-forecast.json) |
 | All Labs at zero, Rift 5,020 and 100 Ascensions granted, with full funding | 1,125 days at 8× or 8,993 days at 1× | Completed all 24 Labs using the production queue. The boosted run spent 331,073,325 Motes. [Lab schedules](../qa/endgame-wall-001/lab-schedules.json) |
+
+Rift 190 was the fresh save's record at every hourly check from hour 186
+through hour 510, a span of 13½ days. It reached Rift 200 at hour 510.35
+and had reached 210 by hour 511. The time limit ended that campaign.
+[Hourly records](../qa/endgame-wall-001/fresh-hourly-records.json)
 
 Even with the best duration discounts applied to each rank and five slots
 working at 8× from the beginning, the total Lab work takes at least 807.48
@@ -62,16 +68,36 @@ the full observation hour on the same boss and both subsequently cleared it.
 The experiment measures a stall for that formation and purchase policy.
 [Bosses, exact purchases and timing](../qa/endgame-wall-001/bosses.json)
 
+A separate check gave the same team all Mastery ranks permitted by each
+record. Across all 4,668 bosses from Rift 5,020 through 51,690, passive damage
+alone always exceeded regeneration. The smallest margin was at Rift 50,500,
+where passive damage was 3.80 times regeneration. With Mastery 2,016 on
+each Wisp, automatic combat cleared that full-health boss within five seconds.
+Boss traits, milestone HP and late Mastery gates
+realign every 1,500 Rifts. In the exponential part of the curve, 75 additional
+ranks multiply Wisp power by 1,271.90 over that interval while comparable
+boss HP multiplies by 442.84. After Rift one billion, the exponent grows
+more slowly. This calculation assumes funding and measures damage capacity.
+[Every-boss comparison](../qa/endgame-wall-001/boss-scaling.json)
+
 ## The numeric ceiling
 
 A boundary save bought Mastery rank **450,359,962,736,540** for all eight
 Wisps through the normal purchase action and retained every purchase on
 reload. That rank requires Rift **9,007,199,254,740,980**. The next quote
 requires Rift 9,007,199,254,741,000 and fails the game's safe-integer check.
-The Rift counter itself stops at **9,007,199,254,740,992** (2⁵³). The game
-awarded a defeat on that Rift and spawned the same Rift again. Production
-simulation defeat settlement on the maxed save and manual taps on a separate
-one-HP enemy fixture agreed. [Boundary results](../qa/endgame-wall-001/numeric-limits.json)
+On that fully ranked roster a normal combat tick at Rift 9,007,199,254,740,991
+raised `RangeError: Invalid string length` in Node's damage arithmetic before
+the Rift advanced. The first reachable occurrence and Android device limit
+remain unknown.
+
+The Rift counter itself stops at **9,007,199,254,740,992** (2⁵³). Isolating
+defeat settlement on the maxed save awarded the kill on that Rift and spawned
+the same Rift again. Manual taps on a separate one-HP enemy fixture agreed.
+A third test put Ember at Mastery 42,621,011 and used normal passive damage
+against both full-health enemies. A one-second damage interval defeated each,
+and the last kill again repeated the Rift.
+[Boundary results](../qa/endgame-wall-001/numeric-limits.json)
 
 This is an implementation ceiling. Its reachability and elapsed time from
 a fresh account are unverified. All eight Wisps together would require
@@ -108,8 +134,11 @@ root. The other Workshop scenarios used here are `catalog`, `mastery`,
 ```powershell
 node scripts/qa/forge-rift-300-campaign.cjs index.html 720 fresh-30d.json boss
 node scripts/qa/workshop-mastery-simulation.cjs wall bosses.json
+node scripts/qa/workshop-mastery-simulation.cjs boss-scaling boss-scaling.json
 node scripts/qa/workshop-mastery-simulation.cjs numeric-limits numeric-limits.json
 ```
 
-Status is in progress. The fresh 30-day run, final evidence check and GitHub
-integration remain.
+The fresh campaign, Workshop schedules, boss replays and boundary experiments
+are recorded. A continuous earned time to the literal ceiling remains open.
+It would require quadrillions of purchases, and ordinary combat failed on the
+fully ranked boundary save. The owner chat remains open for that limitation.

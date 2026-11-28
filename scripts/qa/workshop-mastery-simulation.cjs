@@ -393,36 +393,113 @@ function numericBoundaries() {
   const outside = api.mastery(sp);
   assert(outside.requirements.every(req => req.met) && !outside.eligible, 'unsafe gate is refused even if recorded');
 
-  // Settle two defeats on the account that just bought every final rank.
-  // This isolates the simulation's depth counter from time to deal damage.
   q.get().depth = q.get().maxDepthEver = Number.MAX_SAFE_INTEGER;
   q.restoreEnemy();
-  const maxedTransitions = [];
-  for (let i = 0; i < 2; i++) {
-    const before = q.get().depth, kills = q.get().totalKills;
-    assert.equal(q.kill('live').kills, 1);
-    assert.equal(q.get().totalKills, kills + 1);
-    maxedTransitions.push({before, after: q.get().depth});
+  const combatStart = clone(q.get());
+  let maxedCombat, cursor;
+  try {
+    cursor = q.advance(1, {kind: 'live', clockStartMs: CLOCK, resumable: true});
+    const frame = cursor.next();
+    maxedCombat = {outcome: frame.done ? 'completed' : 'advanced one batch', rift: q.get().depth};
+  } catch (error) {
+    if (!(error instanceof RangeError)) throw error;
+    maxedCombat = {outcome: error.name, message: error.message, rift: q.get().depth};
+  } finally {
+    if (cursor) cursor.return();
   }
+  function recordTwoDefeats(attack) {
+    const transitions = [];
+    for (let i = 0; i < 2; i++) {
+      const before = q.get().depth, kills = q.get().totalKills;
+      attack(i);
+      assert.equal(q.get().totalKills, kills + 1);
+      transitions.push({before, after: q.get().depth});
+    }
+    return transitions;
+  }
+  // Isolate the depth counter from the normal combat result above.
+  q.set(combatStart);
+  const maxedTransitions = recordTwoDefeats(() => q.kill('live'));
   // Cross-check with normal taps on one-HP enemies using the manual combat path.
   const fresh = q.fresh();
   fresh.depth = fresh.maxDepthEver = Number.MAX_SAFE_INTEGER;
   q.set(fresh);
   q.restoreEnemy();
-  const transitions = [];
-  for (let i = 0; i < 2; i++) {
-    const before = q.get().depth, kills = q.get().totalKills;
+  const manualTapTransitions = recordTwoDefeats(i => {
     q.get().enemyHp = 1;
     w.clock(CLOCK + i * 1000);
     q.manualTap();
-    assert.equal(q.get().totalKills, kills + 1);
-    transitions.push({before, after: q.get().depth});
-  }
-  assert.equal(transitions[0].after, 2 ** 53);
-  assert.equal(transitions[1].after, transitions[1].before);
-  assert.deepEqual(maxedTransitions, transitions, 'manual and automatic defeat paths agree');
+  });
+  assert.equal(maxedTransitions[0].after, 2 ** 53);
+  assert.equal(maxedTransitions[1].after, maxedTransitions[1].before);
+  assert.deepEqual(maxedTransitions, manualTapTransitions, 'manual and automatic defeat paths agree');
+
+  // Exercise full enemy HP at the boundary using enough active Mastery for a
+  // one-second kill. This keeps damage and HP close enough to compare directly.
+  const combat = cappedFixture(w, Number.MAX_SAFE_INTEGER, ['ember']);
+  q.set(combat);
+  q.restoreEnemy();
+  const fullHp = q.get().enemyMaxHp, baseDps = q.passive(combat.depth);
+  const combatRank = 1 + Math.ceil((Amount.log10(fullHp) - Amount.log10(baseDps)) / Math.log10(1.1));
+  q.get().wispMastery.ember = combatRank;
+  assert(combatRank < high && api.mastery(sp).eligible);
+  const damagePerHp = Amount.ratio(q.passive(combat.depth), fullHp);
+  assert(damagePerHp > 1);
+  const fullHpTransitions = recordTwoDefeats(() => {
+    assert.equal(Amount.cmp(q.get().enemyHp, q.get().enemyMaxHp), 0);
+    assert.equal(q.passiveStep(1, 'live').kills, 1);
+  });
+  assert.deepEqual(fullHpTransitions, maxedTransitions, 'even killing the full-health enemy repeats the terminal Rift');
   return {lastPurchasedPerWisp: high, wispsVerified: ids.length,
-    lastGateRift: last.rift, nextGateRift: nextRift, maxedTransitions, manualTapTransitions: transitions};
+    lastGateRift: last.rift, nextGateRift: nextRift, maxedCombat, maxedTransitions, manualTapTransitions,
+    fullHpFight: {combatRank, fullHp, damagePerHp, secondsPerAttempt: 1, transitions: fullHpTransitions}};
+}
+
+function bossScaling() {
+  const w = world();
+  const {q, api} = w;
+  const first = 5020, tail = 50200, period = 1500;
+  q.set(cappedFixture(w, first, otherParty));
+  const state = q.get(), ids = Object.keys(state.wispMastery), sp = q.sp('ember');
+  let rank = 0, bosses = 0, minimum = null;
+  // Compare the same five-member team against every boss through one full
+  // repetition of boss traits, milestone HP and Mastery gates in the tail.
+  // Resources and earlier development are assumed. No time is credited.
+  for (let depth = first; depth < tail + period; depth += 10) {
+    state.depth = state.maxDepthEver = depth;
+    while (api.mastery(sp).eligible) state.wispMastery.ember = ++rank;
+    for (const id of ids) state.wispMastery[id] = rank;
+    const regeneration = Amount.mul(q.enemyHp(depth), q.regen(depth));
+    const ratio = Amount.ratio(q.passive(depth), regeneration);
+    assert(ratio > 1, 'fully funded passive damage exceeds regeneration at Rift ' + depth);
+    const row = {rift: depth, masteryPerWisp: rank, passiveToRegen: ratio};
+    if (!minimum || ratio < minimum.passiveToRegen) minimum = row;
+    bosses++;
+  }
+  // At these endpoints both encounters have the same trait and milestone status.
+  const hpFactor = Amount.ratio(q.enemyHp(tail + period), q.enemyHp(tail));
+  const initialPower = q.power('ember');
+  state.wispMastery.ember = rank + period / 20;
+  const powerFactor = Amount.ratio(q.power('ember'), initialPower);
+  assert(powerFactor > hpFactor);
+  const fight = cappedFixture(w, minimum.rift, otherParty);
+  for (const id of ids) fight.wispMastery[id] = minimum.masteryPerWisp;
+  q.set(fight);
+  q.restoreEnemy();
+  q.achievements();
+  const regen = Amount.mul(q.enemyHp(minimum.rift), q.regen(minimum.rift));
+  const passiveSeconds = Amount.ratio(q.enemyHp(minimum.rift), Amount.sub(q.passive(minimum.rift), regen));
+  let seconds = 0;
+  while (q.get().depth === minimum.rift && seconds < Math.ceil(passiveSeconds)) {
+    const now = CLOCK + seconds * 1000;
+    w.clock(now);
+    assert.equal(q.advance(1, {kind: 'live', clockStartMs: now}).elapsedSec, 1);
+    seconds++;
+  }
+  assert(q.get().depth > minimum.rift, 'the tightest funded boss clears from full HP');
+  minimum.clearedBySeconds = seconds;
+  return {first, last: tail + period - 10, bosses, tail, period, minimum,
+    powerFactor, hpFactor, gainInPassiveToRegenPerPeriod: powerFactor / hpFactor};
 }
 
 const cases = {continuous: [24, true, 2400], halfday: [12, true, 4000], unboosted: [24, false, 5500],
@@ -435,7 +512,7 @@ const releases = {
 const result = {version: releases[sourceSha256] || 'worktree', sourceSha256, node: process.version};
 if (scenario === 'all' || scenario === 'catalog') result.catalog = catalogAndLabFloor();
 if (scenario === 'all' || scenario === 'mastery') result.mastery = masteryReplay();
-// These two probes target the current release's prices and gates. Historical
+// These probes target the current release's prices and gates. Historical
 // "all" comparisons retain their original scenario set.
 if (scenario === 'wall') {
   // Both combat fixtures carry a reserve equal to one real Ascension payout
@@ -444,6 +521,7 @@ if (scenario === 'wall') {
   result.wall = {finiteOnly: fixedMasteryPush(1, 0, reserve), rank2000: fixedMasteryPush(50180, 2000, reserve)};
 }
 if (scenario === 'numeric-limits') result.limits = numericBoundaries();
+if (scenario === 'boss-scaling') result.scaling = bossScaling();
 if (scenario === 'all' || scenario === 'funded-lab') result.fundedLab = [fundedLabSchedule(true), fundedLabSchedule(false)];
 if (scenario === 'all' || scenario === 'farm') result.farm = farmSensitivity();
 for (const [key, settings] of Object.entries(cases)) {

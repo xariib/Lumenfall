@@ -1,5 +1,11 @@
 # Lumenfall — current delivery status
 
+The [endgame simulation](tasks/ENDGAME_WALL_001.md) on Android 0.2.186
+reached Rift 210 in 30 simulated days from a fresh save, including more than
+thirteen days at Rift 190. A developed team stalled on 51,130 and cleared it after ten
+more Ember Mastery ranks. Separate tests cover Workshop completion, boss
+regeneration, the final representable purchases and the Rift counter ceiling.
+
 [Ascension Tree rank pacing](tasks/ASCENSION_TREE_RANK_PACING_001.md) shipped in [Android 0.2.186](https://github.com/xariib/Lumenfall/releases/tag/android-1000186) through PR #72 at `631347c2`. All 19 purchasable tracks have smaller rank steps. Existing paid units keep their effects and display as two ranks each. Veteran Recruits and Roster Recall have revised prices. All eight PR and nine exact-commit validation workflows passed. The signed Android upgrade retained both save slots and paid Lab progress. [Public APK verification](qa/ascension-tree-rank-pacing-001/android-public.json).
 
 [Repository cleanup and release readiness](tasks/REPOSITORY_READINESS_001.md)
