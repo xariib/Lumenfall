@@ -60,7 +60,7 @@ function cappedFixture(w, depth, formation, mastery = 0) {
   place(s, depth, depth);
   for (const node of w.forge) s.research[node.id] = node.levelCap;
   for (const node of w.lab) s.longStudyLevels[node.id] = node.levelCap;
-  for (const node of w.api.trees()) if (!node.retiredTo) s.nodes[node.id] = node.levelCap * (node.rankStep || 1);
+  for (const node of w.api.trees()) if (!node.retired && !node.retiredTo) s.nodes[node.id] = node.levelCap * (node.rankStep || 1);
   for (const node of w.api.astrals()) s.astralUpgrades[node.id] = node.cap;
   s.wispMastery.ember = mastery;
   s.ascendRewardedDepth = depth - 1;
@@ -295,14 +295,155 @@ function masteryReplay() {
       hpGrowthPer20: Amount.ratio(q.enemyHp(50220), q.enemyHp(50200))}};
 }
 
+function fixedMasteryPush(startRift, startingMastery, startingPrisms) {
+  const w = world();
+  const {q, api} = w;
+  const s = cappedFixture(w, startRift, otherParty);
+  s.maxDepthEver = Math.max(5020, startRift); // The last Masterwork purchase requires Rift 5,020.
+  s.ascendRewardedDepth = s.maxDepthEver - 1;
+  for (const id of Object.keys(s.wispMastery)) s.wispMastery[id] = startingMastery;
+  s.prisms = startingPrisms;
+  q.set(s);
+  q.restoreEnemy();
+  q.achievements();
+  const tree = api.trees().filter(node => !node.retired && !node.retiredTo);
+  const astral = api.astrals();
+  assert(w.forge.every(n => q.get().research[n.id] === n.levelCap));
+  assert(w.lab.every(n => q.get().longStudyLevels[n.id] === n.levelCap));
+  assert(tree.every(n => q.get().nodes[n.id] === n.levelCap * (n.rankStep || 1)));
+  assert(astral.every(n => q.get().astralUpgrades[n.id] === n.cap));
+  let seconds = 0;
+  const interval = 30;
+  function advance() {
+    const step = q.advance(interval, {kind: 'live', clockStartMs: CLOCK + seconds * 1000});
+    assert.equal(step.elapsedSec, interval);
+    seconds += interval;
+    w.clock(CLOCK + seconds * 1000);
+    w.drain();
+  }
+  let arrivalBy = 0, record = startRift;
+  while (seconds - arrivalBy < 3600 && seconds < daySeconds) {
+    advance();
+    if (q.get().depth !== record) {
+      record = q.get().depth;
+      arrivalBy = seconds;
+    }
+  }
+  assert(seconds - arrivalBy >= 3600, 'full hour with no new Rift');
+  assert.equal(record % 10, 0, 'the stalled encounter is a boss');
+  const first = {rift: record, reachedBySeconds: arrivalBy, observedThroughSeconds: seconds,
+    verdict: q.assessment(record).verdict, sustainedToRegen: Amount.ratio(q.sustained(record),
+      Amount.mul(q.enemyHp(record), q.regen(record))), prisms: q.get().prisms, sigils: q.get().sigils};
+  const sp = q.sp('ember');
+  const purchases = [];
+  while (purchases.length < 10 && api.mastery(sp).affordable) {
+    const quote = api.mastery(sp);
+    assert(api.buyMastery(sp));
+    purchases.push({rank: q.get().wispMastery.ember, cost: quote.cost});
+  }
+  assert.equal(purchases.length, 10, 'ten paid Ember ranks without adding currency');
+  const paidAt = seconds;
+  let clearedBy = null;
+  while (seconds - paidAt < 3600) {
+    advance();
+    if (clearedBy === null && q.get().depth > record) clearedBy = seconds - paidAt;
+  }
+  assert(clearedBy !== null, 'the same account passes the previously stalled boss');
+  return {startRift, startingRecord: s.maxDepthEver, team: s.activeParty, wispLevels: s.spirits, startingMastery: s.wispMastery,
+    maxedTracks: {forge: w.forge.length, lab: w.lab.length, tree: tree.length, astral: astral.length},
+    startingPrisms: s.prisms, startingSigils: s.sigils, observationIntervalSec: interval,
+    first, purchases, clearedBySecondsAfterPurchase: clearedBy, afterOneMoreHour: q.get().depth};
+}
+
+function numericBoundaries() {
+  const w = world();
+  const {q, api} = w;
+  // Isolate the rank validator from combat at extreme values. Find the first
+  // refused gate using the actual purchase plan and all its prerequisites.
+  q.set(cappedFixture(w, 50200, otherParty));
+  const state = q.get(), sp = q.sp('ember');
+  state.maxDepthEver = Number.MAX_SAFE_INTEGER;
+  function gate(owned) {
+    state.wispMastery.ember = owned;
+    const plan = api.mastery(sp);
+    return {eligible: plan.eligible, rift: plan.requirements.find(req => req.key === 'depth').target,
+      cost: plan.cost};
+  }
+  let low = 2000, high = Number.MAX_SAFE_INTEGER;
+  while (high - low > 1) {
+    const mid = low + Math.floor((high - low) / 2);
+    if (gate(mid).eligible) low = mid;
+    else high = mid;
+  }
+  const last = gate(low);
+  const ids = Object.keys(state.wispMastery);
+  state.maxDepthEver = last.rift;
+  state.prisms = Amount.mul(last.cost.prism, ids.length);
+  state.sigils = Amount.mul(last.cost.sigil, ids.length);
+  for (const id of ids) state.wispMastery[id] = low;
+  q.set(state);
+  for (const id of ids) assert(api.buyMastery(q.sp(id)), 'exact payment for final rank on ' + id);
+  assert(Amount.cmp(q.get().prisms, 0) === 0 && Amount.cmp(q.get().sigils, 0) === 0);
+  q.load();
+  assert(ids.every(id => q.get().wispMastery[id] === high), 'all eight final purchases survive reload');
+  q.get().maxDepthEver = 2 ** 53;
+  const plan = api.mastery(sp), nextRift = plan.requirements.find(req => req.key === 'depth').target;
+  assert(!plan.eligible && !Number.isSafeInteger(nextRift));
+  q.get().maxDepthEver = nextRift;
+  const outside = api.mastery(sp);
+  assert(outside.requirements.every(req => req.met) && !outside.eligible, 'unsafe gate is refused even if recorded');
+
+  // Settle two defeats on the account that just bought every final rank.
+  // This isolates the simulation's depth counter from time to deal damage.
+  q.get().depth = q.get().maxDepthEver = Number.MAX_SAFE_INTEGER;
+  q.restoreEnemy();
+  const maxedTransitions = [];
+  for (let i = 0; i < 2; i++) {
+    const before = q.get().depth, kills = q.get().totalKills;
+    assert.equal(q.kill('live').kills, 1);
+    assert.equal(q.get().totalKills, kills + 1);
+    maxedTransitions.push({before, after: q.get().depth});
+  }
+  // Cross-check with normal taps on one-HP enemies using the manual combat path.
+  const fresh = q.fresh();
+  fresh.depth = fresh.maxDepthEver = Number.MAX_SAFE_INTEGER;
+  q.set(fresh);
+  q.restoreEnemy();
+  const transitions = [];
+  for (let i = 0; i < 2; i++) {
+    const before = q.get().depth, kills = q.get().totalKills;
+    q.get().enemyHp = 1;
+    w.clock(CLOCK + i * 1000);
+    q.manualTap();
+    assert.equal(q.get().totalKills, kills + 1);
+    transitions.push({before, after: q.get().depth});
+  }
+  assert.equal(transitions[0].after, 2 ** 53);
+  assert.equal(transitions[1].after, transitions[1].before);
+  assert.deepEqual(maxedTransitions, transitions, 'manual and automatic defeat paths agree');
+  return {lastPurchasedPerWisp: high, wispsVerified: ids.length,
+    lastGateRift: last.rift, nextGateRift: nextRift, maxedTransitions, manualTapTransitions: transitions};
+}
+
 const cases = {continuous: [24, true, 2400], halfday: [12, true, 4000], unboosted: [24, false, 5500],
   deep: [12, true, 2400, 60001], 'mid-depth': [12, true, 2400, 10001]};
 const sourceSha256 = crypto.createHash('sha256').update(source).digest('hex');
-const result = {version: sourceSha256 === '711f8e4bf5b04ec17ee52bace271e617ddb67bc59fa6c896a3fff88702a7421f' ? '0.2.153' : 'worktree',
-  sourceSha256,
-  node: process.version};
+const releases = {
+  '711f8e4bf5b04ec17ee52bace271e617ddb67bc59fa6c896a3fff88702a7421f': '0.2.153',
+  '1be798f5d590b1f89954adbd674c1a3029bd5d98e300f76bca90c697a6c1cd2d': '0.2.186'
+};
+const result = {version: releases[sourceSha256] || 'worktree', sourceSha256, node: process.version};
 if (scenario === 'all' || scenario === 'catalog') result.catalog = catalogAndLabFloor();
 if (scenario === 'all' || scenario === 'mastery') result.mastery = masteryReplay();
+// These two probes target the current release's prices and gates. Historical
+// "all" comparisons retain their original scenario set.
+if (scenario === 'wall') {
+  // Both combat fixtures carry a reserve equal to one real Ascension payout
+  // in the paired replay. Their own Sigil wallets start empty.
+  const reserve = masteryReplay().tail.afterAscend.prisms;
+  result.wall = {finiteOnly: fixedMasteryPush(1, 0, reserve), rank2000: fixedMasteryPush(50180, 2000, reserve)};
+}
+if (scenario === 'numeric-limits') result.limits = numericBoundaries();
 if (scenario === 'all' || scenario === 'funded-lab') result.fundedLab = [fundedLabSchedule(true), fundedLabSchedule(false)];
 if (scenario === 'all' || scenario === 'farm') result.farm = farmSensitivity();
 for (const [key, settings] of Object.entries(cases)) {

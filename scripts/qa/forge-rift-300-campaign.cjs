@@ -21,7 +21,8 @@ const observation = `
     rarity:buyRarity,module:buyModule,treePlan:getNodeBuyPlan,treeBuy:buyNode,
     boost:activateStudyBoost,boostCost:studyBoostCost,eligible:ascendEligible,
     push:enterPushMode,farm:enterFarmMode,selectFarm:selectFarmDepth,progressionDepth:progressionDepth,
-    field:fieldBestNowFormation,partyPlan:bestNowFormationPlan,
+    field:typeof fieldBestNowFormation==='function' ? fieldBestNowFormation : null,
+    partyPlan:typeof bestNowFormationPlan==='function' ? bestNowFormationPlan : null,
     day:ensureDaily,claim:function(){(state.questIds||[]).forEach(function(id){claimQuest(id);});},
     observeDepth:function(fn){window.qaObserveDepth=fn;}};
   var qaSimulationKill=simulationDefeatEnemy,qaManualKill=defeatEnemy;
@@ -175,7 +176,7 @@ function act() {
     if (!q.empower(roster[0].sp.id)) break;
   }
   const key = JSON.stringify([q.get().riftMode, b.progressionDepth(), q.get().spirits, q.get().heroRarity]);
-  if (lastField !== key && b.wisps().filter(sp => q.get().spirits[sp.id] > 0).length > 1) {
+  if (b.partyPlan && b.field && lastField !== key && b.wisps().filter(sp => q.get().spirits[sp.id] > 0).length > 1) {
     if (b.partyPlan().available) b.field();
     lastField = key;
   }
@@ -214,6 +215,7 @@ const result = {
   policy: (developed ? 'Seeded developed account at Rift 180 with five level-230 Mythic Wisps, ability 15, 50 Ascends and completed Labs. Zero starting Lumen, Shards and Forge ranks. No further Ascends.' : 'Fresh account with only Ember and no granted resources or unlocks.') +
     ' Continuous active play, one manual tap per second until earned Auto-Tap. Purchases every ten seconds in Push and every sixty seconds while farming. Spend on short Forge ranks first, then long ranks and Wisp development, with budget caps per purchase. Paid Labs, earned Tree and daily quests. Farm after a two-minute wall.' +
     (bossFocus ? ' Boss strategy also taps after Auto-Tap during boss fights, sets stricter short-rank budgets and larger long-rank budgets, buys paid eight-hour boosts when affordable, and prioritizes critical Labs.' : ' Forge strategy does not buy Lab boosts.'),
+  formationPolicy: b.field && b.partyPlan ? 'Field Best Now when available' : 'Keep the formation filled by recruitment',
   started,
   elapsed, manualTaps, farmSeconds, paidForge, resets, thresholds, milestones, capped,
   caps: Object.fromEntries(tracks.map(node => [node.id, node.levelCap])),
