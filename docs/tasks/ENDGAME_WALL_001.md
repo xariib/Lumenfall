@@ -138,7 +138,13 @@ node scripts/qa/workshop-mastery-simulation.cjs boss-scaling boss-scaling.json
 node scripts/qa/workshop-mastery-simulation.cjs numeric-limits numeric-limits.json
 ```
 
-The fresh campaign, Workshop schedules, boss replays and boundary experiments
-are recorded. A continuous earned time to the literal ceiling remains open.
+GitHub main integrated the analysis and eleven evidence files at
+[d01a8d47](https://github.com/xariib/Lumenfall/commit/d01a8d47d0b652dc84c025d24339621b920a75e6).
+On that commit the 24-hour fresh replay reproduced every byte of its report.
+The two stalled bosses, funded boss comparison, numeric boundary, funded Lab
+schedules and Rift 10,001 Workshop forecast also reproduced their saved results.
+The calibrated Wisp, Forge, Lab slot and context checks passed again.
+
+A continuous earned time to the literal ceiling remains open.
 It would require quadrillions of purchases, and ordinary combat failed on the
 fully ranked boundary save. The owner chat remains open for that limitation.
