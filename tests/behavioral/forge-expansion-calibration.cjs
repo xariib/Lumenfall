@@ -487,11 +487,11 @@ if (require.main === module) {
       'var passive=passiveWispDpsAt(depth),lower=passive*lowerBuff,upper=', 'buffed guaranteed passive');
     rejects('assume-exact-support-deadline-uptime', () => supportClockLowerBound(exactUptime, checks),
       'Support deadline quantization cannot overstate the analytical lower bound');
-    const lowerCadence = replaceOne(source, 'lower=Amount.add(lower,base);', 'lower=Amount.add(lower,base*(1+cadence/5));', 'average Cadence lower bound');
+    const lowerCadence = replaceOne(source, 'lower=Amount.physicalAdd(lower,base);', 'lower=Amount.physicalAdd(lower,base*(1+cadence/5));', 'average Cadence lower bound');
     rejects('assume-every-fifth-cadence-in-lower-bound', () => cadenceCounterBounds(lowerCadence, checks),
       'stalled cadence cannot overstate guaranteed lower damage');
-    const upperCadence = replaceOne(source, 'upper=Amount.add(upper,Amount.mul(Amount.mul(Amount.mul(base,upperBuff),Amount.add(1,cadence)),tapRate));',
-      'upper=Amount.add(upper,Amount.mul(Amount.mul(Amount.mul(base,upperBuff),Amount.add(1,cadence/5)),tapRate));', 'average Cadence upper bound');
+    const upperCadence = replaceOne(source, 'upper=Amount.physicalAdd(upper,Amount.mul(Amount.mul(Amount.mul(base,upperBuff),Amount.add(1,cadence)),tapRate));',
+      'upper=Amount.physicalAdd(upper,Amount.mul(Amount.mul(Amount.mul(base,upperBuff),Amount.add(1,cadence/5)),tapRate));', 'average Cadence upper bound');
     rejects('assume-every-fifth-cadence-in-upper-bound', () => cadenceCounterBounds(upperCadence, checks),
       'stalled cadence original gameplay stays below the promised upper bound');
     const naiveHud = replaceOne(source, 'var frequency=Amount.div(1,5);\n    if(!Number.isSafeInteger(Amount.add(state.totalTaps,60))){',

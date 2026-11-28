@@ -39,4 +39,11 @@ function legacyPolicy(current,frozen){
   const [a,z]=range(current),[b,y]=range(frozen);
   return current.slice(0,a)+frozen.slice(b,y)+current.slice(z);
 }
-module.exports={reward,reserve,legacyPolicy};
+// The isolated production reward probes need the same Push/Farm clear as the game.
+function progressionHelpers(source){
+  const begin=source.indexOf('function progressionDepth(){');
+  const end=source.indexOf('function ascendEligible(){',begin);
+  assert(begin>=0&&end>begin,'production progression and cleared-Rift helpers');
+  return source.slice(begin,end);
+}
+module.exports={reward,reserve,legacyPolicy,progressionHelpers};

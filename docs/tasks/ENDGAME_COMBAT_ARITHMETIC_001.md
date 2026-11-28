@@ -45,4 +45,15 @@ Local checks passed on Node 24.22.3, including 419 arithmetic checks,
 boundaries, the near-frontier Push stress test, and all 53 opening-tap
 checks and controls. A Chromium touch replay at 390 px verified the
 final hit, completed Push control, guidance and manual Ascension.
-CI and signed Android acceptance are pending.
+The same [0.2.186 save](../qa/endgame-combat-arithmetic-001/previous-release-save.json)
+was loaded through each slot in the fixed game. Both retained the paid
+upgrades and completed the final encounters. Ten-second live and offline
+replays each produced 68 defeats. The original earned Mastery purchase,
+both boss clears, and the fresh 24-hour campaign matched 0.2.186.
+
+[PR #78](https://github.com/xariib/Lumenfall/pull/78) is in validation.
+The first Forge and Tree runs found test harnesses that still referenced
+the old damage expressions or lacked the shared cleared-Rift helper.
+The isolated Prism probes now load the production helper. The Cadence,
+Support and displayed-Rift controls still introduce and detect the same
+gameplay errors. Signed Android acceptance is pending.

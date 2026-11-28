@@ -4,7 +4,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto'),path=require('node:path');
 const sourcePath=process.argv[2]||'index.html',out=process.argv[3]||'prism-closeout-data';fs.mkdirSync(out,{recursive:true});
 const html=fs.readFileSync(sourcePath,'utf8'),single=n=>{const m=html.match(new RegExp('function '+n+'\\([^\\n]*\\}'));assert(m,n);return m[0];};
-const {reward}=require('./prism-earning-reference.cjs');
+const {reward,progressionHelpers}=require('./prism-earning-reference.cjs');
 const start=html.indexOf('// PRISM_EARNING_001:'),end=html.indexOf('function ascendPrismGain(',start);assert(start>=0&&end>start);
 const cost=html.match(/function nodeCost\(node\)\{[\s\S]*?\n\}/)[0];
 // Keep the real catalog and its zero-owned Tree dependencies in this isolated
@@ -16,7 +16,7 @@ const nodes=html.slice(numericStart,numericEnd)+'\n'+html.slice(nodesStart,nodes
 const amountStart=html.indexOf('function createGameAmount(){'),amountEnd=html.indexOf('var Amount=createGameAmount();',amountStart)+'var Amount=createGameAmount();'.length;
 assert(amountStart>=0&&amountEnd>amountStart,'actual wide-amount engine used by production nodeCost');
 const ctx={state:null,ASCEND_REPEAT_REWARD_RATE:0.20};vm.createContext(ctx);
-vm.runInContext(html.slice(amountStart,amountEnd)+'\n'+['nodeLevel','longStudyLevel','longStudyPrismMult','prismMult'].map(single).join('\n')+'\n'+nodes+'\n'+cost+'\n'+html.slice(start,end),ctx);
+vm.runInContext(html.slice(amountStart,amountEnd)+'\n'+['nodeLevel','longStudyLevel','longStudyPrismMult','prismMult'].map(single).join('\n')+'\n'+nodes+'\n'+cost+'\n'+progressionHelpers(html)+'\n'+html.slice(start,end),ctx);
 function set(c,b,t,l){ctx.state={depth:c+1,nodes:{swift:t},longStudyLevels:{prismstudy:l},ascendRewardedDepth:b};}
 function actual(c,b,t,l){set(c,b,t,l);return ctx.ascendPrismBreakdown(c+1).gain;}
 function price(t){set(20,20,t,0);return ctx.nodeCost(ctx.NODES.find(n=>n.id==='swift'));}
