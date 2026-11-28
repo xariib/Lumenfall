@@ -119,6 +119,24 @@ function createGameAmount(){
   function neg(a,preservePrecision){if(!wide(a))return -a;var p=parts(a);p.s=-p.s;return encode(p,preservePrecision);}
   function sub(a,b){if(!wide(a)&&!wide(b)&&Number.isFinite(a-b))return a-b;return add(a,neg(b));}
   function exactSub(a,b,preservePrecision){return exactAdd(a,neg(b,preservePrecision),preservePrecision);}
+  // Combat powers and intervals use physical ratios. A term separated from
+  // every stored digit by more than the binary64 subnormal range cannot
+  // affect that ratio. Keep the ordinary calculation for overlapping digits,
+  // including near cancellation. Wallets continue to use exact arithmetic.
+  function physicalAdd(a,b){
+    if(typeof a==='string'||typeof b==='string'){
+      var x=parts(a),y=parts(b);
+      if(x.d==='0')return b;
+      if(y.d==='0')return a;
+      if(x.e-(y.e+y.d.length)>324)return a;
+      if(y.e-(x.e+x.d.length)>324)return b;
+    }
+    return add(a,b);
+  }
+  function physicalSub(a,b){
+    if(typeof a==='number'&&typeof b==='number')return sub(a,b);
+    return physicalAdd(a,neg(b));
+  }
   function mul(a,b){
     if((wide(a)&&b===0)||(wide(b)&&a===0))return 0;
     if(!wide(a)&&!wide(b)&&Number.isFinite(a*b))return a*b;
@@ -208,6 +226,6 @@ function createGameAmount(){
   function ge(a,b){return wide(a)||wide(b)?cmp(a,b)>=0:a>=b;}
   function fromHex(hex){var p={d:'0',e:0,s:1};for(var i=0;i<hex.length;i++)p.d=digitAdd(digitMul(p.d,'16'),String(parseInt(hex.charAt(i),16)));return encode(p);}
   function toHex(value){if(!integer(value)||cmp(value,0)<0)throw new RangeError('Hex needs a nonnegative integer');var result='';while(cmp(value,0)>0){var p=divmod(value,16);result=Number(p.r).toString(16)+result;value=p.q;}return result||'0';}
-  return {wide:wide,valid:valid,cmp:cmp,lt:lt,le:le,gt:gt,ge:ge,add:add,sub:sub,exactAdd:exactAdd,exactSub:exactSub,mul:mul,div:div,mod:mod,divmod:divmod,floorRatio:floorRatio,pow:pow,ratio:ratio,round:round,integer:integer,min:min,max:max,text:text,log10:log10,normalize:normalize,abs:abs,physical:physical,fromHex:fromHex,toHex:toHex};
+  return {wide:wide,valid:valid,cmp:cmp,lt:lt,le:le,gt:gt,ge:ge,add:add,sub:sub,exactAdd:exactAdd,exactSub:exactSub,physicalAdd:physicalAdd,physicalSub:physicalSub,mul:mul,div:div,mod:mod,divmod:divmod,floorRatio:floorRatio,pow:pow,ratio:ratio,round:round,integer:integer,min:min,max:max,text:text,log10:log10,normalize:normalize,abs:abs,physical:physical,fromHex:fromHex,toHex:toHex};
 }
 module.exports=createGameAmount();

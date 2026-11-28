@@ -2,6 +2,7 @@
 'use strict';
 // Modern Node oracle only. No BigInt syntax/API ships in the Android app.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const {progressionHelpers}=require('./prism-earning-reference.cjs');
 const args=process.argv.slice(2),at=args.indexOf('--source');
 const sourcePath=at<0?'index.html':args[at+1];assert(sourcePath,'--source requires a path');
 const source=fs.readFileSync(sourcePath,'utf8');
@@ -17,7 +18,7 @@ const treeStart=source.indexOf('var NODES = ['),treeEnd=source.indexOf('function
 const numberStart=source.indexOf('function finiteNonNegative('),numberEnd=source.indexOf('function boundedInt(',numberStart);
 assert(treeStart>=0&&treeEnd>treeStart&&numberStart>=0&&numberEnd>numberStart,'production Tree dependencies are installed');
 const treeHelpers=source.slice(numberStart,numberEnd)+'\n'+source.slice(treeStart,treeEnd);
-function engine(code=block){const c={ASCEND_REPEAT_REWARD_RATE:0.20,BigInt:undefined,state:null};vm.createContext(c);vm.runInContext(helpers+'\n'+treeHelpers+'\nfunction progressionDepth(){return state.riftMode===\'farm\'?state.farmReturnDepth:state.depth;}\n'+code,c,{timeout:2000});return c;}
+function engine(code=block){const c={ASCEND_REPEAT_REWARD_RATE:0.20,BigInt:undefined,state:null};vm.createContext(c);vm.runInContext(helpers+'\n'+treeHelpers+'\n'+progressionHelpers(source)+'\n'+code,c,{timeout:2000});return c;}
 function sqrt(n){if(n<2n)return n;let x=1n<<BigInt(Math.ceil(n.toString(2).length/2));for(;;){const y=(x+n/x)/2n;if(y>=x)return x;x=y;}}
 function numerator(t,l){return (25n+BigInt(t))*(20n+BigInt(l));}
 function floorCurve(c,t,l,repeat){if(c<15)return 0;let p=numerator(t,l)-(repeat?400n:0n);return Math.max(1,Number(sqrt(4n*BigInt(c)*p*p)/500n));}
@@ -49,7 +50,7 @@ caught('drop-tree',s=>s.replace("var tree = nodeLevel('swift');",'var tree = 0;'
 caught('drop-completed-lab',s=>s.replace("var lab = longStudyLevel('prismstudy');",'var lab = 0;'),25,0,0,10);
 caught('floating-full-floor',s=>s.replace('function prismCurveFloor(cleared,numerator,approximate){','$& return Math.floor(approximate);'),25,0,10,10);
 caught('floating-progress-ceil',s=>s.replace('function prismDepthDifferenceCeil(cleared,benchmark,numerator,approximate){','$& return Math.ceil(approximate);'),49,16,35,5);
-caught('displayed-vs-cleared-rift',s=>s.replace('progressionDepth() : depth)-1','progressionDepth() : depth)'),24,0,0,0);
+caught('displayed-vs-cleared-rift',s=>s.replace('var cleared = clearedProgressionRift(depth);','var cleared = depth===undefined ? progressionDepth() : depth;'),24,0,0,0);
 caught('count-bonus-twice',s=>s.replace('var reserve = ascendRepeatPrismGainForCleared(cleared);','var reserve = 2*ascendRepeatPrismGainForCleared(cleared);'),20,19,7,0);
 e.state=seed(20,219,0,2);const pending=e.ascendPrismBreakdown().gain;e.state.activeStudies=[{id:'prismstudy',remainingSec:1}];equal(e.ascendPrismBreakdown().gain,pending,'paid but unfinished study grants no early bonus');
 // Numerical legacy fallback is intentionally not an exact-currency guarantee.

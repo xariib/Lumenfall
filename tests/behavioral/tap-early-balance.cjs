@@ -3,16 +3,16 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const F=require('./forge-expansion-harness.cjs');
 const file=process.argv[2]||'index.html',original=fs.readFileSync(file,'utf8');
-const marker='return Amount.add(20,Amount.mul(effectivePartyPower(),0.02));';
+const marker='return Amount.physicalAdd(20,Amount.mul(effectivePartyPower(),0.02));';
 let html=original,checks=0;
 const eq=(a,b,m)=>{checks++;assert.deepEqual(a,b,m);};
 const ok=(v,m)=>{checks++;assert(v,m);};
 const near=(a,b,m)=>ok(Math.abs(a-b)<=Math.max(1,Math.abs(b))*1e-10,m);
 eq(html.split(marker).length,2,'single authoritative opening formula');
-const prior=html.replace(marker,'return Amount.add(5,Amount.mul(effectivePartyPower(),0.02));');
+const prior=html.replace(marker,'return Amount.physicalAdd(5,Amount.mul(effectivePartyPower(),0.02));');
 const studyGap='canonicalAutomationAnchors={}; // Study-only gaps do not advance combat timers.';
 const ledgerBase='baseTap=Amount.mul(20,tapFactor)';
-const mutants={weak:'return Amount.add(5,Amount.mul(effectivePartyPower(),0.02));',dominant:'return Amount.add(20,Amount.mul(effectivePartyPower(),0.50));',clock:'if(clock&&clock.binary?clock.binary.compareMs(state.moteNextAtMs)>0:nowMs<state.moteNextAtMs)return 0;',pause:'void 0; // Study-only gaps do not advance combat timers.',ledger:'baseTap=Amount.mul(5,tapFactor)'};
+const mutants={weak:'return Amount.physicalAdd(5,Amount.mul(effectivePartyPower(),0.02));',dominant:'return Amount.physicalAdd(20,Amount.mul(effectivePartyPower(),0.50));',clock:'if(clock&&clock.binary?clock.binary.compareMs(state.moteNextAtMs)>0:nowMs<state.moteNextAtMs)return 0;',pause:'void 0; // Study-only gaps do not advance combat timers.',ledger:'baseTap=Amount.mul(5,tapFactor)'};
 if(process.env.TAP_BALANCE_MUTANT){const id=process.env.TAP_BALANCE_MUTANT;assert(mutants[id]);html=html.replace(id==='clock'?'if(nowMs<state.moteNextAtMs)return 0;':id==='pause'?studyGap:id==='ledger'?ledgerBase:marker,mutants[id]);}
 function game(source=html,saved){return F.app(source,saved,{clockDate:true,retainWrites:false});}
 function encounter(q,depth=1){const s=q.fresh();s.depth=s.maxDepthEver=depth;s.lastSeen=F.CLOCK;s.questDay=q.day();q.set(s);q.restoreEnemy();}
