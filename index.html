@@ -3505,6 +3505,24 @@ function createGameAmount(){
   function neg(a,preservePrecision){if(!wide(a))return -a;var p=parts(a);p.s=-p.s;return encode(p,preservePrecision);}
   function sub(a,b){if(!wide(a)&&!wide(b)&&Number.isFinite(a-b))return a-b;return add(a,neg(b));}
   function exactSub(a,b,preservePrecision){return exactAdd(a,neg(b,preservePrecision),preservePrecision);}
+  // Combat powers and intervals use physical ratios. A term separated from
+  // every stored digit by more than the binary64 subnormal range cannot
+  // affect that ratio. Keep the ordinary calculation for overlapping digits,
+  // including near cancellation. Wallets continue to use exact arithmetic.
+  function physicalAdd(a,b){
+    if(typeof a==='string'||typeof b==='string'){
+      var x=parts(a),y=parts(b);
+      if(x.d==='0')return b;
+      if(y.d==='0')return a;
+      if(x.e-(y.e+y.d.length)>324)return a;
+      if(y.e-(x.e+x.d.length)>324)return b;
+    }
+    return add(a,b);
+  }
+  function physicalSub(a,b){
+    if(typeof a==='number'&&typeof b==='number')return sub(a,b);
+    return physicalAdd(a,neg(b));
+  }
   function mul(a,b){
     if((wide(a)&&b===0)||(wide(b)&&a===0))return 0;
     if(!wide(a)&&!wide(b)&&Number.isFinite(a*b))return a*b;
@@ -3594,7 +3612,7 @@ function createGameAmount(){
   function ge(a,b){return wide(a)||wide(b)?cmp(a,b)>=0:a>=b;}
   function fromHex(hex){var p={d:'0',e:0,s:1};for(var i=0;i<hex.length;i++)p.d=digitAdd(digitMul(p.d,'16'),String(parseInt(hex.charAt(i),16)));return encode(p);}
   function toHex(value){if(!integer(value)||cmp(value,0)<0)throw new RangeError('Hex needs a nonnegative integer');var result='';while(cmp(value,0)>0){var p=divmod(value,16);result=Number(p.r).toString(16)+result;value=p.q;}return result||'0';}
-  return {wide:wide,valid:valid,cmp:cmp,lt:lt,le:le,gt:gt,ge:ge,add:add,sub:sub,exactAdd:exactAdd,exactSub:exactSub,mul:mul,div:div,mod:mod,divmod:divmod,floorRatio:floorRatio,pow:pow,ratio:ratio,round:round,integer:integer,min:min,max:max,text:text,log10:log10,normalize:normalize,abs:abs,physical:physical,fromHex:fromHex,toHex:toHex};
+  return {wide:wide,valid:valid,cmp:cmp,lt:lt,le:le,gt:gt,ge:ge,add:add,sub:sub,exactAdd:exactAdd,exactSub:exactSub,physicalAdd:physicalAdd,physicalSub:physicalSub,mul:mul,div:div,mod:mod,divmod:divmod,floorRatio:floorRatio,pow:pow,ratio:ratio,round:round,integer:integer,min:min,max:max,text:text,log10:log10,normalize:normalize,abs:abs,physical:physical,fromHex:fromHex,toHex:toHex};
 }
 var Amount=createGameAmount();
 
@@ -5679,6 +5697,10 @@ function normalizeCurrentSave(input,retainRecruitmentRefund,initializeSwiftRefun
   out.farmDepth = nonNegativeInt(source.farmDepth,0);
   out.farmReturnDepth = nonNegativeInt(source.farmReturnDepth,0);
   if(out.riftMode==='farm' && out.farmReturnDepth>1){
+    if(source.riftLimitCleared===true && !Number.isSafeInteger(out.farmReturnDepth)){
+      out.riftLimitCleared=true;
+      out.farmAutoResume=false;
+    }
     out.farmDepth = Number.isInteger(out.farmDepth)&&out.farmDepth>=1&&out.farmDepth<out.farmReturnDepth&&!isBoss(out.farmDepth)?out.farmDepth:highestFarmableDepth(out.farmReturnDepth);
     out.depth = out.farmDepth;
     out.maxDepthEver = Math.max(out.maxDepthEver,out.farmReturnDepth);
@@ -5884,7 +5906,7 @@ function normalizeCurrentSave(input,retainRecruitmentRefund,initializeSwiftRefun
   // Schema v1 remains compatible: older saves simply have no reward benchmark
   // and receive one final full first reward before future repeats diminish.
   out.ascendRewardedDepth = Math.min(
-    Math.max(0,out.maxDepthEver-1),
+    Number.isSafeInteger(out.maxDepthEver) ? Math.max(0,out.maxDepthEver-1) : out.maxDepthEver,
     nonNegativeInt(source.ascendRewardedDepth,fresh.ascendRewardedDepth)
   );
   out.totalTaps = persistedAmountInteger(source.totalTaps,fresh.totalTaps);
@@ -6683,16 +6705,20 @@ function applyRiftZoneVisual(depth){
   }
 }
 
+function previousRift(depth){
+  return depth-1<depth ? depth-1 : cycleNativeThreshold.nextDown(depth);
+}
 function highestFarmableDepth(pushDepth){
-  var d = Math.max(1, Math.floor(pushDepth||1)-1);
-  while(d>1 && isBoss(d)) d--;
+  var d = Math.max(1,previousRift(Math.floor(pushDepth||1)));
+  while(d>1 && isBoss(d)) d=previousRift(d);
   return d;
 }
 function progressionDepth(){
   return state.riftMode==='farm' && state.farmReturnDepth ? state.farmReturnDepth : state.depth;
 }
-function clearedProgressionRift(){
-  return Math.max(0,progressionDepth()-1);
+function clearedProgressionRift(depth){
+  var encounter=depth===undefined ? progressionDepth() : depth;
+  return state.riftLimitCleared && encounter===state.farmReturnDepth ? encounter : Math.max(0,encounter-1);
 }
 function ascendEligible(){
   return clearedProgressionRift()>=nextAscendClearedRift();
@@ -6717,7 +6743,7 @@ function selectFarmDepth(depth){
 function enterFarmMode(){if(state.riftMode==='farm'||!canFarmCurrentProgress())return false;return selectFarmDepth(highestFarmableDepth(progressionDepth()));}
 function enterPushMode(){
   if(!flushLiveProgress())return false;
-  if(state.riftMode!=='farm')return false;
+  if(state.riftMode!=='farm'||state.riftLimitCleared)return false;
   if(!cometCommitMutation(function(){state.depth=Math.max(1,state.farmReturnDepth||state.depth);state.riftMode='push';state.farmDepth=0;state.farmReturnDepth=0;state.farmAutoResume=false;spawnEnemy(false);}))return false;
   renderAll();return true;
 }
@@ -6726,8 +6752,12 @@ function stepRift(offset){
   if(!flushLiveProgress())return false;
   var returning=progressionDepth();
   if(offset>0&&state.riftMode!=='farm')return false;
-  var depth=Math.max(1,state.depth+offset);
-  while(depth>1&&depth<returning&&isBoss(depth))depth+=offset>0?1:-1;
+  function adjacent(depth){
+    if(offset<0)return previousRift(depth);
+    return depth+1>depth ? depth+1 : cycleNativeThreshold.nextUp(depth);
+  }
+  var depth=Math.max(1,adjacent(state.depth));
+  while(depth>1&&depth<returning&&isBoss(depth))depth=adjacent(depth);
   if(depth>=returning)return offset>0?enterPushMode():false;
   if(depth===state.depth)return false;
   return selectFarmDepth(depth);
@@ -6799,12 +6829,12 @@ function forgeBossVictory(){
 function forgeSpillDamage(hit,hp){
   var level=forgeLevel('spillway');
   if(!level || !Amount.valid(hit) || Amount.le(hit,0)) return 0;
-  return Amount.mul(Amount.mul(0.04,level),Amount.min(hit,Amount.max(0,Amount.sub(hit,Amount.max(0,hp)))));
+  return Amount.mul(Amount.mul(0.04,level),Amount.min(hit,Amount.max(0,Amount.physicalSub(hit,Amount.max(0,hp)))));
 }
 function forgeAbilityRewards(sp,level,hit,hp){
   var rewards=abilityRewardPerCast(sp,level),overflow=forgeLevel('overflowconduit');
   if(!overflow || !Amount.valid(hit) || Amount.le(hit,hp) || Amount.le(hit,0)) return rewards;
-  var native=abilityRewardRaw(sp,level),fraction=Amount.min(Amount.mul(0.02,overflow),Amount.div(Amount.sub(hit,Amount.max(0,hp)),hit));
+  var native=abilityRewardRaw(sp,level),fraction=Amount.min(Amount.mul(0.02,overflow),Amount.div(Amount.physicalSub(hit,Amount.max(0,hp)),hit));
   if(sp.abilityType==='ranged') rewards.shards=Amount.add(rewards.shards,Amount.round(Amount.mul(Amount.round(native.shards,'round'),fraction),'floor'));
   if(sp.abilityType==='druid') rewards.lumen=Amount.add(rewards.lumen,Amount.round(Amount.mul(Amount.round(native.lumen,'round'),fraction),'floor'));
   return rewards;
@@ -7139,7 +7169,7 @@ function totalActivePartyPower(){
   state.activeParty.forEach(function(id){
     var sp = SPIRITS.find(function(s){ return s.id===id; });
     if(!sp) return;
-    sum=Amount.add(sum,wispPower(sp,state.spirits[id]||0));
+    sum=Amount.physicalAdd(sum,wispPower(sp,state.spirits[id]||0));
   });
   return sum;
 }
@@ -7251,7 +7281,7 @@ function wispBaseDps(sp){
 }
 function guardianTapBaseDamage(){
   // Strong opening hits; the unchanged party share keeps later damage Wisp-led.
-  return Amount.add(20,Amount.mul(effectivePartyPower(),0.02));
+  return Amount.physicalAdd(20,Amount.mul(effectivePartyPower(),0.02));
 }
 function guardianTapDamageAt(depth,partyBuffMult,ordinal){
   var damage=Amount.mul(Amount.mul(Amount.mul(Amount.mul(guardianTapBaseDamage(),tapMult()),partyBuffMult||1),bossTapDamageMult(depth)),bondActive('kindling') ? 1.25 : 1);
@@ -7399,22 +7429,22 @@ function forgeBossAssessment(depth,hp){
       m.lower=Amount.div(f,Amount.sub(100,refund));
     }
     var damage=abilityBurstDamage(m.sp,depth);
-    lower=Amount.add(lower,Amount.mul(damage,m.lower));upper=Amount.add(upper,Amount.mul(damage,m.upper));burst=Amount.add(burst,Amount.mul(damage,m.a));
+    lower=Amount.physicalAdd(lower,Amount.mul(damage,m.lower));upper=Amount.physicalAdd(upper,Amount.mul(damage,m.upper));burst=Amount.physicalAdd(burst,Amount.mul(damage,m.a));
   });
   if(auto){
     var base=guardianTapDamageAt(depth,1,0),cadence=Amount.mul(0.10,forgeLevel('guardiancadence'));
     // Lifetime ordinals remain intact, including old values beyond safe
     // integer precision. A stalled ordinal can grant Cadence on every tap or
     // none; its usual one-in-five average cannot prove a controller bound.
-    lower=Amount.add(lower,base);
-    upper=Amount.add(upper,Amount.mul(Amount.mul(Amount.mul(base,upperBuff),Amount.add(1,cadence)),tapRate));
-    burst=Amount.add(burst,Amount.mul(Amount.mul(base,upperBuff),Amount.add(1,cadence)));
+    lower=Amount.physicalAdd(lower,base);
+    upper=Amount.physicalAdd(upper,Amount.mul(Amount.mul(Amount.mul(base,upperBuff),Amount.add(1,cadence)),tapRate));
+    burst=Amount.physicalAdd(burst,Amount.mul(Amount.mul(base,upperBuff),Amount.add(1,cadence)));
   }
   var result={verdict:'uncertain',lowerDps:lower,upperDps:upper,burstBudget:burst,regen:regen,maxHp:maxHp,hp:hp};
   if(!isBoss(depth) || ![f,lower,upper,burst,regen,maxHp,hp].every(function(n){return Amount.valid(n) && Amount.ge(n,0);})) return result;
   var slack=Amount.mul(Amount.max(1,lower,upper,regen),1e-9),hpSlack=Amount.mul(Amount.max(1,hp,burst),1e-9);
-  if(Amount.gt(lower,Amount.add(regen,slack))) result.verdict='sustained';
-  else if(Amount.le(Amount.add(upper,slack),regen) && Amount.gt(hp,Amount.add(burst,hpSlack))) result.verdict='wall';
+  if(Amount.gt(lower,Amount.physicalAdd(regen,slack))) result.verdict='sustained';
+  else if(Amount.le(Amount.physicalAdd(upper,slack),regen) && Amount.gt(hp,Amount.physicalAdd(burst,hpSlack))) result.verdict='wall';
   return result;
 }
 
@@ -7490,12 +7520,12 @@ function averageAbilityDps(depth){
   state.activeParty.forEach(function(id){
     var sp = SPIRITS.find(function(s){ return s.id===id; });
     if(!sp || Amount.le(state.spirits[id]||0,0)) return;
-    total=Amount.add(total,estimate ? Amount.mul(abilityBurstDamage(sp,depth),estimate.rates[id]||0) : Amount.div(abilityBurstDamage(sp, depth),sp.abilityType==='support' ? supportCycleSeconds() : cycle));
+    total=Amount.physicalAdd(total,estimate ? Amount.mul(abilityBurstDamage(sp,depth),estimate.rates[id]||0) : Amount.div(abilityBurstDamage(sp, depth),sp.abilityType==='support' ? supportCycleSeconds() : cycle));
   });
   return total;
 }
 function sustainedWispDps(depth){
-  return Amount.add(Amount.mul(passiveWispDpsAt(depth),averageSupportBuffMult(depth)),averageAbilityDps(depth));
+  return Amount.physicalAdd(Amount.mul(passiveWispDpsAt(depth),averageSupportBuffMult(depth)),averageAbilityDps(depth));
 }
 function automatedGuardianDps(depth){
   if(!state.achieved.autotap) return 0;
@@ -7514,12 +7544,12 @@ function automatedGuardianDps(depth){
   return guardianTapDamageAt(depth, averageSupportBuffMult(depth));
 }
 function sustainedCombatDps(depth){
-  return Amount.add(sustainedWispDps(depth),automatedGuardianDps(depth));
+  return Amount.physicalAdd(sustainedWispDps(depth),automatedGuardianDps(depth));
 }
 function estimatedBossKillSeconds(depth){
   if(!isBoss(depth)) return 0;
   var maxHp = enemyHpFor(depth);
-  var netDps = Amount.sub(sustainedCombatDps(depth),Amount.mul(maxHp,bossRegenRate(depth)));
+  var netDps = Amount.physicalSub(sustainedCombatDps(depth),Amount.mul(maxHp,bossRegenRate(depth)));
   return Amount.gt(netDps,0) ? Amount.ratio(maxHp,netDps) : Infinity;
 }
 function abilityResourceRates(){
@@ -7558,8 +7588,8 @@ function wispRoleSnapshot(depth,nowMs,ids,sustained){
     var rate=estimate ? (estimate.rates[sp.id]||0) : Amount.div(1,sp.abilityType==='support' ? supportCycleSeconds() : cycle);
     var ability=active ? Amount.mul(Amount.mul(abilityRawBurst(sp,level),bossAbilityDamageMult(depth)),rate) : 0;
     var tap=Amount.mul(Amount.mul(passive,0.02),tapFactor),rewards=active ? abilityRewardPerCast(sp,level,undefined,ids) : {lumen:0,shards:0};
-    rawPassive=Amount.add(rawPassive,passive);rawAbility=Amount.add(rawAbility,ability);rawTap=Amount.add(rawTap,tap);
-    return {id:sp.id,active:active,rawDps:Amount.add(Amount.add(passive,ability),tap),passiveDps:passive,abilityDps:ability,autoTapDps:tap,
+    rawPassive=Amount.physicalAdd(rawPassive,passive);rawAbility=Amount.physicalAdd(rawAbility,ability);rawTap=Amount.physicalAdd(rawTap,tap);
+    return {id:sp.id,active:active,rawDps:Amount.physicalAdd(Amount.physicalAdd(passive,ability),tap),passiveDps:passive,abilityDps:ability,autoTapDps:tap,
       lumenPerCast:rewards.lumen,shardsPerCast:rewards.shards,supportDps:0,supportUptime:0,
       moteBonus:active && sp.abilityType==='support' ? Amount.mul(moduleLevel(sp.id),0.05) : 0};
   });
@@ -7570,9 +7600,9 @@ function wispRoleSnapshot(depth,nowMs,ids,sustained){
     if(b.id==='duskguard' && isBoss(depth)) context=Amount.mul(context,1.35);
     if(b.id==='pathfinder' && !isBoss(depth)) context=Amount.mul(context,1.20);
     if(b.id==='kindling') kindling=Amount.mul(kindling,1.25);
-    return {id:b.id,name:b.name,effect:b.effect,damageDps:Amount.add(Amount.add(Amount.mul(Amount.add(rawPassive,rawAbility),Amount.sub(context,oldContext)),Amount.mul(rawTap,Amount.sub(Amount.mul(general,kindling),Amount.mul(oldGeneral,oldKindling)))),Amount.mul(baseTap,Amount.sub(kindling,oldKindling)))};
+    return {id:b.id,name:b.name,effect:b.effect,damageDps:Amount.physicalAdd(Amount.physicalAdd(Amount.mul(Amount.physicalAdd(rawPassive,rawAbility),Amount.sub(context,oldContext)),Amount.mul(rawTap,Amount.sub(Amount.mul(general,kindling),Amount.mul(oldGeneral,oldKindling)))),Amount.mul(baseTap,Amount.sub(kindling,oldKindling)))};
   });
-  var supportBase=Amount.add(Amount.mul(rawPassive,context),Amount.mul(Amount.add(Amount.mul(rawTap,general),baseTap),kindling)),known=1,support=0;
+  var supportBase=Amount.physicalAdd(Amount.mul(rawPassive,context),Amount.mul(Amount.physicalAdd(Amount.mul(rawTap,general),baseTap),kindling)),known=1,support=0;
   rows.forEach(function(row,i){
     var sp=SPIRITS[i],extra=0;
     if(sustained && row.active && sp.abilityType==='support'){
@@ -7583,18 +7613,18 @@ function wispRoleSnapshot(depth,nowMs,ids,sustained){
       var entry=state.supportBuffs && state.supportBuffs.sources[row.id];
       if(entry && Amount.gt(supportDeadlineSecondsRemaining(entry.until,nowMs),0)) extra=Amount.sub(entry.mult,1);
     }
-    known=Amount.add(known,extra);row.supportDps=Amount.mul(supportBase,extra);support=Amount.add(support,row.supportDps);
+    known=Amount.add(known,extra);row.supportDps=Amount.mul(supportBase,extra);support=Amount.physicalAdd(support,row.supportDps);
   });
   var legacy=!sustained && Amount.gt(simulationBuffSecondsRemaining(nowMs),0) ? Amount.mul(Amount.max(0,Amount.sub(state.buffMult,known)),supportBase) : 0;
-  var raw=Amount.add(Amount.add(Amount.add(rawPassive,rawAbility),rawTap),baseTap),bondDps=bonds.reduce(function(sum,b){return Amount.add(sum,b.damageDps);},0);
+  var raw=Amount.physicalAdd(Amount.physicalAdd(Amount.physicalAdd(rawPassive,rawAbility),rawTap),baseTap),bondDps=bonds.reduce(function(sum,b){return Amount.physicalAdd(sum,b.damageDps);},0);
   return {depth:depth,cycle:cycle,rows:rows,bonds:bonds,rawDps:raw,guardianBaseDps:baseTap,bondDps:bondDps,
-    supportDps:support,legacyDps:legacy,totalDps:Amount.add(Amount.add(Amount.add(raw,bondDps),support),legacy),
+    supportDps:support,legacyDps:legacy,totalDps:Amount.physicalAdd(Amount.physicalAdd(Amount.physicalAdd(raw,bondDps),support),legacy),
     passiveDps:Amount.mul(Amount.mul(rawPassive,context),Amount.add(known,Amount.gt(supportBase,0) ? Amount.div(legacy,supportBase) : 0))};
 }
 function wispRoleComparison(depth,nowMs){
   var ids=poweredActiveIds(),steady=wispRoleSnapshot(depth,nowMs,ids,true);
   steady.rows.forEach(function(row){
-    row.removalDps=row.active ? Amount.sub(steady.totalDps,wispRoleSnapshot(depth,nowMs,ids.filter(function(id){return id!==row.id;}),true).totalDps) : 0;
+    row.removalDps=row.active ? Amount.physicalSub(steady.totalDps,wispRoleSnapshot(depth,nowMs,ids.filter(function(id){return id!==row.id;}),true).totalDps) : 0;
     row.bondNames=steady.bonds.filter(function(b){return FORMATION_BONDS.find(function(x){return x.id===b.id;}).ids.indexOf(row.id)!==-1;}).map(function(b){return b.name;});
   });
   return {steady:steady,current:wispRoleSnapshot(depth,nowMs)};
@@ -7773,14 +7803,31 @@ function announceDepthMilestone(depth,previousMax){
 }
 
 function dealDamage(amount,allowSpill){
-  var spill=allowSpill===false ? 0 : forgeSpillDamage(amount,state.enemyHp),run=ascendRunToken;
-  state.enemyHp=Amount.sub(state.enemyHp,amount);
+  var spill=allowSpill===false ? 0 : forgeSpillDamage(amount,state.enemyHp),run=ascendRunToken,mode=state.riftMode;
+  state.enemyHp=Amount.physicalSub(state.enemyHp,amount);
   if(Amount.le(state.enemyHp,0)){
     defeatEnemy();
-    if(Amount.gt(spill,0) && ascendRunToken===run && !isBoss(state.depth)) dealDamage(spill,false);
+    if(Amount.gt(spill,0) && ascendRunToken===run && state.riftMode===mode && !isBoss(state.depth)) dealDamage(spill,false);
     return true;
   }
   return false;
+}
+function advanceAfterPushVictory(){
+  if(Number.isSafeInteger(state.depth)){
+    state.depth++;
+    state.maxDepthEver=Amount.max(state.maxDepthEver,state.depth);
+    spawnEnemy();
+    return;
+  }
+  // The next consecutive Rift has no Number representation. Settle this
+  // victory once, then use the existing Farm encounter and its reward rules.
+  state.riftLimitCleared=true;
+  state.farmReturnDepth=state.depth;
+  state.farmDepth=highestFarmableDepth(state.depth);
+  state.depth=state.farmDepth;
+  state.riftMode='farm';
+  state.farmAutoResume=false;
+  spawnEnemy(false);
 }
 function defeatEnemy(){
   var defeatedDepth = state.depth;
@@ -7821,9 +7868,7 @@ function defeatEnemy(){
     state.depth = state.farmDepth;
     spawnEnemy();
   } else {
-    state.depth++;
-    state.maxDepthEver = Amount.max(state.maxDepthEver,state.depth);
-    spawnEnemy();
+    advanceAfterPushVictory();
 
     if(wasBoss){
       showRiftMilestone('BOSS DEFEATED',('Rift ' + defeatedDepth + ' conquered'),('+' + sigilGain + ' Sigils'),'#ff8552');
@@ -8918,6 +8963,9 @@ function treeFrontierBonus(cleared,benchmark){
   var rank=treeLevel('frontier');
   if(!rank || cleared<15 || !Number.isFinite(cleared)) return 0;
   cleared=Math.floor(cleared);benchmark=Math.max(0,Math.min(cleared,Math.floor(benchmark)||0));
+  // The final consecutive Rift adds no 25-Rift crossing of its own.
+  if(cleared===Number.MAX_SAFE_INTEGER+1)cleared=Number.MAX_SAFE_INTEGER;
+  if(benchmark===Number.MAX_SAFE_INTEGER+1)benchmark=Number.MAX_SAFE_INTEGER;
   if(!Number.isSafeInteger(cleared) || !Number.isSafeInteger(benchmark)) return 0;
   var first=Math.floor(benchmark/25),last=Math.floor(cleared/25),whole=Math.floor(rank);
   return (last-first)*whole+(rank>whole ? Math.floor(last/2)-Math.floor(first/2) : 0);
@@ -8937,7 +8985,7 @@ function treeAscendMotesForWallet(gain,wallet){
   return treeAscendMotes(Amount.min(gain,debitAmount(creditAmount(wallet,gain),wallet)));
 }
 function ascendPrismBreakdown(depth){
-  var cleared = Math.max(0,(depth===undefined ? progressionDepth() : depth)-1);
+  var cleared = clearedProgressionRift(depth);
   var full = ascendFullPrismGainForCleared(cleared);
   var benchmark = Math.max(0,Math.floor(state.ascendRewardedDepth||0));
   if(full<=0 || cleared<=benchmark){
@@ -8967,7 +9015,7 @@ function applyAscendMutation(){
   state.formationRebuild = normalizeFormationRebuild(state.formationRebuild || {
     members:state.activeParty.slice(),preset:state.activeFormationPreset
   },state);
-  var cleared = Amount.sub(progressionDepth(),1),nextAscends=creditAmount(state.ascendCount,1);
+  var runDepth=progressionDepth(),cleared=clearedProgressionRift(runDepth),nextAscends=creditAmount(state.ascendCount,1);
   finishCometTrial(cleared);
   var recall=state.formationRebuild ? state.formationRebuild.members.filter(function(id){
     return id!=='ember' && Amount.gt(state.spirits[id]||0,0) && SPIRITS.some(function(sp){return sp.id===id && wispRecruitmentUnlocked(sp);});
@@ -8982,12 +9030,13 @@ function applyAscendMutation(){
   state.ascendCount=nextAscends;
   trackDaily('ascends');
   state.depth = 1+treeRunBonus('riftstep');
+  delete state.riftLimitCleared;
   state.riftMode = 'push';
   state.farmDepth = 0;
   state.farmReturnDepth = 0;
   state.farmAutoResume = false;
   state.lumen = Amount.min(Amount.mul(state.lumen,Amount.div(treeLevel('lumenmemory'),20)),Amount.mul(50000,treeLevel('lumenmemory')));
-  state.maxDepthEver = Amount.max(state.maxDepthEver,Amount.add(cleared,1));
+  state.maxDepthEver = Amount.max(state.maxDepthEver,runDepth);
   var blessingCarry=treeLevel('supportmemory');
   if(!blessingCarry){
     state.buffUntil = 0;
@@ -9506,6 +9555,9 @@ function renderHud(){
 
 function renderRiftMode(){
   var farming = state.riftMode==='farm';
+  els['rift-push-btn'].disabled=!!state.riftLimitCleared;
+  els['rift-push-btn'].textContent=state.riftLimitCleared ? 'Push complete' : 'Push';
+  els['rift-push-btn'].title=state.riftLimitCleared ? 'Cleared Rift '+state.farmReturnDepth : '';
   els['rift-push-btn'].classList.toggle('active', !farming);
   els['rift-push-btn'].setAttribute('aria-pressed',String(!farming));
   els['rift-farm-btn'].setAttribute('aria-pressed',String(farming));
@@ -9518,11 +9570,17 @@ function renderRiftMode(){
   if(els['rift-farm-btn'].disabled) els['rift-farm-btn'].innerHTML='Farm<span class="control-state">Clear Rift 1</span>';
   else els['rift-farm-btn'].innerHTML='Farm<span class="farm-depth">Rift '+formatRiftNumber(farming ? state.farmDepth : highestFarmableDepth(progressionDepth()))+'</span>';
   els['rift-back-one'].disabled=state.depth<=1;
-  els['rift-forward-one'].disabled=!farming;
+  els['rift-forward-one'].disabled=!farming || !!state.riftLimitCleared && state.depth>=highestFarmableDepth(state.farmReturnDepth);
 }
 // Read-only advice after roster development. Prices, gates and purchases remain
 // authoritative in their existing plans; advice never toggles queues or spends.
 function latePowerAdvice(){
+  if(state.riftLimitCleared){
+    var canAscend=ascendEligible();
+    return {kind:'RIFT CLEARED',title:'Cleared Rift '+state.farmReturnDepth,
+      detail:canAscend ? 'Farm for resources or Ascend to start another run.' : 'Farm for resources.',
+      tab:canAscend?'ascend':'battle',selector:canAscend?'#ascend-btn':'#rift-farm-btn',labNote:'',id:'rift-limit',progress:100};
+  }
   if(!SPIRITS.every(function(sp){return wispUpgradesMaxed(sp.id);}))return null;
   function advice(kind,title,detail,tab,selector,id){return {kind:kind,title:title,detail:detail,tab:tab,selector:selector,id:id,progress:100};}
   var plans=SPIRITS.map(function(sp){return {sp:sp,plan:getWispMasteryPlan(sp)};}).filter(function(row){return row.plan.reason!=='maxed';});
@@ -9769,7 +9827,7 @@ function updateBattleFast(live){
   if(bossNow){
     var regenPerSec = Amount.mul(state.enemyMaxHp,bossRegenRate(state.depth));
     var yourDps = sustainedCombatDps(state.depth);
-    var netDps = Amount.sub(yourDps,regenPerSec);
+    var netDps = Amount.physicalSub(yourDps,regenPerSec);
     var enough = Amount.gt(netDps,0);
     var bossStatus=els['boss-combat'];
     bossStatus.setAttribute('data-regen',String(regenPerSec));
@@ -12192,9 +12250,7 @@ function simulationDefeatEnemy(policy,summary){
     state.depth = state.farmDepth;
     spawnEnemy();
   } else {
-    state.depth++;
-    state.maxDepthEver = Amount.max(state.maxDepthEver,state.depth);
-    spawnEnemy();
+    advanceAfterPushVictory();
   }
 
   simulationRecordAchievements(summary);
@@ -12257,8 +12313,8 @@ function simulationBatchFarmKills(count,policy,summary){
 function simulationApplyFarmPassive(elapsedSec,dps,policy,summary){
   if(Amount.le(elapsedSec,0) || Amount.le(dps,0)) return;
   var damage = Amount.mul(dps,elapsedSec);
-  if(Amount.lt(Amount.add(damage,SIM_EPS),state.enemyHp)){
-    state.enemyHp=Amount.sub(state.enemyHp,damage);
+  if(Amount.lt(Amount.physicalAdd(damage,SIM_EPS),state.enemyHp)){
+    state.enemyHp=Amount.physicalSub(state.enemyHp,damage);
     return;
   }
 
@@ -12270,22 +12326,22 @@ function simulationApplyFarmPassive(elapsedSec,dps,policy,summary){
   var kills = simulationWholeHpUnits(damage,maxHp);
   // Retain the existing 1e-12 quotient and SIM_EPS HP boundary tolerances,
   // applying a carry once to this shared decomposition, never twice.
-  if(Amount.ge(remainder,Amount.sub(maxHp,SIM_EPS)) || Amount.ge(Amount.add(Amount.div(remainder,maxHp),1e-12),1)){
+  if(Amount.ge(remainder,Amount.physicalSub(maxHp,SIM_EPS)) || Amount.ge(Amount.add(Amount.div(remainder,maxHp),1e-12),1)){
     kills=Amount.add(kills,1);
     remainder=0;
   }
-  var difference = Amount.sub(remainder,state.enemyHp);
+  var difference = Amount.physicalSub(remainder,state.enemyHp);
   var leftover;
   if(Amount.ge(difference,-SIM_EPS) || Amount.ge(Amount.div(difference,maxHp),-1e-12)){
     kills=Amount.add(kills,1);
     leftover=Amount.max(0,difference);
   } else {
-    leftover=Amount.add(maxHp,difference);
+    leftover=Amount.physicalAdd(maxHp,difference);
   }
   if(Amount.lt(leftover,SIM_EPS)) leftover=0;
 
   simulationBatchFarmKills(kills,policy,summary);
-  if(Amount.gt(leftover,0)) state.enemyHp = Amount.max(SIM_EPS,Amount.sub(state.enemyMaxHp,leftover));
+  if(Amount.gt(leftover,0)) state.enemyHp = Amount.max(SIM_EPS,Amount.physicalSub(state.enemyMaxHp,leftover));
 }
 function simulationWholeHpUnits(damage,maxHp){
   if(Amount.wide(damage)||Amount.wide(maxHp))return Amount.floorRatio(damage,maxHp);
@@ -12324,7 +12380,7 @@ function simulationWholeHpUnits(damage,maxHp){
 function simulationPassiveKillSeconds(dps){
   if(state.riftMode==='farm') return Infinity;
   if(isBoss(state.depth)){
-    var net = Amount.sub(dps,Amount.mul(state.enemyMaxHp,bossRegenRate(state.depth)));
+    var net = Amount.physicalSub(dps,Amount.mul(state.enemyMaxHp,bossRegenRate(state.depth)));
     return Amount.gt(net,0) ? Amount.max(0,Amount.ratio(state.enemyHp,net)) : Infinity;
   }
   return Amount.gt(dps,0) ? Amount.max(0,Amount.ratio(state.enemyHp,dps)) : Infinity;
@@ -12332,20 +12388,20 @@ function simulationPassiveKillSeconds(dps){
 function simulationApplyPushPassive(elapsedSec,dps,policy,summary){
   if(Amount.le(elapsedSec,0)) return;
   if(isBoss(state.depth)){
-    var net = Amount.sub(dps,Amount.mul(state.enemyMaxHp,bossRegenRate(state.depth)));
-    state.enemyHp = Amount.min(state.enemyMaxHp,Amount.sub(state.enemyHp,Amount.mul(net,elapsedSec)));
+    var net = Amount.physicalSub(dps,Amount.mul(state.enemyMaxHp,bossRegenRate(state.depth)));
+    state.enemyHp = Amount.min(state.enemyMaxHp,Amount.physicalSub(state.enemyHp,Amount.mul(net,elapsedSec)));
   } else if(Amount.gt(dps,0)){
-    state.enemyHp=Amount.sub(state.enemyHp,Amount.mul(dps,elapsedSec));
+    state.enemyHp=Amount.physicalSub(state.enemyHp,Amount.mul(dps,elapsedSec));
   }
   if(Amount.le(state.enemyHp,SIM_EPS)) simulationDefeatEnemy(policy,summary);
 }
 function simulationDealDiscreteDamage(amount,policy,summary,allowSpill){
   if(Amount.le(amount,0)) return false;
-  var spill=allowSpill===false ? 0 : forgeSpillDamage(amount,state.enemyHp),run=ascendRunToken;
-  state.enemyHp=Amount.sub(state.enemyHp,amount);
+  var spill=allowSpill===false ? 0 : forgeSpillDamage(amount,state.enemyHp),run=ascendRunToken,mode=state.riftMode;
+  state.enemyHp=Amount.physicalSub(state.enemyHp,amount);
   if(Amount.le(state.enemyHp,SIM_EPS)){
     simulationDefeatEnemy(policy,summary);
-    if(Amount.gt(spill,0) && ascendRunToken===run && !isBoss(state.depth)) simulationDealDiscreteDamage(spill,policy,summary,false);
+    if(Amount.gt(spill,0) && ascendRunToken===run && state.riftMode===mode && !isBoss(state.depth)) simulationDealDiscreteDamage(spill,policy,summary,false);
     return true;
   }
   return false;

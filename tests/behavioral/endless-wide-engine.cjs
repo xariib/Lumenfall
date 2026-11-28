@@ -86,4 +86,9 @@ ok(q.save(),'deep combat save');q.load();ok(a.valid(q.get().enemyHp),'deep load 
  const result=q.endless.rawFarm(()=>q.advance(1,{kind:'offline',clockStartMs:CLOCK}));ok(a.wide(result.kills),'real wide-count Farm arithmetic batch');eq(result.motesGained,1,'subnormal kill intervals cannot pay past the actual one-second endpoint');eq(big(q.get().motes),big(before.motes)+1n,'wide Farm pays the one eligible fixed Mote exactly');eq(q.get().moteNextAtMs,CLOCK+60000,'wide Farm preserves the exact global cooldown boundary');
  const next=q.endless.rawFarm(()=>q.advance(1,{kind:'offline',clockStartMs:CLOCK+1000}));eq(next.motesGained,0,'next wide-count batch cannot bypass cooldown');
 }
-console.log(JSON.stringify({status:'PASS',checks,sourceSha256:crypto.createHash('sha256').update(original).digest('hex')}));
+const boundaryDriver=require.resolve('../../scripts/qa/workshop-mastery-simulation.cjs');
+const boundaryOutput=require('node:child_process').execFileSync(process.execPath,
+ [boundaryDriver,'numeric-limits','',process.argv[2]||'index.html'],{encoding:'utf8'});
+const boundary=JSON.parse(boundaryOutput).limits.maxedCombat;
+eq(boundary.outcome,'completed','full-purchase combat completes the entire clock window');
+console.log(JSON.stringify({status:'PASS',checks,endgame:boundary,sourceSha256:crypto.createHash('sha256').update(original).digest('hex')}));

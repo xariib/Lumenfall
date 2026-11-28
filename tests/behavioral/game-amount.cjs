@@ -39,4 +39,12 @@ eq(a.valid('Infinity'),false);eq(a.valid('1eNaN'),false);eq(a.valid('1e900719925
 eq(a.valid('2'),false);eq(a.add('Rank ',4),'Rank 4');eq(a.mod('1e400',5),0);
 eq(a.cmp(a.pow(1.145,6000),'1e309'),1);
 eq(a.cmp(a.pow(1.1,10000),a.pow(1.1,9999)),1);
+const maxPower='17e18600000000000';
+eq(a.physicalAdd(20,maxPower),maxPower);
+eq(a.physicalSub(maxPower,20),maxPower);
+eq(a.physicalSub(20,maxPower),'-'+maxPower);
+eq(a.physicalSub(maxPower,maxPower),0);
+eq(a.physicalSub('17000001e18599999999994',maxPower),'1e18599999999994');
+eq(a.physicalAdd('1e325',1),a.exactAdd('1e325',1));
+eq(a.exactSub(a.exactAdd('1e1000',1),'1e1000'),1);
 console.log(JSON.stringify({status:'PASS',checks,limits:'Wide powers/physical ratios approximate; exact integer wallet accounting independently checked with Node BigInt.'}));

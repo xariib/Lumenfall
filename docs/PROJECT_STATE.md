@@ -1,5 +1,9 @@
 # Lumenfall — current delivery status
 
+The [endgame combat fix](tasks/ENDGAME_COMBAT_ARITHMETIC_001.md) passes the
+maximum-Mastery and final-Rift replays locally. CI and Android acceptance
+are pending.
+
 The [endgame simulation](tasks/ENDGAME_WALL_001.md) on Android 0.2.186
 reached Rift 210 in 30 simulated days from a fresh save, including more than
 thirteen days at Rift 190. A developed team stalled on 51,130 and cleared it after ten

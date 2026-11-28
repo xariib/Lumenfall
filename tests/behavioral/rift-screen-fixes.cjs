@@ -9,6 +9,15 @@ one('breakdown:ascendPrismBreakdown,keys:function(){return [SAVE_KEY,RECOVERY_SA
  fixture:function(){state=freshState();state.depth=288;state.maxDepthEver=300;state.tutorialDone=true;state.questDay=todayStr();state.lastSeen=Date.now();
  SPIRITS.forEach(function(sp){state.spirits[sp.id]=25;state.empowerQueue[sp.id]=false;});state.activeParty=['ember','tide','stone','gale'];
  RIFT_THEMES.forEach(function(t){if(t.unlockAchievement)state.achieved[t.unlockAchievement]=true;});spawnEnemy(false);state=acceptPersistedState(state);renderAll();activateTab('battle');},
+ endgame:function(){
+   state=freshState();state.depth=state.maxDepthEver=Number.MAX_SAFE_INTEGER;
+   state.tutorialDone=true;state.lastSeen=Date.now();state.ascendCount=100;
+   state.activeParty=['ember','void','gale','thorn','titan'];
+   SPIRITS.forEach(function(sp){state.spirits[sp.id]=10000;state.heroRarity[sp.id]=5;
+     state.wispModules[sp.id]=20;state.wispUltimate[sp.id]=true;state.wispMastery[sp.id]=450359962736540;});
+   RESEARCH.forEach(function(node){if(!node.retiredTo)state.research[node.id]=node.levelCap;});
+   spawnEnemy(false);state=acceptPersistedState(state);resetLiveClock();renderAll();activateTab('battle');
+ },
  breakdown:ascendPrismBreakdown,keys:function(){return [SAVE_KEY,RECOVERY_SAVE_KEY];}`);
 one("j(Error('browser teardown deadline'));},5000)","j(Error('browser teardown deadline'));},30000)");
 one('maxRetries:3,retryDelay:100','maxRetries:30,retryDelay:100');
@@ -105,6 +114,15 @@ driver=driver.slice(0,start)+String.raw`
     if(press===39)ok(await run('state.totalTaps')-initialTaps===20,'manual input respects the first one-second cap');
    }
    ok(await run('state.totalTaps')-initialTaps===40,'holding a fast input rate still earns the next window of manual attacks');
+   await ev('window.riftInputTime=10000;prismQa.endgame()');
+   await tap('#enemy-stage');
+   ok(await run('state.riftLimitCleared===true && state.riftMode==="farm" && state.totalKills===2'),'one real Guardian tap clears the last two full-health encounters');
+   ok(await ev("document.getElementById('rift-push-btn').disabled && document.getElementById('rift-push-btn').textContent==='Push complete' && document.getElementById('rift-forward-one').disabled"),'completed Push and final forward control are disabled');
+   await run("activateTab('spirits')");
+   ok(await ev("document.getElementById('late-power-action').textContent==='Cleared Rift 9007199254740992'"),'Wisp guidance displays the last cleared Rift');
+   await run("activateTab('ascend')");
+   await tap('#ascend-btn');
+   ok(await run('state.ascendCount===101 && state.ascendRewardedDepth===9007199254740992 && !state.riftLimitCleared'),'real Ascend action retains the final clear and starts a new Push');
    await ev("Object.defineProperty(performance,'now',{configurable:true,value:()=>0})");
    await run('resetLiveClock()');
   }
