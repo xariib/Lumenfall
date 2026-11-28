@@ -5,7 +5,7 @@
 const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
 const fs = require('node:fs');
-const {app, CLOCK, clone} = require('../../tests/behavioral/forge-expansion-harness.cjs');
+const {app, CLOCK, clone, P} = require('../../tests/behavioral/forge-expansion-harness.cjs');
 const Amount = require('../lib/game-amount.cjs');
 
 const [scenario = 'all', output, file = 'index.html'] = process.argv.slice(2);
@@ -16,7 +16,9 @@ const hooks = `window.endlessQa={
   trees:function(){return NODES;}, studyOnly:advanceStudyOnlyTime, summary:simulationSummary,
   studyCost:studyCost, studyDuration:studyDuration, boostCost:studyBoostCost,
   mastery:getWispMasteryPlan, buyMastery:buyWispMastery,
-  astrals:function(){return ASTRAL_UPGRADES;}
+  astrals:function(){return ASTRAL_UPGRADES;},
+  farm:selectFarmDepth,push:enterPushMode,step:stepRift,advice:function(){return latePowerAdvice();},
+  roles:function(depth,now){return wispRoleComparison(depth,now);}
 };`;
 const daySeconds = 86400;
 const sampleSeconds = 60;
@@ -355,7 +357,7 @@ function fixedMasteryPush(startRift, startingMastery, startingPrisms) {
     first, purchases, clearedBySecondsAfterPurchase: clearedBy, afterOneMoreHour: q.get().depth};
 }
 
-function numericBoundaries() {
+function numericBoundaries(historical) {
   const w = world();
   const {q, api} = w;
   // Isolate the rank validator from combat at extreme values. Find the first
@@ -396,16 +398,87 @@ function numericBoundaries() {
   q.get().depth = q.get().maxDepthEver = Number.MAX_SAFE_INTEGER;
   q.restoreEnemy();
   const combatStart = clone(q.get());
-  let maxedCombat, cursor;
-  try {
-    cursor = q.advance(1, {kind: 'live', clockStartMs: CLOCK, resumable: true});
-    const frame = cursor.next();
-    maxedCombat = {outcome: frame.done ? 'completed' : 'advanced one batch', rift: q.get().depth};
-  } catch (error) {
-    if (!(error instanceof RangeError)) throw error;
-    maxedCombat = {outcome: error.name, message: error.message, rift: q.get().depth};
-  } finally {
-    if (cursor) cursor.return();
+  let maxedCombat;
+  const terminal = 2 ** 53;
+  if (historical) {
+    const cursor = q.advance(1, {kind: 'live', clockStartMs: CLOCK, resumable: true});
+    try {
+      assert.throws(() => cursor.next(), error => {
+        assert.equal(error.name, 'RangeError');
+        maxedCombat = {outcome: error.name, message: error.message, rift: q.get().depth};
+        return error.message === 'Invalid string length';
+      });
+    } finally {
+      cursor.return();
+    }
+  } else {
+    const runs = ['live', 'offline'].map(kind => {
+      q.set(combatStart);
+      const result = q.advance(1, {kind, clockStartMs: CLOCK});
+      const after = q.get();
+      assert.equal(result.elapsedSec, 1);
+      assert.equal(after.riftLimitCleared, true);
+      assert.equal(after.riftMode, 'farm');
+      assert.equal(after.farmReturnDepth, terminal);
+      assert.equal(after.depth, Number.MAX_SAFE_INTEGER);
+      assert.equal(after.maxDepthEver, terminal);
+      assert.equal(after.totalKills - combatStart.totalKills, result.kills);
+      return {kind, elapsedSec: result.elapsedSec, kills: result.kills, mode: after.riftMode, rift: after.depth};
+    });
+    assert.equal(runs[0].kills, runs[1].kills);
+    q.set(combatStart);
+    q.manualTap(); // The purchased Spillway carries the hit through both full-health Rifts.
+    assert.equal(q.get().totalKills, combatStart.totalKills + 2);
+    assert.equal(q.get().riftLimitCleared, true);
+    assert.equal(Amount.cmp(q.get().enemyHp, q.get().enemyMaxHp), 0);
+    assert.equal(api.push(), false);
+    assert.equal(api.step(1), false);
+    assert.equal(api.advice().title, 'Cleared Rift ' + terminal);
+
+    const save = clone(q.get());
+    q.save();
+    for (const slot of ['primary', 'recovery']) {
+      if (slot === 'recovery') w.storage.set(P, '{');
+      q.load();
+      for (const key of ['riftLimitCleared', 'farmReturnDepth', 'maxDepthEver', 'wispMastery', 'lumen', 'shards', 'totalKills']) {
+        assert.deepEqual(q.get()[key], save[key], slot + ' retains ' + key);
+      }
+      assert.equal(api.push(), false, 'loading cannot respawn the final Push encounter');
+    }
+    assert(api.farm(99));
+    assert.equal(q.get().riftLimitCleared, true);
+    assert.equal(api.push(), false);
+    assert.equal(q.prismPreview().cleared, terminal);
+    const payout = q.prismPreview().gain, wallet = q.get().prisms, ascends = q.get().ascendCount;
+    q.ascend();
+    assert.equal(q.get().ascendCount, ascends + 1);
+    assert.equal(Amount.cmp(q.get().prisms, Amount.exactAdd(wallet, payout)), 0);
+    assert.equal(q.get().ascendRewardedDepth, terminal);
+    assert.equal(q.get().riftMode, 'push');
+    assert(!q.get().riftLimitCleared);
+    assert(ids.every(id => q.get().wispMastery[id] === high));
+
+    const unfinished = clone(save);
+    delete unfinished.riftLimitCleared;
+    q.set(unfinished);
+    assert(api.push(), 'a prior-version Farm save can still fight its uncleared final Rift');
+    assert.equal(q.get().depth, terminal);
+    const killsBefore = q.get().totalKills;
+    q.manualTap();
+    assert.equal(q.get().totalKills, killsBefore + 1, 'Spillway stops when the final target switches to Farm');
+
+    q.set(combatStart);
+    for (const id of ids.filter(id => id !== 'ember')) q.get().wispMastery[id] = 0;
+    const boss = Number.MAX_SAFE_INTEGER - 1;
+    q.get().depth = boss;
+    q.spawn(false);
+    const assessment = q.assessment(boss);
+    assert.equal(assessment.verdict, 'sustained');
+    assert(Amount.gt(api.roles(boss, CLOCK).steady.totalDps, assessment.regen));
+    assert.equal(q.cast('ember').kills, 2);
+    assert.equal(q.get().depth, Number.MAX_SAFE_INTEGER + 1);
+    maxedCombat = {outcome: 'completed', runs, manualFullHealthClears: 2, reloadRetainedClear: true,
+      ascendCreditedRift: terminal, mixedRankBoss: boss};
   }
   function recordTwoDefeats(attack) {
     const transitions = [];
@@ -431,7 +504,8 @@ function numericBoundaries() {
     q.manualTap();
   });
   assert.equal(maxedTransitions[0].after, 2 ** 53);
-  assert.equal(maxedTransitions[1].after, maxedTransitions[1].before);
+  assert.equal(maxedTransitions[1].after, historical ? terminal : Number.MAX_SAFE_INTEGER);
+  if (!historical) assert.equal(q.get().riftLimitCleared, true);
   assert.deepEqual(maxedTransitions, manualTapTransitions, 'manual and automatic defeat paths agree');
 
   // Exercise full enemy HP at the boundary using enough active Mastery for a
@@ -449,7 +523,11 @@ function numericBoundaries() {
     assert.equal(Amount.cmp(q.get().enemyHp, q.get().enemyMaxHp), 0);
     assert.equal(q.passiveStep(1, 'live').kills, 1);
   });
-  assert.deepEqual(fullHpTransitions, maxedTransitions, 'even killing the full-health enemy repeats the terminal Rift');
+  assert.deepEqual(fullHpTransitions, maxedTransitions, 'full-health combat matches direct settlement');
+  if (!historical) {
+    assert.equal(q.get().riftMode, 'farm');
+    assert.equal(q.get().farmReturnDepth, terminal);
+  }
   return {lastPurchasedPerWisp: high, wispsVerified: ids.length,
     lastGateRift: last.rift, nextGateRift: nextRift, maxedCombat, maxedTransitions, manualTapTransitions,
     fullHpFight: {combatRank, fullHp, damagePerHp, secondsPerAttempt: 1, transitions: fullHpTransitions}};
@@ -520,7 +598,7 @@ if (scenario === 'wall') {
   const reserve = masteryReplay().tail.afterAscend.prisms;
   result.wall = {finiteOnly: fixedMasteryPush(1, 0, reserve), rank2000: fixedMasteryPush(50180, 2000, reserve)};
 }
-if (scenario === 'numeric-limits') result.limits = numericBoundaries();
+if (scenario === 'numeric-limits') result.limits = numericBoundaries(result.version === '0.2.186');
 if (scenario === 'boss-scaling') result.scaling = bossScaling();
 if (scenario === 'all' || scenario === 'funded-lab') result.fundedLab = [fundedLabSchedule(true), fundedLabSchedule(false)];
 if (scenario === 'all' || scenario === 'farm') result.farm = farmSensitivity();

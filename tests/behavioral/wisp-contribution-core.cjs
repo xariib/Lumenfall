@@ -168,7 +168,7 @@ function preservation(html,baseline){
 }
 var result=contracts(source),controls=[];
 if(process.argv.indexOf('--negative')>=0){
- [['double-support','supportDps:support,legacyDps:legacy,totalDps:Amount.add(Amount.add(Amount.add(raw,bondDps),support),legacy)','supportDps:support,legacyDps:legacy,totalDps:Amount.add(Amount.add(Amount.add(raw,bondDps),support*2),legacy)'],
+ [['double-support','supportDps:support,legacyDps:legacy,totalDps:Amount.physicalAdd(Amount.physicalAdd(Amount.physicalAdd(raw,bondDps),support),legacy)','supportDps:support,legacyDps:legacy,totalDps:Amount.physicalAdd(Amount.physicalAdd(Amount.physicalAdd(raw,bondDps),support*2),legacy)'],
  ['missing-kindling',"if(b.id==='kindling') kindling=Amount.mul(kindling,1.25);",''],['wrong-reward-bond',"bondActive('quarry',ids)",'false'],
  ['wrong-removal','ids.filter(function(id){return id!==row.id;})','ids'],['missing-legacy','Amount.mul(Amount.max(0,Amount.sub(state.buffMult,known)),supportBase)','0'],
  ['missing-forge-uptime','estimate.supportUptime[row.id]||0','0'],['missing-cadence',"Amount.add(1,Amount.mul(Amount.mul(0.10,forgeLevel('guardiancadence')),cadenceFrequency))",'1']].forEach(function(row){
