@@ -1,8 +1,13 @@
 # Lumenfall — current delivery status
 
-The [endgame combat fix](tasks/ENDGAME_COMBAT_ARITHMETIC_001.md) passes the
-maximum-Mastery and final-Rift replays locally. CI and Android acceptance
-are pending.
+The [endgame combat fix](tasks/ENDGAME_COMBAT_ARITHMETIC_001.md) shipped in
+[Android 0.2.187](https://github.com/xariib/Lumenfall/releases/tag/android-1000187)
+through PR #78 at `2eb868d7`. After its last funded Mastery purchase, the
+party cleared the final 13 Rifts in the first simulated millisecond. The
+last Push victory pays once per run and moves the party into Farm.
+All eight PR and nine exact-commit validations passed. The signed emulator
+upgrade preserved both save slots and paid research.
+[Public APK verification](qa/endgame-combat-arithmetic-001/android-public.json)
 
 The [endgame simulation](tasks/ENDGAME_WALL_001.md) on Android 0.2.186
 reached Rift 210 in 30 simulated days from a fresh save, including more than

@@ -1,0 +1,111 @@
+{
+  "status": "PASS",
+  "sourceSha256": "be8413a413657bd6e52ef438d229df29ec8fa429249358679100da7ccdb91136",
+  "node": "v24.22.3",
+  "fixture": "Funded save at the first Rift permitting the final Mastery rank. The eight final purchases used the game controls at the same simulation timestamp. The clock starts immediately after the eighth purchase. No taps, spending or setup after that point.",
+  "formation": [
+    "ember",
+    "void",
+    "gale",
+    "thorn",
+    "titan"
+  ],
+  "upgrades": {
+    "forge": 24,
+    "lab": 24,
+    "tree": 19,
+    "astral": 3,
+    "finalMasteryPerWisp": 450359962736540,
+    "wisps": 8
+  },
+  "startRift": 9007199254740980,
+  "finalRift": 9007199254740992,
+  "fullHealthAtStart": true,
+  "consecutivePushEncounters": 13,
+  "autoTapUnlocked": true,
+  "startingSave": "final-purchase-save.json",
+  "startingSaveSha256": "d6fbf1c8b4b3610bc975ad595107c79e23b2115b3e32aba2528872b47d618ac3",
+  "resolutionMs": 1,
+  "runs": [
+    {
+      "kind": "live",
+      "before": {
+        "elapsedMs": 0,
+        "kills": 0,
+        "mode": "push",
+        "rift": 9007199254740980,
+        "cleared": false
+      },
+      "after": {
+        "elapsedMs": 1,
+        "kills": 13,
+        "mode": "farm",
+        "rift": 9007199254740991,
+        "cleared": true
+      },
+      "steps": [
+        {
+          "elapsedMs": 1,
+          "kills": 13,
+          "mode": "farm",
+          "rift": 9007199254740991
+        }
+      ]
+    },
+    {
+      "kind": "offline",
+      "before": {
+        "elapsedMs": 0,
+        "kills": 0,
+        "mode": "push",
+        "rift": 9007199254740980,
+        "cleared": false
+      },
+      "after": {
+        "elapsedMs": 1,
+        "kills": 13,
+        "mode": "farm",
+        "rift": 9007199254740991,
+        "cleared": true
+      },
+      "steps": [
+        {
+          "elapsedMs": 1,
+          "kills": 13,
+          "mode": "farm",
+          "rift": 9007199254740991
+        }
+      ]
+    }
+  ],
+  "legacyEngine": {
+    "node": "v8.3.0",
+    "v8": "6.0.286.52",
+    "cases": [
+      {
+        "kind": "live",
+        "elapsedMs": 0,
+        "kills": 0,
+        "mode": "push"
+      },
+      {
+        "kind": "live",
+        "elapsedMs": 1,
+        "kills": 13,
+        "mode": "farm"
+      },
+      {
+        "kind": "offline",
+        "elapsedMs": 0,
+        "kills": 0,
+        "mode": "push"
+      },
+      {
+        "kind": "offline",
+        "elapsedMs": 1,
+        "kills": 13,
+        "mode": "farm"
+      }
+    ]
+  }
+}

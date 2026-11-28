@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "node": "v24.22.3",
+  "comparison": "Parsed results with sourceSha256, version and node metadata removed. Each digest hashes the compact JSON of the matched game data.",
+  "releasedSourceSha256": "1be798f5d590b1f89954adbd674c1a3029bd5d98e300f76bca90c697a6c1cd2d",
+  "fixedSourceSha256": "be8413a413657bd6e52ef438d229df29ec8fa429249358679100da7ccdb91136",
+  "runs": [
+    {
+      "reference": "../endgame-wall-001/fresh-day-1.json",
+      "gameplaySha256": "81a1e095b4fac7894064f71afdd4f873897d7ea4e3cd9fd705a0d787391efcd4",
+      "simulatedSeconds": 86400,
+      "recordRift": 140,
+      "ascensions": 12,
+      "defeats": 9346
+    },
+    {
+      "reference": "../endgame-wall-001/fresh-day-30.json",
+      "gameplaySha256": "31c9b4aaf385b414f5a2cf922b7be490ce3fd62d98b40ca7d8ec32ecb4e171d5",
+      "simulatedSeconds": 2592000,
+      "recordRift": 210,
+      "ascensions": 17,
+      "defeats": 176369
+    },
+    {
+      "reference": "../endgame-wall-001/bosses.json",
+      "gameplaySha256": "2b3d479bd576d22851b0b432b2b1c0cd50931770444ea8e36b82df4e243b4217"
+    },
+    {
+      "reference": "../endgame-wall-001/earned-rank.json",
+      "gameplaySha256": "52b6d967f9f800f2d481c94a9f88444dc95762bf4e4f965e12e432e9b9122bbd"
+    }
+  ]
+}
