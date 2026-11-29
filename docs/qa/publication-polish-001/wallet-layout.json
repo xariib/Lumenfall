@@ -1,233 +1,191 @@
 {
-  "sha256": "ee90736e13816783565c3a79f55ab4633cc8e318c44bb0b46a62fefe528c7c85",
+  "status": "pass",
+  "sourceSha256": "6efc797a2ff4d0b6027a73abac4657140fe488e43120cfa58cb3976f0483f2f9",
+  "caseCount": 30,
+  "visiblePanels": [
+    "#enemy-stage",
+    "#rift-party",
+    "#boss-combat",
+    "#comet-trial-status",
+    ".stage .stat-row",
+    ".stage .rift-heading",
+    "#buff-indicator"
+  ],
+  "accessibleWallet": "- text: Lumen 1.234e12348",
   "profiles": [
     {
-      "w": 320,
-      "h": 640,
-      "design": "base",
-      "vals": [
-        {
-          "a": 0,
-          "b": 0,
-          "hud": 161.5625,
-          "enemy": 231.4375,
-          "primaryWidth": 48.203125,
-          "primaryHeight": 31.1875,
-          "walletsFit": true,
-          "overlap": []
-        },
-        {
-          "a": 1e+300,
-          "b": 0,
-          "hud": 190.359375,
-          "enemy": 231.640625,
-          "primaryWidth": 143.5,
-          "primaryHeight": 31.1875,
-          "walletsFit": true,
-          "overlap": []
-        },
-        {
-          "a": 1e+300,
-          "b": 1e+300,
-          "hud": 247.953125,
-          "enemy": 174.046875,
-          "primaryWidth": 143.5,
-          "primaryHeight": 31.1875,
-          "walletsFit": true,
-          "overlap": []
-        },
-        {
-          "a": "1234e12345",
-          "b": 0,
-          "hud": 190.359375,
-          "enemy": 231.640625,
-          "primaryWidth": 143.5,
-          "primaryHeight": 31.1875,
-          "walletsFit": true,
-          "overlap": []
-        },
-        {
-          "a": "1234e12345",
-          "b": "1234e12345",
-          "hud": 247.953125,
-          "enemy": 174.046875,
-          "primaryWidth": 143.5,
-          "primaryHeight": 31.1875,
-          "walletsFit": true,
-          "overlap": []
-        }
-      ]
+      "width": 320,
+      "height": 640,
+      "checkedBalances": [
+        [
+          0,
+          0
+        ],
+        [
+          1e+300,
+          0
+        ],
+        [
+          1e+300,
+          1e+300
+        ],
+        [
+          "1234e12345",
+          0
+        ],
+        [
+          "1234e12345",
+          "1234e12345"
+        ]
+      ],
+      "minimumArenaHeight": 133.046875,
+      "allWalletsAndDamageFiguresFit": true,
+      "allPanelsVisibleWithoutOverlap": true
     },
     {
-      "w": 320,
-      "h": 480,
-      "design": "base",
-      "vals": [
-        {
-          "a": 0,
-          "b": 0,
-          "hud": 91,
-          "enemy": 150,
-          "primaryWidth": 24.796875,
-          "primaryHeight": 16.5,
-          "walletsFit": true,
-          "overlap": []
-        },
-        {
-          "a": 1e+300,
-          "b": 0,
-          "hud": 105.5,
-          "enemy": 164.5,
-          "primaryWidth": 94,
-          "primaryHeight": 16.5,
-          "walletsFit": true,
-          "overlap": []
-        },
-        {
-          "a": 1e+300,
-          "b": 1e+300,
-          "hud": 120,
-          "enemy": 150,
-          "primaryWidth": 94,
-          "primaryHeight": 16.5,
-          "walletsFit": true,
-          "overlap": []
-        },
-        {
-          "a": "1234e12345",
-          "b": 0,
-          "hud": 105.5,
-          "enemy": 164.5,
-          "primaryWidth": 94,
-          "primaryHeight": 16.5,
-          "walletsFit": true,
-          "overlap": []
-        },
-        {
-          "a": "1234e12345",
-          "b": "1234e12345",
-          "hud": 120,
-          "enemy": 150,
-          "primaryWidth": 94,
-          "primaryHeight": 16.5,
-          "walletsFit": true,
-          "overlap": []
-        }
-      ]
+      "width": 320,
+      "height": 480,
+      "checkedBalances": [
+        [
+          0,
+          0
+        ],
+        [
+          1e+300,
+          0
+        ],
+        [
+          1e+300,
+          1e+300
+        ],
+        [
+          "1234e12345",
+          0
+        ],
+        [
+          "1234e12345",
+          "1234e12345"
+        ]
+      ],
+      "minimumArenaHeight": 121,
+      "allWalletsAndDamageFiguresFit": true,
+      "allPanelsVisibleWithoutOverlap": true
     },
     {
-      "w": 390,
-      "h": 844,
-      "design": "base",
-      "vals": [
-        {
-          "a": 0,
-          "b": 0,
-          "hud": 262.953125,
-          "enemy": 201.046875,
-          "primaryWidth": 172,
-          "primaryHeight": 31.1875,
-          "walletsFit": true,
-          "overlap": []
-        },
-        {
-          "a": 1e+300,
-          "b": 0,
-          "hud": 262.953125,
-          "enemy": 223.046875,
-          "primaryWidth": 172,
-          "primaryHeight": 31.1875,
-          "walletsFit": true,
-          "overlap": []
-        },
-        {
-          "a": 1e+300,
-          "b": 1e+300,
-          "hud": 262.953125,
-          "enemy": 223.046875,
-          "primaryWidth": 172,
-          "primaryHeight": 31.1875,
-          "walletsFit": true,
-          "overlap": []
-        },
-        {
-          "a": "1234e12345",
-          "b": 0,
-          "hud": 262.953125,
-          "enemy": 223.046875,
-          "primaryWidth": 172,
-          "primaryHeight": 31.1875,
-          "walletsFit": true,
-          "overlap": []
-        },
-        {
-          "a": "1234e12345",
-          "b": "1234e12345",
-          "hud": 262.953125,
-          "enemy": 223.046875,
-          "primaryWidth": 172,
-          "primaryHeight": 31.1875,
-          "walletsFit": true,
-          "overlap": []
-        }
-      ]
+      "width": 390,
+      "height": 844,
+      "checkedBalances": [
+        [
+          0,
+          0
+        ],
+        [
+          1e+300,
+          0
+        ],
+        [
+          1e+300,
+          1e+300
+        ],
+        [
+          "1234e12345",
+          0
+        ],
+        [
+          "1234e12345",
+          "1234e12345"
+        ]
+      ],
+      "minimumArenaHeight": 201.046875,
+      "allWalletsAndDamageFiguresFit": true,
+      "allPanelsVisibleWithoutOverlap": true
     },
     {
-      "w": 480,
-      "h": 320,
-      "design": "base",
-      "vals": [
-        {
-          "a": 0,
-          "b": 0,
-          "hud": 74,
-          "enemy": 127,
-          "primaryWidth": 102.65625,
-          "primaryHeight": 16.5,
-          "walletsFit": true,
-          "overlap": []
-        },
-        {
-          "a": 1e+300,
-          "b": 0,
-          "hud": 74,
-          "enemy": 127,
-          "primaryWidth": 102.65625,
-          "primaryHeight": 16.5,
-          "walletsFit": true,
-          "overlap": []
-        },
-        {
-          "a": 1e+300,
-          "b": 1e+300,
-          "hud": 74,
-          "enemy": 127,
-          "primaryWidth": 102.65625,
-          "primaryHeight": 16.5,
-          "walletsFit": true,
-          "overlap": []
-        },
-        {
-          "a": "1234e12345",
-          "b": 0,
-          "hud": 90.5,
-          "enemy": 120,
-          "primaryWidth": 102.65625,
-          "primaryHeight": 33,
-          "walletsFit": true,
-          "overlap": []
-        },
-        {
-          "a": "1234e12345",
-          "b": "1234e12345",
-          "hud": 107,
-          "enemy": 120,
-          "primaryWidth": 102.65625,
-          "primaryHeight": 33,
-          "walletsFit": true,
-          "overlap": []
-        }
-      ]
+      "width": 480,
+      "height": 320,
+      "checkedBalances": [
+        [
+          0,
+          0
+        ],
+        [
+          1e+300,
+          0
+        ],
+        [
+          1e+300,
+          1e+300
+        ],
+        [
+          "1234e12345",
+          0
+        ],
+        [
+          "1234e12345",
+          "1234e12345"
+        ]
+      ],
+      "minimumArenaHeight": 125,
+      "allWalletsAndDamageFiguresFit": true,
+      "allPanelsVisibleWithoutOverlap": true
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "checkedBalances": [
+        [
+          0,
+          0
+        ],
+        [
+          1e+300,
+          0
+        ],
+        [
+          1e+300,
+          1e+300
+        ],
+        [
+          "1234e12345",
+          0
+        ],
+        [
+          "1234e12345",
+          "1234e12345"
+        ]
+      ],
+      "minimumArenaHeight": 120,
+      "allWalletsAndDamageFiguresFit": true,
+      "allPanelsVisibleWithoutOverlap": true
+    },
+    {
+      "width": 740,
+      "height": 360,
+      "checkedBalances": [
+        [
+          0,
+          0
+        ],
+        [
+          1e+300,
+          0
+        ],
+        [
+          1e+300,
+          1e+300
+        ],
+        [
+          "1234e12345",
+          0
+        ],
+        [
+          "1234e12345",
+          "1234e12345"
+        ]
+      ],
+      "minimumArenaHeight": 166,
+      "allWalletsAndDamageFiguresFit": true,
+      "allPanelsVisibleWithoutOverlap": true
     }
   ]
 }

@@ -14,5 +14,55 @@
   "largeWallet": [
     "24px",
     "26px"
-  ]
+  ],
+  "riftSuites": {
+    "fullRift": {
+      "checks": 715,
+      "profiles": 18,
+      "cleanBrowserExit": true,
+      "widths": [
+        320,
+        390,
+        430
+      ],
+      "textScales": [
+        1,
+        1.5,
+        2
+      ]
+    },
+    "compactRift": {
+      "checks": 86,
+      "cleanBrowserExit": true,
+      "viewports": [
+        "480x320",
+        "568x320",
+        "740x360",
+        "320x480",
+        "320x640"
+      ],
+      "textScales": [
+        1,
+        2
+      ],
+      "layoutCases": 16
+    }
+  },
+  "originalLayoutFixtures": {
+    "scenarios": [
+      "layout-fresh",
+      "layout-dense",
+      "layout-boss",
+      "layout-accessibility-states"
+    ],
+    "phoneProfiles": 20,
+    "collapsedArenaControls": 5,
+    "walletControls": [
+      "hidden-label",
+      "clipped-balance",
+      "short-balance",
+      "overlapping-wallets"
+    ],
+    "browser": "Chrome for Testing 158.0.8127.36"
+  }
 }

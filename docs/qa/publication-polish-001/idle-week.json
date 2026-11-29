@@ -2,8 +2,8 @@
   "status": "pass",
   "command": "node tests/behavioral/endless-campaign.cjs index.html 7 idle_patient_checkins",
   "node": "v24.22.3",
-  "sourceCommit": "c516f67bf861bbd2e7e34ce0ab461ae5b84174f1",
-  "sourceSha256": "ee90736e13816783565c3a79f55ab4633cc8e318c44bb0b46a62fefe528c7c85",
+  "sourceCommit": "668bc7923506ccd0568be05c12bf675d1d3f4acf",
+  "sourceSha256": "6efc797a2ff4d0b6027a73abac4657140fe488e43120cfa58cb3976f0483f2f9",
   "reference": "docs/qa/publication-review-20261129/player-checks.json (mostlyIdle)",
   "referenceSourceCommit": "2eb868d7108aa7d72602f07dab2a528e00b86562",
   "referenceSourceSha256": "be8413a413657bd6e52ef438d229df29ec8fa429249358679100da7ccdb91136",
@@ -80,5 +80,6 @@
     "matchedDayRecords": 7,
     "matchedMilestoneTimes": 5,
     "differences": []
-  }
+  },
+  "matchingFeatureHead": "08da93355593fd463b56ba6af5d7b4f66bdbca5d"
 }
