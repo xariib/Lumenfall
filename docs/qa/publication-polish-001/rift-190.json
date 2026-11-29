@@ -1,0 +1,144 @@
+{
+  "status": "pass",
+  "node": "v24.22.3",
+  "baselineRevision": "81b0f7744c86bdb36117225c825b9e139474ae15",
+  "baselineSha256": "be8413a413657bd6e52ef438d229df29ec8fa429249358679100da7ccdb91136",
+  "sourceSha256": "0b418dee6e8bd79cab789f9fa18bc9763d890c035cb6e6461b349ff898fea0e2",
+  "fixture": {
+    "file": "docs/qa/endgame-wall-001/fresh-day-30.json",
+    "fileSha256": "ad678713b154f7f59da21b5cd4eb6e64534b1731c3d6dc09392ac5c267d56ace",
+    "description": "Recorded Rift 175 milestone roster, money, Forge and Lab from the earned boss campaign, placed at record Rift 190. Unrecorded fields use fresh defaults; achievements recomputed. Controlled comparison, not an independently earned Rift 190 save.",
+    "milestone": "175",
+    "clockStartMs": 2000000000000,
+    "fields": "Set depth and maxDepthEver to 190, enemyDepth to 0, lastSeen to the test clock and questDay to its date. Copy ascends, defeats, party, wisps, rarity, modules, labs, lumen, shards, motes, prisms and Forge levels from the milestone. Accept the state, restore the enemy, run achievement checks and save."
+  },
+  "policy": "Same single paid rank on both builds, 120 seconds live, eight hours offline, 120 seconds live, no manual taps, no additional purchases or queue changes",
+  "policySha256": "316563a401cffedc2b774ac8c33c701cf0dbfdb96444c0b252ba4c6bd98d099b",
+  "harness": {
+    "file": "tests/behavioral/forge-expansion-harness.cjs",
+    "fileSha256": "b5d3764cfd978ab415f956e8cc65563bb53290fcc9968129037bcfcc89753e9e",
+    "observer": "latePowerAdvice"
+  },
+  "openingGuidance": {
+    "baseline": null,
+    "candidate": {
+      "kind": "BOSS POWER",
+      "title": "Rift 190 · Battle Tempering 54",
+      "detail": "Passive Wisp damage ×1.54 for 1,562,472,252 Lumen and 39,061,807 Shards.",
+      "labNote": "Masterwork Tempering 16 opens at Rift 220.",
+      "tab": "forge",
+      "selector": "[data-research=\"battletempering\"]",
+      "actionLabel": "View Forge upgrade"
+    }
+  },
+  "confirmedPurchase": {
+    "id": "battletempering",
+    "from": 53,
+    "to": 54,
+    "price": {
+      "lumen": 1562472252,
+      "shard": 39061807
+    },
+    "passiveBefore": 300597266.98614633,
+    "passiveAfter": 302561955.00566363
+  },
+  "afterReturnGuidance": {
+    "baseline": null,
+    "candidate": {
+      "kind": "BOSS POWER",
+      "title": "Rift 190 · Battle Tempering 55",
+      "detail": "Passive Wisp damage ×1.55 for 1,718,719,478 Lumen and 42,967,987 Shards.",
+      "labNote": "Masterwork Tempering 16 opens at Rift 220.",
+      "tab": "forge",
+      "selector": "[data-research=\"battletempering\"]",
+      "actionLabel": "View Forge upgrade"
+    }
+  },
+  "offlineReceipt": {
+    "elapsedSec": 28800,
+    "effectiveSec": 28800,
+    "earned": 13599691343.701931,
+    "shardEarned": 215000527.6999725,
+    "sigilsEarned": 0,
+    "motesEarned": 9752,
+    "studySpeedPurchases": 0,
+    "studyMotesSpent": 0,
+    "ascends": 0,
+    "completedStudies": [],
+    "closedStudies": [],
+    "retreated": true,
+    "endDepth": 189,
+    "pushDepth": 190,
+    "kills": 619,
+    "iterations": 41068,
+    "fastForwardedKills": 0
+  },
+  "phases": [
+    {
+      "phase": "first two-minute check-in",
+      "depth": 190,
+      "record": 190,
+      "mode": "push",
+      "previousPush": 0,
+      "totalKills": 23545,
+      "lumen": 1745340660,
+      "shards": 1009978522,
+      "ascends": 14,
+      "battleTempering": 54,
+      "stateSha256": {
+        "baseline": "cbab176f5802b8824286dff08704646dbcc1eb136d698675b562a42fb08ac680",
+        "candidate": "cbab176f5802b8824286dff08704646dbcc1eb136d698675b562a42fb08ac680"
+      }
+    },
+    {
+      "phase": "eight-hour offline return",
+      "depth": 189,
+      "record": 190,
+      "mode": "farm",
+      "previousPush": 190,
+      "totalKills": 24164,
+      "lumen": 15345032003.70234,
+      "shards": 1224979049.7004185,
+      "ascends": 14,
+      "battleTempering": 54,
+      "stateSha256": {
+        "baseline": "8ff228a31ff6407256976efb50b9d9856e788e9050e6988763eebf93d2853757",
+        "candidate": "8ff228a31ff6407256976efb50b9d9856e788e9050e6988763eebf93d2853757"
+      }
+    },
+    {
+      "phase": "second two-minute check-in",
+      "depth": 189,
+      "record": 190,
+      "mode": "farm",
+      "previousPush": 190,
+      "totalKills": 24167,
+      "lumen": 15439181822.70234,
+      "shards": 1226452400.7004185,
+      "ascends": 14,
+      "battleTempering": 54,
+      "stateSha256": {
+        "baseline": "4a7db0e17442daaa4cf03ae117d8c3188079862bc9c6b3d4ee74fb30e92ce915",
+        "candidate": "4a7db0e17442daaa4cf03ae117d8c3188079862bc9c6b3d4ee74fb30e92ce915"
+      }
+    }
+  ],
+  "pairedSha256": {
+    "acceptedAndSavedStartState": {
+      "baseline": "914f9e0557f5cd7854416dcc5af3e75a6c6e2e4ac6cc6ba3992b56de4fd02a41",
+      "candidate": "914f9e0557f5cd7854416dcc5af3e75a6c6e2e4ac6cc6ba3992b56de4fd02a41"
+    },
+    "offlineReceipt": {
+      "baseline": "52b33c6a2a410129a67c95e3e81ecf8427760ae6faa107b2a1c5144fe3ae84ad",
+      "candidate": "52b33c6a2a410129a67c95e3e81ecf8427760ae6faa107b2a1c5144fe3ae84ad"
+    },
+    "bothPersistedSlots": {
+      "baseline": "e88e2cb2f3ce63541aef67a44cf35db67e1853b61e4dfd0b40b7f0c8aa1ebed3",
+      "candidate": "e88e2cb2f3ce63541aef67a44cf35db67e1853b61e4dfd0b40b7f0c8aa1ebed3"
+    },
+    "reloadedFullState": {
+      "baseline": "4a7db0e17442daaa4cf03ae117d8c3188079862bc9c6b3d4ee74fb30e92ce915",
+      "candidate": "4a7db0e17442daaa4cf03ae117d8c3188079862bc9c6b3d4ee74fb30e92ce915"
+    }
+  }
+}
