@@ -91,12 +91,21 @@ driver=driver.slice(0,start)+String.raw`
           const value=e.getBoundingClientRect(),card=e.closest('.rift-wisp').getBoundingClientRect();
           return value.left>=card.left && value.right<=card.right;
         }),
-        clippedWallets:Array.from(document.querySelectorAll('.hud .val')).filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>[e.id,e.clientWidth,e.scrollWidth,e.textContent]),
+        wallets:Array.from(document.querySelectorAll('.hud .chip')).map(chip=>{
+          const name=chip.querySelector('.lbl'),amount=chip.querySelector('.val');
+          const bounds=chip.getBoundingClientRect(),n=name.getBoundingClientRect(),a=amount.getBoundingClientRect();
+          return {name:name.textContent,namePx:parseFloat(getComputedStyle(name).fontSize),amountPx:parseFloat(getComputedStyle(amount).fontSize),
+            fits:n.left>=bounds.left-1&&n.right<=bounds.right+1&&a.left>=bounds.left-1&&a.right<=bounds.right+1&&
+              n.top>=bounds.top-1&&a.bottom<=bounds.bottom+1&&(n.right<=a.left+1||n.bottom<=a.top+1)&&
+              amount.scrollWidth<=amount.clientWidth+1&&name.scrollWidth<=name.clientWidth+1};
+        }),
         brand:brand.getBoundingClientRect().toJSON(),settings:rect('#settings-btn')};
     }.toString()+')()');
     if(textScale===1)await shot('compact-'+w+'x'+h);
     const separate=(a,b)=>a.right<=b.left+1 || b.right<=a.left+1 || a.bottom<=b.top+1 || b.bottom<=a.top+1;
-    ok(boxes.enemy.height>=120 && boxes.partyCount===5 && boxes.powersFit && boxes.brand.right<=boxes.settings.left && !boxes.clippedWallets.length &&
+    ok(boxes.wallets.length===6 && boxes.wallets.every(wallet=>wallet.fits && wallet.namePx>=(textScale===1?12:16) && wallet.amountPx>=(textScale===1?13:16)),
+      'six compact wallets remain legible and scale without clipping '+w+'x'+h+' at '+textScale+'x '+JSON.stringify(boxes.wallets));
+    ok(boxes.enemy.height>=120 && boxes.partyCount===5 && boxes.powersFit && boxes.brand.right<=boxes.settings.left &&
       boxes.panels.every((p,i)=>p.height>0 && p.top>=boxes.hud.bottom-1 && p.bottom<=boxes.nav.top+1 &&
         boxes.panels.slice(0,i).every(other=>separate(p,other))),
       'boss, trial, party, wallets and damage readouts fit '+w+'x'+h+' at '+textScale+'x '+JSON.stringify(boxes));
@@ -117,14 +126,51 @@ driver=driver.slice(0,start)+String.raw`
    await ev('window.riftInputTime=10000;prismQa.endgame()');
    await tap('#enemy-stage');
    ok(await run('state.riftLimitCleared===true && state.riftMode==="farm" && state.totalKills===2'),'one real Guardian tap clears the last two full-health encounters');
+   ok(await run('state.totalTaps===1'),'the endgame touch registers exactly one Guardian attack');
    ok(await ev("document.getElementById('rift-push-btn').disabled && document.getElementById('rift-push-btn').textContent==='Push complete' && document.getElementById('rift-forward-one').disabled"),'completed Push and final forward control are disabled');
    await run("activateTab('spirits')");
    ok(await ev("document.getElementById('late-power-action').textContent==='Cleared Rift 9007199254740992'"),'Wisp guidance displays the last cleared Rift');
    await run("activateTab('ascend')");
    await tap('#ascend-btn');
    ok(await run('state.ascendCount===101 && state.ascendRewardedDepth===9007199254740992 && !state.riftLimitCleared'),'real Ascend action retains the final clear and starts a new Push');
-   await ev("Object.defineProperty(performance,'now',{configurable:true,value:()=>0})");
+   await ev("window.riftInputTime=12000;prismQa.fixture();document.getElementById('enemy-stage').focus()");
    await run('resetLiveClock()');
+   await key(' ','Space',32);
+   ok(await run('state.totalTaps===1'),'native Space activation attacks once');
+   const enemyPoint=await point('#enemy-stage');
+   await send('Input.dispatchMouseEvent',{type:'mousePressed',...enemyPoint,button:'left',clickCount:1});
+   ok(await run('state.totalTaps===2'),'a mouse press attacks immediately');
+   await send('Input.dispatchMouseEvent',{type:'mouseReleased',...enemyPoint,button:'left',clickCount:1});
+   ok(await run('state.totalTaps===2'),'the following mouse click does not attack again');
+   // Reproduce the zero click count observed on Chromium 141, including on newer Chromium.
+   await ev("document.getElementById('enemy-stage').addEventListener('click',function(e){window.riftTouchClick=e.isTrusted && e.pointerType==='touch';Object.defineProperty(e,'detail',{value:0});},{capture:true,once:true})");
+   await tap('#enemy-stage');
+   ok(await ev('window.riftTouchClick') && await run('state.totalTaps===3'),'a trusted touch with a zero-detail click earns one attack after switching from mouse');
+   await ev("document.getElementById('enemy-stage').focus()");
+   await key('Enter','Enter',13);
+   ok(await run('state.totalTaps===4'),'switching back to keyboard earns one attack');
+   await ev("document.getElementById('enemy-stage').accessKey='j';document.getElementById('rift-farm-btn').focus()");
+   const shortcut={key:'j',code:'KeyJ',windowsVirtualKeyCode:74,modifiers:process.platform==='darwin'?3:1};
+   await send('Input.dispatchKeyEvent',{...shortcut,type:'keyDown',text:'j',unmodifiedText:'j'});
+   await send('Input.dispatchKeyEvent',{...shortcut,type:'keyUp'});
+   ok(await run('state.totalTaps===5'),'the native access-key button activation earns one attack without pointing');
+
+   // Exercise the native-button fallback even on a browser that provides Pointer Events.
+   const legacyScript=await send('Page.addScriptToEvaluateOnNewDocument',{source:"Object.defineProperty(window,'PointerEvent',{value:undefined,configurable:true});document.addEventListener('pointerdown',e=>e.stopImmediatePropagation(),true)"});
+   await ev('window.__riftReloadToken=true');
+   await send('Page.reload');
+   for(let i=0;i<150;i++){
+    try{if(await ev('!window.__riftReloadToken && !window.PointerEvent && !!window.prismQa && prismQa.initialized()'))break;}catch(_){}
+    await pause(30);
+   }
+   ok(await ev('!window.__riftReloadToken && !window.PointerEvent'),'legacy input fixture loaded without the Pointer Events API');
+   await ready();
+   await ev("prismQa.fixture();document.getElementById('enemy-stage').focus()");
+   await tap('#enemy-stage');
+   ok(await run('state.totalTaps===1'),'a native touch click attacks without a pointerdown event');
+   await key('Enter','Enter',13);
+   ok(await run('state.totalTaps===2'),'native touch and keyboard each attack once without Pointer Events');
+   await send('Page.removeScriptToEvaluateOnNewDocument',{identifier:legacyScript.identifier});
   }
   ok((await ev('window.__prismErrors')).length===0,'no runtime errors');
   records.push({width,scale,motion,geometry,samples});
