@@ -1,7 +1,7 @@
 'use strict';
 // Full production IIFE: verify presentation against complete offline receipts.
 const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto');
-const {app,clone}=require('./forge-expansion-harness.cjs');
+const {app,clone,CLOCK}=require('./forge-expansion-harness.cjs');
 const file=process.argv[2]||'index.html',source=fs.readFileSync(file,'utf8');
 const marker="if(document.readyState==='loading'){";assert.equal(source.split(marker).length,2);
 const {q}=app(source.replace(marker,'window.endlessQa={message:offlineReturnMessage,meaningful:hasMeaningfulOfflineProgress};'+marker));
@@ -29,4 +29,22 @@ const single=q.endless.message({...short,ascends:1,completedStudies:['Wisp Ascen
 ok(single.includes('1 time</li>')&&single.includes('1 level completed')&&single.includes('+1 level</span>')&&single.includes('1 paid study finished'),'singular labels');
 for(const field of ['completedStudies','closedStudies'])ok(q.endless.meaningful({...short,earned:0,shardEarned:0,[field]:['Only Lab']}),'Lab-only return still opens');
 assert.deepEqual(receipt,original,'formatting preserves the complete receipt');assert.deepEqual(q.get(),before,'formatting preserves every gameplay field');checks+=2;
+const offlineSource=source.replace(marker,'window.endlessQa={message:offlineReturnMessage,node:NODES.find(function(n){return n.id==="wallwisdom";}),buy:buyNode};'+marker);
+function observedRetreat(prisms,ranks,seconds){
+ const x=app(offlineSource,undefined,{clockDate:true,retainWrites:false}),engine=x.q,s=engine.fresh();
+ s.maxDepthEver=50;s.depth=10;s.lastSeen=CLOCK;s.prisms=prisms;s.questDay=engine.day();engine.set(s);engine.restoreEnemy();
+ for(let i=0;i<ranks;i++)ok(engine.endless.buy(engine.endless.node),'Wall Wisdom rank purchased with its actual price');
+ x.clock(CLOCK+seconds*1000);
+ const returned=engine.offline();
+ return {receipt:returned,html:engine.endless.message(returned)};
+}
+const early=observedRetreat(124,8,59);
+ok(!early.receipt.retreated&&!early.html.includes('Switched to Farm'),'no retreat or retreat copy before the paid one-minute delay');
+const boundary=observedRetreat(124,8,60);
+ok(boundary.receipt.retreated&&boundary.html.includes('Your offline retreat delay is 1 minute.'),'full-price eight-rank Tree takes effect at sixty seconds in the engine and the receipt');
+const four=observedRetreat(124,8,240);
+ok(four.html.includes('Away for 4m')&&four.html.includes('Farm at Rift 9')&&four.html.includes('Push saved at Rift 10'),'four-minute return preserves real Farm and Push depths');
+ok(four.html.includes('1 minute.')&&!four.html.includes('5 minutes'),'receipt no longer claims a five-minute wait during a four-minute absence');
+const partial=observedRetreat(5,1,270);
+ok(partial.receipt.retreated&&partial.html.includes('Your offline retreat delay is 4.5 minutes.'),'one purchased rank uses the real half-minute step');
 console.log(JSON.stringify({status:'PASS',checks,sourceSha256:crypto.createHash('sha256').update(source).digest('hex')}));

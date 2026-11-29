@@ -351,6 +351,7 @@
   .prism-calculation dt,.prism-calculation dd{margin:0;}
   .prism-calculation dd{text-align:right;color:var(--ink);}
   .prism-calculation p{margin:10px 0 0;}
+  .prism-calculation summary{min-height:44px;padding:10px 0;color:var(--ink);font-weight:700;cursor:pointer;}
   .big-btn{
     width:100%;padding:12px;border-radius:12px;border:none;cursor:pointer;
     font-weight:700;font-size:.92rem;letter-spacing:.01em;
@@ -1680,15 +1681,17 @@
   .cost-icon,.shape.cost-icon{width:.85em;height:.85em;min-width:.85em;max-width:.85em;flex:none;display:inline-block;vertical-align:-.05em;}
   .wisp-upgrade-price{font-size:.6875rem;}
 
-  /* Fixed HUD tracks and bounded Rift chrome protect the interaction region. */
   .hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:calc(4px + var(--safe-top)) 10px 4px;}
   .hud-title-row{grid-column:1/-1;height:44px;margin:0;}
   .settings-btn{width:44px;height:44px;}
-  .hud .chip{display:flex;align-items:center;gap:3px;height:24px;padding:2px 3px;border-color:#343950;background:linear-gradient(180deg,#222540,#191d34);box-shadow:inset 0 1px 0 #ffffff0a;}
+  .hud .chip{display:flex;align-items:center;align-content:center;flex-wrap:wrap;gap:0 3px;min-height:24px;padding:2px 4px;border-color:#343950;background:linear-gradient(180deg,#222540,#191d34);box-shadow:inset 0 1px 0 #ffffff0a;}
   .hud .chip .glyph-icon{width:11px;height:11px;}
-  .hud .chip .lbl{flex:none;font-size:9px;line-height:12px;letter-spacing:0;text-transform:none;white-space:nowrap;}
-  .hud .chip .val{flex:1;min-width:0;margin-left:auto;text-align:right;font-size:10px;line-height:16px;white-space:nowrap;}
+  .hud .chip .lbl{flex:none;font-size:.75rem;line-height:1.2;letter-spacing:0;text-transform:none;white-space:nowrap;}
+  .hud .chip .val{flex:1 0 9ch;min-width:0;max-width:100%;margin-left:auto;text-align:right;font-size:.8125rem;line-height:1.2;white-space:normal;word-break:break-all;overflow:visible;}
   @media(max-width:380px){.hud{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @supports(width:max(1%,1rem)){
+    .hud{grid-template-columns:repeat(auto-fit,minmax(max(30%,calc(78px + 1.8rem)),1fr));}
+  }
   nav.tabbar button{min-width:44px;height:var(--nav-height);min-height:var(--nav-height);padding:4px 2px;}
   nav.tabbar .lb{font-size:10px;}
   main.rift-scroll-locked{padding:6px 10px;}
@@ -1842,7 +1845,7 @@
 
   @media(max-height:680px){
     .hud{gap:3px;padding:calc(1px + var(--safe-top)) 10px 1px;}
-    .hud .chip{height:20px;padding:1px 3px;}
+    .hud .chip{min-height:22px;padding:1px 3px;}
     main.rift-scroll-locked{padding:2px 10px;}
     #tab-battle .stage{padding:3px 8px;gap:1px!important;}
     .rift-heading{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:4px;height:44px;}
@@ -1989,7 +1992,8 @@
   .forge-actions .buy-btn .label,.forge-actions .buy-btn .control-state{flex-basis:100%;text-align:center;}
   .forge-actions .buy-btn .cost{font-size:12px;}
   .upgrade-emblem{width:32px;height:38px;flex:none;color:var(--chapter);}
-  #tab-forge [data-forge-preview]{white-space:pre-line;overflow-wrap:anywhere;font-size:12px;line-height:1.45;margin-top:8px;padding:8px 10px;border:1px solid #3e4a61;border-radius:8px;background:#0e192b;}
+  #tab-forge [data-forge-preview]{white-space:pre-line;overflow-wrap:anywhere;font-size:.8125rem;line-height:1.45;margin-top:8px;padding:8px 10px;border:1px solid #3e4a61;border-radius:8px;background:#0e192b;}
+  #tab-forge .card-details,#tab-forge .card-details summary{font-size:.8125rem;}
   #tab-forge .node-card[data-state="maxed"],#tab-research .study-card[data-state="maxed"]{border:2px solid #d9b45e;background:linear-gradient(140deg,#40351f,#211f28 55%,#151c2a);box-shadow:inset 0 0 0 1px #efd28966;color:#f5e4b9;}
   #tab-forge .node-card[data-state="maxed"] .name,#tab-research .study-card[data-state="maxed"] .name{color:#ffe4a4;}
   #tab-forge .node-card[data-state="maxed"] [data-forge-preview]{border-color:#ae8b4e;background:#302918;color:#ffedbf;}
@@ -2249,6 +2253,10 @@
   nav.tabbar [data-tab="battle"].active .nav-icon{border-color:#bfa16a;background:radial-gradient(circle at 50% 25%,#3e403e,#162138 78%);box-shadow:0 0 14px #f0c56718,inset 0 1px #f0c56724;}
   nav.tabbar button:active .nav-art{filter:brightness(1.15);}
   nav.tabbar .lab-capacity-badge{top:2px;right:calc(50% - 28px);z-index:2;}
+  .wisp-action-cue{display:none;}
+  nav.tabbar .has-wisp-action:not(.active) .nav-icon{width:100%;gap:2px;}
+  nav.tabbar .has-wisp-action:not(.active) .nav-art{width:16px;}
+  nav.tabbar .has-wisp-action:not(.active) .wisp-action-cue{display:inline;color:#e2d4ff;font:700 11px/1.2 'Manrope',sans-serif;}
   .workshop-head[hidden],#wisp-sections[hidden]{display:none;}
   .workshop-head{margin:0 0 14px;}
   .workshop-title{font-family:'Cinzel',serif;font-size:18px;font-weight:600;margin:0 0 10px;color:#f9ebd7;}
@@ -2414,7 +2422,8 @@
   .stage .enemy-readout .hp-bar-track{flex:1;min-width:0;}
   .stage .enemy-readout .hp-bar-fill{display:block;}
   .stage .enemy-readout .hp-text{flex:none;margin:0;line-height:16px;}
-  .enemy-visuals{position:absolute;top:42px;right:0;bottom:0;left:0;z-index:1;isolation:isolate;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+  /* Keep floating creature art inside the ring even when an enlarged wallet shortens the arena. */
+  .enemy-visuals{position:absolute;top:42px;right:0;bottom:0;left:0;z-index:1;isolation:isolate;display:flex;align-items:center;justify-content:center;padding:6px;pointer-events:none;}
   #tab-battle .stage .enemy-glyph{margin-top:0;max-height:calc(100% - 8px);}
   @media(max-height:680px){
     .stage .rift-heading{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:2px;height:auto;align-items:center;}
@@ -2520,11 +2529,28 @@
   #theme-list .theme-card .desc{line-height:1.5;}
   @media(prefers-reduced-motion:reduce){.enemy-glyph .creature-art>use{animation:none;}}
 
+  @media (max-height:520px){
+    .hud{gap:2px;}
+    .hud .chip{min-height:20px;padding:0 2px;}
+    .hud .chip .lbl{font-size:calc(8px + .25rem);line-height:1;}
+    .hud .chip .val{font-size:calc(9.5px + .21875rem);line-height:1;}
+    main.rift-scroll-locked{padding-top:0;padding-bottom:0;}
+  }
+  @media (max-height:520px), (max-width:350px) and (max-height:680px){
+    .stage .battle-row{gap:1px;}
+    #rift-party,.rift-wisp{height:42px;}
+    .rift-wisp{grid-template-rows:17px 2px 11px 10px;padding-top:0;padding-bottom:0;}
+    .rift-wisp-name{line-height:11px;}
+    #rift-party .wisp-portrait{width:17px;height:17px;}
+  }
+  @media (max-width:350px) and (max-height:680px){
+    .hud .chip{padding-left:1px;padding-right:1px;}
+    .hud .chip .val{flex-basis:auto;}
+    .hud .wallet-exponent{font-size:12px;font-size:max(12px,.65em);}
+    .stage .comet-trial-status{font-size:11px;line-height:14px;}
+  }
   @media (orientation:portrait) and (max-height:520px){
     .hud{grid-template-columns:repeat(3,minmax(0,1fr));}
-    .hud .chip{display:grid;grid-template-columns:11px 1fr;grid-template-rows:10px 11px;gap:0 3px;height:25px;}
-    .hud .chip .lbl,.hud .chip .val{line-height:11px;}
-    .hud .chip .val{grid-column:1/3;width:100%;}
     .stage .stat-row{height:28px;min-height:28px;}
     .stage .stat-box{display:flex;align-items:center;justify-content:space-between;gap:3px;}
     .stage .stat-box .k{line-height:11px;}
@@ -2545,19 +2571,22 @@
     .stage .rift-heading .rift-mode-row{width:100%;}
     .stage .battle-row{grid-column:2;grid-row:1/6;margin:0;}
     .stage .buff-indicator{grid-column:1;grid-row:2;justify-self:center;}
-    .stage .comet-trial-status{grid-column:1;grid-row:3;text-align:center;}
+    .stage .comet-trial-status{grid-column:1;grid-row:3;text-align:center;font-size:11px;line-height:14px;}
     .stage .bond-summary{grid-column:1;grid-row:4;}
-    .stage .stat-row{grid-column:1;grid-row:5;}
+    .stage .stat-row{grid-column:1;grid-row:5;height:34px;min-height:34px;}
     .stage .stat-box .k{line-height:11px;}
     .stage .stat-box .v{line-height:16px;}
   }
   @media (orientation:landscape) and (min-width:480px) and (max-width:560px) and (max-height:480px){
     .hud{grid-template-columns:132px repeat(3,minmax(0,1fr));}
-    .hud .chip{gap:1px;padding-left:1px;padding-right:1px;}
+    .hud .chip{gap:0 2px;padding-left:1px;padding-right:1px;}
     .hud-title-row{gap:4px;}
     .hud .brand{flex-direction:column;gap:1px;font-size:12px;}
     .hud .brand-sigil{width:20px;height:20px;}
     #tab-battle .stage{grid-template-columns:minmax(0,2fr) minmax(0,3fr);}
+    .stage .stat-row{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px;}
+    .stage .stat-box{padding-left:1px;padding-right:1px;}
+    .stage .stat-box .k{letter-spacing:0;}
     #rift-party{gap:3px;}
     .rift-wisp{width:calc((100% - 12px)/5);}
   }
@@ -3069,7 +3098,7 @@
       <div class="chip"><span class="shape shape-octagon glyph-icon" style="background:var(--sigil)"></span><span class="lbl">Sigils</span><span class="val mono" id="hud-sigil">0</span></div>
     </header>
     <nav class="tabbar" aria-label="Main navigation">
-<button class="tab-btn" data-tab="spirits"><span class="nav-icon"><svg class="nav-art" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c0 6-8 9-7 14a7 7 0 0 0 14 0c1-4-3-7-4-9l-3 6M9 16l3 4 3-4"/></svg></span><span class="lb">Wisps</span></button>
+<button class="tab-btn" data-tab="spirits"><span class="nav-icon"><svg class="nav-art" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c0 6-8 9-7 14a7 7 0 0 0 14 0c1-4-3-7-4-9l-3 6M9 16l3 4 3-4"/></svg><span id="wisp-action-cue" class="wisp-action-cue" aria-hidden="true"></span></span><span class="lb">Wisps</span></button>
 <button class="tab-btn" data-tab="workshop" aria-label="Workshop"><span class="nav-icon"><svg class="nav-art" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-3 5H7L3 9V7ZM8 12v4l-3 4h14l-3-4v-4M9 4h8v3"/></svg></span><span class="lb">Workshop</span><span class="lab-capacity-badge" id="lab-capacity-badge" aria-hidden="true" hidden></span></button>
 <button class="tab-btn active" data-tab="battle"><span class="nav-icon"><svg class="nav-art" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20V11a6 8 0 0 1 12 0v9M3 21h18M9 20v-8a3 4 0 0 1 6 0v8M12 3V1"/></svg></span><span class="lb">Rift</span></button>
 <button class="tab-btn" data-tab="ascend"><span class="nav-icon"><svg class="nav-art" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.8 9.4a7.5 7.5 0 1 1-13.6 0M7.8 8.2 12 4l4.2 4.2M7.8 12.7l4.2-4.2 4.2 4.2"/></svg></span><span class="lb">Ascend</span></button>
@@ -3205,7 +3234,7 @@
     <section class="tab-panel" id="tab-ascend">
       <div class="card ascend-summary">
         <header class="chapter-head"><div class="chapter-copy"><span class="chapter-kicker">A stronger beginning</span><h2>Ascend the Rift</h2></div><svg class="chapter-art" viewBox="0 0 180 110" aria-hidden="true" focusable="false" style="color:var(--chapter)"><use href="#chapter-ascend"/><g class="scene-sparks" fill="currentColor"><path d="m60 21 2 4 4 2-4 2-2 4-2-4-4-2 4-2Z"/><circle cx="150" cy="24" r="1.5"/><circle cx="163" cy="74" r="1"/><circle cx="53" cy="67" r="1.5"/></g></svg></header>
-        <div style="font-size:.8rem;color:var(--ink-dim);width:100%;text-align:left;">Ascend manually after clearing Rift 15. Each later Ascend requires a higher clear than your best rewarded Rift. Eligible records keep the full earned upgrade bonus. Check the Prism reward, then choose when to reset. Permanent progression stays.</div>
+        <div style="font-size:.8rem;color:var(--ink-dim);width:100%;text-align:left;">Clear Rift 15, then choose when to Ascend. To earn Prisms again, clear a higher Rift than you did at your last rewarded Ascension. You keep the full bonus from your permanent upgrades.</div>
         <div class="ascend-breakdown">
           <div class="ab-col ab-reset"><div class="ab-head">Resets</div><ul><li>Rift depth</li><li>Wisp levels</li><li>Current Lumen</li></ul></div>
           <div class="ab-col ab-keep"><div class="ab-head">Keeps</div><ul><li>Wisp Rarity, Modules, Ultimates &amp; Mastery</li><li>Recruitment entitlements</li><li>Rift Forge upgrades</li><li>Research Lab progress</li><li>Prisms &amp; this tree</li><li>Comets, Motes, Sigils &amp; Deeds</li></ul></div>
@@ -3213,7 +3242,7 @@
         <div class="prism-preview mono" id="prism-preview">+0 Prisms</div>
         <button class="big-btn" id="ascend-btn">Ascend</button>
         <div class="lock-note" id="ascend-note"></div>
-        <div class="prism-calculation" id="prism-calculation" aria-label="Prism reward calculation"></div>
+        <details class="prism-calculation"><summary>How your Prisms are calculated</summary><div id="prism-calculation"></div></details>
       </div>
       <div id="auto-ascend-controls"></div>
       <div class="section-label">Ascension Tree</div>
@@ -3708,9 +3737,9 @@ var RESEARCH = [
   {id:'sense', effectPerLevel:0.08,     name:'Shard Sense',        desc:'+8% Shards from every kill, per level.',                 lumenBase:150, lumenGrowth:1.5,  shardBase:20, shardGrowth:1.5},
   {id:'formation', effectPerLevel:0.05, name:'Formation Training', desc:'+5% passive Wisp damage per level; also raises the Wisp-powered part of your tap damage.', lumenBase:0, lumenGrowth:1, shardBase:40, shardGrowth:1.6},
   {id:'resolve', effectPerLevel:0.1,   name:"Guardian's Resolve", desc:'+10% tap damage, per level.',                   lumenBase:150, lumenGrowth:1.45, shardBase:0,  shardGrowth:1},
-  {id:'charge', effectPerLevel:0.08, levelCap:10, name:'Swift Recovery', desc:'+8% faster natural Wisp ability charge per level, up to level 10. Natural ability cycle: at least 3.33 seconds.', lumenBase:0, lumenGrowth:1, shardBase:30, shardGrowth:1.55},
-  {id:'arcanecal', name:'Arcane Calibration', desc:'+3 percentage points to the damaging Wisp ability factor per level. Burst, Breaker, Gale and Thorn only; no passive or Tap bonus.', unlockDepth:12, levelCap:20, effectPerLevel:0.03, lumenBase:15000, lumenGrowth:1.60, shardBase:120, shardGrowth:1.60},
-  {id:'conduction', name:'Resource Conduction', desc:'+4 percentage points to the ability resource factor per level. Gale Shards and Thorn Lumen only; rounded per cast, not kill rewards.', unlockDepth:18, levelCap:20, effectPerLevel:0.04, lumenBase:90000, lumenGrowth:1.60, shardBase:280, shardGrowth:1.60},
+  {id:'charge', effectPerLevel:0.08, levelCap:10, name:'Swift Recovery', desc:'Wisps recharge their abilities faster. Each level adds 8% of their base recharge speed.', lumenBase:0, lumenGrowth:1, shardBase:30, shardGrowth:1.55},
+  {id:'arcanecal', name:'Arcane Calibration', desc:'Each level adds 3% of base ability damage for Burst, Breaker, Gale and Thorn. Applies only to their ability hits.', unlockDepth:12, levelCap:20, effectPerLevel:0.03, lumenBase:15000, lumenGrowth:1.60, shardBase:120, shardGrowth:1.60},
+  {id:'conduction', name:'Resource Conduction', desc:'Each level adds 4% of the base Shards from Gale’s ability and Lumen from Thorn’s ability. Each cast pays whole resources.', unlockDepth:18, levelCap:20, effectPerLevel:0.04, lumenBase:90000, lumenGrowth:1.60, shardBase:280, shardGrowth:1.60},
   {id:'luminoustracking', name:'Luminous Tracking', desc:'+0.5 percentage points Luminous chance per level for future eligible encounters; total chance at most 35%. No extra Motes per kill.', unlockDepth:32, levelCap:10, effectPerLevel:0.005, lumenBase:2500000, lumenGrowth:1.60, shardBase:1500, shardGrowth:1.60}
 ];
 
@@ -7760,7 +7789,7 @@ function flashBattleStage(kind){
   stage.classList.add(cls);
   setTimeout(function(){ stage.classList.remove(cls); },520);
 }
-function showRiftMilestone(kicker,title,subtitle,accent){
+function showRiftMilestone(kicker,title,subtitle,accent,holdMs){
   var stage = document.querySelector('#tab-battle .stage');
   if(!stage) return;
   var old = stage.querySelector('.rift-milestone');
@@ -7773,8 +7802,9 @@ function showRiftMilestone(kicker,title,subtitle,accent){
     '<strong>'+title+'</strong>'+
     (subtitle ? '<small>'+subtitle+'</small>' : '');
   stage.appendChild(banner);
-  setTimeout(function(){ banner.classList.add('leaving'); },1450);
-  setTimeout(function(){ if(banner.parentNode) banner.parentNode.removeChild(banner); },1850);
+  var duration=holdMs || 1450;
+  setTimeout(function(){ banner.classList.add('leaving'); },duration);
+  setTimeout(function(){ if(banner.parentNode) banner.parentNode.removeChild(banner); },duration+400);
 }
 function announceDepthMilestone(depth,previousMax){
   if(depth<=previousMax) return;
@@ -8451,7 +8481,7 @@ function forgeEffectText(id,level){
   return '';
 }
 function forgeDescription(node){
-  if(node.id==='arcanecal' && forgeLevel('resonantedge')) return '+3 percentage points to the damaging Wisp ability factor per level, including owned Resonant Edge Support hits. No passive or Tap bonus.';
+  if(node.id==='arcanecal' && forgeLevel('resonantedge')) return 'Each level adds 3% of base ability damage for Burst, Breaker, Gale, Thorn and Support hits from Resonant Edge. Applies only to their ability hits.';
   return node.desc;
 }
 function forgeAbilityDescription(sp){
@@ -8524,10 +8554,10 @@ function researchEffectText(node,value){
   function decimal(n){return Number(n.toFixed(4)).toString();}
   if(node.id==='luminoustracking') return '+'+decimal(value.bonus*100)+' percentage points; '+
     (value.boss ? 'Boss Rift '+value.depth+': never Luminous' : 'future eligible Rift '+value.depth+' encounter: '+decimal(value.chance*100)+'%');
-  var text='×'+decimal(value.factor)+' source factor';
-  if(node.id==='charge') text+=' fill; '+decimal(value.cycle)+(forgeHasChargeGrants()?'s natural ability cycle before charge grants':'s ability cycle');
-  if(node.id==='conduction') text+='; per cast at current Wisp levels: Gale '+formatGroupedNumber(value.casts.gale.shards)+' Shards, Thorn '+formatGroupedNumber(value.casts.thorn.lumen)+' Lumen';
-  return text;
+  if(node.id==='charge') return Number(value.cycle.toFixed(2))+' s to recharge naturally';
+  if(node.id==='arcanecal') return '×'+decimal(value.factor)+' ability damage';
+  if(node.id==='conduction') return '×'+decimal(value.factor)+' ability rewards · Gale '+formatGroupedNumber(value.casts.gale.shards)+' Shards, Thorn '+formatGroupedNumber(value.casts.thorn.lumen)+' Lumen per cast';
+  return '×'+decimal(value.factor)+' bonus';
 }
 function researchPreviewText(node,preview){
   var p=preview.plan;
@@ -8539,6 +8569,16 @@ function updateResearchCard(node,card){
   var model=researchPreview(node),p=model.plan,btn=card.querySelector('[data-research]');
   var preview=card.querySelector('[data-forge-preview]'),text=researchPreviewText(node,model);
   if(preview.textContent!==text) preview.textContent=text;
+  if(node.id==='charge'){
+    var detail=card.querySelector('[data-charge-detail]');
+    function rechargeDetail(value){
+      return ABILITY_BASE_CYCLE_SEC+' s ÷ '+Number(value.factor.toFixed(4))+' recharge speed ≈ '+Number(value.cycle.toFixed(4))+' s';
+    }
+    var timing='Current: '+rechargeDetail(model.current)+'.';
+    if(!p.maxed)timing+=' Next: '+rechargeDetail(model.next)+'.';
+    if(forgeHasChargeGrants())timing+=' Extra charge can fill a Wisp sooner. Support still follows its own cast timer.';
+    setLiveText(detail,timing);
+  }
   if(p.maxed){card.dataset.state='maxed';return;}
   var label=p.reason==='locked'?'Unlocks at Rift '+p.requiredDepth:p.reason==='quantity'?'Choose 1x or Max · '+(p.limit-p.level)+' levels available':p.maxed?'Maxed':p.reason==='unavailable'?'Unavailable':'Upgrade';
   var displayed=p.buyCount?p.cost:p.needed;
@@ -9519,7 +9559,7 @@ function setupOverlayFocus(){
 }
 
 function cacheEls(){
-  ['hud-lumen','hud-shard','hud-mote','hud-prism','hud-comet','hud-sigil','depth-label','rift-back-one','rift-forward-one','rift-push-btn','rift-farm-btn','lab-capacity-badge','enemy-name','buff-indicator','enemy-stage','enemy-glyph',
+  ['hud-lumen','hud-shard','hud-mote','hud-prism','hud-comet','hud-sigil','wisp-action-cue','depth-label','rift-back-one','rift-forward-one','rift-push-btn','rift-farm-btn','lab-capacity-badge','enemy-name','buff-indicator','enemy-stage','enemy-glyph',
    'hp-fill','hp-text','stat-tap','stat-idle','spirit-list','formation-presets','bond-card','bond-summary','rift-party','boss-combat','research-list','study-list',
    'prism-preview','ascend-btn','ascend-note','auto-ascend-controls','node-list','ach-list','shop-list','comet-commands','comet-journal','legacy-comet-trials','comet-claim-history','theme-list','manifesto','toast',
    'daily-streak-badge','daily-quest-list','settings-overlay','settings-home','settings-encyclopedia','settings-title','settings-back','encyclopedia-content'
@@ -9536,6 +9576,17 @@ function formatRiftNumber(value){
 function setLiveText(el,text){
   if(el.textContent!==text) el.textContent=text;
 }
+function setWalletText(el,value){
+  var text=formatRiftNumber(value);
+  if(el.textContent===text)return;
+  var exponent=text.indexOf('e');
+  if(exponent<0){el.textContent=text;return;}
+  el.textContent=text.slice(0,exponent);
+  var power=document.createElement('span');
+  power.className='wallet-exponent';
+  power.textContent=text.slice(exponent);
+  el.appendChild(power);
+}
 function setLiveAttribute(el,name,value){
   value=String(value);
   if(el.getAttribute(name)!==value) el.setAttribute(name,value);
@@ -9544,13 +9595,33 @@ function liveTabVisible(name){
   var panel=document.getElementById('tab-'+name);
   return !!panel && panel.classList.contains('active');
 }
+function openingWispAction(){
+  if(state.spirits.tide>0 || state.achieved.endless_roster_2 || state.achieved.fullparty)return '';
+  var tide=SPIRITS.find(function(sp){return sp.id==='tide';});
+  if(getSpiritBuyPlan(tide).affordable)return 'Recruit';
+  if(state.ascendCount===0 && state.spirits.ember===1){
+    var ember=SPIRITS.find(function(sp){return sp.id==='ember';});
+    if(getSpiritBuyPlan(ember).affordable)return 'Empower';
+  }
+  return '';
+}
+function renderOpeningWispAction(){
+  var cue=els['wisp-action-cue'];
+  var action=openingWispAction();
+  if(cue.textContent===action)return;
+  var button=cue.closest('button');
+  setLiveText(cue,action);
+  button.classList.toggle('has-wisp-action',!!action);
+  setLiveAttribute(button,'aria-label',action==='Recruit'?'Wisps — Recruit Tide Sprite':action==='Empower'?'Wisps — Empower Ember':'Wisps');
+}
 function renderHud(){
-  setLiveText(els['hud-lumen'],formatRiftNumber(state.lumen));
-  setLiveText(els['hud-shard'],formatRiftNumber(shardsAvailable()));
-  setLiveText(els['hud-mote'],formatRiftNumber(state.motes));
-  setLiveText(els['hud-prism'],formatRiftNumber(state.prisms));
-  setLiveText(els['hud-comet'],formatRiftNumber(state.comets));
-  setLiveText(els['hud-sigil'],formatRiftNumber(state.sigils));
+  setWalletText(els['hud-lumen'],state.lumen);
+  setWalletText(els['hud-shard'],shardsAvailable());
+  setWalletText(els['hud-mote'],state.motes);
+  setWalletText(els['hud-prism'],state.prisms);
+  setWalletText(els['hud-comet'],state.comets);
+  setWalletText(els['hud-sigil'],state.sigils);
+  renderOpeningWispAction();
 }
 
 function renderRiftMode(){
@@ -9572,8 +9643,62 @@ function renderRiftMode(){
   els['rift-back-one'].disabled=state.depth<=1;
   els['rift-forward-one'].disabled=!farming || !!state.riftLimitCleared && state.depth>=highestFarmableDepth(state.farmReturnDepth);
 }
-// Read-only advice after roster development. Prices, gates and purchases remain
-// authoritative in their existing plans; advice never toggles queues or spends.
+// Use the same wall and retry criteria as the offline controller. Burst damage
+// can still win an uncertain fight, even when average damage looks too low.
+function midgameBossPowerOption(){
+  var depth=progressionDepth();
+  if(!state.ascendCount || depth!==state.maxDepthEver || !isBoss(depth))return null;
+  var masterwork=RESEARCH.find(function(node){return node.id==='masterwork';});
+  if(depth<masterwork.unlockDepth)return null;
+  var verdict=forgeBossPolicyActive() ? forgeBossAssessment(depth).verdict :
+    Number.isFinite(estimatedBossKillSeconds(depth)) ? 'sustained' : 'wall';
+  if(verdict==='sustained'){
+    if(state.riftMode!=='farm')return null;
+    return {kind:'BOSS RETRY',title:'Try Rift '+formatRiftNumber(depth)+' again',detail:'Estimated automatic damage now exceeds the boss’s regeneration.',
+      tab:'battle',selector:'#rift-push-btn',actionLabel:'Open Rift'};
+  }
+  if(verdict!=='wall')return null;
+
+  var battleTempering=RESEARCH.find(function(node){return node.id==='battletempering';});
+  var forgeOptions=[FORGE_BY_ID.cauterize,masterwork,battleTempering].map(function(node){
+    return {node:node,plan:getResearchBuyPlan(node,1)};
+  });
+  var nextGate=forgeOptions.filter(function(row){return row.plan.reason==='locked';})
+    .sort(function(a,b){return a.plan.requiredDepth-b.plan.requiredDepth;})[0];
+  var gate=nextGate ? nextGate.node.name+' '+(nextGate.plan.level+1)+' opens at Rift '+formatRiftNumber(nextGate.plan.requiredDepth)+'.' : '';
+  var boss='Rift '+formatRiftNumber(depth);
+  function shownAmount(value){
+    if(Amount.lt(value,1))return 'less than 1';
+    return typeof value==='number' && value<=Number.MAX_SAFE_INTEGER ? formatGroupedNumber(value) : formatRiftNumber(value);
+  }
+  var option=forgeOptions.find(function(row){return row.plan.affordable;});
+  if(option){
+    var node=option.node,plan=option.plan,rank=plan.level+1;
+    var effect=node.id==='cauterize' ? forgeEffectText(node.id,rank) : node.id==='masterwork' ?
+      'All Wisp Power ×'+masterworkPowerFactor(rank).toFixed(2) : 'Passive Wisp damage ×'+researchFactor(node.id,rank).toFixed(2);
+    return {kind:'BOSS POWER',title:boss+' · '+node.name+' '+rank,
+      detail:effect+' for '+shownAmount(plan.cost.lumen)+' Lumen and '+shownAmount(plan.cost.shard)+' Shards.',
+      labNote:gate,tab:'forge',selector:'[data-research="'+node.id+'"]',actionLabel:'View Forge upgrade'};
+  }
+  var active=SPIRITS.find(function(sp){return state.activeParty.indexOf(sp.id)!==-1 && state.spirits[sp.id]>0 && getSpiritBuyPlan(sp).affordable;});
+  if(active){
+    var empower=getSpiritBuyPlan(active);
+    return {kind:'BOSS POWER',title:boss+' · Empower '+active.shortName+' to level '+(empower.level+empower.levels),
+      detail:'Wisp Power '+shownAmount(wispPower(active,empower.level))+' → '+shownAmount(wispPower(active,empower.level+empower.levels))+' for '+shownAmount(empower.cost)+' Lumen.',
+      labNote:gate,tab:'spirits',selector:'[data-empower="'+active.id+'"]',actionLabel:'View Wisp'};
+  }
+  var saving=forgeOptions.find(function(row){return row.plan.reason==='unaffordable';});
+  if(saving){
+    var cost=saving.plan.needed,missing=[];
+    if(Amount.lt(state.lumen,cost.lumen))missing.push(shownAmount(Amount.sub(cost.lumen,state.lumen))+' Lumen');
+    var shards=Amount.sub(cost.shard,shardsAvailable());
+    if(Amount.gt(shards,0))missing.push(shownAmount(shards)+(Amount.le(shards,1)?' Shard':' Shards'));
+    return {kind:'BOSS POWER',title:boss+' · Farm for '+saving.node.name+' '+(saving.plan.level+1),
+      detail:'Farm a cleared Rift. You still need '+missing.join(' and ')+'.',unfunded:true,
+      labNote:gate,tab:'forge',selector:'[data-forge-card="'+saving.node.id+'"]',actionLabel:'View Forge upgrade'};
+  }
+  return midgameFarmPowerOption();
+}
 function latePowerAdvice(){
   if(state.riftLimitCleared){
     var canAscend=ascendEligible();
@@ -9581,7 +9706,7 @@ function latePowerAdvice(){
       detail:canAscend ? 'Farm for resources or Ascend to start another run.' : 'Farm for resources.',
       tab:canAscend?'ascend':'battle',selector:canAscend?'#ascend-btn':'#rift-farm-btn',labNote:'',id:'rift-limit',progress:100};
   }
-  if(!SPIRITS.every(function(sp){return wispUpgradesMaxed(sp.id);}))return null;
+  if(!SPIRITS.every(function(sp){return wispUpgradesMaxed(sp.id);}))return midgameBossPowerOption();
   function advice(kind,title,detail,tab,selector,id){return {kind:kind,title:title,detail:detail,tab:tab,selector:selector,id:id,progress:100};}
   var plans=SPIRITS.map(function(sp){return {sp:sp,plan:getWispMasteryPlan(sp)};}).filter(function(row){return row.plan.reason!=='maxed';});
   if(!plans.length)return null;
@@ -9627,9 +9752,12 @@ function latePowerAdvice(){
 function renderLatePowerAdvice(){
   var root=document.getElementById('late-power-guide');if(!root)return;
   var goal=latePowerAdvice();root.hidden=!goal;if(!goal)return;
-  document.getElementById('late-power-action').textContent=goal.title;
-  document.getElementById('late-power-detail').textContent=goal.detail;
-  document.getElementById('late-power-lab').textContent=goal.labNote;
+  setLiveText(document.getElementById('late-power-action'),goal.title);
+  var detail=document.getElementById('late-power-detail');
+  setLiveText(detail,goal.detail);
+  detail.style.color=goal.unfunded?'var(--danger)':'';
+  setLiveText(document.getElementById('late-power-lab'),goal.labNote||'');
+  setLiveText(document.getElementById('late-power-open'),goal.actionLabel||'Find upgrade');
 }
 function openPowerAdvice(goal){
   if(!goal||!goal.tab)return;
@@ -9794,7 +9922,6 @@ function updateBattleFast(live){
   var deedTrialStatus=document.querySelector('[data-trial-live-status]');
   if(deedTrialStatus) deedTrialStatus.textContent=cometTrialStatus();
   renderRiftMode();
-  renderLatePowerAdvice();
   renderBondSummary();
   renderLabCapacityBadge();
   var zone = riftZoneFor(state.depth);
@@ -10434,7 +10561,7 @@ function renderSpirits(keepScroll){
 }
 
 function renderResearch(){
-  var multHtml = '<div class="section-sub" style="margin:0 2px 10px;">Upgrade buys one level. Queue ON buys the next affordable level automatically.</div>';
+  var multHtml = '<div class="section-sub" style="margin:0 2px 10px;">Buy one level at a time. Turn Queue ON to buy the next level whenever you can afford it, up to the upgrade’s limit. Lab research can also improve damage and rewards.</div>';
 
   var html = '',legacyHtml='',group='';
   RESEARCH.forEach(function(node){
@@ -10447,7 +10574,7 @@ function renderResearch(){
     var level = state.research[node.id];
     var queueOn = !!state.researchQueue[node.id];
     var maxed=node.levelCap!==undefined && Amount.ge(level,node.levelCap);
-    html=(html + '<div class="card node-card" data-forge-card="' + node.id + '"' + (maxed?' data-state="maxed" tabindex="-1"':'') + '>' + '<div class="forge-head"><svg class="upgrade-emblem" viewBox="0 0 32 38" aria-hidden="true" focusable="false"><use href="#upgrade-forge"/></svg>' + '<div class="node-info"><div class="name">' + node.name + '</div>' + '<div class="lvl">Level ' + (node.id==='charge'?researchEffectiveLevel(node,level):level) + (node.levelCap===undefined?'':Amount.add(' / ',node.levelCap)) + (node.id==='charge' && Amount.gt(level,node.levelCap)?Amount.add(Amount.add(' (',level),' historical)'):'') + '</div></div></div>' + (maxed?'':'<p class="desc forge-description">'+forgeDescription(node)+'</p>') + (node.id==='charge' && state.swiftRecoveryRefund && !maxed?Amount.add(Amount.add('<div class="effect-note">Historical levels still count for Forge Deeds. Purchases above level 10 were refunded in Shards',state.swiftRecoveryRefund.unpricedFrom?' where original prices are available':''),'.</div>'):'') + '<div class="desc" data-forge-preview></div>' + (maxed?'':'<div class="forge-actions"><button class="node-queue-toggle ' + (queueOn?'active':'') + '" data-queue="' + node.id + '">Queue ' + (queueOn?'ON':'OFF') + '</button>' + '<button class="buy-btn" data-research="' + node.id + '"></button></div>') + '</div>');
+    html=(html + '<div class="card node-card" data-forge-card="' + node.id + '"' + (maxed?' data-state="maxed" tabindex="-1"':'') + '>' + '<div class="forge-head"><svg class="upgrade-emblem" viewBox="0 0 32 38" aria-hidden="true" focusable="false"><use href="#upgrade-forge"/></svg>' + '<div class="node-info"><div class="name">' + node.name + '</div>' + '<div class="lvl">Level ' + (node.id==='charge'?researchEffectiveLevel(node,level):level) + (node.levelCap===undefined?'':Amount.add(' / ',node.levelCap)) + (node.id==='charge' && Amount.gt(level,node.levelCap)?Amount.add(Amount.add(' (',level),' historical)'):'') + '</div></div></div>' + (maxed?'':'<p class="desc forge-description">'+forgeDescription(node)+'</p>') + (node.id==='charge' && state.swiftRecoveryRefund && !maxed?Amount.add(Amount.add('<div class="effect-note">Historical levels still count for Forge Deeds. Purchases above level 10 were refunded in Shards',state.swiftRecoveryRefund.unpricedFrom?' where original prices are available':''),'.</div>'):'') + '<div class="desc" data-forge-preview></div>' + (node.id==='charge'?cardDetails('swift-recharge','<span data-charge-detail></span>','Recharge details'):'') + (maxed?'':'<div class="forge-actions"><button class="node-queue-toggle ' + (queueOn?'active':'') + '" data-queue="' + node.id + '">Queue ' + (queueOn?'ON':'OFF') + '</button>' + '<button class="buy-btn" data-research="' + node.id + '"></button></div>') + '</div>');
   });
   var root=els['research-list'],main=document.querySelector('main');
   var focused=root.contains(document.activeElement) ? document.activeElement : null;
@@ -10457,7 +10584,7 @@ function renderResearch(){
   // Build the authoritative previews and control states off-DOM. Restoring
   // focus on empty cards would clamp the scroll area before they reach full size.
   var prepared=document.createElement('div');
-  prepared.innerHTML=('<div class="section-sub">Forge: shape boss fights, tap rhythm, Support casts, resources and Resonate. Every upgrade has a final level. Damage and economy Labs help push through later walls.</div>' + multHtml + html);
+  prepared.innerHTML=(multHtml + html);
   RESEARCH.filter(function(node){return !node.retiredTo;}).forEach(function(node){updateResearchCard(node,prepared.querySelector(('[data-forge-card="' + node.id + '"]')));});
   presentControlStates(prepared);
   replaceControlMarkup(root,null,false,false,prepared);
@@ -10911,9 +11038,9 @@ function prismCalculationText(breakdown){
   rows.push(['You receive now',String(breakdown.gain)+' Prisms']);
   if(treeLevel('stardust')) rows.push(['Ascension Dust',String(treeAscendMotesForWallet(breakdown.gain,state.prisms))+' Motes']);
   return '<dl>'+rows.map(function(row){return '<dt>'+row[0]+'</dt><dd>'+row[1]+'</dd>';}).join('')+'</dl>'+
-    '<p>Tree and completed Lab bonuses multiply together. After your first Ascend, a higher rewarded clear is required. Eligible new records keep 20% of the unupgraded base plus the full earned upgrade bonus, rounded down once, and add the new-depth bonus. Same or lower clears award nothing. Exact integer comparisons prevent floating-point errors at whole-Prism boundaries. Small upgrades can still share a whole-Prism value. Paid Lab work adds its bonus only when completed.</p>'+
-    (breakdown.cleared>breakdown.benchmark && breakdown.benchmark>0 ? '<p>The new-depth bonus uses the difference between the depth curves before rounding, with your current Tree and Lab bonuses. That difference is rounded up once; '+(treeLevel('frontier')?'the reward before Frontier Record':'the total')+' cannot exceed the full depth reward.</p>' : '')+
-    (treeLevel('frontier')?'<p>Frontier Record adds its separate award for newly crossed 25-Rift milestones. Your rewarded benchmark prevents repeated claims.</p>':'');
+    '<p>Your first Ascension pays the full depth reward. Tree bonuses and completed Lab research multiply together. On later Ascensions, beating your last rewarded clear earns 20% of the base reward plus your full upgrade bonus, rounded down to whole Prisms. Clearing new depths adds more. A tie or a lower clear earns no Prisms.</p>'+
+    (breakdown.cleared>breakdown.benchmark && breakdown.benchmark>0 ? '<p>Your new-depth bonus is the difference between the two depth rewards before rounding, multiplied by your current bonuses and rounded up once. '+(treeLevel('frontier')?'Your reward before Frontier Record':'Your total')+' cannot exceed the full depth reward.</p>' : '')+
+    (treeLevel('frontier')?'<p>Frontier Record adds Prisms for each new block of 25 Rifts you clear.</p>':'');
 }
 var ascendAttentionAcknowledged = false;
 function renderAscendAttention(){
@@ -10936,7 +11063,7 @@ function renderAscendSummary(){
   els['prism-preview'].textContent = ('+' + formatNum(gain) + ' Prisms');
   els['ascend-btn'].disabled = !eligible;
   els['ascend-btn'].setAttribute('data-state',eligible?'available':'locked');
-  els['ascend-btn'].setAttribute('aria-describedby','ascend-note prism-calculation');
+  els['ascend-btn'].setAttribute('aria-describedby','ascend-note prism-preview');
   renderAscendAttention();
   if(!eligible){
     els['ascend-note'].textContent = ('Clear Rift '+nextAscendClearedRift()+' to '+(breakdown.benchmark>0?'Ascend again':'unlock your first Ascend')+'. (' + Amount.max(0,Amount.sub(nextAscendClearedRift(),cleared)) + ' to go)');
@@ -11805,6 +11932,9 @@ var SIM_EPS = 1e-9;
 var SIM_BATCH_EVENTS = 256;
 var SIM_BATCH_MS = 8;
 
+function offlineBossRetreatGraceSeconds(){
+  return OFFLINE_BOSS_RETREAT_GRACE_SEC-60*treeLevel('wallwisdom');
+}
 function simulationPolicy(kind,options){
   options = options || {};
   var clockStartMs = Number.isFinite(options.clockStartMs) ? options.clockStartMs : Date.now();
@@ -11816,7 +11946,7 @@ function simulationPolicy(kind,options){
     allowBossRetreat:kind==='offline',
     offlineWindowStartMs:offlineWindowStartMs,
     bossRetreatNotBeforeMs:kind==='offline'
-      ? offlineWindowStartMs + (OFFLINE_BOSS_RETREAT_GRACE_SEC-60*treeLevel('wallwisdom'))*1000
+      ? offlineWindowStartMs + offlineBossRetreatGraceSeconds()*1000
       : Infinity
   };
 }
@@ -14248,6 +14378,7 @@ function checkAffordability(visibleOnly,force){
   function refresh(tab){return !visibleOnly || liveTabVisible(tab);}
   renderLabCapacityBadge();
   if(refresh('spirits')){
+  renderLatePowerAdvice();
   var actionView=captureWispActionView();
   // Live labels can wrap as wallets change; a wallet refresh is not navigation.
   if(actionView)actionView.anchorTop=null;
@@ -14599,7 +14730,10 @@ function offlineReturnMessage(offline){
   if(offline.ascends>0 || offline.retreated){
     html += '<ul class="welcome-progress">';
     if(offline.ascends>0) html += '<li>Auto Ascend: ' + (Amount.wide(offline.ascends)?formatNum(offline.ascends):offline.ascends) + ' time' + (offline.ascends===1?'':'s') + '</li>';
-    if(offline.retreated) html += '<li>Switched to Farm at Rift ' + formatNum(offline.endDepth) + ' after 5 minutes blocked by a Boss. Push saved at Rift ' + formatNum(offline.pushDepth) + '.</li>';
+    if(offline.retreated){
+      var retreatMinutes=offlineBossRetreatGraceSeconds()/60;
+      html += '<li>Switched to Farm at Rift ' + formatNum(offline.endDepth) + ' after the boss stopped your party. Push saved at Rift ' + formatNum(offline.pushDepth) + '. Your offline retreat delay is ' + retreatMinutes + (retreatMinutes===1?' minute.':' minutes.') + '</li>';
+    }
     html += '</ul>';
   }
   function studies(names,closed){
@@ -14679,8 +14813,15 @@ function init(){
     recentTapTimes.push(now);
     doTap(stageEl);
   }
-  stageEl.addEventListener('pointerdown',function(e){ e.preventDefault(); guardianInput(e); });
-  stageEl.addEventListener('click',function(e){ if(e.detail===0) guardianInput(e); });
+  if(window.PointerEvent){
+    stageEl.addEventListener('pointerdown',function(e){ e.preventDefault(); guardianInput(e); });
+    stageEl.addEventListener('click',function(e){
+      // Touch clicks can have detail 0 too. Only non-pointer activation still needs a hit.
+      if(e.detail===0 && !e.pointerType && !(e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents)) guardianInput(e);
+    });
+  } else {
+    stageEl.addEventListener('click',guardianInput);
+  }
   stageEl.addEventListener('keydown',function(e){ if(e.repeat && (e.key==='Enter' || e.key===' ')) e.preventDefault(); });
 
   document.getElementById('rift-push-btn').addEventListener('click', enterPushMode);
@@ -14842,7 +14983,7 @@ function init(){
       }
       pendingDailyReward = null;
       pendingDailyRewardQueue = [];
-      showRiftMilestone('FIRST GOAL','Reach Rift 5 · Defeat 25 enemies','Awaken Tide Sprite','#3aa0c9');
+      showRiftMilestone('FIRST GOAL','Reach Rift 5 · Defeat 25 enemies','Recruit Tide Sprite in Wisps','#3aa0c9',4500);
     });
   } else {
     // The visibility handlers exist before the first cooperative batch.

@@ -200,12 +200,17 @@ const cases='  const specs='+JSON.stringify(specs)+';\n'+String.raw`
    const prior=await ev('prismQa.get()'),priorSlots=await ev('prismQa.keys().map(function(key){return {key:key,raw:localStorage.getItem(key)};})');
    const priorStyle=await ev("(function(){var s=document.querySelector('main').style;return {value:s.getPropertyValue('overflow-anchor'),priority:s.getPropertyPriority('overflow-anchor')};})()");
    const priorTab=await ev("document.querySelector('.tab-panel.active').id.slice(4)");
+   const summaryWasClosed=kind==='summary' && !await ev("document.querySelector('details.prism-calculation').open");
    const control={id:kind==='summary'?'frontier-summary-viewport':'formation-reorder-viewport',width,scale,motion,status:'started',overflowAnchor:'none',seedSha256:digest(fixture),positiveStateSha256:digest(prior),positiveSlotsSha256:digest(priorSlots),runs:{}};
    treeViewportControls.push(control);let mutated=false;
    try{
     const original=await ev('prismQa.treeViewportFunction('+JSON.stringify(kind)+')');control.originalFunctionSha256=digest(original);
     for(const mode of ['positive','mutated']){
      await install(fixture,tab);
+     if(kind==='summary'){
+      if(!await ev("document.querySelector('details.prism-calculation').open"))await tap('details.prism-calculation > summary');
+      ok(await ev("document.getElementById('prism-calculation').getBoundingClientRect().height>0"),'the Frontier calculation is expanded before the purchase');
+     }
      const row={id:control.id+'-'+mode,width,scale,motion,nativeAnimationFrames:true,before:null,immediate:null,settled:null};control.runs[mode]=row;
      row.overflowAnchorBefore=await ev("document.querySelector('main').style.overflowAnchor='none';getComputedStyle(document.querySelector('main')).overflowAnchor");
      if(mode==='mutated'){
@@ -219,7 +224,10 @@ const cases='  const specs='+JSON.stringify(specs)+';\n'+String.raw`
      row.slots=slots.map(slot=>({key:slot.key,bytes:Buffer.byteLength(slot.raw||''),sha256:digest(slot.raw||''),state:slot.raw&&JSON.parse(slot.raw)}));
      row.screenshot='tree-'+kind+'-viewport-'+mode+'-'+width+'-'+scale+'-'+motion+'.png';await shot(row.screenshot.slice(0,-4));
      ok(row.overflowAnchorBefore==='none'&&row.overflowAnchorAfter==='none','browser anchoring disabled for '+row.id);
-     for(const phase of ['immediate','settled'])ok(row.viewportBounds[phase].bound==='none','causal viewport target is physically feasible '+row.id+' '+phase);
+     for(const phase of ['immediate','settled']){
+      if(kind==='summary')ok(row[phase].summaryHeight>row.before.summaryHeight+1,'the Frontier purchase increases the visible summary height '+row.id+' '+phase);
+      ok(row.viewportBounds[phase].bound==='none','causal viewport target is physically feasible '+row.id+' '+phase);
+     }
      await verifyState(row);
      same(row.writeKeys,await ev('prismQa.keys()'),'one real primary/recovery pair '+row.id);
      ok(row.input.some(e=>e.trusted&&e.type==='keydown'&&e.key==='Enter')&&row.input.some(e=>e.trusted&&e.type==='click'),'actual trusted Enter/click '+row.id);
@@ -242,6 +250,7 @@ const cases='  const specs='+JSON.stringify(specs)+';\n'+String.raw`
     if(mutated){const restored=await ev('prismQa.treeViewportRestore()');control.restoredFunctionSha256=digest(restored);ok(control.restoredFunctionSha256===control.originalFunctionSha256,'restore exact original '+kind+' function');}
     // Fixture cleanup occurs after all observations; it never repairs a tested
     // input's focus or scroll before the immediate/settled assertions.
+    if(summaryWasClosed)await ev("document.querySelector('details.prism-calculation').open=false");
     await ev('('+function(style){var s=document.querySelector('main').style;if(style.value)s.setProperty('overflow-anchor',style.value,style.priority);else s.removeProperty('overflow-anchor');}.toString()+')('+JSON.stringify(priorStyle)+')');
     await install(prior,priorTab);await ev('('+function(slots){slots.forEach(function(slot){if(slot.raw===null)localStorage.removeItem(slot.key);else localStorage.setItem(slot.key,slot.raw);});}.toString()+')('+JSON.stringify(priorSlots)+')');
     control.restoredStateSha256=digest(await ev('prismQa.get()'));control.restoredSlotsSha256=digest(await ev('prismQa.keys().map(function(key){return {key:key,raw:localStorage.getItem(key)};})'));

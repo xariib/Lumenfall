@@ -14,6 +14,7 @@ const bridge=`window.endlessUi={open:openWispManagement,close:closeWispManagemen
  ready:function(){return !!state&&!!els['spirit-list'];},
  prepare:function(){if(startupIntroFinish)startupIntroFinish();document.querySelectorAll('.overlay,#startup-intro').forEach(function(el){el.style.display='none';});setOverlayInert(null);overlayFocus=null;isNewGame=false;activateTab('spirits');},
  render:function(){renderSpirits(true);},refresh:function(){lastAffordabilityAt=0;checkAffordability();},
+ wallet:function(lumen,shards){state.lumen=lumen;state.shards=shards;checkAffordability(true,true);},
  mastery:function(id){return getWispMasteryPlan(SPIRITS.find(function(sp){return sp.id===id;}));},
  rarity:function(id){return getWispRarityPlan(SPIRITS.find(function(sp){return sp.id===id;}));},
  slots:function(){return [localStorage.getItem(SAVE_KEY),localStorage.getItem(RECOVERY_SAVE_KEY)];},
@@ -118,6 +119,34 @@ async function run(){
    }
   }
  }
+ // Follow the existing Wisps guide on a developing roster at a blocked record boss.
+ await send('Emulation.setDeviceMetricsOverride',{width:320,height:844,deviceScaleFactor:1,mobile:true});
+ const boss=await ev('endlessUi.fresh()');boss.depth=boss.maxDepthEver=190;boss.enemyDepth=0;boss.ascendCount=4;
+ boss.spirits.ember=140;boss.activeParty=['ember'];boss.lumen=35999;boss.shards=2499;
+ async function openBossGuide(selector){
+  const before=await ev('JSON.stringify([endlessUi.get(),endlessUi.slots()])');
+  await ev('document.getElementById("late-power-open").focus()');await key();
+  check(await ev('document.activeElement.matches('+JSON.stringify(selector)+')'),'keyboard follows the boss guide to '+selector);
+  check(await ev('JSON.stringify([endlessUi.get(),endlessUi.slots()])')===before,'navigation preserves the midgame save and both wallets');
+ }
+ await ev('endlessUi.set('+JSON.stringify(boss)+')');
+ check(await ev('!document.getElementById("late-power-guide").hidden&&document.getElementById("late-power-detail").textContent.includes("1 Lumen and 1 Shard")&&document.getElementById("late-power-detail").style.color==="var(--danger)"'),'unfunded record boss shows exact red shortfalls in Wisps');
+ await openBossGuide('[data-forge-card="cauterize"]');
+ await ev('document.querySelector(".tab-btn[data-tab=spirits]").click();endlessUi.wallet(36000,2500)');
+ check(await ev('document.getElementById("late-power-action").textContent.includes("Cauterize 1")&&document.getElementById("late-power-detail").textContent.includes("36,000 Lumen")&&!document.getElementById("late-power-detail").style.color'),'visible guide refreshes directly when the wallet funds the upgrade');
+ await openBossGuide('[data-research="cauterize"]:enabled');
+ boss.research.masterwork=15;boss.research.cauterize=9;boss.lumen=10000000;boss.shards=250000;
+ await ev('endlessUi.set('+JSON.stringify(boss)+')');
+ check(await ev('(()=>{var root=document.getElementById("late-power-guide");root.scrollIntoView({block:"center"});return root.textContent.includes("Battle Tempering 1")&&root.textContent.includes("Masterwork Tempering 16 opens at Rift 220")&&Array.from(root.querySelectorAll("h3,p,button")).every(e=>e.scrollWidth<=e.clientWidth+1);})()'),'action and the next real depth gate fit at 320 pixels and 200% text');
+ const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+ fs.writeFileSync(path.join(out,'guide-rift-190.png'),Buffer.from(shot.data,'base64'));
+ await openBossGuide('[data-research="battletempering"]:enabled');
+ boss.spirits.ember=1;boss.lumen=11;boss.shards=0;await ev('endlessUi.set('+JSON.stringify(boss)+')');
+ await openBossGuide('[data-empower="ember"]:enabled');
+ boss.spirits.ember=10000;boss.riftMode='farm';boss.farmReturnDepth=190;boss.farmDepth=boss.depth=189;
+ await ev('endlessUi.set('+JSON.stringify(boss)+')');
+ await openBossGuide('#rift-push-btn');
+ check(await ev('endlessUi.get().riftMode==="farm"&&!document.querySelector("#rift-objective,#rift-guidance-slot,#rift-hints-toggle")'),'beatable boss navigation leaves Farm in place and keeps the Rift hint strip removed');
  return {status:'PASS',checks,profiles:12,cases:records.length,browser:version,records,sourceSha256:crypto.createHash('sha256').update(source).digest('hex')};
 }
 (async()=>{let result;try{result=await run();}catch(e){result={status:'FAIL',checks,error:e.stack,records};

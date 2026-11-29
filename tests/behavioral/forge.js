@@ -63,7 +63,7 @@ window.runForgeQa = function(b,ctx,assert,parity,summaryParity,near){
     });
     var s=seed();s.research.arcanecal=4;s.lumen=1e9;s.shards=1e9;b.setState(s);near(f.preview('arcanecal',1).current.factor,1.12,'Arcane current4');near(f.preview('arcanecal',1).next.factor,1.15,'Arcane next5');
     b.renderLayout();document.querySelector('[data-tab="forge"]').click();
-    ok(document.querySelector('[data-forge-card="arcanecal"]').textContent.includes('Current: ×1.12 source factor'),'Arcane source factor versus relative gain');
+    ok(document.querySelector('[data-forge-card="arcanecal"]').textContent.includes('Current: ×1.12 ability damage'),'Arcane preview names the exact ability damage multiplier');
     ['arcanecal','conduction','luminoustracking'].forEach(function(id){
       var s=seed();s.maxDepthEver=1100;s.research[id]=8;var cost=f.cost(id,8,1);s.lumen=cost.lumen;s.shards=cost.shard;b.setState(s);b.renderLayout();ok(!document.querySelector('#tab-forge [data-mult]'),'Forge has no quantity selector');
       ok(!document.querySelector('[data-research="'+id+'"]').disabled&&f.plan(id,1).buyCount===1,'UI offers the exact funded single-level purchase');
@@ -74,7 +74,10 @@ window.runForgeQa = function(b,ctx,assert,parity,summaryParity,near){
     var s=seed();s.spirits.gale=1;s.lumen=1e8;s.shards=1e6;b.setState(s);b.renderLayout();
     var rounded=f.preview('conduction',1),roundedText=document.querySelector('[data-forge-card="conduction"] [data-forge-preview]').textContent.split('\n').find(function(line){return line.indexOf('Next:')===0;});
     ok(Number.isInteger(rounded.next.casts.gale.shards)&&rounded.next.casts.gale.shards===rounded.current.casts.gale.shards&&roundedText.includes('Gale '+rounded.next.casts.gale.shards+' Shards'),'rounded Next preview shows the actual integer total without promising an extra fractional Shard');
-    var charge=f.preview('charge',1);near(charge.current.cycle,b.simulationDiagnosticsFor(b.getState()).abilityCycleSec,'Swift Current authoritative cycle');f.buy('charge',1);near(charge.next.cycle,b.simulationDiagnosticsFor(b.getState()).abilityCycleSec,'Swift Next becomes actual cycle');
+    var charge=f.preview('charge',1),chargeCard=document.querySelector('[data-forge-card="charge"]');
+    ok(chargeCard.querySelector('[data-forge-preview]').textContent.includes(Number(charge.next.cycle.toFixed(2))+' s to recharge naturally'),'Swift preview gives the next recharge time in seconds');
+    ok(!chargeCard.querySelector('details').open && chargeCard.querySelector('[data-charge-detail]').textContent.includes(Number(charge.next.cycle.toFixed(4))+' s'),'closed recharge details retain precision');
+    near(charge.current.cycle,b.simulationDiagnosticsFor(b.getState()).abilityCycleSec,'Swift Current authoritative cycle');f.buy('charge',1);near(charge.next.cycle,b.simulationDiagnosticsFor(b.getState()).abilityCycleSec,'Swift Next becomes actual cycle');
     var negative=[];
     ['cap','migration','deed','effect'].forEach(function(kind){var s=seed();s.lumen=1e9;s.shards=1e9;s.research.arcanecal=20;b.setState(s);var before=b.getState(),passive=b.wispFormulaSnapshot('ember').passiveDps,undo=f.mutate(kind),caught='';
       try{
