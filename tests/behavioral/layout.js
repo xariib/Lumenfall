@@ -20,16 +20,56 @@ window.runRiftLayoutQa = async function(bridge, ctx, assert){
     assert(getComputedStyle(el).visibility!=='hidden' && getComputedStyle(el).display!=='none',selector+' visible');
     return r;
   };
-  var minimum=Infinity;
-  function check(mode){
+  var minimum=Infinity, walletColumns;
+  var walletNames=['Lumen','Shards','Motes','Prisms','Comets','Sigils'];
+  function checkWallets(rawValue){
+    var hud=visible('.hud'),rows=[];
+    var chips=Array.from(document.querySelectorAll('.hud .chip'));
+    assert(chips.length===walletNames.length,'six currency wallets');
+    function contains(outer,inner){
+      return inner.width>0 && inner.height>0 && inner.left>=outer.left-1 && inner.right<=outer.right+1 && inner.top>=outer.top-1 && inner.bottom<=outer.bottom+1;
+    }
+    chips.forEach(function(chip,i){
+      var bounds=chip.getBoundingClientRect(),icon=chip.querySelector('.glyph-icon'),name=chip.querySelector('.lbl'),amount=chip.querySelector('.val');
+      var glyph=icon.getBoundingClientRect(),label=name.getBoundingClientRect(),value=amount.getBoundingClientRect();
+      assert(name.textContent===walletNames[i] && amount.textContent.length>0,'currency name and amount in reading order');
+      assert(contains(hud,bounds) && contains(bounds,glyph) && glyph.width>=11 && glyph.height>=11,'currency chip and icon fully visible');
+      assert(contains(bounds,label) && contains(bounds,value) && glyph.right<=label.left+1 &&
+        (label.right<=value.left+1 || label.bottom<=value.top+1),'currency icon, name and amount fit without overlap');
+      [name,amount].forEach(function(el){
+        var css=getComputedStyle(el),ink=document.createRange();ink.selectNodeContents(el);
+        assert(!el.closest('[hidden],[aria-hidden="true"]') && css.visibility==='visible' && Number(css.opacity)>0 &&
+          css.clip==='auto' && css.clipPath==='none','currency text visible to players and assistive technology');
+        assert(parseFloat(css.fontSize)>=(el===name?12:13) && el.scrollWidth<=el.clientWidth+1 && el.scrollHeight<=el.clientHeight+1 &&
+          Array.from(ink.getClientRects()).every(function(r){return contains(bounds,r);}), 'full currency text fits at the readable phone size');
+        if(rawValue && el===amount) assert(ink.toString()===rawValue,'complete localized balance preserved');
+      });
+      var row=rows[rows.length-1];
+      if(!row || Math.abs(row[0].top-bounds.top)>1){
+        if(row)assert(row.every(function(previous){return previous.bottom<=bounds.top+1;}),'currency rows never overlap');
+        row=[];rows.push(row);
+      }
+      if(row.length)assert(row[row.length-1].right<=bounds.left+1,'currency columns never overlap');
+      row.push(bounds);
+    });
+    var columns=rows[0].length;
+    var aligned=rows.every(function(row){
+      return row.length===columns && row.every(function(cell,i){
+        return Math.abs(cell.left-rows[0][i].left)<1 && Math.abs(cell.right-rows[0][i].right)<1;
+      });
+    });
+    assert((columns===2 || columns===3) && aligned,'six wallets align in complete responsive columns');
+    if(walletColumns===undefined)walletColumns=columns;
+    assert(columns===walletColumns,'changing balances preserves the wallet grid');
+    if(!rawValue)assert(Math.abs(hud.height-hudHeight)<1,'ordinary balances keep a stable HUD height');
+  }
+  function check(mode,rawValue){
     assert(q('main').classList.contains('rift-scroll-locked'),'Rift scroll lock class');
     assert(getComputedStyle(q('main')).overflowY==='hidden','Rift overflow locked');
     assert(getComputedStyle(q('#tab-battle')).touchAction==='pan-x','Rift touch pan remains locked');
     assert(document.documentElement.scrollHeight<=innerHeight+1 && document.body.scrollHeight<=innerHeight+1,'no document vertical overflow');
     assert(q('main').scrollHeight<=q('main').clientHeight+1,'no clipped/overflowing Rift content');
-    assert(Math.abs(rect('.hud').height-hudHeight)<1,'stable HUD height');
-    var chips=Array.from(document.querySelectorAll('.hud .chip'));
-    assert(new Set(chips.map(function(el){return Math.round(el.getBoundingClientRect().top);})).size===(innerWidth<=380?3:2),'currency rows follow visible-name phone layout');
+    checkWallets(rawValue);
     assert(q('#hp-text').scrollWidth<=q('#hp-text').clientWidth,'HP text fits without clipping');
     var enemy=visible('#enemy-stage');
     assert(document.elementFromPoint(enemy.x+enemy.width/2,enemy.y+enemy.height/2).closest('#enemy-stage'),'Guardian Tap is not covered');
@@ -67,10 +107,11 @@ window.runRiftLayoutQa = async function(bridge, ctx, assert){
   }
   if(ctx.scenario==='self-test-layout-collapse') q('#enemy-stage').style.cssText='min-height:0!important;flex:0!important;height:0!important;';
   check('push');
-  // Large raw/localized display text must not add HUD rows, even beyond normal formatNum output.
-  document.querySelectorAll('.hud .val').forEach(function(el){el.textContent='123.456.789.012.345.678,90';});
-  check('push');
-  bridge.renderLayout();
+  // Long localized values can wrap inside their chip while the same six positions and combat controls stay usable.
+  var localized='123.456.789.012.345.678,90';
+  document.querySelectorAll('.hud .val').forEach(function(el){el.textContent=localized;});
+  check('push',localized);
+  bridge.renderLayout();check('push');
   if(ctx.scenario!=='layout-fresh'){
     assert(initial.activeParty.length===5,'full Active party fixture');
     assert(initial.buffUntil>Date.now(),'active buff fixture');

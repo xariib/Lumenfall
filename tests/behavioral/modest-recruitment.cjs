@@ -3,7 +3,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require(
 const F=require('./forge-expansion-harness.cjs');
 const original=fs.readFileSync(process.argv[2]||'index.html','utf8');
 const marker="if(document.readyState==='loading'){";
-const source=original.replace(marker,'window.endlessQa={unlocked:wispRecruitmentUnlocked,requirement:wispRecruitmentRequirementText,rules:function(){return ENDLESS_PROGRESSION;}};'+marker);
+const source=original.replace(marker,'window.endlessQa={openingAction:openingWispAction,unlocked:wispRecruitmentUnlocked,requirement:wispRecruitmentRequirementText,rules:function(){return ENDLESS_PROGRESSION;}};'+marker);
 let checks=0;const eq=(a,b,label)=>{checks++;assert.deepEqual(a,b,label);};
 const rows=[['gale',15,17,2361183],['thorn',35,23,39614081],['void',55,29,664613998],['aurora',75,34,6968982875],['titan',100,47,3138550867693]];
 for(const [id,depth,lab,price]of rows){
@@ -28,4 +28,27 @@ const q=F.app(source).q;
 eq(q.endless.rules().recruit.ember,{depth:1,lab:0},'early Ember unchanged');
 eq(q.endless.rules().recruit.tide,{depth:5,lab:0,kills:25},'early Tide unchanged');
 eq(q.endless.rules().recruit.stone,{depth:10,lab:1,kills:100},'early Stone unchanged');
-console.log(JSON.stringify({status:'PASS',checks,sourceSha256:crypto.createHash('sha256').update(original).digest('hex'),scope:'one fewer completed Wisp Ascendancy level for each later recruit; existing Rift and paid recruitment gates retained'}));
+for(const [depth,kills,lumen,cue] of [
+  [1,0,10,''], [1,0,11,'Empower'], [4,25,60,'Empower'],
+  [5,24,60,'Empower'], [5,25,59,'Empower'], [5,25,60,'Recruit']
+]){
+  const fresh=q.fresh();
+  Object.assign(fresh,{maxDepthEver:depth,totalKills:kills,lumen});
+  q.set(fresh);
+  const before=F.clone(q.get());
+  eq(q.endless.openingAction(),cue,'opening cue at Rift '+depth+', '+kills+' defeats, '+lumen+' Lumen');
+  eq(q.get(),before,'viewing the cue preserves the save');
+  eq(q.empower('tide'),cue==='Recruit','manual recruitment uses the same gates as the cue');
+}
+eq(q.get().lumen,0,'Tide still costs all 60 Lumen');
+eq(q.endless.openingAction(),'','cue clears after buying Tide');
+const returning=q.fresh();
+Object.assign(returning,{ascendCount:1,maxDepthEver:25,totalKills:100,lumen:60});
+returning.achieved.endless_roster_2=true;q.set(returning);
+eq(q.endless.openingAction(),'','the first-recruit cue stays retired when an experienced player rebuilds after Ascend');
+const first=q.fresh();first.lumen=11;q.set(first);
+eq(q.empower('ember'),true,'buy the first Ember Empower');
+eq(q.get().lumen,0,'first Ember Empower costs 11 Lumen');
+q.get().lumen=100;
+eq(q.endless.openingAction(),'','subsequent Ember ranks do not repeat the opening cue');
+console.log(JSON.stringify({status:'PASS',checks,sourceSha256:crypto.createHash('sha256').update(original).digest('hex'),scope:'later Wisp Ascendancy gates, paid recruitment and first-action cues'}));

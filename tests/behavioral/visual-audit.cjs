@@ -19,8 +19,7 @@ const start=driver.indexOf('  const samples=[];'),end=driver.indexOf("  await se
 assert(start>0&&end>start);
 driver=driver.slice(0,start)+String.raw`
   const samples=[];
-  // Shared currency chrome must retain Rift geometry on every destination,
-  // including short screens where the original Rift uses 20px chips.
+  // Every destination shares the same six readable wallets, including at 2× text.
   for(const height of [844,600]){
    await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});
    let rift;
@@ -34,23 +33,24 @@ driver=driver.slice(0,start)+String.raw`
       return {name:label.textContent,text:value.textContent,display:c.display,height:r.height,width:r.width,
        background:c.background,border:c.border,borderRadius:c.borderRadius,shadow:c.boxShadow,padding:c.padding,
        fontSize:v.fontSize,fontFamily:v.fontFamily,fontWeight:v.fontWeight,lineHeight:v.lineHeight,iconWidth:i.width,iconHeight:i.height,
-       inline:i.right<=n.left&&Math.abs((i.top+i.bottom-n.top-n.bottom)/2)<=1,
-       fits:n.right<=r.right&&value.scrollWidth<=value.clientWidth+1,
+       laidOut:i.right<=t.left+1&&(t.right<=n.left+1||t.bottom<=n.top+1),
+       fits:n.left>=r.left-1&&n.right<=r.right+1&&n.top>=r.top-1&&n.bottom<=r.bottom+1&&value.scrollWidth<=value.clientWidth+1,
        accessible:l.display!=='none'&&l.visibility!=='hidden'&&label.getAttribute('aria-hidden')!=='true',
        nameVisible:t.width>1&&t.height>1&&l.position!=='absolute'&&l.clip==='auto'&&l.clipPath==='none'&&Number(l.opacity)>0,
-       nameFits:i.right<=t.left&&t.right<=n.left&&t.top>=r.top&&t.bottom<=r.bottom&&label.scrollWidth<=label.clientWidth+1,
+       nameFits:t.left>=r.left-1&&t.right<=r.right+1&&t.top>=r.top-1&&t.bottom<=r.bottom+1&&label.scrollWidth<=label.clientWidth+1,
        nameFont:l.fontSize};
      });
     }.toString()+')()');
     ok(hud.length===6,'all six currency wallets '+screen);
-    ok(hud.every(c=>c.height===(height<=680?20:24)&&c.iconWidth===11&&c.iconHeight===11&&c.fontSize==='10px'),'original Rift currency dimensions '+screen);
-    ok(hud.every(c=>c.inline&&c.fits&&c.accessible&&c.nameVisible&&c.nameFits&&c.nameFont==='9px'),'visible currency names between icons and unclipped amounts '+JSON.stringify({width,scale,height,screen,hud}));
-    const style=hud.map(({text,name,inline,fits,accessible,nameVisible,nameFits,...c})=>c);
+    ok(hud.every(c=>parseFloat(c.nameFont)>=12*scale&&parseFloat(c.fontSize)>=13*scale&&c.iconWidth>=11&&c.iconHeight>=11),'wallet labels and balances respect text size '+JSON.stringify({width,scale,height,screen}));
+    ok(hud.every(c=>c.laidOut&&c.fits&&c.accessible&&c.nameVisible&&c.nameFits),'visible currency names and nonoverlapping, unclipped amounts '+JSON.stringify({width,scale,height,screen,hud}));
+    const style=hud.map(({text,name,laidOut,fits,accessible,nameVisible,nameFits,...c})=>c);
     if(screen==='battle')rift=style;
     ok(JSON.stringify(style)===JSON.stringify(rift),'same Rift currency size/style '+screen);
-    for(const amount of [0,987654321,1e300]){
-     const expected=await ev('prismQa.visualCurrencies('+amount+')');
-     ok(await ev('Array.from(document.querySelectorAll(".hud .val")).every((e,i)=>e.textContent==='+JSON.stringify(expected)+'[i]&&e.scrollWidth<=e.clientWidth+1)'),'live currency refresh fits '+screen+' '+amount);
+    for(const amount of [0,987654321,1e300,'1234e12345']){
+     const expected=await ev('prismQa.visualCurrencies('+JSON.stringify(amount)+')');
+     const amounts=await ev('Array.from(document.querySelectorAll(".hud .val")).map(e=>{const box=e.getBoundingClientRect(),chip=e.parentNode.getBoundingClientRect();return {text:e.textContent,fits:e.scrollWidth<=e.clientWidth+1&&box.right<=chip.right+1&&box.bottom<=chip.bottom+1};})');
+     ok(amounts.every((a,i)=>a.text===expected[i]&&a.fits),'live currency refresh fits '+screen+' '+amount);
     }
     await send('Accessibility.enable');await pause(100);
     const ax=await send('Accessibility.getFullAXTree');

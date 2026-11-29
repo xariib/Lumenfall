@@ -37,9 +37,11 @@ for(const id of ids)for(const level of levels)for(let tier=0;tier<6;tier++){
  if(tier===0)prices.push({id,level,power:q.power(id),cost:q.empowerCost(id)});
 }
 eq(q.sp('titan'),p.sp('titan'),'Titan definition unchanged');
-// Account for the two earlier cap20 increases and the approved finite cap250
-// on previously open Forge tracks; compare every other frozen catalog field.
+// Compare the full historical catalog with the approved caps and the current
+// text of the three early Forge cards.
 const expectedForge=clone(p.defs());
+const revisedDescriptions=require('./fixtures/forge-player-descriptions.json');
+for(const node of expectedForge)if(Object.hasOwn(revisedDescriptions,node.id))node.desc=revisedDescriptions[node.id];
 for(const node of expectedForge)if(node.levelCap===undefined){node.levelCap=250;node.grandfatheredCap=true;}
 for(const id of ['arcanecal','conduction']){
  const node=expectedForge.find(n=>n.id===id);

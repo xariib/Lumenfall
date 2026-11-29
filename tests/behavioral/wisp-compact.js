@@ -44,6 +44,13 @@ window.runWispCompactQa=function(){
   s.heroRarity.ember=5;s.wispModules.ember=20;s.sigils=1e10;b.set(s);b.render();inspect('ember','ultimate');
   s.wispUltimate.ember=true;s.prisms=20000;b.set(s);b.render();inspect('ember','mastery');
   s.spirits.tide=0;s.heroRarity.tide=5;s.wispModules.tide=20;s.wispUltimate.tide=true;b.set(s);b.render();inspect('tide','empower');
+  var cue=document.getElementById('wisp-action-cue'),nav=cue.closest('button');
+  s=b.fresh();s.lumen=60;s.maxDepthEver=5;s.totalKills=24;b.set(s);b.render();b.present();
+  ok(cue.textContent==='Empower'&&nav.getAttribute('aria-label')==='Wisps — Empower Ember','tab names the available first Empower');
+  s.totalKills=25;b.set(s);b.render();b.present();
+  ok(cue.textContent==='Recruit'&&nav.getAttribute('aria-label')==='Wisps — Recruit Tide Sprite','tab follows earned recruitment when the kill gate opens');
+  s.spirits.tide=1;b.set(s);b.render();b.present();
+  ok(cue.textContent===''&&!nav.classList.contains('has-wisp-action')&&nav.getAttribute('aria-label')==='Wisps','tab returns to its ordinary name after recruitment');
   // Keep a fresh, funded Ability for a representative screenshot and native input.
   s=b.fresh();s.lumen=moduleCost.lumen;s.shards=moduleCost.shard;b.set(s);b.render();b.refresh();b.present();
   return {checks:result.checks+checks,observations:result.observations,priorityCases:observations};
