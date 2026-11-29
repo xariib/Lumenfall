@@ -66,12 +66,28 @@ async function run(){
  for(const [width,height]of (mutation?[[320,568]]:[[320,568],[390,844],[430,932]]))for(const scale of (mutation?[1]:[1,2]))for(const input of (mutation?['touch']:['touch','keyboard']))for(const kind of (mutation?[mutation==='forge'?'forge':'tree']:['forge','tree','wisp','shop','astral','forge-cap','quest','lab'])){
   await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});await send('Emulation.setTouchEmulationEnabled',{enabled:true});
   await ev(`document.documentElement.style.fontSize='${scale*100}%'`);const setup=await ev('scrollQa.setup('+JSON.stringify(kind)+')');await pause(300);
-  // Place the purchase at the lower edge: its Queue fallback may be below the fold.
-  const point=await ev(`(()=>{var e=document.querySelector(${JSON.stringify(setup.selector)});if(!e||e.disabled)throw Error('unavailable fixture '+${JSON.stringify(kind)});var m=document.querySelector('main');e.scrollIntoView({block:'end'});var r=e.getBoundingClientRect(),v=m.getBoundingClientRect();m.scrollTop+=r.bottom-(v.bottom-4);e.focus({preventScroll:true});r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,hit:e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))};})()`);
+  const edgeForge=kind==='forge'&&width===320&&scale===1;
+  const point=await ev(`(()=>{
+   var e=document.querySelector(${JSON.stringify(setup.selector)});if(!e||e.disabled)throw Error('unavailable fixture '+${JSON.stringify(kind)});
+   var m=document.querySelector('main');e.scrollIntoView({block:'end'});
+   var r=e.getBoundingClientRect(),v=m.getBoundingClientRect(),queue=${edgeForge}&&e.closest('[data-forge-card]').querySelector('[data-queue]');
+   // Queue and Upgrade share a row. Leave the actual fallback partly below
+   // the scrollport while the center of the paid button remains tappable.
+   m.scrollTop+=queue ? queue.getBoundingClientRect().bottom-(v.bottom+12) : r.bottom-(v.bottom-4);
+   e.focus({preventScroll:true});r=e.getBoundingClientRect();
+   var x=r.x+r.width/2,y=r.y+r.height/2;
+   return {x:x,y:y,hit:e.contains(document.elementFromPoint(x,y)),queueBelow:queue?queue.getBoundingClientRect().bottom-v.bottom:0};
+  })()`);
+  if(edgeForge)ok(point.queueBelow>1,'Forge fixture puts the real Queue fallback below the scrollport edge');
   ok(point.hit,'native input target visible '+kind);await pause(100);const before=await measure();
   if(input==='keyboard')await key();else{await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:point.x,y:point.y}]});await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}
   await pause(120);const after=await measure();const record={width,height,scale,input,kind,before,after};records.push(record);
   ok(after.value===before.value+(kind==='tree'?0.5:1),'one real purchase '+kind);ok(Math.abs(after.scroll-before.scroll)<=1,'purchase must preserve scroll '+JSON.stringify(record));
+  if(edgeForge){
+   const fallback=await ev(`(()=>{var q=document.querySelector('[data-queue="relay"]'),r=q.getBoundingClientRect(),v=document.querySelector('main').getBoundingClientRect();return {focused:document.activeElement===q,below:r.bottom-v.bottom,visible:r.top<v.bottom};})()`);
+   record.queueBelow={before:point.queueBelow,after:fallback.below};
+   ok(fallback.focused&&fallback.visible&&fallback.below>1,'the surviving Forge Queue receives focus without scrolling its clipped edge into view');
+  }
   await ev('scrollQa.refresh()');await pause(100);const refreshed=await measure();record.refreshed=refreshed;ok(Math.abs(refreshed.scroll-after.scroll)<=1,'refresh must preserve scroll '+kind);ok(refreshed.errors.length===0,'no runtime errors');
   if(kind==='tree')ok(after.tree==='swift'&&refreshed.tree==='swift','refresh must retain purchased Tree card');
  }
