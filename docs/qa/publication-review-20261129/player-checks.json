@@ -1,0 +1,383 @@
+{
+  "reviewDate": "2026-11-29",
+  "mainAtStart": "1f00bc787d9e4bbd0cd292333460bffd2492b084",
+  "releasedGameCommit": "2eb868d7108aa7d72602f07dab2a528e00b86562",
+  "androidVersion": "0.2.187",
+  "htmlSha256": "be8413a413657bd6e52ef438d229df29ec8fa429249358679100da7ccdb91136",
+  "node": "v24.22.3",
+  "visualAudit": {
+    "script": "tests/behavioral/visual-audit.cjs",
+    "chrome": "158.0.8127.36",
+    "status": "pass",
+    "assertions": 1792,
+    "profiles": 16,
+    "sampledWidths": [
+      320,
+      390,
+      430,
+      768
+    ],
+    "rootTextScales": [
+      1,
+      2
+    ],
+    "motion": [
+      "no-preference",
+      "reduce"
+    ]
+  },
+  "freshPhoneViewport": {
+    "width": 390,
+    "height": 844,
+    "clientErrors": [],
+    "walletAtDefaultText": {
+      "labelCssPixels": 9,
+      "balanceCssPixels": 10
+    },
+    "walletAtDoubleRootText": {
+      "labelCssPixels": 9,
+      "balanceCssPixels": 10
+    },
+    "firstEmpower": {
+      "trustedTaps": 8,
+      "currencyBeforePurchase": {
+        "lumen": "12",
+        "shards": "2"
+      },
+      "buttonName": "Ember Wisp — Empower Lumen 11",
+      "remainingLumen": "1",
+      "displayedPartyDpsBefore": "1",
+      "displayedPartyDpsAfter": "2",
+      "clientErrors": []
+    }
+  },
+  "firstRecruitOnFarm": {
+    "procedure": "Start fresh. Reach Rift 5 and switch to Farm. Stay on the Rift until 26 defeats, then open Wisps and recruit Tide.",
+    "chrome": "Chrome/158.0.8127.92",
+    "trustedTouchClicks": 143,
+    "initialGoalDisplayedMs": 1849,
+    "killsBeforeOpeningWisps": 26,
+    "riftBanners": [
+      "FIRST GOALReach Rift 5 · Defeat 25 enemiesAwaken Tide Sprite"
+    ],
+    "toastsOnRift": [
+      "Welcome gift — +5 Comets"
+    ],
+    "wispsTabLabel": "Wisps",
+    "recruitButton": "Recruit60",
+    "partyAfterRecruit": [
+      "ember",
+      "tide"
+    ],
+    "lastToastAfterRecruit": "Tide Sprite joined your roster.",
+    "clientErrors": []
+  },
+  "bossFocusedOpening": {
+    "policy": "scripts/qa/forge-rift-300-campaign.cjs, boss strategy, fresh save. One tap per second, purchases every ten seconds in Push and sixty seconds in Farm.",
+    "milestones": {
+      "kill": {
+        "seconds": 4,
+        "rift": 2,
+        "defeats": 1
+      },
+      "rift5": {
+        "seconds": 17,
+        "rift": 5,
+        "defeats": 4
+      },
+      "firstEmpower": {
+        "seconds": 30,
+        "rift": 7,
+        "defeats": 6
+      },
+      "firstBoss": {
+        "seconds": 53,
+        "rift": 10,
+        "defeats": 9
+      },
+      "eligibleAscend": {
+        "seconds": 194,
+        "rift": 16,
+        "defeats": 15
+      },
+      "firstAscend": {
+        "seconds": 200,
+        "rift": 1,
+        "defeats": 15
+      },
+      "kills25": {
+        "seconds": 345,
+        "rift": 11,
+        "defeats": 25
+      },
+      "tideUnlocked": {
+        "seconds": 345,
+        "rift": 11,
+        "defeats": 25
+      },
+      "tideAffordable": {
+        "seconds": 345,
+        "rift": 11,
+        "defeats": 25
+      },
+      "tideRecruited": {
+        "seconds": 350,
+        "rift": 11,
+        "defeats": 25
+      },
+      "stoneRecruited": {
+        "seconds": 2940,
+        "rift": 29,
+        "defeats": 133
+      }
+    }
+  },
+  "mostlyIdle": {
+    "status": "MEASURED_FIRST_SEVEN_COMPLETE_DAYS",
+    "command": "node tests/behavioral/endless-campaign.cjs index.html 30 idle_patient_checkins",
+    "scope": "First seven completed day records of the original run. Longer forecast stopped after checkpoint was saved.",
+    "sourceSha256": "be8413a413657bd6e52ef438d229df29ec8fa429249358679100da7ccdb91136",
+    "policySha256": "32c53dadb587ebc7f2d0be249176732d1bb2c0adaa302dcd328baca81214281b",
+    "milestones": [
+      {
+        "id": "recruit.ember",
+        "sec": 0
+      },
+      {
+        "id": "recruit.tide",
+        "sec": 28800
+      },
+      {
+        "id": "recruit.stone",
+        "sec": 28800
+      },
+      {
+        "id": "firstAscend",
+        "sec": 28800
+      },
+      {
+        "id": "firstRarity",
+        "sec": 57610
+      }
+    ],
+    "days": [
+      {
+        "day": 1,
+        "highestRift": 40,
+        "ascensions": 1,
+        "growthStudy": 8,
+        "activeWisps": "ember,tide,stone"
+      },
+      {
+        "day": 2,
+        "highestRift": 60,
+        "ascensions": 1,
+        "growthStudy": 11,
+        "activeWisps": "ember,tide,stone"
+      },
+      {
+        "day": 3,
+        "highestRift": 70,
+        "ascensions": 2,
+        "growthStudy": 13,
+        "activeWisps": "ember,tide,stone"
+      },
+      {
+        "day": 4,
+        "highestRift": 70,
+        "ascensions": 3,
+        "growthStudy": 14,
+        "activeWisps": "ember,tide,stone"
+      },
+      {
+        "day": 5,
+        "highestRift": 90,
+        "ascensions": 3,
+        "growthStudy": 15,
+        "activeWisps": "ember,tide,stone"
+      },
+      {
+        "day": 6,
+        "highestRift": 90,
+        "ascensions": 4,
+        "growthStudy": 16,
+        "activeWisps": "ember,tide,stone"
+      },
+      {
+        "day": 7,
+        "highestRift": 90,
+        "ascensions": 4,
+        "growthStudy": 16,
+        "activeWisps": "ember,tide,stone"
+      }
+    ]
+  },
+  "upgradedOfflineRetreat": {
+    "setup": "Seeded party held at the Rift 10 boss. Buy all eight Wall Wisdom ranks through the Tree, then simulate separate absences from the same position.",
+    "results": [
+      {
+        "secondsAway": 59,
+        "wallWisdomRanks": 8,
+        "mode": "push",
+        "retreated": false,
+        "kills": 0,
+        "earnedLumen": 0,
+        "recapVisible": false,
+        "text": "Away for 59s Lumen +0 Up to 12 hours of combat rewards and automation. Lab research continues while resources last."
+      },
+      {
+        "secondsAway": 60,
+        "wallWisdomRanks": 8,
+        "mode": "farm",
+        "retreated": true,
+        "kills": 0,
+        "earnedLumen": 0,
+        "recapVisible": false,
+        "text": "Away for 1m Lumen +0 Switched to Farm at Rift 9 after 5 minutes blocked by a Boss. Push saved at Rift 10. Up to 12 hours of combat rewards and automation. Lab research continues while resources last."
+      },
+      {
+        "secondsAway": 240,
+        "wallWisdomRanks": 8,
+        "mode": "farm",
+        "retreated": true,
+        "kills": 1,
+        "earnedLumen": 9.1,
+        "recapVisible": true,
+        "text": "Away for 4m Lumen +9.1 Shards +1.4 Switched to Farm at Rift 9 after 5 minutes blocked by a Boss. Push saved at Rift 10. Up to 12 hours of combat rewards and automation. Lab research continues while resources last."
+      }
+    ]
+  },
+  "compactRift": {
+    "script": "tests/behavioral/rift-screen-fixes.cjs",
+    "runs": [
+      {
+        "browser": "Chrome for Testing 158.0.8127.36",
+        "status": "FAIL",
+        "assertions": 681,
+        "completedProfiles": 18,
+        "finding": "browser teardown deadline"
+      },
+      {
+        "browser": "Brave 1.100.59 (Chromium 158)",
+        "status": "PASS",
+        "assertions": 681,
+        "completedProfiles": 18
+      },
+      {
+        "browser": "Chromium Headless Shell 141.0.7390.37",
+        "status": "FAIL",
+        "assertions": 270,
+        "completedProfiles": 6,
+        "finding": "AssertionError [ERR_ASSERTION]: one real Guardian tap clears the last two full-health encounters"
+      }
+    ],
+    "chromium141Diagnostic": {
+      "preTouch": {
+        "cleared": false,
+        "mode": "push",
+        "kills": 0,
+        "taps": 0
+      },
+      "atAssertion": {
+        "cleared": true,
+        "mode": "farm",
+        "kills": 4,
+        "taps": 2,
+        "depth": 9007199254740991
+      },
+      "events": [
+        [
+          "pointerdown",
+          0,
+          "touch",
+          true
+        ],
+        [
+          "touchstart",
+          0,
+          null,
+          true
+        ],
+        [
+          "pointerup",
+          0,
+          "touch",
+          true
+        ],
+        [
+          "touchend",
+          0,
+          null,
+          true
+        ],
+        [
+          "click",
+          0,
+          "touch",
+          true
+        ]
+      ],
+      "after300ms": {
+        "cleared": true,
+        "mode": "farm",
+        "kills": 4,
+        "taps": 2,
+        "depth": 9007199254740991
+      }
+    },
+    "freshTouchComparison": [
+      {
+        "browser": "Chromium 141 headless shell",
+        "version": "141.0.7390.37",
+        "viewport": [
+          390,
+          844
+        ],
+        "emulatedTouchGestures": 3,
+        "savedTapsBefore": 0,
+        "savedTapsAfter": 3,
+        "clickDetails": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "browser": "Chrome for Testing 158",
+        "version": "158.0.8127.36",
+        "viewport": [
+          390,
+          844
+        ],
+        "emulatedTouchGestures": 3,
+        "savedTapsBefore": 0,
+        "savedTapsAfter": 3,
+        "clickDetails": [
+          1,
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  "offlineRecap": {
+    "logicScript": "tests/behavioral/offline-recap-clarity.cjs",
+    "logicAssertionsPassed": 18,
+    "browserScript": "tests/behavioral/offline-recap-clarity-mobile.cjs",
+    "runs": [
+      {
+        "browser": "Chrome for Testing 158.0.8127.36",
+        "status": "FAIL",
+        "assertions": 129,
+        "completedProfiles": 8,
+        "finding": "Error: Browser close deadline"
+      },
+      {
+        "browser": "Chromium Headless Shell 141.0.7390.37",
+        "status": "PASS",
+        "assertions": 129,
+        "completedProfiles": 8
+      }
+    ]
+  }
+}

@@ -9,6 +9,8 @@ All eight PR and nine exact-commit validations passed. The signed emulator
 upgrade preserved both save slots and paid research.
 [Public APK verification](qa/endgame-combat-arithmetic-001/android-public.json)
 
+The [29 November publication review](tasks/PUBLICATION_REVIEW_20261129.md) recommends a wider player beta on the public 0.2.187 APK. Priorities for a broad launch are helping players discover early Wisp upgrades, improving phone text legibility, and testing progression between check-ins. Google Play packaging and store acceptance are tracked in [PR #63](https://github.com/xariib/Lumenfall/pull/63).
+
 The [endgame simulation](tasks/ENDGAME_WALL_001.md) on Android 0.2.186
 reached Rift 210 in 30 simulated days from a fresh save, including more than
 thirteen days at Rift 190. A developed team stalled on 51,130 and cleared it after ten
