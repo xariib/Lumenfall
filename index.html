@@ -2535,11 +2535,20 @@
     .hud .chip .lbl{font-size:calc(8px + .25rem);line-height:1;}
     .hud .chip .val{font-size:calc(9.5px + .21875rem);line-height:1;}
     main.rift-scroll-locked{padding-top:0;padding-bottom:0;}
+  }
+  @media (max-height:520px), (max-width:350px) and (max-height:680px){
     .stage .battle-row{gap:1px;}
     #rift-party,.rift-wisp{height:42px;}
     .rift-wisp{grid-template-rows:17px 2px 11px 10px;padding-top:0;padding-bottom:0;}
     .rift-wisp-name{line-height:11px;}
     #rift-party .wisp-portrait{width:17px;height:17px;}
+  }
+  @media (max-width:350px) and (max-height:680px){
+    .hud .chip{padding-left:1px;padding-right:1px;}
+    .hud .chip .val{flex-basis:auto;}
+    .hud .wallet-exponent{font-size:.65em;}
+    .stage .stat-row{height:32px;min-height:32px;}
+    .stage .comet-trial-status{font-size:11px;line-height:14px;}
   }
   @media (orientation:portrait) and (max-height:520px){
     .hud{grid-template-columns:repeat(3,minmax(0,1fr));}
@@ -9565,6 +9574,17 @@ function formatRiftNumber(value){
 function setLiveText(el,text){
   if(el.textContent!==text) el.textContent=text;
 }
+function setWalletText(el,value){
+  var text=formatRiftNumber(value);
+  if(el.textContent===text)return;
+  var exponent=text.indexOf('e');
+  if(exponent<0){el.textContent=text;return;}
+  el.textContent=text.slice(0,exponent);
+  var power=document.createElement('span');
+  power.className='wallet-exponent';
+  power.textContent=text.slice(exponent);
+  el.appendChild(power);
+}
 function setLiveAttribute(el,name,value){
   value=String(value);
   if(el.getAttribute(name)!==value) el.setAttribute(name,value);
@@ -9593,12 +9613,12 @@ function renderOpeningWispAction(){
   setLiveAttribute(button,'aria-label',action==='Recruit'?'Wisps — Recruit Tide Sprite':action==='Empower'?'Wisps — Empower Ember':'Wisps');
 }
 function renderHud(){
-  setLiveText(els['hud-lumen'],formatRiftNumber(state.lumen));
-  setLiveText(els['hud-shard'],formatRiftNumber(shardsAvailable()));
-  setLiveText(els['hud-mote'],formatRiftNumber(state.motes));
-  setLiveText(els['hud-prism'],formatRiftNumber(state.prisms));
-  setLiveText(els['hud-comet'],formatRiftNumber(state.comets));
-  setLiveText(els['hud-sigil'],formatRiftNumber(state.sigils));
+  setWalletText(els['hud-lumen'],state.lumen);
+  setWalletText(els['hud-shard'],shardsAvailable());
+  setWalletText(els['hud-mote'],state.motes);
+  setWalletText(els['hud-prism'],state.prisms);
+  setWalletText(els['hud-comet'],state.comets);
+  setWalletText(els['hud-sigil'],state.sigils);
   renderOpeningWispAction();
 }
 

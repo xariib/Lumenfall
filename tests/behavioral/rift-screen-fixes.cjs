@@ -76,10 +76,13 @@ driver=driver.slice(0,start)+String.raw`
   ok(await ev("!document.querySelector('#rift-guidance-slot,#rift-guidance-toggle')"),'legacy shown preference cannot restore hints on reload');
   ok(await run('!!document.getElementById("late-power-guide")&&typeof openPowerAdvice==="function"'),'Workshop power advice retained');
   if(width===390 && scale===1 && motion==='no-preference'){
-   await run("state.depth=300;state.maxDepthEver=301;state.activeParty=['ember','tide','stone','gale','void'];state.cometTrial={id:'quiet',target:300,phase:'active',failed:false};state.lumen=state.shards=state.motes=state.sigils=state.prisms=state.comets=1e300;spawnEnemy(false);renderAll()");
-   for(const [w,h] of [[480,320],[568,320],[740,360],[320,480]])for(const textScale of [1,2]){
+   await run("state.depth=300;state.maxDepthEver=301;state.activeParty=['ember','tide','stone','gale','void'];state.cometTrial={id:'quiet',target:300,phase:'active',failed:false};spawnEnemy(false);renderAll()");
+   const compactWallets=[[480,320,1e300],[568,320,1e300],[740,360,1e300],[320,480,1e300],
+     [320,480,'1234e12345'],[320,640,0],[320,640,1e300],[320,640,'1234e12345']];
+   for(const [w,h,balance] of compactWallets)for(const textScale of [1,2]){
     await send('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:true});
     await ev('document.documentElement.style.fontSize='+JSON.stringify(16*textScale+'px'));
+    const walletText=await run('state.lumen=state.shards=state.motes=state.sigils=state.prisms=state.comets='+JSON.stringify(balance)+';renderHud();formatRiftNumber(state.lumen)');
     await pause(100);
     const boxes=await ev('('+function(){
       const rect=id=>document.querySelector(id).getBoundingClientRect().toJSON();
@@ -94,16 +97,18 @@ driver=driver.slice(0,start)+String.raw`
         wallets:Array.from(document.querySelectorAll('.hud .chip')).map(chip=>{
           const name=chip.querySelector('.lbl'),amount=chip.querySelector('.val');
           const bounds=chip.getBoundingClientRect(),n=name.getBoundingClientRect(),a=amount.getBoundingClientRect();
-          return {name:name.textContent,namePx:parseFloat(getComputedStyle(name).fontSize),amountPx:parseFloat(getComputedStyle(amount).fontSize),
+          const selection=document.createRange();selection.selectNodeContents(amount);
+          return {name:name.textContent,text:amount.textContent,selected:selection.toString(),namePx:parseFloat(getComputedStyle(name).fontSize),amountPx:parseFloat(getComputedStyle(amount).fontSize),
             fits:n.left>=bounds.left-1&&n.right<=bounds.right+1&&a.left>=bounds.left-1&&a.right<=bounds.right+1&&
               n.top>=bounds.top-1&&a.bottom<=bounds.bottom+1&&(n.right<=a.left+1||n.bottom<=a.top+1)&&
               amount.scrollWidth<=amount.clientWidth+1&&name.scrollWidth<=name.clientWidth+1};
         }),
         brand:brand.getBoundingClientRect().toJSON(),settings:rect('#settings-btn')};
     }.toString()+')()');
-    if(textScale===1)await shot('compact-'+w+'x'+h);
+    if(textScale===1 && balance===1e300)await shot('compact-'+w+'x'+h);
     const separate=(a,b)=>a.right<=b.left+1 || b.right<=a.left+1 || a.bottom<=b.top+1 || b.bottom<=a.top+1;
-    ok(boxes.wallets.length===6 && boxes.wallets.every(wallet=>wallet.fits && wallet.namePx>=(textScale===1?12:16) && wallet.amountPx>=(textScale===1?13:16)),
+    const nameFloor=h>520?12*textScale:(textScale===1?12:16),amountFloor=h>520?13*textScale:(textScale===1?13:16);
+    ok(boxes.wallets.length===6 && boxes.wallets.every(wallet=>wallet.fits && wallet.namePx>=nameFloor && wallet.amountPx>=amountFloor && wallet.text===walletText && wallet.selected===walletText),
       'six compact wallets remain legible and scale without clipping '+w+'x'+h+' at '+textScale+'x '+JSON.stringify(boxes.wallets));
     ok(boxes.enemy.height>=120 && boxes.partyCount===5 && boxes.powersFit && boxes.brand.right<=boxes.settings.left &&
       boxes.panels.every((p,i)=>p.height>0 && p.top>=boxes.hud.bottom-1 && p.bottom<=boxes.nav.top+1 &&
