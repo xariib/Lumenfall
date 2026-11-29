@@ -2,11 +2,11 @@
 const fs=require('node:fs');
 const assert=require('node:assert/strict');
 const crypto=require('node:crypto');
-const {app}=require('./forge-expansion-harness.cjs');
+const {app,CLOCK}=require('./forge-expansion-harness.cjs');
 
 const source=fs.readFileSync(process.argv[2]||'index.html','utf8');
 const marker="if(document.readyState==='loading'){";
-const injected='window.endlessQa={objective:nextRiftObjective,option:midgameFarmPowerOption};';
+const injected='window.endlessQa={objective:nextRiftObjective,option:midgameFarmPowerOption,advice:latePowerAdvice};';
 function open(src){
   assert.equal(src.split(marker).length,2,'unique production startup marker');
   return app(src.replace(marker,injected+marker),undefined,{clockDate:true});
@@ -59,6 +59,61 @@ equal(q.endless.objective().kind,'FARM','first run keeps existing Farm text');
 
 okay(!source.includes('id="rift-guidance-slot"'),'Rift hint strip is removed');
 okay(source.includes('id="late-power-guide"'),'Workshop retains power guidance');
+
+function atBoss(){
+  const s=q.fresh();
+  s.depth=s.maxDepthEver=190;s.enemyDepth=0;s.ascendCount=4;
+  s.spirits.ember=30;s.activeParty=['ember'];s.lastSeen=CLOCK;s.questDay=q.day();
+  return s;
+}
+function bossAdvice(s){q.set(s);q.restoreEnemy();return q.endless.advice();}
+state=atBoss();state.lumen=36000;state.shards=2500;goal=bossAdvice(state);
+okay(goal&&goal.kind==='BOSS POWER','a developing roster blocked at record boss 190 sees a power option');
+equal(goal.selector,'[data-research="cauterize"]','funded anti-regeneration rank resolves to its real purchase');
+equal(goal.detail,'Boss regeneration ×0.98 (2% less) for 36,000 Lumen and 2,500 Shards.','both costs and the effect match a single paid rank');
+const regen=q.regen(190);okay(q.buy('cauterize',1),'quoted rank can be bought with the exact funds');
+okay(q.regen(190)<regen&&q.get().lumen===0&&q.get().shards===0,'quoted purchase spends both currencies and reduces boss regeneration');
+
+state=atBoss();state.research.cauterize=9;
+const masterCost=q.cost('masterwork',0,1);
+state.lumen=masterCost.lumen;state.shards=masterCost.shard;goal=bossAdvice(state);
+equal(goal.title,'Rift 190 · Masterwork Tempering 1','unavailable Cauterize rank leads to an affordable permanent power rank');
+okay(goal.detail.includes('×1.05')&&goal.detail.includes(masterCost.lumen.toLocaleString('en-US')+' Lumen'),'next rank uses the actual five percent effect and full price');
+equal(goal.labNote,'Cauterize 10 opens at Rift 275.','next unavailable anti-regeneration rank uses its actual development gate');
+
+state.research.masterwork=15;state.lumen=10000000;state.shards=250000;goal=bossAdvice(state);
+equal(goal.title,'Rift 190 · Battle Tempering 1','both locked Forge ranks lead to the available passive damage upgrade');
+okay(goal.detail.includes('×1.01')&&goal.selector==='[data-research="battletempering"]','passive option has the exact next multiplier and destination');
+equal(goal.labNote,'Masterwork Tempering 16 opens at Rift 220.','nearest future gate is shown ahead of the farther Cauterize rank');
+q.save();const bossBefore=JSON.stringify(q.get()),bossSlots=JSON.stringify([...x.storage]);
+for(let i=0;i<50;i++)q.endless.advice();
+equal(JSON.stringify(q.get()),bossBefore,'reading boss advice leaves every gameplay field intact');
+equal(JSON.stringify([...x.storage]),bossSlots,'reading boss advice leaves both persisted slots intact');
+
+state=atBoss();state.spirits.ember=1;state.lumen=11;state.shards=0;goal=bossAdvice(state);
+equal(goal.selector,'[data-empower="ember"]','an affordable powered active Wisp is available while Forge is unfunded');
+equal(goal.detail,'Wisp Power 1 → 2.02 for 11 Lumen.','Wisp option shows before/after power and the actual price');
+okay(q.empower('ember')&&q.power('ember')===2.02&&q.get().lumen===0,'the recommended Wisp purchase realizes its quoted effect');
+
+state=atBoss();state.spirits.ember=140;state.lumen=35999;state.shards=2499;goal=bossAdvice(state);
+equal(goal.detail,'Farm a cleared Rift. You still need 1 Lumen and 1 Shard.','saving option shows just the two actual deficits');
+okay(goal.unfunded&&goal.selector==='[data-forge-card="cauterize"]','unfunded navigation targets a focusable card, not a disabled purchase');
+state.lumen=35999.99;state.shards=2500;goal=bossAdvice(state);
+equal(goal.detail,'Farm a cleared Rift. You still need less than 1 Lumen.','positive fraction is not displayed as zero or a funded shortfall');
+state.lumen=36000;goal=bossAdvice(state);
+equal(goal.selector,'[data-research="cauterize"]','funding the remaining deficit changes the recommendation');
+state.riftMode='farm';state.depth=state.farmDepth=189;state.farmReturnDepth=190;
+equal(bossAdvice(state).kind,'BOSS POWER','Farm evaluates the saved Push boss');
+state.spirits.ember=10000;goal=bossAdvice(state);
+equal([goal.kind,goal.selector,q.get().riftMode],['BOSS RETRY','#rift-push-btn','farm'],'beatable saved boss links to Rift without changing mode');
+state.riftMode='push';state.depth=190;equal(bossAdvice(state),null,'beatable Push does not claim a boss wall');
+state=atBoss();state.depth=189;equal(bossAdvice(state),null,'rebuilding below record does not trigger advice');
+state.depth=state.maxDepthEver=189;equal(bossAdvice(state),null,'normal enemy record does not trigger boss advice');
+state=atBoss();state.ascendCount=0;equal(bossAdvice(state),null,'first run retains its existing guidance');
+state=atBoss();state.depth=state.maxDepthEver=60;equal(bossAdvice(state),null,'early bosses retain existing guidance');
+state=atBoss();state.research.cauterize=1;bossAdvice(state);q.get().enemyHp=1;
+equal(q.assessment(190).verdict,'uncertain','a nearly dead boss remains burst-winnable even at low sustained damage');
+equal(q.endless.advice(),null,'guidance never calls that burst-winnable fight a wall');
 
 // Exact inverse: the old generic Farm branch must fail the new funded contract.
 if(process.argv.includes('--negative')){

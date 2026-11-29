@@ -90,6 +90,14 @@ const cases=String.raw`
    });return {bad:bad,overflow:root.scrollWidth>root.clientWidth+1};
   }.toString()+')()');ok(!m.overflow&&!m.bad.length,'Forge fit '+JSON.stringify({width,scale,motion,label,measurement:m}));}
   const seed=await ev('prismQa.forgeSeed()');let paid=copy(seed);await install(seed);
+  const rechargeSummary='[data-card-details-summary="swift-recharge"]';
+  ok(await ev("!document.querySelector('[data-card-details=swift-recharge]').open && document.querySelector('[data-forge-card=charge] [data-forge-preview]').textContent.includes('5.56 s to recharge naturally')"),'first upgrade shows the next recharge time with details collapsed');
+  await prepare(rechargeSummary,true);await touchHere(rechargeSummary);await frames();
+  ok(await ev("document.querySelector('[data-card-details=swift-recharge]').open && document.querySelector('[data-charge-detail]').innerText.includes('5.5556 s')"),'touch reveals the precise next recharge time');
+  await ev('prismQa.forgeRender()');
+  ok(await ev("document.querySelector('[data-card-details=swift-recharge]').open"),'catalogue refresh keeps the details open');
+  await prepare(rechargeSummary,true);await touchHere(rechargeSummary);await frames();
+  ok(await ev("!document.querySelector('[data-card-details=swift-recharge]').open"),'touch closes recharge details');
   const nodes=(await ev('prismQa.forgeNodes()')).filter(n=>!n.retiredTo);
   ok(JSON.stringify(nodes.map(n=>n.id))===JSON.stringify(activeIds),'twenty-four approved active IDs in order');
   const catalog=await ev("({ids:Array.from(document.querySelectorAll('#research-list [data-forge-card]')).map(function(e){return e.dataset.forgeCard;}),groups:Array.from(document.querySelectorAll('#research-list [data-forge-group]')).map(function(e){return e.textContent.trim();}),legacy:document.querySelectorAll('[data-legacy-upgrade]').length})");
@@ -172,7 +180,7 @@ const cases=String.raw`
    ok(accepted.research.charge===raw&&accepted.swiftRecoveryRefund.from===10&&accepted.swiftRecoveryRefund.to===raw,'historical Swift ownership and original refund range');
    if(raw===12)ok(accepted.shards===6167,'literal original Swift10/11 Shards refund');
    const content=await ev('document.querySelector("[data-forge-card=charge]").textContent');
-   ok(content.includes('Level 10 / 10 ('+raw+' historical)')&&content.includes('Current:')&&content.includes('3.3333s natural ability cycle'),'effective cap and earned cycle bonus visible');
+   ok(content.includes('Level 10 / 10 ('+raw+' historical)')&&content.includes('Current: 3.33 s to recharge naturally')&&content.includes('6 s ÷ 1.8 recharge speed ≈ 3.3333 s'),'effective cap, recharge time and precise earned bonus');
    ok(!content.includes('Historical levels still count for Forge Deeds.')&&!content.includes('refunded in Shards'),'historic maxed card contains only bonus');
    ok(await ev('!document.querySelector("[data-research=charge]")&&!document.querySelector("[data-queue=charge]")'),'historical cap has no actions');
    await fit('historical Swift '+raw);await install(accepted);ok(JSON.stringify(await ev('prismQa.get()'))===JSON.stringify(accepted),'historical Swift normalization never refunds twice');
