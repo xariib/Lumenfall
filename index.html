@@ -2422,7 +2422,8 @@
   .stage .enemy-readout .hp-bar-track{flex:1;min-width:0;}
   .stage .enemy-readout .hp-bar-fill{display:block;}
   .stage .enemy-readout .hp-text{flex:none;margin:0;line-height:16px;}
-  .enemy-visuals{position:absolute;top:42px;right:0;bottom:0;left:0;z-index:1;isolation:isolate;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+  /* Keep floating creature art inside the ring even when an enlarged wallet shortens the arena. */
+  .enemy-visuals{position:absolute;top:42px;right:0;bottom:0;left:0;z-index:1;isolation:isolate;display:flex;align-items:center;justify-content:center;padding:6px;pointer-events:none;}
   #tab-battle .stage .enemy-glyph{margin-top:0;max-height:calc(100% - 8px);}
   @media(max-height:680px){
     .stage .rift-heading{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:2px;height:auto;align-items:center;}

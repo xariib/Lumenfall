@@ -14,4 +14,6 @@ Four independently replayed eight-hour windows reproduced all four released full
 
 [Earned Tide cue](../qa/publication-polish-001/earned-recruit.png) · [Fresh touch results](../qa/publication-polish-001/opening.json) · [Wallet at double text size](../qa/publication-polish-001/wallet-large.png) · [First Forge card](../qa/publication-polish-001/first-forge.png)
 
-Windows browser runs reached the end of the Wisp, boss-guidance and Prism assertions. Several exceeded the shutdown deadline. The required Linux workflows and signed Android delivery are next. Physical-phone handling, TalkBack and player pacing require hands-on acceptance.
+The [paired Rift 190 replay](../qa/publication-polish-001/rift-190.json) uses the previously earned Rift 175 roster placed at record depth 190. Two two-minute visits around an eight-hour absence, with the same paid choice, produced 619 offline defeats and identical complete states and save slots in both versions.
+
+The first [PR #79](https://github.com/xariib/Lumenfall/pull/79) validation exposed a Solar boss framing issue with enlarged text. At 320 × 640, the minimum measured clearance through the animation increased from 1.59 to 6.37 pixels after insetting the art. The Forge and Tree browser tests also exercised longer pages at large text sizes. The required workflows and signed Android delivery are next. Physical-phone handling, TalkBack and player pacing require hands-on acceptance.
