@@ -2546,8 +2546,7 @@
   @media (max-width:350px) and (max-height:680px){
     .hud .chip{padding-left:1px;padding-right:1px;}
     .hud .chip .val{flex-basis:auto;}
-    .hud .wallet-exponent{font-size:.65em;}
-    .stage .stat-row{height:32px;min-height:32px;}
+    .hud .wallet-exponent{font-size:12px;font-size:max(12px,.65em);}
     .stage .comet-trial-status{font-size:11px;line-height:14px;}
   }
   @media (orientation:portrait) and (max-height:520px){
@@ -2585,6 +2584,9 @@
     .hud .brand{flex-direction:column;gap:1px;font-size:12px;}
     .hud .brand-sigil{width:20px;height:20px;}
     #tab-battle .stage{grid-template-columns:minmax(0,2fr) minmax(0,3fr);}
+    .stage .stat-row{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px;}
+    .stage .stat-box{padding-left:1px;padding-right:1px;}
+    .stage .stat-box .k{letter-spacing:0;}
     #rift-party{gap:3px;}
     .rift-wisp{width:calc((100% - 12px)/5);}
   }
