@@ -25,8 +25,8 @@ main .tab-panel:not(#tab-battle) .card,
 .settings-modal, .settings-modal .card, .settings-modal .ency-card, .overlay .modal {
   background-color: var(--card-floor, #111b2c);
   background-image:
-    linear-gradient(90deg, rgba(15,24,40,.98) 0%, rgba(15,24,40,.92) 36%, rgba(15,24,40,.52) 70%, rgba(15,24,40,.25)),
-    linear-gradient(180deg, transparent 16px, rgba(15,24,40,.26) 44px, var(--card-floor, #111b2c) 99px),
+    linear-gradient(90deg, rgba(15,24,40,.98) 0%, rgba(15,24,40,.92) 36%, rgba(15,24,40,.55) 70%, rgba(15,24,40,.32)),
+    linear-gradient(180deg, transparent 11px, rgba(15,24,40,.50) 35px, var(--card-floor, #111b2c) 97px),
     var(--card-scene);
   background-position: left top, left top, right -6px top -14px;
   background-size: 100% 100%, 100% 100%, auto 132px;
@@ -59,7 +59,7 @@ main .tab-panel:not(#tab-battle) .card,
 
 #tab-ascend .chapter-head, #tab-deeds .chapter-head {
   background-color: #192439;
-  background-image: linear-gradient(90deg,#10192a 0%,rgba(16,25,42,.86) 32%,rgba(16,25,42,.18) 68%),var(--card-scene);
+  background-image: linear-gradient(90deg,#10192a 0%,rgba(16,25,42,.92) 33%,rgba(16,25,42,.45) 68%,rgba(16,25,42,.18) 100%),var(--card-scene);
   background-size: cover;
   background-position: center, center 54%;
 }
