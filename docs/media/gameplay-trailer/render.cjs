@@ -30,10 +30,12 @@ for (const scene of scenes) {
     filter.push('[art]fade=t=in:st=0:d=0.30,fade=t=out:st=4.46:d=0.54[video]');
   } else {
     args.push('-f', 'concat', '-safe', '0', '-i', scene.id + '/frames.ffconcat');
-    const x = scene.side === 'left' ? 216 : 1234;
-    filter.push('[2:v]fps=30,scale=468:936:flags=lanczos,setsar=1[game]');
+    const x = scene.side === 'left' ? 216 : scene.wide ? 1120 : 1234;
+    const y = scene.wide ? 95 : 72;
+    const picture = scene.wide ? 'crop=390:570:0:126,scale=608:890' : 'scale=468:936';
+    filter.push('[2:v]fps=30,' + picture + ':flags=lanczos,setsar=1[game]');
     const intro = scene.id === 'opening' ? ',fade=t=in:st=0:d=0.28' : '';
-    filter.push('[art][game]overlay=x=' + x + ':y=72:eof_action=repeat' + intro + '[video]');
+    filter.push('[art][game]overlay=x=' + x + ':y=' + y + ':eof_action=repeat' + intro + '[video]');
   }
   run([...args, '-filter_complex', filter.join(';'), '-map', '[video]', '-an',
     '-frames:v', String(scene.seconds * fps), '-c:v', 'libx264', '-preset', 'fast',

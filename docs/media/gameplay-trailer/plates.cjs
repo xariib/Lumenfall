@@ -20,15 +20,15 @@ async function main() {
         const image = new Image();
         image.src = '../../../branding/art/' + scene.art + '.webp';
         await image.decode();
-        document.documentElement.className = scene.id === 'end' ? 'end' : (scene.side || '');
+        document.documentElement.className = scene.id === 'end' ? 'end' : (scene.wide ? 'wide' : (scene.side || ''));
         document.documentElement.style.setProperty('--art', 'url("' + image.src + '")');
         document.documentElement.style.setProperty('--accent', scene.accent);
         document.documentElement.style.setProperty('--position', scene.side === 'left' ? 'left center' : 'right center');
         if (scene.title) {
           const [top, bottom] = scene.title.split('|');
           const line = document.createElement('span');
-          line.textContent = bottom;
-          document.querySelector('.copy h1').replaceChildren(top, document.createElement('br'), line);
+          line.textContent = bottom || top;
+          document.querySelector('.copy h1').replaceChildren(...(bottom ? [top, document.createElement('br'), line] : [line]));
           document.querySelector('.copy p').textContent = scene.body;
           document.querySelector('.kicker').textContent = scene.label;
           document.querySelector('.progress').replaceChildren(...Array.from({ length }, (_, step) => {
@@ -43,7 +43,7 @@ async function main() {
         return scene.title ? { headingRight: line.right, bodyRight: body.right } : null;
       }, { scene, index, length: scenes.length - 1 });
       if (measurements) {
-        const limit = scene.side === 'left' ? 1840 : 1200;
+        const limit = scene.side === 'left' ? 1840 : scene.wide ? 1065 : 1200;
         assert(measurements.headingRight < limit && measurements.bodyRight < limit, scene.id + ' text collides with frame');
       }
       await page.locator('#lettering').evaluate(node => { node.style.visibility = 'hidden'; });

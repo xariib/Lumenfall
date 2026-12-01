@@ -3,6 +3,7 @@
 Create a 30–45 second trailer for Lumenfall showing how a new player starts
 and what they can achieve later. Acceptance covers a playable MP4, accurate
 gameplay captions and a progression arc from Ember to a later Rift boss.
+The owner requested another glimpse of very late progression to excite players.
 
 ## Footage and edit
 
@@ -20,21 +21,29 @@ English captions, a landscape frame and an original instrumental score.
 | 0:10–0:15.5 | Recruit Tide for 60 Lumen and show Formation & Bonds. |
 | 0:15.5–0:21.5 | Buy Arcane Calibration in Forge, then show active Lab research. |
 | 0:21.5–0:27.5 | Ascend for eight Prisms. The run returns to Rift 1. |
-| 0:27.5–0:35 | Fight the Hollow Wyvern in the Crown of Night at Rift 130. |
-| 0:35–0:40 | Lumenfall end card and Android platform. |
+| 0:27.5–0:31.5 | Fight the Hollow Wyvern in the Crown of Night at Rift 130. |
+| 0:31.5–0:35 | Upgrade Mythic Ember from Mastery rank 2,029 to 2,030. |
+| 0:35–0:39.5 | Five Mythic Wisps defeat the Hollow Prowler at Rift 51,130. |
+| 0:39.5–0:44.5 | Lumenfall end card and Android platform. |
+
+The late-game captures derive from the existing [funded endgame QA save](../qa/endgame-combat-arithmetic-001/final-purchase-save.json). The Mastery rank increases through the normal purchase button. The boss capture resumes a partially depleted encounter in the shipped game. Its HUD abbreviates the depth to 51.13K. The title uses the exact depth confirmed by the game.
 
 ## Delivery and verification
 
-The delivered local film is `Lumenfall Gameplay Trailer.mp4`, 12,647,911 bytes.
-FFmpeg 6.0 decoded all 1,200 frames and both streams. The output is 40.00 seconds,
-1920 × 1080 at 30 fps, with H.264 video and stereo AAC at 48 kHz. The mix measures
-−15.5 LUFS integrated and −1.4 dB true peak. Sampled the footage across all
-seven scenes for composition and legibility. Browser assertions confirm the
-opening, purchase, recruitment, Lab, Ascension and boss states.
+The delivered local film is `Lumenfall Gameplay Trailer - Endgame Cut.mp4` (14,115,581 bytes). The initial 40-second export remains available locally.
+FFmpeg 6.0 decoded all 1,335 frames and both streams. The 44.50-second cut is
+1920 × 1080 at 30 fps, with H.264 video and stereo AAC at 48 kHz. Chromium
+played the export and sought to the end card at 00:41. Sampled one frame from
+each scene. Browser assertions confirm that Ember gained Mastery rank 2,030
+and the Mythic formation advanced from Rift 51,130 to Rift 51,131.
 [Capture evidence](../qa/gameplay-trailer-001/capture.json) ·
-[Sample output frames](../qa/gameplay-trailer-001/frame-review.jpg)
+[Sample output frames](../qa/gameplay-trailer-001/frame-review.jpg) ·
+[Boss victory frame](../qa/gameplay-trailer-001/endgame-clear.jpg)
 
-SHA-256 `5904d0256942c13999c0c276d5e135af89abae281fa93446fcd20da521bb4d77`.
+SHA-256 `5b82e6967ed5164bbf0704b8e603e873c86efd752bdc17b4aa9aa830857dee1a`.
+
+Source and evidence are tracked in [PR #82](https://github.com/xariib/Lumenfall/pull/82).
+Repository checks and integration remain pending.
 
 ## Regeneration
 

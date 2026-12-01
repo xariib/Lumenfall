@@ -10,6 +10,7 @@ const root = path.resolve(__dirname, '../../..');
 const output = path.resolve(process.argv[2] || 'trailer-render');
 const fixtures = require(path.join(root, 'tests/behavioral/fixtures.json'));
 const scenes = require('./scenes.cjs');
+const cappedDemo = require('../../qa/endgame-combat-arithmetic-001/final-purchase-save.json');
 const wait = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
 const evidence = {};
 
@@ -33,7 +34,7 @@ async function capture(page, name, actions) {
     await session.send('Page.stopScreencast');
     await session.detach();
   }
-  assert(frames.length >= (name === 'opening' || name === 'boss' ? 20 : 2), name + ' missing footage');
+  assert(frames.length >= (['opening', 'boss', 'deep'].includes(name) ? 20 : 2), name + ' missing footage');
   const list = ['ffconcat version 1.0'];
   let held = 0;
   let lastFilename;
@@ -61,7 +62,7 @@ async function newGame(browser, fixture, prepare = () => {}) {
     isMobile: true,
     hasTouch: true
   });
-  const seed = fixture ? structuredClone(fixtures[fixture].save) : null;
+  const seed = fixture ? structuredClone(typeof fixture === 'string' ? fixtures[fixture].save : fixture) : null;
   if (seed) prepare(seed);
   await context.addInitScript(saved => {
     if (!saved) return;
@@ -85,6 +86,25 @@ async function newGame(browser, fixture, prepare = () => {}) {
 const tab = (page, name) => page.locator('.tab-btn[data-tab="' + name + '"]').tap();
 const text = (page, selector) => page.locator(selector).innerText();
 const enemyTap = page => page.locator('#enemy-stage').tap({ position: { x: 175, y: 120 } });
+
+function endgameDemo(emberRank) {
+  const depth = 51130;
+  return {
+    ...cappedDemo,
+    depth,
+    maxDepthEver: depth,
+    enemyDepth: depth,
+    enemyHp: .47,
+    enemyMaxHp: 1,
+    ascendRewardedDepth: depth - 1,
+    autoAscendEnabled: false,
+    lumen: '275e118',
+    shards: '251e119',
+    prisms: 4500,
+    sigils: 25000000000,
+    wispMastery: Object.fromEntries(Object.keys(cappedDemo.wispMastery).map(id => [id, id === 'ember' ? emberRank : 2030]))
+  };
+}
 
 async function main() {
   const browser = await chromium.launch({
@@ -198,11 +218,53 @@ async function main() {
       assert.match(enemy, /Hollow Wyvern/);
       await capture(page, 'boss', async () => {
         await wait(900);
-        for (let strike = 0; strike < 12; strike++) {
+        for (let strike = 0; strike < 6; strike++) {
           await enemyTap(page);
           await wait(400);
         }
         evidence.boss = { depth, enemy, party: (await text(page, '#rift-party')).replace(/\s+/g,' ') };
+      });
+      await context.close();
+    }
+    {
+      const { context, page } = await newGame(browser, endgameDemo(2029), seed => {
+        seed.depth = seed.farmDepth = 51129;
+        seed.farmReturnDepth = 51130;
+        seed.riftMode = 'farm';
+      });
+      await tab(page, 'spirits');
+      await page.locator('[data-wisp-details="ember"]').tap();
+      const rank = '[data-wisp-card="ember"] .wisp-mastery-rank';
+      const buy = page.locator('[data-mastery="ember"]');
+      await buy.scrollIntoViewIfNeeded();
+      const before = await text(page, rank);
+      assert.equal(before, 'Rank 2029');
+      assert.match(await text(page, '[data-wisp-card="ember"] .rarity-badge'), /Mythic/i);
+      await capture(page, 'mastery', async () => {
+        await wait(850);
+        await buy.tap();
+        const after = await text(page, rank);
+        assert.equal(after, 'Rank 2030');
+        evidence.mastery = { wisp: 'Mythic Ember', before, after };
+      });
+      await context.close();
+    }
+    {
+      const { context, page } = await newGame(browser, endgameDemo(2030));
+      const depth = await text(page, '#depth-label');
+      const enemy = await text(page, '#enemy-name');
+      const exact = await page.locator('#depth-label').getAttribute('aria-label');
+      assert.match(exact, /^Rift 51130 Boss/);
+      await capture(page, 'deep', async () => {
+        await wait(500);
+        for (let strike = 0; strike < 7; strike++) {
+          await enemyTap(page);
+          await wait(325);
+        }
+        await page.waitForFunction(() => !document.querySelector('#depth-label').getAttribute('aria-label').startsWith('Rift 51130 '), null, { timeout: 850 });
+        const after = await page.locator('#depth-label').getAttribute('aria-label');
+        assert(Number(after.split(' ')[1]) > 51130);
+        evidence.deep = { depth, exact, enemy, after, win: true };
       });
       await context.close();
     }
