@@ -1,5 +1,7 @@
 # Lumenfall — current delivery status
 
+The [game artwork update](tasks/GAME_ART_001.md) shipped in [Android 0.2.195](https://github.com/xariib/Lumenfall/releases/tag/android-1000195) through [PR #80](https://github.com/xariib/Lumenfall/pull/80) at `cb171aef`. The Rift, all eight Wisps, 23 enemy species and the game’s cards received new illustrations. The public APK contains the 22 bundled art files and is available through Settings → App updates. All eight PR and nine integration workflows passed. The signed Android upgrade kept both save slots and paid research. Physical-phone, TalkBack and exact WebView 60 art review remain open. [Installed screenshots](qa/game-art-001/android-preview.webp) · [Public APK verification](qa/game-art-001/android-public.json)
+
 The [publication polish](tasks/PUBLICATION_POLISH_001.md) shipped in [Android 0.2.189](https://github.com/xariib/Lumenfall/releases/tag/android-1000189) through PR #79 at `ee25a9ad`. Players now see when they can afford their first Wisp action at the existing requirements and price. Currency text scales, Forge and Ascend explain their effects, and the guide recommends a next action at a stalled boss. The seven-day simulation matched Android 0.2.187 and the signed emulator upgrade retained both saves and paid research. Physical-phone, TalkBack and human pacing acceptance remain open. [Public APK verification](qa/publication-polish-001/android-public.json)
 
 The [endgame combat fix](tasks/ENDGAME_COMBAT_ARITHMETIC_001.md) shipped in

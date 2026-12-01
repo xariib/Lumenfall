@@ -1,0 +1,228 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-12-01T11:02:17.025Z",
+  "pullRequest": "https://github.com/xariib/Lumenfall/pull/80",
+  "parent": "4026e3bb8e211c6b588a631cacfd6e6c5369da56",
+  "featureHead": "8ead8fe572e400b0fd949685e6736591c8afa674",
+  "integration": "cb171aef95522a35c11ee2e22ee26f74c3113b05",
+  "tree": "536b3ea7f9c0a2bab7b96be48c68e927c4ad0c0b",
+  "pr": {
+    "ref": "feature/game-art-001",
+    "sha": "8ead8fe572e400b0fd949685e6736591c8afa674",
+    "event": "pull_request",
+    "runs": [
+      {
+        "workflow": "pre-merge-validation.yml",
+        "name": "Pre-merge validation",
+        "id": 46620124177,
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/xariib/Lumenfall/actions/runs/46620124177",
+        "requiredJobs": [
+          {
+            "name": "Lumenfall pre-merge validation",
+            "conclusion": "success",
+            "url": "https://github.com/xariib/Lumenfall/actions/runs/46620124177/job/142547638531"
+          },
+          {
+            "name": "Lumenfall isolated offline catch-up",
+            "conclusion": "success",
+            "url": "https://github.com/xariib/Lumenfall/actions/runs/46620124177/job/142547637764"
+          }
+        ]
+      },
+      {
+        "workflow": "shared-ui-validation.yml",
+        "name": "Shared UI layout validation",
+        "id": 46620124236,
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/xariib/Lumenfall/actions/runs/46620124236"
+      },
+      {
+        "workflow": "wisp-scroll-validation.yml",
+        "name": "Wisp scroll validation",
+        "id": 46620124477,
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/xariib/Lumenfall/actions/runs/46620124477"
+      },
+      {
+        "workflow": "comet-expansion-validation.yml",
+        "name": "Comet shop and Deeds validation",
+        "id": 46620124294,
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/xariib/Lumenfall/actions/runs/46620124294"
+      },
+      {
+        "workflow": "forge-expansion-validation.yml",
+        "name": "Rift Forge expansion validation",
+        "id": 46620124233,
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/xariib/Lumenfall/actions/runs/46620124233"
+      },
+      {
+        "workflow": "lab-expansion-validation.yml",
+        "name": "Research Lab expansion validation",
+        "id": 46620124173,
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/xariib/Lumenfall/actions/runs/46620124173"
+      },
+      {
+        "workflow": "tree-focused-qa.yml",
+        "name": "Ascension Tree focused validation",
+        "id": 46620124309,
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/xariib/Lumenfall/actions/runs/46620124309"
+      },
+      {
+        "workflow": "permanent-progression-validation.yml",
+        "name": "Permanent progression and direct cards validation",
+        "id": 46620124185,
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/xariib/Lumenfall/actions/runs/46620124185"
+      }
+    ]
+  },
+  "integrated": {
+    "ref": "validation/game-art-001-v5",
+    "sha": "cb171aef95522a35c11ee2e22ee26f74c3113b05",
+    "event": "workflow_dispatch",
+    "runs": [
+      {
+        "workflow": "pre-merge-validation.yml",
+        "name": "Pre-merge validation",
+        "id": 46620160252,
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/xariib/Lumenfall/actions/runs/46620160252",
+        "requiredJobs": [
+          {
+            "name": "Lumenfall pre-merge validation",
+            "conclusion": "success",
+            "url": "https://github.com/xariib/Lumenfall/actions/runs/46620160252/job/142547493800"
+          },
+          {
+            "name": "Lumenfall isolated offline catch-up",
+            "conclusion": "success",
+            "url": "https://github.com/xariib/Lumenfall/actions/runs/46620160252/job/142547493292"
+          }
+        ]
+      },
+      {
+        "workflow": "shared-ui-validation.yml",
+        "name": "Shared UI layout validation",
+        "id": 46620165343,
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/xariib/Lumenfall/actions/runs/46620165343"
+      },
+      {
+        "workflow": "wisp-scroll-validation.yml",
+        "name": "Wisp scroll validation",
+        "id": 46620170250,
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/xariib/Lumenfall/actions/runs/46620170250"
+      },
+      {
+        "workflow": "comet-expansion-validation.yml",
+        "name": "Comet shop and Deeds validation",
+        "id": 46620175434,
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/xariib/Lumenfall/actions/runs/46620175434"
+      },
+      {
+        "workflow": "forge-expansion-validation.yml",
+        "name": "Rift Forge expansion validation",
+        "id": 46620180310,
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/xariib/Lumenfall/actions/runs/46620180310"
+      },
+      {
+        "workflow": "lab-expansion-validation.yml",
+        "name": "Research Lab expansion validation",
+        "id": 46620185434,
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/xariib/Lumenfall/actions/runs/46620185434"
+      },
+      {
+        "workflow": "tree-focused-qa.yml",
+        "name": "Ascension Tree focused validation",
+        "id": 46620190695,
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/xariib/Lumenfall/actions/runs/46620190695"
+      },
+      {
+        "workflow": "permanent-progression-validation.yml",
+        "name": "Permanent progression and direct cards validation",
+        "id": 46620200873,
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/xariib/Lumenfall/actions/runs/46620200873"
+      },
+      {
+        "workflow": "migration-focused-validation.yml",
+        "name": "Migration focused regressions",
+        "id": 46620195897,
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/xariib/Lumenfall/actions/runs/46620195897"
+      }
+    ]
+  },
+  "signedCandidate": {
+    "workflow": "build-android.yml",
+    "name": "Build Android APK",
+    "id": 46620206494,
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/xariib/Lumenfall/actions/runs/46620206494"
+  },
+  "localWindows": {
+    "node": "v24.22.3",
+    "chromium": "158.0.8127.36",
+    "transport": "CDP pipe",
+    "scenarios": 188,
+    "passedIncludingFocusedRepeat": 188,
+    "firstPassTimedOut": "parity-medium-farm",
+    "timeoutSeconds": 25,
+    "focusedRepeat": "PASS on the same staged game and original deadline. The default DOM transport passed the same case separately."
+  },
+  "signedPublication": {
+    "workflow": "build-android.yml",
+    "name": "Build Android APK",
+    "id": 46630941979,
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/xariib/Lumenfall/actions/runs/46630941979"
+  }
+}

@@ -1,6 +1,6 @@
 # Lumenfall artwork and in-game update
 
-The player asked to improve all of the game's art, including every game card, work only on art in this chat, and deliver a version through the in-game updater. This chat owns the art, visual checks and Android delivery. Status is in progress.
+The player asked to improve all of the game's art, including every game card, work only on art in this chat, and deliver a version through the in-game updater. The public Android update has shipped. Physical handset and assistive-technology review remain open.
 
 ## Baseline and scope
 
@@ -14,7 +14,7 @@ Use original illustrations with recognizable silhouettes, consistent lighting an
 
 Verify source, assets, matching offline replay and relevant browser tests. Complete integrated validation and the signed Android upgrade, save retention, retail launch and public updater checks. Record human or physical-device checks separately when unavailable.
 
-## Candidate
+## Artwork and verification
 
 The new [artwork](../../branding/art) includes a painted Rift sanctuary, eight individual Wisp habitats, nine card scenes, sixteen illustrated instruments and six currency glyphs. All eight Wisps and 23 active species use new scalable ink separations inside their original portrait canvases. Six seals have distinct inlay motifs. The existing effects, navigation icons and shared crystal mark have new detailing. Card paintings fade into a solid reading surface. On narrow enlarged-text screens the Wisp controls can occupy separate rows, keeping the Empower label and its price together. [Phone preview](../qa/game-art-001/phone-preview.webp) and [original illustration prompts](../qa/game-art-001/illustration-sources.md).
 
@@ -34,8 +34,14 @@ Changed product files are index.html, branding/lumenfall-mark.svg and branding/a
 
 ## Signed candidate
 
-The [signed Android candidate](https://github.com/xariib/Lumenfall/actions/runs/46620206494) was built from proposed integration `cb171aef`. Its 33 packaged assets matched the checkout byte for byte, including all 22 new art files. Android 12 with WebView 91 retained both saves and paid research, opened the updated game through the system installer and passed the normal-launch check on a retail system image. [Installed Android screenshots](../qa/game-art-001/android-preview.webp).
+The [signed Android candidate](https://github.com/xariib/Lumenfall/actions/runs/46620206494) was built from proposed integration `cb171aef`. Its 33 packaged assets matched the checkout byte for byte, including all 22 new art files. Android 12 with WebView 91 retained both saves and paid research, opened the updated game through the system installer and passed the normal-launch check on a retail system image.
 
 On the final artwork, 1,987 visual checks passed across 16 profiles. The 12-screen walkthrough loaded all 22 art files, and the 58 sampled text runs had a minimum contrast ratio of 4.87. The offline refund card passed all nine profiles, and the upgrade-state suite passed 15,348 checks. [Visual measurements and signed candidate verification](../qa/game-art-001/visual.json).
 
-The full regression checks on [PR #80](https://github.com/xariib/Lumenfall/pull/80) and its proposed integration are running. The next step is to integrate the verified commit and publish and verify the in-game update. Physical-phone, TalkBack and exact WebView 60 art review remain open.
+## Published in-game update
+
+[Android 0.2.195](https://github.com/xariib/Lumenfall/releases/tag/android-1000195) is the public release from `cb171aef95522a35c11ee2e22ee26f74c3113b05`. [PR #80](https://github.com/xariib/Lumenfall/pull/80) merged after all eight PR workflows and nine exact-commit workflows passed. The complete Linux suite passed all 188 main scenarios and isolated offline catch-up. On Windows, one of the 188 scenarios reached its browser deadline and passed in a focused repeat on the same staged game. [Integrated validation](../qa/game-art-001/integrated-validation.json).
+
+The release workflow retested the signed Android upgrade, both saves, paid research, updater installation and normal retail launch. Anonymous downloads from the versioned URL and the latest-release URL returned the same 6,132,950-byte APK. All 33 packaged assets matched the published manifest and checkout. The latest feed offers version code 1000195 to the previous public version, 1000189. Open Settings → App updates → Check for updates → Download & install. [Public APK verification](../qa/game-art-001/android-public.json) · [Screenshots from the released APK](../qa/game-art-001/android-preview.webp).
+
+The public updater delivery is verified. Physical-phone, TalkBack and exact WebView 60 art review remain open. The next hands-on step is to review the illustrations and enlarged text on a physical handset. This feature chat stays open for that acceptance.
