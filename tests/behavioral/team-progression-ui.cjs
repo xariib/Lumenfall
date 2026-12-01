@@ -6,12 +6,33 @@ module.exports=async function({send,ev,ok,pause,out,suppressTouch=false}){
  const user=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/team-progression-user-save.json'))),profiles=[],nativeTouches=[];
  async function tab(name){await ev('document.querySelector("[data-tab='+name+']").click()');await ev('Promise.all(document.getElementById("tab-'+(name==='rift'?'battle':name)+'").getAnimations().map(a=>a.finished)).then(()=>true)');}
  async function touch(selector){
-  await ev('document.querySelector('+JSON.stringify(selector)+').scrollIntoView({block:"center"})');await pause(40);
+  await ev(`(async()=>{
+   const selector=${JSON.stringify(selector)},main=document.querySelector('main'),target=()=>document.querySelector(selector);
+   const painted=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+   const position=()=>[main.scrollTop,main.scrollHeight,target().getBoundingClientRect().top].join(',');
+   async function waitForStablePosition(){
+    const deadline=performance.now()+3000;
+    let before=position();
+    while(performance.now()<deadline){
+     await painted();
+     const current=position();
+     if(current===before)return;
+     before=current;
+    }
+    const rect=target().getBoundingClientRect();
+    throw Error('Native touch position did not settle '+selector+' '+JSON.stringify({scrollTop:main.scrollTop,x:rect.left,y:rect.top,width:rect.width,height:rect.height}));
+   }
+   // The panel restores its saved scroll on animationend, after Animation.finished.
+   await Promise.all(target().closest('.tab-panel').getAnimations().map(animation=>animation.finished));
+   await waitForStablePosition();
+   target().scrollIntoView({block:'center',behavior:'instant'});
+   await waitForStablePosition();
+  })()`);await pause(40);
   // Sample the target after Chrome has presented the scrolled surface. A CDP
   // input acknowledgement alone does not establish the next painted UI state.
   const surface=await send('Page.captureScreenshot',{format:'png'});fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'team-native-last-surface.png'),Buffer.from(surface.data,'base64'));
   const r=await ev('(()=>{var e=document.querySelector('+JSON.stringify(selector)+'),r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2,hit=document.elementFromPoint(x,y);return {x,y,width:r.width,height:r.height,visible:x>=0&&x<innerWidth&&y>=0&&y<innerHeight,hit:!!hit&&(hit===e||e.contains(hit))};})()');
-  ok(r.visible&&r.hit,'native touch point is visible and hits its intended control '+selector);ok(r.width>=44&&r.height>=44,'native touch target retains44px '+selector);
+  ok(r.visible&&r.hit,'native touch point is visible and hits its intended control '+selector+' '+JSON.stringify(r));ok(r.width>=44&&r.height>=44,'native touch target retains44px '+selector);
   if(!suppressTouch){await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:r.x,y:r.y}]});await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}
   await ev('new Promise(function(resolve){requestAnimationFrame(function(){resolve(true);});})');
   nativeTouches.push({selector,point:r,suppressed:suppressTouch,managementVisible:await ev('!document.querySelector("[data-wisp-card=ember] .wisp-management").hidden')});
