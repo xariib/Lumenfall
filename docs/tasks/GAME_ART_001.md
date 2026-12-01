@@ -1,0 +1,23 @@
+# Lumenfall artwork and in-game update
+
+The player asked to improve all of the game's art, including every game card, work only on art in this chat, and deliver a version through the in-game updater. This chat owns the art, visual checks and Android delivery. Status is in progress.
+
+## Baseline and scope
+
+Main `4026e3bb` carries the [signed Android 0.2.189 release](https://github.com/xariib/Lumenfall/releases/tag/android-1000189). Its game source matches `ee25a9ad`. The worktree is `C:/lf-game-art` on `feature/game-art-001`. The original checkout contains separate work. The sole open PR at intake, #63, is the separate Play distribution candidate.
+
+The released interface has eight Wisp portraits, 23 active enemy species, six selectable Rift seals, one combat landscape, six currencies, navigation and brand marks. Cards span Wisps, Formation, Forge, Lab, Ascension and its Tree, Deeds, Comets, daily rewards, Collection, Journal and reference sheets. The [Wisp layout](WISP_CARD_REDESIGN_001.md), [Rift theme contracts](RIFT_THEME_REDESIGN_001.md), [menu removals](MENU_CLEANUP_001.md) and [upgrade states](UPGRADE_STATES_001.md) guide this pass.
+
+## Acceptance
+
+Use original illustrations with recognizable silhouettes, consistent lighting and clear family-specific art. Inspect the work in the actual game at compact phone widths and enlarged text, including locks, unaffordable purchases, maxed gold borders, Bosses and reduced motion. Keep navigation, typography scaling, touch targets, theme selection and existing card footprints functional. Artwork ships inside the APK and works offline. Gameplay, progression, saves, prices and balance stay at the released baseline.
+
+Verify source, assets, matching offline replay and relevant browser tests. Complete integrated validation and the signed Android upgrade, save retention, retail launch and public updater checks. Record human or physical-device checks separately when unavailable.
+
+## Candidate
+
+The new [artwork](../../branding/art) includes a painted Rift sanctuary, eight individual Wisp habitats, nine card scenes, sixteen illustrated instruments and six currency glyphs. All eight Wisps and 23 active species use new scalable ink separations inside their original portrait canvases. Six seals have distinct inlay motifs. The existing effects, navigation icons and shared crystal mark have new detailing. Card paintings fade into a solid reading surface. At double text size a price can wrap below Empower. [Phone preview](../qa/game-art-001/phone-preview.webp) and [original illustration prompts](../qa/game-art-001/illustration-sources.md).
+
+Both shipped scripts are byte-identical to 0.2.189. The independent one-second simulation reproduced all four full-save hashes and rewards before updating the source binding. [Offline replay](../qa/game-art-001/offline.json). Source validation and the staged Rift contract passed on Node 24.22.3. Chromium 158.0.8127.36 passed 117 focused Rift checks on both the released and candidate interfaces. The visual audit now decodes the packaged art, checks each Wisp's painting and measures label/price overlap. Self-review covered actual phone layouts and enlarged text.
+
+Changed product files are index.html, branding/lumenfall-mark.svg and branding/art. The test changes are visual-audit.cjs and the source binding in offline-swift-current-golden.json. The next step is PR validation, integrated validation, signed Android upgrade and public feed verification.
