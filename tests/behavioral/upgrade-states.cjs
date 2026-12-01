@@ -91,7 +91,7 @@ async function run(){
   await ev('document.querySelector("[data-wisp-card=ember] .module-row").scrollIntoView({block:"center"})');
   const wispShot=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(out,'wisp-gold-'+width+'-'+scale+'.png'),Buffer.from(wispShot.data,'base64'));
   for(const id of await ev('upgradeQa.wisps'))capped.wispMastery[id]=2000;await install(capped,'spirits');ok((await ev('__upgradeErrors')).length===0,'all capped Mastery renders without guidance crash');
-  for(const [family,tab,field,attr] of [['forge','forge','research','forge-card'],['lab','research','longStudyLevels','study-card'],['tree','ascend','nodes','tree-node'],['shop','deeds','astralUpgrades','comet-card']]){
+  for(const [family,tab,field,attr] of [['forge','forge','research','forge-card'],['lab','research','longStudyLevels','study-card'],['tree','ascend','nodes','tree-node'],['shop','comets','astralUpgrades','comet-card']]){
    for(const node of await ev('upgradeQa.'+family)){
     const s=copy();s[field][node.id]=0;if(family==='tree')s.nodes.swift=100;await install(s,tab);const card='[data-'+attr+'="'+node.id+'"]';
     const control=family==='forge'?'research':family==='lab'?'study':family==='tree'?'node':'shop';
@@ -105,7 +105,7 @@ async function run(){
   const challenge=copy();challenge.longStudyLevels.labcapacity=0;challenge.ascendCount=0;await install(challenge,'research');const lockedExpansion=await observe('[data-study-card=labcapacity]');ok(!lockedExpansion.prices.length&&lockedExpansion.text.includes('Requires'),'Lab expansion hides price before challenges');
   await ev('upgradeQa.patch({ascendCount:10000})');ok((await observe('[data-study-card=labcapacity]')).prices.length===2,'Lab challenge unlock refreshes price');
   const locked=copy();locked.maxDepthEver=1;locked.ascendCount=0;for(const key of ['research','longStudyLevels','nodes'])for(const id of Object.keys(locked[key]))locked[key][id]=0;
-  for(const tab of ['forge','research','ascend','deeds']){
+  for(const tab of ['forge','research','ascend','comets']){
    await install(locked,tab);const cards=await ev('Array.from(document.querySelectorAll("#tab-'+tab+' [data-state=locked]")).map(e=>e.closest(".card")||e).map(e=>({text:e.textContent,prices:e.querySelectorAll("[data-price-currency]").length}))');
    ok(cards.length>0,'locked catalogue covered '+tab);for(const card of cards)ok(!card.prices&&/Rift|Requires|Unlock/.test(card.text),'locked catalogue shows unlock without price '+tab);
   }
