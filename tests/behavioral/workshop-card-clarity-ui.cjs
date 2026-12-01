@@ -4,13 +4,33 @@ module.exports=async function({send,ev,pause,check,records}){
  const fresh=await ev('uiRegression.fresh()');
  const seed=()=>({...JSON.parse(JSON.stringify(fresh)),maxDepthEver:250,questDay:new Date().toISOString().slice(0,10),lumen:1e12,shards:1e12,motes:100000,comets:1000,prisms:1000000});
  async function install(s){await ev('uiRegression.set('+JSON.stringify(s)+');document.querySelector("[data-tab=research]").click()');await ev('Promise.all(document.getElementById("tab-research").getAnimations().map(a=>a.finished)).then(()=>true)');}
- async function touch(selector){await ev('document.querySelector('+JSON.stringify(selector)+').scrollIntoView({block:"center"})');await pause(25);const p=await ev('(()=>{var r=document.querySelector('+JSON.stringify(selector)+').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()');await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[p]});await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}
+ async function touch(selector, returningSlot = false){
+  if(returningSlot){
+   // The Research animation's finished promise resolves before its animationend
+   // listener restores the remembered scroll. Let that layout reach the screen.
+   await ev('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))');
+  }
+  await ev('document.querySelector('+JSON.stringify(selector)+').scrollIntoView({block:"center"})');
+  if(returningSlot)await send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
+  else await pause(25);
+  const point=await ev('('+function(sel,verify){
+   const button=document.querySelector(sel),r=button.getBoundingClientRect();
+   const x=r.left+r.width/2,y=r.top+r.height/2;
+   if(!verify)return {x,y};
+   return {x,y,width:r.width,height:r.height,visible:r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight,
+    hit:button.contains(document.elementFromPoint(x,y))};
+  }.toString()+')('+JSON.stringify(selector)+','+returningSlot+')');
+  if(returningSlot)check(point.visible&&point.hit&&point.width>=44&&point.height>=44,
+   'returned Lab slot is visible, centered on its button and at least 44px '+JSON.stringify(point));
+  await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:point.x,y:point.y}]});
+  await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+ }
  for(const width of [320,390,430])for(const scale of [100,150,200])for(const motion of ['reduce','no-preference']){
   await send('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:true});await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:motion}]});await ev('document.documentElement.style.fontSize="'+scale+'%"');
   const s=seed();await install(s);await ev('clarityQA.select(-1)');
   check(await ev('document.querySelectorAll("[data-lab-slot]").length===5&&document.querySelector(".study-catalogue").hidden'),'five visible slots; catalogue closed');
   check(await ev('Array.from(document.querySelectorAll("[data-lab-slot]")).every(e=>e.getClientRects().length)&&document.querySelectorAll("[data-study-slot]").length===3'),'three unlocked and two visibly locked slots');
-  await touch('[data-study-slot="1"]');
+  await touch('[data-study-slot="1"]',true);
   check(await ev('!document.querySelector(".study-catalogue").hidden&&document.getElementById("study-choices").textContent.includes("2")'),'touch selects slot two and opens catalogue');
   await touch('[data-study="guardmastery"]');
   check(await ev('uiRegression.get().activeStudies.some(a=>a.id==="guardmastery"&&a.slot===1)&&document.querySelector(".study-catalogue").hidden'),'choose research starts in selected slot and closes catalogue');
