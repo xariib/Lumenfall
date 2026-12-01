@@ -13,18 +13,30 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  validation:
-    name: Lumenfall pre-merge validation
+  startup_rift:
+    name: Startup and Rift UI
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout
+      - &checkout
+        name: Checkout
         uses: actions/checkout@v4
-
-      - name: Set up Node.js
+      - &node
+        name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 24.19.0
+      - &stage
+        name: Stage web assets
+        shell: bash
+        run: |
+          rm -rf mobile/www
+          mkdir -p mobile/www/fonts mobile/www/branding
+          cp index.html mobile/www/index.html
+          cp -r fonts/. mobile/www/fonts/
+          cp -r branding/. mobile/www/branding/
+          mkdir -p validation-evidence
+          git rev-parse HEAD > validation-evidence/commit.txt
+          sha256sum index.html > validation-evidence/source-sha256.txt
 
       - name: Rift hint removal, mode order and enemy visibility
         run: |
@@ -32,6 +44,110 @@ jobs:
           node -e "const f=require('node:fs');f.mkdirSync('mobile/www',{recursive:true});f.copyFileSync('index.html','mobile/www/index.html');for(const p of ['fonts','branding'])f.cpSync(p,'mobile/www/'+p,{recursive:true});"
           node tests/behavioral/run.cjs --web-root mobile/www --scenario wisp-formula-contract --raw-artifacts validation-evidence/rift-formula
           node tests/behavioral/rift-screen-fixes.cjs index.html validation-evidence/rift-screen --negative
+
+      - name: Phone feedback startup and input acceptance
+        run: |
+          node scripts/codex/check_context.cjs --task docs/tasks/MOBILE_FEEDBACK_001.md
+          node tests/behavioral/startup-order.cjs
+          node tests/behavioral/mobile-feedback.cjs validation-evidence/mobile-feedback
+
+      - name: Existing settled-screen UI acceptance after actual startup
+        run: |
+          for SCENARIO in formation-collapse resonate-clarity upgrade-identity-ui upgrade-identity-reduced-motion wisp-upgrade-display lab-motes-ui inquiry-ui inquiry-ui-reduced-motion tree-purchase-ui tree-purchase-ui-reduced-motion formation-bonds-mobile offline-catchup-ui offline-catchup-legacy-dom reset-roundtrip; do
+            node tests/behavioral/run.cjs --web-root mobile/www --scenario "$SCENARIO" --raw-artifacts validation-evidence/settled-startup-ui
+          done
+          CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)"
+          LUMENFALL_QA_CDP_CHROME="$CHROME" node tests/behavioral/rift-cast-text.cjs mobile/www validation-evidence/rift-cast-text
+
+      - name: Existing Rift layout after hint removal
+        run: |
+          for SCENARIO in layout-fresh layout-dense layout-boss layout-accessibility-states; do
+            node tests/behavioral/run.cjs --web-root mobile/www --scenario "$SCENARIO" --raw-artifacts validation-evidence/hint-layout-early
+          done
+
+      - name: Rift replacement acceptance through former guidance entrypoint
+        run: |
+          node scripts/codex/check_context.cjs --task docs/tasks/GUIDANCE_READABILITY_001.md
+          node scripts/ci/guidance-readability.cjs validation-evidence/guidance-readability
+
+      - name: Preserve early Guidance readability evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: guidance-readability-evidence-${{ github.run_id }}
+          retention-days: 14
+          path: validation-evidence/guidance-readability/
+
+      - name: Rift cosmetics selection, persistence and mobile acceptance
+        run: node tests/behavioral/rift-cosmetics.cjs --source mobile/www/index.html --negative
+
+      - name: Install runtime error guard in staged copy
+        shell: bash
+        run: |
+          node scripts/ci/smoke.cjs --install-guard mobile/www/index.html
+
+      - name: Browser runtime smoke test
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser || true)"
+          if [ -z "$CHROME" ]; then
+            echo "No supported Chromium browser found on the runner."
+            exit 1
+          fi
+
+          node scripts/serve.cjs --port 4173 --directory mobile/www >/tmp/lumenfall-http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" >/dev/null 2>&1 || true' EXIT
+
+          ready=0
+          for _ in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:4173/index.html >/dev/null && curl --fail --silent http://127.0.0.1:4173/branding/lumenfall-mark.svg >/dev/null; then
+              ready=1
+              break
+            fi
+            sleep 0.25
+          done
+          if [ "$ready" -ne 1 ]; then
+            cat /tmp/lumenfall-http.log
+            exit 1
+          fi
+
+          "$CHROME" \
+            --headless=new \
+            --no-sandbox \
+            --disable-gpu \
+            --disable-dev-shm-usage \
+            --window-size=390,844 \
+            --virtual-time-budget=1800 \
+            --dump-dom \
+            http://127.0.0.1:4173/index.html \
+            >/tmp/lumenfall-dom.html 2>/tmp/lumenfall-chrome.log
+
+          node scripts/ci/smoke.cjs --dom /tmp/lumenfall-dom.html --chrome-log /tmp/lumenfall-chrome.log --require-guard
+
+      - &upload
+        name: Preserve job evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pre-merge-evidence-${{ github.run_id }}-${{ github.job }}-${{ github.run_attempt }}
+          retention-days: 14
+          path: |
+            validation-evidence/
+            /tmp/lumenfall-collection-price/
+            /tmp/lumenfall-dom.html
+            /tmp/lumenfall-chrome.log
+            /tmp/lumenfall-http.log
+
+  lab:
+    name: Lab and offline UI
+    runs-on: ubuntu-latest
+    steps:
+      - *checkout
+      - *node
+      - *stage
 
       - name: Paid Lab work and player action chronology
         run: |
@@ -42,68 +158,12 @@ jobs:
           node tests/behavioral/modest-recruitment.cjs index.html > validation-evidence/exploit-balance-hunt/recruitment.json
           node tests/behavioral/exploit-action-ui.cjs index.html validation-evidence/exploit-balance-hunt/browser --negative
 
-      - name: Stationary purchases and rejected transaction rollback
-        run: |
-          node scripts/codex/check_context.cjs --task docs/tasks/DEBUG_SCROLL_EXPLOITS_001.md
-          mkdir -p validation-evidence/debug-scroll
-          node tests/behavioral/purchase-rollback.cjs index.html --negative > validation-evidence/debug-scroll/rollback.json
-          node tests/behavioral/stationary-purchases.cjs index.html validation-evidence/debug-scroll/mobile --negative
-
       - name: Continuing Forge investments and earned Lab access
         run: |
           node scripts/codex/check_context.cjs --task docs/tasks/ENDLESS_FORGE_LAB_PACING_002.md
           mkdir -p validation-evidence/endless-forge-lab
           node tests/behavioral/endless-forge-lab-pacing.cjs index.html --negative > validation-evidence/endless-forge-lab/core.json
           node tests/behavioral/lab-speed-controls.cjs index.html --access --evidence validation-evidence/endless-forge-lab/mobile > validation-evidence/endless-forge-lab/mobile.json
-
-      - name: Production Android security regression checks
-        run: |
-          node scripts/codex/check_context.cjs --task docs/tasks/PLAY_PROTECT_001.md
-          node tests/tooling/apk-security.cjs
-          npm audit --prefix mobile --package-lock-only --audit-level=high
-
-      - name: Paid boosts, clock replay and capped automation regressions
-        run: |
-          node scripts/codex/check_context.cjs --task docs/tasks/EXPLOIT_FIXES_0252_001.md
-          node scripts/codex/check_context.cjs --task docs/tasks/EXPLOIT_FIXES_RELEASE_001.md
-          node tests/behavioral/android-recap-fixture.cjs index.html --negative
-          mkdir -p validation-evidence/exploit-fixes
-          node tests/behavioral/exploit-fixes.cjs index.html --negative > validation-evidence/exploit-fixes/regressions.json
-          node tests/behavioral/exploit-live-clock-browser.cjs index.html validation-evidence/exploit-fixes/live-clock
-          if node tests/behavioral/exploit-live-clock-browser.cjs index.html validation-evidence/exploit-fixes/fixed-tick --mutate-fixed-tick; then
-            echo "::error::Fixed-tick time-loss defect unexpectedly passed."
-            exit 1
-          fi
-          node - <<'JS'
-          const fs=require('node:fs'),assert=require('node:assert/strict');
-          const good=JSON.parse(fs.readFileSync('validation-evidence/exploit-fixes/live-clock/receipt.json'));
-          const bad=JSON.parse(fs.readFileSync('validation-evidence/exploit-fixes/fixed-tick/receipt.json'));
-          assert.equal(good.status,'pass');assert.equal(good.records.length,2);assert.deepEqual(good.runtimeErrors,[]);
-          assert.equal(bad.status,'fail');assert(bad.error.includes('real monotonic stall must advance more than one fixed tick'));
-          assert.deepEqual(bad.runtimeErrors,[]);assert.notEqual(good.sourceSha256,bad.sourceSha256);
-          JS
-
-      - name: In-app signed update policy and controller
-        run: |
-          node scripts/codex/check_context.cjs --task docs/tasks/IN_APP_UPDATES_001.md
-          node tests/tooling/app-update-policy.cjs
-          node tests/tooling/app-update-operation.cjs
-          node tests/behavioral/app-updates.cjs
-          if node tests/behavioral/app-updates.cjs --mutate-late-cancel > /tmp/app-update-cancel-control.log 2>&1; then
-            echo "::error::Late-cancel installer handoff defect unexpectedly passed."
-            exit 1
-          fi
-          node -e "require('node:assert/strict')(require('node:fs').readFileSync('/tmp/app-update-cancel-control.log','utf8').includes('Cancel prevents installer even if native download completes successfully'))"
-          node tests/behavioral/app-update-browser.cjs validation-evidence/app-update-browser
-
-      - name: Complete game audit and stationary Auto-Empower targets
-        run: |
-          node scripts/codex/check_context.cjs --task docs/tasks/FULL_GAME_WORKSHOP_AUDIT_001.md
-          mkdir -p validation-evidence/full-game-audit
-          node tests/behavioral/full-game-audit.cjs index.html --negative > validation-evidence/full-game-audit/core.json
-          node scripts/qa/workshop-cap-audit.cjs index.html > validation-evidence/full-game-audit/caps.json
-          CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)"
-          node tests/behavioral/wisp-upgrades.cjs --chrome "$CHROME" --card-layout --evidence validation-evidence/full-game-audit/wisps
 
       - name: Native Lab Begin focus boundaries
         run: |
@@ -159,33 +219,30 @@ jobs:
             node tests/behavioral/run.cjs --web-root . --scenario "$SCENARIO" --raw-artifacts validation-evidence/lab-contracts
           done
 
-      - name: Editable next boost and independent Speed Up queue
-        run: |
-          node scripts/codex/check_context.cjs --task docs/tasks/LAB_BOOST_QUEUE_001.md
-          mkdir -p validation-evidence/lab-boost-queue
-          node tests/behavioral/lab-boost-queue.cjs index.html --negative > validation-evidence/lab-boost-queue/core.json || { cat validation-evidence/lab-boost-queue/core.json; exit 1; }
-          node tests/behavioral/lab-speed-controls.cjs index.html --boost-queue --evidence validation-evidence/lab-boost-queue/mobile > validation-evidence/lab-boost-queue/ui.json || { cat validation-evidence/lab-boost-queue/ui.json; exit 1; }
-          if node tests/behavioral/lab-speed-controls.cjs index.html --boost-queue --mutate-next-lock > validation-evidence/lab-boost-queue/next-lock-control.json; then
-            echo "::error::Locked next boost defect unexpectedly passed."
-            exit 1
-          fi
-          node - <<'JS'
-          const fs=require('node:fs'),assert=require('node:assert/strict');
-          const base='validation-evidence/lab-boost-queue/';
-          const good=JSON.parse(fs.readFileSync(base+'ui.json')),bad=JSON.parse(fs.readFileSync(base+'next-lock-control.json'));
-          assert.equal(good.status,'pass');assert.equal(good.profiles.length,18);
-          assert.equal(bad.status,'fail');assert(bad.error.includes('next3x selection remains visible'));
-          assert.notEqual(bad.sourceSha256,good.sourceSha256);assert(!bad.teardown);
-          JS
-
-      - name: APK identity verifier self-test
-        run: node scripts/verify_apk_identity.cjs --self-test
-
       - name: Readable offline recap and expanded Lab results
         run: |
           node scripts/codex/check_context.cjs --task docs/tasks/OFFLINE_RECAP_CLARITY_001.md
           node tests/behavioral/offline-recap-clarity.cjs index.html
           node tests/behavioral/offline-recap-clarity-mobile.cjs validation-evidence/offline-recap-clarity/mobile
+
+      - name: Long Lab pacing and basic Wisp research
+        run: |
+          mkdir -p validation-evidence/lab-longtail
+          node scripts/codex/check_context.cjs --task docs/tasks/LAB_LONG_DURATION_001.md
+          node tests/behavioral/lab-longtail.cjs index.html --negative > validation-evidence/lab-longtail/core.json
+          node tests/behavioral/lab-speed-controls.cjs index.html --longtail --evidence validation-evidence/lab-longtail/mobile > validation-evidence/lab-longtail/mobile.json
+          node tests/behavioral/lab-slot-challenges.cjs index.html --negative > validation-evidence/lab-longtail/slot-challenges.json
+          node tests/behavioral/lab-speed-controls.cjs index.html --slot-challenges --evidence validation-evidence/lab-longtail/slot-mobile > validation-evidence/lab-longtail/slot-mobile.json
+
+      - *upload
+
+  progression:
+    name: Progression and currencies
+    runs-on: ubuntu-latest
+    steps:
+      - *checkout
+      - *node
+      - *stage
 
       - name: Stable Auto Ascend summaries and unchanged committed rewards
         run: |
@@ -201,74 +258,12 @@ jobs:
           node scripts/codex/check_context.cjs --task docs/tasks/PROGRESSION_PACING_001.md
           node tests/behavioral/progression-pacing.cjs index.html --negative
           node tests/behavioral/farm-recap-parity.cjs index.html --negative
+
       - name: Forge workshop long-term progression
         run: |
           node scripts/codex/check_context.cjs --task docs/tasks/FORGE_WORKSHOP_PACING_001.md
           mkdir -p validation-evidence/forge-workshop
           node tests/behavioral/forge-workshop-pacing.cjs index.html --negative > validation-evidence/forge-workshop/pacing.json
-
-      - name: Long Lab pacing and basic Wisp research
-        run: |
-          mkdir -p validation-evidence/lab-longtail
-          node scripts/codex/check_context.cjs --task docs/tasks/LAB_LONG_DURATION_001.md
-          node tests/behavioral/lab-longtail.cjs index.html --negative > validation-evidence/lab-longtail/core.json
-          node tests/behavioral/lab-speed-controls.cjs index.html --longtail --evidence validation-evidence/lab-longtail/mobile > validation-evidence/lab-longtail/mobile.json
-          node tests/behavioral/lab-slot-challenges.cjs index.html --negative > validation-evidence/lab-longtail/slot-challenges.json
-          node tests/behavioral/lab-speed-controls.cjs index.html --slot-challenges --evidence validation-evidence/lab-longtail/slot-mobile > validation-evidence/lab-longtail/slot-mobile.json
-
-      - name: Repository migration version and historical-baseline controls
-        run: node tests/tooling/repository-migration.cjs
-
-      - name: Node tooling regression checks
-        run: |
-          node tests/tooling/run.cjs
-          node tests/tooling/process-tree.cjs
-          node tests/tooling/behavioral-plan.cjs
-          node tests/tooling/release-ci-job-gate.cjs
-          node tests/tooling/offline-parallel.cjs
-
-      - name: Validate game source
-        shell: bash
-        run: |
-          node scripts/ci/validate_source.cjs
-
-      - name: Verify existing independent offline reference binding
-        run: |
-          node - <<'JS'
-          const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto');
-          const golden=JSON.parse(fs.readFileSync('tests/behavioral/offline-swift-current-golden.json'));
-          const source=crypto.createHash('sha256').update(fs.readFileSync('index.html')).digest('hex');
-          assert.equal(source,golden.sourceSha256,'Regenerate independent one-second windows after product changes');
-          JS
-
-      - name: Stage web assets
-        shell: bash
-        run: |
-          rm -rf mobile/www
-          mkdir -p mobile/www/fonts mobile/www/branding
-          cp index.html mobile/www/index.html
-          cp -r fonts/. mobile/www/fonts/
-          cp -r branding/. mobile/www/branding/
-
-      - name: Phone feedback startup and input acceptance
-        run: |
-          node scripts/codex/check_context.cjs --task docs/tasks/MOBILE_FEEDBACK_001.md
-          node tests/behavioral/startup-order.cjs
-          node tests/behavioral/mobile-feedback.cjs validation-evidence/mobile-feedback
-
-      - name: Existing settled-screen UI acceptance after actual startup
-        run: |
-          for SCENARIO in formation-collapse resonate-clarity upgrade-identity-ui upgrade-identity-reduced-motion wisp-upgrade-display lab-motes-ui inquiry-ui inquiry-ui-reduced-motion tree-purchase-ui tree-purchase-ui-reduced-motion formation-bonds-mobile offline-catchup-ui offline-catchup-legacy-dom reset-roundtrip; do
-            node tests/behavioral/run.cjs --web-root mobile/www --scenario "$SCENARIO" --raw-artifacts validation-evidence/settled-startup-ui
-          done
-          CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)"
-          LUMENFALL_QA_CDP_CHROME="$CHROME" node tests/behavioral/rift-cast-text.cjs mobile/www validation-evidence/rift-cast-text
-
-      - name: Existing Rift layout after hint removal
-        run: |
-          for SCENARIO in layout-fresh layout-dense layout-boss layout-accessibility-states; do
-            node tests/behavioral/run.cjs --web-root mobile/www --scenario "$SCENARIO" --raw-artifacts validation-evidence/hint-layout-early
-          done
 
       - name: Endless progression amounts, gates, persistence and chronology
         run: |
@@ -312,24 +307,51 @@ jobs:
           node tests/behavioral/endless-cycle-overflow.cjs > validation-evidence/endless-progression/high-mastery.json
           node tests/behavioral/endless-cycle-controls.cjs validation-evidence/endless-progression/cycle-controls > validation-evidence/endless-progression/cycle-controls.json
 
-      - name: Rift replacement acceptance through former guidance entrypoint
-        run: |
-          node scripts/codex/check_context.cjs --task docs/tasks/GUIDANCE_READABILITY_001.md
-          node scripts/ci/guidance-readability.cjs validation-evidence/guidance-readability
-
-      - name: Preserve early Guidance readability evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: guidance-readability-evidence-${{ github.run_id }}
-          retention-days: 14
-          path: validation-evidence/guidance-readability/
-
-      - name: Rift cosmetics selection, persistence and mobile acceptance
-        run: node tests/behavioral/rift-cosmetics.cjs --source mobile/www/index.html --negative
-
       - name: Exact Prism earning numerical and causal regression
         run: node tests/behavioral/prism-earning.cjs --source mobile/www/index.html
+
+      - name: Development currency UI and retained-value acceptance
+        run: |
+          node scripts/codex/check_context.cjs --task docs/tasks/PRISM_EARNING_001.md
+          node scripts/codex/check_context.cjs --task docs/tasks/PROGRESSION_EXPANSION_001.md
+          node tests/behavioral/collection-price-ui.cjs index.html /tmp/lumenfall-collection-price --negative
+          node tests/behavioral/upgrade-affordability.cjs index.html validation-evidence/upgrade-affordability --negative
+
+      - *upload
+
+  purchases:
+    name: Purchases and boosts
+    runs-on: ubuntu-latest
+    steps:
+      - *checkout
+      - *node
+      - *stage
+
+      - name: Stationary purchases and rejected transaction rollback
+        run: |
+          node scripts/codex/check_context.cjs --task docs/tasks/DEBUG_SCROLL_EXPLOITS_001.md
+          mkdir -p validation-evidence/debug-scroll
+          node tests/behavioral/purchase-rollback.cjs index.html --negative > validation-evidence/debug-scroll/rollback.json
+          node tests/behavioral/stationary-purchases.cjs index.html validation-evidence/debug-scroll/mobile --negative
+
+      - name: Editable next boost and independent Speed Up queue
+        run: |
+          node scripts/codex/check_context.cjs --task docs/tasks/LAB_BOOST_QUEUE_001.md
+          mkdir -p validation-evidence/lab-boost-queue
+          node tests/behavioral/lab-boost-queue.cjs index.html --negative > validation-evidence/lab-boost-queue/core.json || { cat validation-evidence/lab-boost-queue/core.json; exit 1; }
+          node tests/behavioral/lab-speed-controls.cjs index.html --boost-queue --evidence validation-evidence/lab-boost-queue/mobile > validation-evidence/lab-boost-queue/ui.json || { cat validation-evidence/lab-boost-queue/ui.json; exit 1; }
+          if node tests/behavioral/lab-speed-controls.cjs index.html --boost-queue --mutate-next-lock > validation-evidence/lab-boost-queue/next-lock-control.json; then
+            echo "::error::Locked next boost defect unexpectedly passed."
+            exit 1
+          fi
+          node - <<'JS'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const base='validation-evidence/lab-boost-queue/';
+          const good=JSON.parse(fs.readFileSync(base+'ui.json')),bad=JSON.parse(fs.readFileSync(base+'next-lock-control.json'));
+          assert.equal(good.status,'pass');assert.equal(good.profiles.length,18);
+          assert.equal(bad.status,'fail');assert(bad.error.includes('next3x selection remains visible'));
+          assert.notEqual(bad.sourceSha256,good.sourceSha256);assert(!bad.teardown);
+          JS
 
       - name: Tree caps original-value refunds and current collection
         run: |
@@ -344,51 +366,6 @@ jobs:
           node scripts/codex/check_context.cjs --task docs/tasks/SWIFT_CURRENT_001.md
           node tests/behavioral/swift-current-core.cjs --negative > validation-evidence/swift-current-core.json
           node tests/behavioral/swift-current-legacy.cjs index.html > validation-evidence/swift-current-modern.json
-
-      - name: Wisp contribution readability and unchanged gameplay
-        run: |
-          node tests/behavioral/support-recast-current.cjs index.html --negative > validation-evidence/support-recast.json
-          node tests/behavioral/early-wisp-curve-current.cjs index.html --negative > validation-evidence/early-wisp-curve.json
-          node scripts/codex/check_context.cjs --task docs/tasks/WISP_CONTRIBUTION_001.md
-          node tests/behavioral/wisp-contribution-core.cjs index.html --negative --preservation > validation-evidence/wisp-contribution-core.json
-          node tests/behavioral/wisp-contribution-mobile.cjs index.html validation-evidence/wisp-contribution-mobile
-
-      - name: Compact Wisp cards, live next action and original purchase preservation
-        run: |
-          node scripts/codex/check_context.cjs --task docs/tasks/WISP_ACTION_HIERARCHY_001.md
-          CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)"
-          node tests/behavioral/wisp-upgrades.cjs --chrome "$CHROME" --compact --evidence validation-evidence/wisp-compact/current
-          if node tests/behavioral/wisp-upgrades.cjs --chrome "$CHROME" --compact --mutate-primary --evidence validation-evidence/wisp-compact/control; then
-            echo "::error::Disabled primary-action defect unexpectedly passed."
-            exit 1
-          fi
-          node - <<'JS'
-          const fs=require('node:fs'),assert=require('node:assert/strict');
-          const good=JSON.parse(fs.readFileSync('validation-evidence/wisp-compact/current/wisp-upgrades-result.json'));
-          const bad=JSON.parse(fs.readFileSync('validation-evidence/wisp-compact/control/wisp-upgrades-result.json'));
-          assert.equal(good.status,'pass');assert.equal(good.records.length,18);
-          assert.equal(bad.status,'fail');assert.match(bad.message,/unfunded card has no suggested purchase/);
-          assert.notEqual(bad.sourceSha256,good.sourceSha256);assert(!bad.teardown);
-          JS
-
-          if node tests/behavioral/wisp-upgrades.cjs --chrome "$CHROME" --compact --mutate-names --evidence validation-evidence/wisp-compact/control-names; then
-            echo "::error::Stale accessible-name defect unexpectedly passed."
-            exit 1
-          fi
-          node - <<'JS'
-          const fs=require('node:fs'),assert=require('node:assert/strict');
-          const good=JSON.parse(fs.readFileSync('validation-evidence/wisp-compact/current/wisp-upgrades-result.json'));
-          const bad=JSON.parse(fs.readFileSync('validation-evidence/wisp-compact/control-names/wisp-upgrades-result.json'));
-          assert.equal(bad.status,'fail');assert.match(bad.message,/next cue included in accessible name before refresh/);
-          assert.notEqual(bad.sourceSha256,good.sourceSha256);assert(!bad.teardown);
-          JS
-
-      - name: Development currency UI and retained-value acceptance
-        run: |
-          node scripts/codex/check_context.cjs --task docs/tasks/PRISM_EARNING_001.md
-          node scripts/codex/check_context.cjs --task docs/tasks/PROGRESSION_EXPANSION_001.md
-          node tests/behavioral/collection-price-ui.cjs index.html /tmp/lumenfall-collection-price --negative
-          node tests/behavioral/upgrade-affordability.cjs index.html validation-evidence/upgrade-affordability --negative
 
       - name: Read Ascend alerts and stationary daily quest claims
         shell: bash
@@ -439,6 +416,131 @@ jobs:
           JS
           done
 
+      - *upload
+
+  wisps_tooling:
+    name: Wisps, tooling and defect controls
+    runs-on: ubuntu-latest
+    steps:
+      - *checkout
+      - *node
+      - *stage
+
+      - name: Production Android security regression checks
+        run: |
+          node scripts/codex/check_context.cjs --task docs/tasks/PLAY_PROTECT_001.md
+          node tests/tooling/apk-security.cjs
+          npm audit --prefix mobile --package-lock-only --audit-level=high
+
+      - name: Paid boosts, clock replay and capped automation regressions
+        run: |
+          node scripts/codex/check_context.cjs --task docs/tasks/EXPLOIT_FIXES_0252_001.md
+          node scripts/codex/check_context.cjs --task docs/tasks/EXPLOIT_FIXES_RELEASE_001.md
+          node tests/behavioral/android-recap-fixture.cjs index.html --negative
+          mkdir -p validation-evidence/exploit-fixes
+          node tests/behavioral/exploit-fixes.cjs index.html --negative > validation-evidence/exploit-fixes/regressions.json
+          node tests/behavioral/exploit-live-clock-browser.cjs index.html validation-evidence/exploit-fixes/live-clock
+          if node tests/behavioral/exploit-live-clock-browser.cjs index.html validation-evidence/exploit-fixes/fixed-tick --mutate-fixed-tick; then
+            echo "::error::Fixed-tick time-loss defect unexpectedly passed."
+            exit 1
+          fi
+          node - <<'JS'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const good=JSON.parse(fs.readFileSync('validation-evidence/exploit-fixes/live-clock/receipt.json'));
+          const bad=JSON.parse(fs.readFileSync('validation-evidence/exploit-fixes/fixed-tick/receipt.json'));
+          assert.equal(good.status,'pass');assert.equal(good.records.length,2);assert.deepEqual(good.runtimeErrors,[]);
+          assert.equal(bad.status,'fail');assert(bad.error.includes('real monotonic stall must advance more than one fixed tick'));
+          assert.deepEqual(bad.runtimeErrors,[]);assert.notEqual(good.sourceSha256,bad.sourceSha256);
+          JS
+
+      - name: In-app signed update policy and controller
+        run: |
+          node scripts/codex/check_context.cjs --task docs/tasks/IN_APP_UPDATES_001.md
+          node tests/tooling/app-update-policy.cjs
+          node tests/tooling/app-update-operation.cjs
+          node tests/behavioral/app-updates.cjs
+          if node tests/behavioral/app-updates.cjs --mutate-late-cancel > /tmp/app-update-cancel-control.log 2>&1; then
+            echo "::error::Late-cancel installer handoff defect unexpectedly passed."
+            exit 1
+          fi
+          node -e "require('node:assert/strict')(require('node:fs').readFileSync('/tmp/app-update-cancel-control.log','utf8').includes('Cancel prevents installer even if native download completes successfully'))"
+          node tests/behavioral/app-update-browser.cjs validation-evidence/app-update-browser
+
+      - name: Complete game audit and stationary Auto-Empower targets
+        run: |
+          node scripts/codex/check_context.cjs --task docs/tasks/FULL_GAME_WORKSHOP_AUDIT_001.md
+          mkdir -p validation-evidence/full-game-audit
+          node tests/behavioral/full-game-audit.cjs index.html --negative > validation-evidence/full-game-audit/core.json
+          node scripts/qa/workshop-cap-audit.cjs index.html > validation-evidence/full-game-audit/caps.json
+          CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)"
+          node tests/behavioral/wisp-upgrades.cjs --chrome "$CHROME" --card-layout --evidence validation-evidence/full-game-audit/wisps
+
+      - name: APK identity verifier self-test
+        run: node scripts/verify_apk_identity.cjs --self-test
+
+      - name: Repository migration version and historical-baseline controls
+        run: node tests/tooling/repository-migration.cjs
+
+      - name: Node tooling regression checks
+        run: |
+          node tests/tooling/run.cjs
+          node tests/tooling/process-tree.cjs
+          node tests/tooling/behavioral-plan.cjs
+          node tests/tooling/release-ci-job-gate.cjs
+          node tests/tooling/offline-parallel.cjs
+
+      - name: Validate game source
+        shell: bash
+        run: |
+          node scripts/ci/validate_source.cjs
+
+      - name: Verify existing independent offline reference binding
+        run: |
+          node - <<'JS'
+          const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+          const golden=JSON.parse(fs.readFileSync('tests/behavioral/offline-swift-current-golden.json'));
+          const source=crypto.createHash('sha256').update(fs.readFileSync('index.html')).digest('hex');
+          assert.equal(source,golden.sourceSha256,'Regenerate independent one-second windows after product changes');
+          JS
+
+      - name: Wisp contribution readability and unchanged gameplay
+        run: |
+          node tests/behavioral/support-recast-current.cjs index.html --negative > validation-evidence/support-recast.json
+          node tests/behavioral/early-wisp-curve-current.cjs index.html --negative > validation-evidence/early-wisp-curve.json
+          node scripts/codex/check_context.cjs --task docs/tasks/WISP_CONTRIBUTION_001.md
+          node tests/behavioral/wisp-contribution-core.cjs index.html --negative --preservation > validation-evidence/wisp-contribution-core.json
+          node tests/behavioral/wisp-contribution-mobile.cjs index.html validation-evidence/wisp-contribution-mobile
+
+      - name: Compact Wisp cards, live next action and original purchase preservation
+        run: |
+          node scripts/codex/check_context.cjs --task docs/tasks/WISP_ACTION_HIERARCHY_001.md
+          CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)"
+          node tests/behavioral/wisp-upgrades.cjs --chrome "$CHROME" --compact --evidence validation-evidence/wisp-compact/current
+          if node tests/behavioral/wisp-upgrades.cjs --chrome "$CHROME" --compact --mutate-primary --evidence validation-evidence/wisp-compact/control; then
+            echo "::error::Disabled primary-action defect unexpectedly passed."
+            exit 1
+          fi
+          node - <<'JS'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const good=JSON.parse(fs.readFileSync('validation-evidence/wisp-compact/current/wisp-upgrades-result.json'));
+          const bad=JSON.parse(fs.readFileSync('validation-evidence/wisp-compact/control/wisp-upgrades-result.json'));
+          assert.equal(good.status,'pass');assert.equal(good.records.length,18);
+          assert.equal(bad.status,'fail');assert.match(bad.message,/unfunded card has no suggested purchase/);
+          assert.notEqual(bad.sourceSha256,good.sourceSha256);assert(!bad.teardown);
+          JS
+
+          if node tests/behavioral/wisp-upgrades.cjs --chrome "$CHROME" --compact --mutate-names --evidence validation-evidence/wisp-compact/control-names; then
+            echo "::error::Stale accessible-name defect unexpectedly passed."
+            exit 1
+          fi
+          node - <<'JS'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const good=JSON.parse(fs.readFileSync('validation-evidence/wisp-compact/current/wisp-upgrades-result.json'));
+          const bad=JSON.parse(fs.readFileSync('validation-evidence/wisp-compact/control-names/wisp-upgrades-result.json'));
+          assert.equal(bad.status,'fail');assert.match(bad.message,/next cue included in accessible name before refresh/);
+          assert.notEqual(bad.sourceSha256,good.sourceSha256);assert(!bad.teardown);
+          JS
+
       - name: Behavioral harness negative self-test
         shell: bash
         run: |
@@ -454,73 +556,35 @@ jobs:
             done
           } 2>&1 | tee validation-evidence/negative-self-tests.log
 
+      - *upload
+
+  behavioral:
+    name: Stateful behavioral regression (${{ matrix.group }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [main-1, main-2, main-3, main-4]
+    steps:
+      - *checkout
+      - *node
+      - *stage
+
       - name: Stateful behavioral regression suite
         shell: bash
+        env:
+          BEHAVIORAL_GROUP: ${{ matrix.group }}
         run: |
           set -euo pipefail
-          mkdir -p validation-evidence
-          git rev-parse HEAD > validation-evidence/commit.txt
-          sha256sum index.html > validation-evidence/source-sha256.txt
-          node tests/behavioral/run.cjs --web-root mobile/www --ci-group main --raw-artifacts validation-evidence/raw 2>&1 | tee validation-evidence/behavioral.log | node scripts/ci/behavioral-console.cjs
+          node tests/behavioral/run.cjs --web-root mobile/www --ci-group "$BEHAVIORAL_GROUP" --raw-artifacts validation-evidence/raw 2>&1 | tee validation-evidence/behavioral.log | node scripts/ci/behavioral-console.cjs
 
-      - name: Install runtime error guard in staged copy
-        shell: bash
-        run: |
-          node scripts/ci/smoke.cjs --install-guard mobile/www/index.html
-
-      - name: Browser runtime smoke test
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser || true)"
-          if [ -z "$CHROME" ]; then
-            echo "No supported Chromium browser found on the runner."
-            exit 1
-          fi
-
-          node scripts/serve.cjs --port 4173 --directory mobile/www >/tmp/lumenfall-http.log 2>&1 &
-          SERVER_PID=$!
-          trap 'kill "$SERVER_PID" >/dev/null 2>&1 || true' EXIT
-
-          ready=0
-          for _ in $(seq 1 20); do
-            if curl --fail --silent http://127.0.0.1:4173/index.html >/dev/null && curl --fail --silent http://127.0.0.1:4173/branding/lumenfall-mark.svg >/dev/null; then
-              ready=1
-              break
-            fi
-            sleep 0.25
-          done
-          if [ "$ready" -ne 1 ]; then
-            cat /tmp/lumenfall-http.log
-            exit 1
-          fi
-
-          "$CHROME" \
-            --headless=new \
-            --no-sandbox \
-            --disable-gpu \
-            --disable-dev-shm-usage \
-            --window-size=390,844 \
-            --virtual-time-budget=1800 \
-            --dump-dom \
-            http://127.0.0.1:4173/index.html \
-            >/tmp/lumenfall-dom.html 2>/tmp/lumenfall-chrome.log
-
-          node scripts/ci/smoke.cjs --dom /tmp/lumenfall-dom.html --chrome-log /tmp/lumenfall-chrome.log --require-guard
-
-      - name: Preserve full regression evidence
+      - name: Preserve behavioral evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: pre-merge-evidence-${{ github.run_id }}
+          name: pre-merge-behavioral-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
           retention-days: 14
-          path: |
-            validation-evidence/
-            /tmp/lumenfall-collection-price/
-            /tmp/lumenfall-dom.html
-            /tmp/lumenfall-chrome.log
-            /tmp/lumenfall-http.log
+          path: validation-evidence/
 
   offline_catchup:
     name: Lumenfall isolated offline catch-up
@@ -550,3 +614,20 @@ jobs:
         with:
           name: isolated-offline-evidence-${{ github.run_id }}
           path: validation-evidence/isolated-offline/
+
+  validation:
+    name: Lumenfall pre-merge validation
+    runs-on: ubuntu-latest
+    needs: [startup_rift, lab, progression, purchases, wisps_tooling, behavioral, offline_catchup]
+    if: ${{ !cancelled() }}
+    steps:
+      - name: Require each validation job to pass
+        env:
+          VALIDATION_RESULTS: ${{ toJSON(needs) }}
+        run: |
+          node - <<'JS'
+          const assert = require('node:assert/strict');
+          for (const [job, { result }] of Object.entries(JSON.parse(process.env.VALIDATION_RESULTS))) {
+            assert.equal(result, 'success', `${job} did not pass`);
+          }
+          JS
