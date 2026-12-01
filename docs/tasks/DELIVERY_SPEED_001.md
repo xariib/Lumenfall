@@ -28,8 +28,10 @@ release-commit timestamp to [public release](https://github.com/xariib/Wyrdholt/
 
 ## Checkpoint
 
-Status: parallel candidate prepared. Five focused jobs run the original checks
-and upload their evidence. Four browser jobs each run 47 stateful scenarios.
+Status: [PR #84](https://github.com/xariib/Lumenfall/pull/84) exercises the
+parallel workflow. Five focused jobs run the original checks and upload new
+or updated evidence alongside the existing browser diagnostics. Existing
+historical evidence is available in Git. Four browser jobs each run 47 stateful scenarios.
 The isolated job still runs the remaining offline catch-up scenario. The named
 aggregate and publication gate require all jobs to succeed. The production
 game, packaged assets, fixtures, and Android build workflow have no changes.
@@ -40,5 +42,12 @@ passed. The plan verifies all 189 cases exactly once and keeps the original
 negative controls, including omitting a job or giving it a non-success status.
 Actionlint 1.7.12 validates the revised workflow.
 
-Next: publish the branch, verify the full PR and integrated checks, and record
-observed wall time. This workflow-only change requires no new APK release.
+The first exact-commit rehearsal recorded a Chromium `Browser.getVersion`
+timeout before the Auto Ascend UI checks ran. The same setup timeout occurred
+during the portrait release's validation. Browser assertions and
+deadlines are unchanged. The rehearsal also found roughly 145 MB of tracked
+historical evidence included in each generic upload, so the workflow now
+collects the files created or changed by the current job before upload.
+
+Next: verify the full PR and integrated checks and record the observed wall
+time. This workflow-only change requires no new APK release.
