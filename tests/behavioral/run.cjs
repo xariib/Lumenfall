@@ -235,8 +235,11 @@ async function main(argv = process.argv.slice(2)) {
   const rawArtifactRoot = args['raw-artifacts'] ? resolvePath(args['raw-artifacts']) : temporary('lumenfall-qa-raw-');
   if(args['ci-group']){
     fs.mkdirSync(rawArtifactRoot,{recursive:true});
-    fs.writeFileSync(path.join(rawArtifactRoot,'ci-coverage-plan.json'),JSON.stringify({group:args['ci-group'],allCases:Object.keys(SCENARIOS),groups:ciPlan.plan(SCENARIOS)},null,2)+'\n');
-    console.log('Behavioral QA coverage: '+args['ci-group']+' '+Object.keys(selected).length+'/'+Object.keys(SCENARIOS).length+' cases; both groups are required.');
+    const groups = ciPlan.plan(SCENARIOS);
+    fs.writeFileSync(path.join(rawArtifactRoot, 'ci-coverage-plan.json'), JSON.stringify({
+      group: args['ci-group'], allCases: Object.keys(SCENARIOS), groups, mainShards: ciPlan.shardMain(groups.main)
+    }, null, 2) + '\n');
+    console.log('Behavioral QA coverage: '+args['ci-group']+' '+Object.keys(selected).length+'/'+Object.keys(SCENARIOS).length+' cases.');
   }
   const temporaryStage = temporary('lumenfall-behavioral-'), stage = path.join(temporaryStage, 'www');
   let server;

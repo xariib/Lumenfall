@@ -1,6 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const isolated='offline-catchup-core';
+const mainShardNames = Object.freeze(['main-1', 'main-2', 'main-3', 'main-4']);
 function verify(scenarios,groups){
  assert.deepEqual(Object.keys(groups).sort(),['main','offline']);
  assert(Array.isArray(groups.main)&&Array.isArray(groups.offline));
@@ -14,8 +15,17 @@ function plan(scenarios){
  assert(Object.hasOwn(scenarios,isolated),'required offline case exists');
  return verify(scenarios,{main:Object.keys(scenarios).filter(name=>name!==isolated),offline:[isolated]});
 }
-function select(scenarios,group){
- const groups=plan(scenarios);assert(Object.hasOwn(groups,group),'unknown CI group');
- return Object.fromEntries(groups[group].map(name=>[name,scenarios[name]]));
+function shardMain(main){
+ assert(main.length >= mainShardNames.length, 'each main shard must run cases');
+ // Spread neighboring scenarios across runners while keeping their order within each shard.
+ return Object.fromEntries(mainShardNames.map((name, shard) => [
+  name, main.filter((_, index) => index % mainShardNames.length === shard)
+ ]));
 }
-module.exports={plan,verify,select};
+function select(scenarios,group){
+ const groups=plan(scenarios);
+ const choices = Object.hasOwn(groups, group) ? groups : shardMain(groups.main);
+ assert(Object.hasOwn(choices, group), 'unknown CI group');
+ return Object.fromEntries(choices[group].map(name=>[name,scenarios[name]]));
+}
+module.exports={plan,verify,select,shardMain,mainShardNames};
