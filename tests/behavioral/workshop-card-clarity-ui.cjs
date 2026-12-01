@@ -57,10 +57,10 @@ module.exports=async function({send,ev,pause,check,records}){
   check(await ev('!uiRegression.get().studyQueue.guardmastery&&uiRegression.get().studySlotProjects[1]===null&&'+waitingSlot+'.textContent.includes("Choose research")&&uiRegression.get().lumen===0&&uiRegression.get().shards===0'),'native Queue OFF clears waiting intent without spending');
   const comet=require('./auto-ascend-challenges.cjs').qualify(seed());comet.maxDepthEver=250;comet.schemaVersion=5;comet.owned.meteor=true;comet.owned.starcall=true;comet.cometCharges=1;await ev('uiRegression.set('+JSON.stringify(comet)+');document.querySelector("[data-tab=battle]").click()');
   check(await ev('!document.querySelector("#tab-battle #comet-commands")&&!document.querySelector("main").classList.contains("comet-command-scroll")&&getComputedStyle(document.querySelector("main")).overflowY!=="auto"'),'Comet ownership cannot make Rift scroll');
-  await ev('document.querySelector("[data-tab=deeds]").click()');check(await ev('document.querySelector("#tab-deeds #comet-commands")&&document.getElementById("comet-commands").hidden&&!document.querySelector("[data-comet-command]")'),'retired commands have no player UI');
+  await ev('document.querySelector("[data-tab=deeds]").click()');check(await ev('document.querySelector("#tab-comets #comet-commands")&&document.getElementById("comet-commands").hidden&&!document.querySelector("[data-comet-command]")'),'retired commands have no player UI');
   check(await ev('clarityQA.deeds().length>=98&&document.querySelectorAll("[data-deed-series]").length===21'),'historical identities and new milestones remain in21 advancing Deed cards');
-  for(const [tab,id] of [['research','lab-help'],['ascend','tree-bonds'],['forge','forge-arcanecal'],['deeds','comet-astralcore']]){
-   await ev('document.querySelector('+JSON.stringify('[data-tab="'+tab+'"]')+').click()');
+  for(const [tab,id] of [['research','lab-help'],['ascend','tree-bonds'],['forge','forge-arcanecal'],['comets','comet-astralcore']]){
+   await ev('document.querySelector('+JSON.stringify(tab==='comets'?'#nav-deeds-comets':'[data-tab="'+tab+'"]')+').click()');
    await ev('Promise.all(document.getElementById('+JSON.stringify('tab-'+tab)+').getAnimations().map(a=>a.finished)).then(()=>true)');
    const summary='[data-card-details-summary="'+id+'"]';
    if(!(await ev('!!document.querySelector('+JSON.stringify(summary)+')'))){

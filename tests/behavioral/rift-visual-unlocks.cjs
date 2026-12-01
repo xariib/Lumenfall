@@ -55,7 +55,7 @@ driver=driver.slice(0,start)+String.raw`
   await ev('prismQa.fixture(true)');
   const themeIds=await run('RIFT_THEMES.map(function(t){return t.id;})');
   for(const id of themeIds){
-   await run('activateTab("deeds")');await pause(350);await tap('[data-theme-select="'+id+'"]');
+   await run('activateTab("comets")');await pause(350);await tap('[data-theme-select="'+id+'"]');
    ok(await run('[SAVE_KEY,RECOVERY_SAVE_KEY].every(function(k){return JSON.parse(localStorage.getItem(k)).riftTheme==='+JSON.stringify(id)+';})'),'trusted theme touch saves both slots '+id);
    const overflow=await ev('(function(){return Array.from(document.querySelectorAll(".theme-card,.theme-info,.theme-active-tag")).filter(e=>e.scrollWidth>e.clientWidth+2||e.getBoundingClientRect().right>innerWidth+1).map(e=>e.outerHTML.slice(0,180));})()');ok(!overflow.length,'Collection fits enlarged text '+JSON.stringify(overflow));
    if(width===390&&scale===1&&id==='default')await shot('collection-'+motion);

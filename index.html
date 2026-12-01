@@ -1922,7 +1922,7 @@
   #tab-forge{--chapter:#ffc27b;--chapter-deep:#38241f;}
   #tab-research{--chapter:#83e4df;--chapter-deep:#143338;}
   #tab-ascend{--chapter:#c8b0ff;--chapter-deep:#29234b;}
-  #tab-deeds{--chapter:#f2d491;--chapter-deep:#332e25;}
+  #tab-deeds,#tab-comets{--chapter:#f2d491;--chapter-deep:#332e25;}
   .chapter-head{
     position:relative;isolation:isolate;display:flex;align-items:center;
     min-height:104px;margin:0 0 14px;padding:18px 16px;overflow:hidden;
@@ -2020,7 +2020,7 @@
   #tab-deeds .ach-card.done .dot{border-color:#e4cd8e;background:linear-gradient(145deg,#efcf82,#968054);box-shadow:inset 0 2px #fff3c1;}
   #tab-deeds .ach-card.done{border-color:#7e7155;background:linear-gradient(145deg,#2a2f36,#171e2b);}
   #tab-deeds .ach-card.done .name{color:#f3dfad;opacity:1;}
-  #tab-deeds .shop-card{border-left-color:#8ac4b7;}
+  #tab-comets .shop-card{border-left-color:#8ac4b7;}
   .theme-swatch{width:40px;height:40px;border:2px solid #8791ac;box-shadow:inset 0 0 0 4px #0e1829;}
   .settings-modal,.modal{border-color:#687089;background:radial-gradient(ellipse at 100% 0%,rgba(57,49,75,0.5333333333333333),transparent 65%),linear-gradient(145deg,#1b2941,#111a2c);}
   .settings-head{border-bottom-color:#5b6279;background:#172238;backdrop-filter:none;}
@@ -2166,7 +2166,7 @@
   #tab-deeds .quest-reward,.ach-card .reward{padding:3px 7px;border:1px solid #426b69;border-radius:6px;background:#142e36;}
   #tab-deeds .quest-progress-text{font-size:11px;line-height:1.45;}
   #tab-deeds .quest-claim-btn:not(:disabled){background:linear-gradient(140deg,#c4ecc3,#88ceb4);border-color:#dcf4ce;box-shadow:inset 0 1px #fff8;}
-  #tab-deeds .shop-card .desc,.theme-info .desc{line-height:1.5;}
+  #tab-comets .shop-card .desc,.theme-info .desc{line-height:1.5;}
   .theme-swatch{position:relative;isolation:isolate;overflow:hidden;border-radius:10px;}
   .theme-swatch::before{content:'';position:absolute;inset:6px 9px;background:linear-gradient(125deg,#fff9 0 35%,#ffffff15 36% 57%,#08102188 58%);clip-path:polygon(50% 0,100% 40%,80% 85%,50% 100%,20% 85%,0 40%);}
   .ency-card .ency-top{padding-bottom:8px;border-bottom:1px solid #455572;}
@@ -2254,14 +2254,15 @@
   nav.tabbar .has-wisp-action:not(.active) .nav-icon{width:100%;gap:2px;}
   nav.tabbar .has-wisp-action:not(.active) .nav-art{width:16px;}
   nav.tabbar .has-wisp-action:not(.active) .wisp-action-cue{display:inline;color:#e2d4ff;font:700 11px/1.2 'Manrope',sans-serif;}
-  .workshop-head[hidden],#wisp-sections[hidden]{display:none;}
+  .workshop-head[hidden],#wisp-sections[hidden],#deeds-sections[hidden]{display:none;}
   .workshop-head{margin:0 0 14px;}
   .workshop-title{font-family:'Cinzel',serif;font-size:18px;font-weight:600;margin:0 0 10px;color:#f9ebd7;}
-  .workshop-tabs,#wisp-sections{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px;border:1px solid #42516b;border-radius:13px;background:#0e192b;}
-  #wisp-sections{flex:none;margin:12px 12px 0;}
-  .workshop-btn,.wisp-section-btn{position:relative;min-height:44px;border:1px solid transparent;border-radius:9px;background:transparent;color:#bdc7da;display:flex;align-items:center;justify-content:center;gap:7px;font:700 13px 'Manrope',sans-serif;cursor:pointer;}
-  .wisp-section-btn{min-width:0;padding:5px 8px;font-size:.8125rem;}
+  .workshop-tabs,#wisp-sections,#deeds-sections{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px;border:1px solid #42516b;border-radius:13px;background:#0e192b;}
+  #wisp-sections,#deeds-sections{flex:none;margin:12px 12px 0;}
+  .workshop-btn,.wisp-section-btn,.deeds-section-btn{position:relative;min-height:44px;border:1px solid transparent;border-radius:9px;background:transparent;color:#bdc7da;display:flex;align-items:center;justify-content:center;gap:7px;font:700 13px 'Manrope',sans-serif;cursor:pointer;}
+  .wisp-section-btn,.deeds-section-btn{min-width:0;padding:5px 8px;font-size:.8125rem;}
   .wisp-section-btn[aria-selected="true"]{color:#e4d8ff;border-color:#7762a1;background:#2c2345;}
+  .deeds-section-btn[aria-selected="true"]{color:#ffe4a4;border-color:#89744b;background:#332e25;}
   .workshop-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
   .workshop-btn[aria-selected="true"]{color:#ffe0b6;border-color:#8d6b45;background:linear-gradient(145deg,#3d302b,#242437);}
   .workshop-btn[data-tab="research"][aria-selected="true"]{color:#b8f1ed;border-color:#437774;background:linear-gradient(145deg,#234047,#182b39);}
@@ -2364,7 +2365,7 @@
   .combat-impact-layer{position:absolute;top:0;right:0;bottom:0;left:0;z-index:4;overflow:hidden;pointer-events:none;border-radius:inherit;}
   .rift-projectile-layer{position:absolute;top:0;right:0;bottom:0;left:0;z-index:5;overflow:hidden;pointer-events:none;}
   @media(prefers-reduced-motion:reduce){.scene-weather,.scene-ribbons{animation:none!important;}}
-  /* Comet controls live in Deeds; Rift retains its fixed viewport. */
+  /* The Comets tab lives inside the Deeds menu. */
   #comet-commands{position:relative;z-index:2;flex:none;min-width:0;margin:10px 0;padding:12px;border:1px solid #78699a;border-radius:12px;background:#151b30;color:#f0effb;}
   #comet-commands[hidden],#comet-commands button[hidden],#comet-journal[hidden],#comet-journal-heading[hidden],#legacy-comet-trials[hidden]{display:none;}
   #comet-commands h3{font-size:.95rem;line-height:1.4;margin:0 0 8px;}
@@ -2396,7 +2397,7 @@
   .wisp-progression{margin-top:10px;display:grid;gap:10px;}
   .wisp-progression>section{border-top:1px solid var(--line);padding-top:10px;}
   .wisp-progression section[data-state="maxed"]{border:1px solid #b59553;border-radius:10px;background:#3a2d1b;padding:10px;}
-  #tab-deeds .comet-purchase[data-state="completed"],#tab-ascend .node-card[data-state="maxed"],#tab-spirits .hero-stat-pill.wisp-level.upgrade-maxed,#tab-spirits .wisp-progression .upgrade-maxed{border:2px solid #d9b45e;background:linear-gradient(135deg,#44331c,#211d18);color:#ffe4a4;}
+  #tab-comets .comet-purchase[data-state="completed"],#tab-ascend .node-card[data-state="maxed"],#tab-spirits .hero-stat-pill.wisp-level.upgrade-maxed,#tab-spirits .wisp-progression .upgrade-maxed{border:2px solid #d9b45e;background:linear-gradient(135deg,#44331c,#211d18);color:#ffe4a4;}
   .wisp-progression .upgrade-maxed{border-radius:10px;padding:10px;}
   .study-select{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:100%;min-height:56px;text-align:left;border:0;background:transparent;color:var(--ink);padding:10px 0;font:inherit;cursor:pointer;}
   .study-select strong{flex:1 1 120px;min-width:min-content;overflow-wrap:normal;font-size:.85rem;}
@@ -3208,6 +3209,10 @@
   <button class="wisp-section-btn" id="nav-wisp-roster" data-wisp-tab="spirits" role="tab" aria-selected="true" aria-controls="tab-spirits" type="button">Wisps</button>
   <button class="wisp-section-btn" id="nav-formation" data-wisp-tab="formation" role="tab" aria-selected="false" aria-controls="tab-formation" type="button" tabindex="-1">Formation &amp; Bonds</button>
 </div>
+<div id="deeds-sections" role="tablist" aria-label="Deeds sections" hidden>
+  <button class="deeds-section-btn" id="nav-deeds-milestones" data-deeds-tab="deeds" role="tab" aria-selected="true" aria-controls="tab-deeds" type="button">Deeds &amp; Quests</button>
+  <button class="deeds-section-btn" id="nav-deeds-comets" data-deeds-tab="comets" role="tab" aria-selected="false" aria-controls="tab-comets" type="button" tabindex="-1">Comets</button>
+</div>
   <main>
 <div class="workshop-head" id="workshop-head" hidden>
 <h2 class="workshop-title">Workshop</h2>
@@ -3335,6 +3340,9 @@
       </div>
       <div class="section-label">Deeds</div>
       <div class="ach-grid" id="ach-list"></div>
+    </section>
+
+    <section class="tab-panel" id="tab-comets">
       <div class="section-label">Exclusive Comet Unlocks</div>
       <div id="shop-list"></div><section id="comet-commands" aria-labelledby="comet-command-title" tabindex="-1" hidden></section>
       <div class="section-label" id="comet-journal-heading" hidden>Comet Journal</div>
@@ -11299,8 +11307,6 @@ function renderCometJournal(){
   restoreControlViewport(viewport);
 }
 function renderAchievements(){
-  // Capture before the preceding Deed list can grow, wrap or lose a pending
-  // credit row. Capturing only around the shop itself is already too late.
   // Buying the Ritual removes its challenge list. The surviving focus target
   // can then be above the viewport; retain it through later pure refreshes too.
   var shopView=captureControlViewport(els['shop-list'],true);
@@ -11465,7 +11471,7 @@ var ENCYCLOPEDIA_MECHANICS = [
   {name:'Boss Traits', meta:'Boss mechanic', desc:'A boss appears every tenth Rift. Base traits rotate: Regrowth regenerates 0.9% max HP/s; Fractured Core regenerates 0.5%/s and takes +75% ability damage; Guardian’s Mark regenerates 0.6%/s and multiplies taps by 3. Those hit bonuses do not multiply passive Wisp damage. Vanguard reduces regeneration; Forge upgrades can reduce it further or strengthen the trait’s ability/tap multiplier.'},
   {name:'Astral Upgrades',meta:'Permanent Comet investments',desc:'Astral Core multiplies Wisp Power. Astral Echo multiplies automatic ability damage and resource rewards. Astral Convergence strengthens unlocked Ultimates. Each has ten permanent levels and a Rift gate; costs rise by 20% per level. No charges, consumables or manual activation. Former command purchases are refunded once in Comets; earned history remains.'},
   {name:'Deeds & Daily Quests',meta:'Comet rewards',desc:'Deeds are one-time milestones and unlocks. Daily Quests pay the displayed Comets when you press Claim. Login rewards cycle through seven days, with Prisms on the seventh reward. Comets buy permanent Astral upgrades.'},
-  {name:'Collection & Journal', meta:'Appearance and earlier unlocks', desc:'Choose a Rift theme in Collection. Deeds unlock additional themes; each colors the shared Rift landscape and frames the original enemies with its own circular design. Wisp and enemy identities stay the same. Themes never change damage, rewards or boss traits. Earlier Comet Trials, Rift Trail and Starfall Crest purchases remain available in Journal or Collection. Trials must be queued for a later Ascend and never restart automatically; starts and retries are free and marks are cosmetic.'},
+  {name:'Collection & Journal', meta:'Deeds → Comets', desc:'Choose a Rift theme in Collection. Deeds unlock additional themes; each colors the shared Rift landscape and frames the original enemies with its own circular design. Wisp and enemy identities stay the same. Themes never change damage, rewards or boss traits. Earlier Comet Trials, Rift Trail and Starfall Crest purchases remain available in Journal or Collection. Trials must be queued for a later Ascend and never restart automatically; starts and retries are free and marks are cosmetic.'},
   {name:'Wisp Power & effects', meta:'Wisp cards', desc:'Rift and Wisp cards show the same current passive DPS, including the current Rift’s damage Bonds and Support. Base DPS excludes temporary Support. Damage details show own Power, modifiers and separate ability damage per cast. Active Wisp cards show their Support or resource effects and enabled Bonds where relevant. Open Formation Bonds & guidance for the Bond pairs and their effects.'},
   {name:'Offline Progress', meta:'Idle system', desc:'Combat, abilities, unlocked Auto-Tap/Auto-Empower, and Forge queues run for up to 12 hours per absence. Ascension requires your manual choice and never runs offline. Lab research continues for the full absence, including queued levels while Lumen and Shards last and queued speed boosts while Motes last. Lumen/Shard reward rate starts at 70%; Echoing Rest can reach 100%, with preserved Rift Attunement bonuses added separately. The rate never extends the time cap. Offline combat can retreat from an unwinnable boss and retry when automated upgrades make it beatable; a timing-sensitive fight may keep its current mode.'},
   {name:'Save Backup', meta:'Settings · save protection', desc:'Progress is stored in this device or browser’s local save. Copy Current Save exports a backup code before reinstalling or changing device. Restoring requires confirmation and replaces the current save; old backup time cannot grant extra offline earnings. Reset Save permanently deletes progress. Settings and this guide do not pause combat.'}
@@ -11862,7 +11868,8 @@ function activateTab(tabName,settleScroll){
   if(tabName==='workshop') tabName=workshopSection;
   var inWorkshop=tabName==='forge' || tabName==='research';
   var inWisps=tabName==='spirits' || tabName==='formation';
-  var destination=inWorkshop ? 'workshop' : inWisps ? 'spirits' : tabName;
+  var inDeeds=tabName==='deeds' || tabName==='comets';
+  var destination=inWorkshop ? 'workshop' : inWisps ? 'spirits' : inDeeds ? 'deeds' : tabName;
   var btn=document.querySelector('.tab-btn[data-tab="'+destination+'"]');
   var panel=document.getElementById('tab-'+tabName);
   if(!btn || !panel) return;
@@ -11882,6 +11889,11 @@ function activateTab(tabName,settleScroll){
   if(inWisps){
     wispSections.querySelectorAll('.wisp-section-btn').forEach(function(b){var chosen=b.dataset.wispTab===tabName;b.setAttribute('aria-selected',String(chosen));b.tabIndex=chosen ? 0 : -1;});
   }
+  var deedsSections=document.getElementById('deeds-sections');
+  deedsSections.hidden=!inDeeds;
+  if(inDeeds){
+    deedsSections.querySelectorAll('.deeds-section-btn').forEach(function(b){var chosen=b.dataset.deedsTab===tabName;b.setAttribute('aria-selected',String(chosen));b.tabIndex=chosen ? 0 : -1;});
+  }
   if(inWorkshop){
     workshopSection=tabName;
     document.querySelectorAll('.workshop-btn').forEach(function(b){var chosen=b.dataset.tab===tabName;b.setAttribute('aria-selected',String(chosen));b.tabIndex=chosen ? 0 : -1;});
@@ -11892,7 +11904,9 @@ function activateTab(tabName,settleScroll){
   if(tabName==='forge') renderResearch();
   if(tabName==='research') renderLongStudies();
   if(tabName==='ascend'){renderAscendSummary();renderNodes();}
-  if(tabName==='deeds'){renderAchievements();renderCosmetics();renderDaily(true);}
+  if(inDeeds) renderAchievements();
+  if(tabName==='deeds') renderDaily(true);
+  if(tabName==='comets') renderCosmetics();
   checkAffordability(true,true);
   syncMainScrollMode(tabName);
   if(main && tabName!=='battle'){
@@ -11908,7 +11922,7 @@ function setupTabs(){
     void btn.offsetWidth;
     btn.classList.add('nav-feedback');
   }
-  function tabTarget(btn){return btn.dataset.wispTab || btn.dataset.tab;}
+  function tabTarget(btn){return btn.dataset.wispTab || btn.dataset.deedsTab || btn.dataset.tab;}
   function wire(group, subnav){
     group.forEach(function(btn,index){
       var name=tabTarget(btn);
@@ -11916,6 +11930,7 @@ function setupTabs(){
         btn.id='nav-'+name;
         if(name==='workshop') btn.setAttribute('aria-controls','tab-forge tab-research');
         else if(name==='spirits') btn.setAttribute('aria-controls','tab-spirits tab-formation');
+        else if(name==='deeds') btn.setAttribute('aria-controls','tab-deeds tab-comets');
         else{btn.setAttribute('aria-controls','tab-'+name);document.getElementById('tab-'+name).setAttribute('aria-labelledby',btn.id);}
         btn.setAttribute('aria-current',btn.classList.contains('active') ? 'page' : 'false');
         btn.setAttribute('aria-label',btn.querySelector('.lb').textContent);
@@ -11942,6 +11957,7 @@ function setupTabs(){
   wire(Array.from(document.querySelectorAll('.tab-btn')),false);
   wire(Array.from(document.querySelectorAll('.workshop-btn')),true);
   wire(Array.from(document.querySelectorAll('.wisp-section-btn')),true);
+  wire(Array.from(document.querySelectorAll('.deeds-section-btn')),true);
 }
 
 // ---------------------------------------------------------------
@@ -14337,7 +14353,7 @@ function tick(){
   if(sim.ascends>0){
     saveState();
     presentLiveAscendResult(sim);
-    if(liveTabVisible('deeds')){renderShop();renderCosmetics();}
+    if(liveTabVisible('comets')){renderShop();renderCosmetics();}
   }
   if(sim.completedStudies.length || sim.closedStudies.length){
     saveState();
@@ -14502,16 +14518,18 @@ function checkAffordability(visibleOnly,force){
   });
   renderAutoAscendControls();
   }
-  if(refresh('deeds')){
+  if(refresh('comets')){
   var trialStatus=document.querySelector('[data-trial-live-status]');
   if(trialStatus)setLiveText(trialStatus,cometTrialStatus());
   SHOP.forEach(function(item){updateCometShopCard(item,els['shop-list'].querySelector(('[data-comet-card="' + item.id + '"]')));});
+  renderCometCommands();
+  }
+  if(refresh('deeds')){
   els['daily-quest-list'].querySelectorAll('[data-quest-refresh]').forEach(function(btn){
     btn.disabled=!getDailyQuestRefreshPlan(btn.getAttribute('data-quest-refresh')).available;
   });
-  renderCometCommands();
   }
-  var purchaseTabs={'spirit-list':'spirits','research-list':'forge','study-list':'research','node-list':'ascend','shop-list':'deeds','daily-quest-list':'deeds'};
+  var purchaseTabs={'spirit-list':'spirits','research-list':'forge','study-list':'research','node-list':'ascend','shop-list':'comets','daily-quest-list':'deeds'};
   Object.keys(purchaseTabs).forEach(function(id){
     if(!refresh(purchaseTabs[id])) return;
     updatePurchasePriceColors(els[id]);
