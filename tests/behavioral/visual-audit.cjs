@@ -19,6 +19,24 @@ const start=driver.indexOf('  const samples=[];'),end=driver.indexOf("  await se
 assert(start>0&&end>start);
 driver=driver.slice(0,start)+String.raw`
   const samples=[];
+  if(width===390&&scale===1&&motion==='reduce'){
+   const art=await ev('('+async function(){
+    const sheet=Array.from(document.styleSheets).find(s=>s.href&&s.href.endsWith('/branding/art/gallery.css'));
+    if(!sheet)throw Error('Missing packaged card artwork stylesheet');
+    const urls=new Set([document.querySelector('.rift-painting').src]);
+    Array.from(sheet.cssRules).forEach(rule=>{
+     for(const m of rule.cssText.matchAll(/url\(["']?([^)"']+)["']?\)/g))urls.add(new URL(m[1],sheet.href).href);
+    });
+    const files=await Promise.all(Array.from(urls,async url=>{
+     if(new URL(url).origin!==location.origin)throw Error('Artwork requires external delivery '+url);
+     const img=new Image();img.src=url;await img.decode();
+     return {name:new URL(url).pathname,width:img.naturalWidth,height:img.naturalHeight};
+    }));
+    return files.sort((a,b)=>a.name.localeCompare(b.name));
+   }.toString()+')()');
+   ok(art.length>=21&&art.every(f=>f.width>0&&f.height>0),'local art decodes at its shipped URL');
+   samples.push({screen:'packaged-art',files:art,bad:[]});
+  }
   // Every destination shares the same six readable wallets, including at 2× text.
   for(const height of [844,600]){
    await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});
@@ -63,6 +81,20 @@ driver=driver.slice(0,start)+String.raw`
    await ev('prismQa.visualSet(prismQa.visualSeed(),'+JSON.stringify(screen)+');document.querySelector("main").scrollTop=0');await pause(300);
    const measured=await ev('('+function(screen){
     const root=document.getElementById('tab-'+screen),bad=[];
+    if(screen==='spirits'){
+     root.querySelectorAll('[data-wisp-card]').forEach(card=>{
+      const id=card.dataset.wispCard;
+      if(!getComputedStyle(card).backgroundImage.includes('/'+id+'.webp'))bad.push({id,missing:'individual Wisp painting'});
+      const action=card.querySelector('.wisp-empower-action');
+      if(!action||!action.getClientRects().length)return;
+      const label=action.querySelector('strong'),price=action.querySelector('[data-price-currency]');
+      if(!label||!price)return;
+      const range=document.createRange();range.selectNodeContents(label);
+      const l=range.getBoundingClientRect(),p=price.getBoundingClientRect();
+      if(Math.min(l.bottom,p.bottom)<=Math.max(l.top,p.top))bad.push({id,layout:'action and price on separate rows'});
+      if(Math.min(l.right,p.right)-Math.max(l.left,p.left)>1&&Math.min(l.bottom,p.bottom)-Math.max(l.top,p.top)>1)bad.push({id,overlap:'action and price'});
+     });
+    }
     root.querySelectorAll('button,select,.name,.desc,h2,h3,.effect-note,.earned-effect,.ab-col,.chapter-copy').forEach(e=>{if(!e.getClientRects().length)return;const r=e.getBoundingClientRect(),banner=e.closest('.chapter-head'),b=banner&&banner.getBoundingClientRect();if(r.width>0&&(r.left<-.5||r.right>innerWidth+1||e.scrollWidth>e.clientWidth+2||b&&(r.top<b.top||r.bottom>b.bottom)))bad.push({tag:e.tagName,cls:e.className,text:e.textContent.slice(0,80),left:r.left,right:r.right,scroll:e.scrollWidth,client:e.clientWidth});});
     return {bad,bodyWidth:document.body.scrollWidth,inner:innerWidth};
    }.toString()+')('+JSON.stringify(screen)+')');
@@ -86,7 +118,10 @@ driver=driver.slice(0,start)+String.raw`
    for(const [screen,selector] of [['ascend','#node-list'],['deeds','#shop-list'],['deeds','#theme-list']]){
     await ev('prismQa.visualSet(prismQa.visualSeed(),'+JSON.stringify(screen)+');document.querySelector('+JSON.stringify(selector)+').scrollIntoView({block:"start"})');await pause(300);await shot(selector.slice(1));
    }
-   await ev('prismQa.visualSet(prismQa.visualSeed(),"battle")');await tap('#settings-btn');await shot('settings');await tap('#encyclopedia-btn');await shot('encyclopedia');await tap('#settings-close');
+   await ev('prismQa.visualSet(prismQa.visualSeed(),"battle")');await tap('#settings-btn');
+   const guideArt=await ev('Array.from(document.querySelectorAll("#settings-home .man-card"),card=>getComputedStyle(card).backgroundImage)');
+   ok(guideArt.length>0&&guideArt.every(background=>background.includes('journal.webp')),'Settings guide cards carry journal artwork');
+   await shot('settings');await tap('#encyclopedia-btn');await shot('encyclopedia');await tap('#settings-close');
    await tap('#rift-farm-btn');await tap('#rift-back-one');await shot('farm-navigation');await tap('#rift-push-btn');
    await ev('prismQa.visualDaily()');await shot('daily-reward');await tap('#daily-claim');
    await ev('prismQa.visualSet(prismQa.visualSeed(),"research")');await tap('[data-study-slot]');await shot('lab-catalogue');
