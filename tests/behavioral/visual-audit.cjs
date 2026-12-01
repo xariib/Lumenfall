@@ -117,7 +117,10 @@ driver=driver.slice(0,start)+String.raw`
    for(const [screen,selector] of [['ascend','#node-list'],['deeds','#shop-list'],['deeds','#theme-list']]){
     await ev('prismQa.visualSet(prismQa.visualSeed(),'+JSON.stringify(screen)+');document.querySelector('+JSON.stringify(selector)+').scrollIntoView({block:"start"})');await pause(300);await shot(selector.slice(1));
    }
-   await ev('prismQa.visualSet(prismQa.visualSeed(),"battle")');await tap('#settings-btn');await shot('settings');await tap('#encyclopedia-btn');await shot('encyclopedia');await tap('#settings-close');
+   await ev('prismQa.visualSet(prismQa.visualSeed(),"battle")');await tap('#settings-btn');
+   const guideArt=await ev('Array.from(document.querySelectorAll("#settings-home .man-card"),card=>getComputedStyle(card).backgroundImage)');
+   ok(guideArt.length>0&&guideArt.every(background=>background.includes('journal.webp')),'Settings guide cards carry journal artwork');
+   await shot('settings');await tap('#encyclopedia-btn');await shot('encyclopedia');await tap('#settings-close');
    await tap('#rift-farm-btn');await tap('#rift-back-one');await shot('farm-navigation');await tap('#rift-push-btn');
    await ev('prismQa.visualDaily()');await shot('daily-reward');await tap('#daily-claim');
    await ev('prismQa.visualSet(prismQa.visualSeed(),"research")');await tap('[data-study-slot]');await shot('lab-catalogue');
