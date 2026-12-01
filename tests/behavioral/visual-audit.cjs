@@ -81,6 +81,12 @@ driver=driver.slice(0,start)+String.raw`
    await ev('prismQa.visualSet(prismQa.visualSeed(),'+JSON.stringify(screen)+');document.querySelector("main").scrollTop=0');await pause(300);
    const measured=await ev('('+function(screen){
     const root=document.getElementById('tab-'+screen),bad=[];
+    if(screen==='deeds'){
+     const notice=root.querySelector('[data-offline-policy]'),style=getComputedStyle(notice);
+     const artHeight=parseFloat(style.getPropertyValue('--notice-art-height'));
+     const textTop=notice.querySelector('.info').getBoundingClientRect().top-notice.getBoundingClientRect().top;
+     if(!style.backgroundImage.includes('comets.webp')||!(artHeight>0&&textTop>=artHeight))bad.push({id:'offline-policy',artHeight,textTop});
+    }
     if(screen==='spirits'){
      root.querySelectorAll('[data-wisp-card]').forEach(card=>{
       const id=card.dataset.wispCard;

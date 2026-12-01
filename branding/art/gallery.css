@@ -33,6 +33,18 @@ main .tab-panel:not(#tab-battle) .card,
   background-repeat: no-repeat;
 }
 
+/* The offline policy can include a long refund notice. Its illustrated header
+   ends above the opaque surface used for every line of that notice. */
+main #tab-deeds .card[data-offline-policy] {
+  --notice-art-height: 35px;
+  padding-top: calc(var(--notice-art-height) + 5px);
+  background-image:
+    linear-gradient(180deg,rgba(15,24,40,.22),rgba(15,24,40,.42) 15px,#142136 var(--notice-art-height),#111b2c 100%),
+    var(--card-scene);
+  background-position: left top, center 43%;
+  background-size: 100% 100%, cover;
+}
+
 .hero-top .wisp-portrait, .formation-member .wisp-portrait { overflow: visible; }
 #tab-spirits .hero-card .hero-top .wisp-portrait {
   padding: 3px;
