@@ -23,7 +23,7 @@ const cases=String.raw`
    {tab:'forge',button:'[data-research="arcanecal"]',card:'[data-forge-card="arcanecal"]',prices:{lumen:15000,shard:120},field:'research',id:'arcanecal'},
    {tab:'research',button:'[data-study="guardmastery"]',card:'[data-study-card="guardmastery"]',prices:{lumen:600,shard:40},field:'activeStudies',id:'guardmastery'},
    {tab:'ascend',button:'[data-node="swift"]',card:null,prices:{prism:1},field:'nodes',id:'swift'},
-   {tab:'deeds',button:'[data-shop="astralcore"]',card:null,prices:{comet:750},field:'astralUpgrades',id:'astralcore'}
+   {tab:await ev('document.getElementById("tab-comets") ? "comets" : "deeds"'),button:'[data-shop="astralcore"]',card:null,prices:{comet:750},field:'astralUpgrades',id:'astralcore'}
   ];
   for(const spec of specs){
    const fixture=await ev('prismQa.collectionSeed()');
