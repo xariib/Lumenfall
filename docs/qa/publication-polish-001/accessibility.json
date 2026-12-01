@@ -1,0 +1,165 @@
+{
+  "sourceSha256": "6efc797a2ff4d0b6027a73abac4657140fe488e43120cfa58cb3976f0483f2f9",
+  "method": "Chromium CDP Accessibility.getFullAXTree; exposed AX controls and StaticText, attributed using DOM backend node IDs. Candidate game HTML served byte-for-byte unchanged.",
+  "viewport": [
+    390,
+    844
+  ],
+  "errors": [],
+  "screens": {
+    "wisps": {
+      "beforeEarning": {
+        "role": "button",
+        "name": "Wisps",
+        "focusable": true
+      },
+      "afterEarningEmber": {
+        "role": "button",
+        "name": "Wisps — Empower Ember",
+        "focusable": true
+      },
+      "emberTaps": 7,
+      "afterEmpower": {
+        "role": "button",
+        "name": "Wisps",
+        "focusable": true
+      },
+      "afterEarningTide": {
+        "role": "button",
+        "name": "Wisps — Recruit Tide Sprite",
+        "focusable": true
+      },
+      "tideRiftAttacks": 114,
+      "afterRecruit": {
+        "role": "button",
+        "name": "Wisps",
+        "focusable": true
+      }
+    },
+    "forge": {
+      "closed": {
+        "summary": {
+          "role": "DisclosureTriangle",
+          "name": "＋ Recharge details",
+          "focusable": true,
+          "expanded": false
+        },
+        "preview": [
+          "Current: 6 s to recharge naturally\nNext: 5.56 s to recharge naturally"
+        ],
+        "detail": []
+      },
+      "open": {
+        "summary": {
+          "role": "DisclosureTriangle",
+          "name": "− Recharge details",
+          "focusable": true,
+          "focused": true,
+          "expanded": true
+        },
+        "detail": [
+          "Current: 6 s ÷ 1 recharge speed ≈ 6 s. Next: 6 s ÷ 1.08 recharge speed ≈ 5.5556 s."
+        ]
+      }
+    },
+    "ascend": {
+      "closed": {
+        "summary": {
+          "role": "DisclosureTriangle",
+          "name": "How your Prisms are calculated",
+          "focusable": true,
+          "expanded": false
+        },
+        "detail": [],
+        "payout": [
+          "+0 Prisms"
+        ],
+        "button": {
+          "role": "button",
+          "name": "Ascend",
+          "disabled": true
+        },
+        "requirements": [
+          "Clear Rift 15 to unlock your first Ascend. (13 to go)"
+        ],
+        "resetAndKeep": [
+          "RESETS",
+          "Rift depth",
+          "Wisp levels",
+          "Current Lumen",
+          "KEEPS",
+          "Wisp Rarity, Modules, Ultimates & Mastery",
+          "Recruitment entitlements",
+          "Rift Forge upgrades",
+          "Research Lab progress",
+          "Prisms & this tree",
+          "Comets, Motes, Sigils & Deeds"
+        ]
+      },
+      "open": {
+        "summary": {
+          "role": "DisclosureTriangle",
+          "name": "How your Prisms are calculated",
+          "focusable": true,
+          "focused": true,
+          "expanded": true
+        },
+        "detail": [
+          "Cleared Rift",
+          "2",
+          "Depth reward before bonuses",
+          "about 2.828",
+          "Swift Ascension",
+          "0 ranks · +0%",
+          "Ascendant Clarity",
+          "0 completed levels · +0%",
+          "Combined bonus",
+          "about 1.000×",
+          "You receive now",
+          "0 Prisms",
+          "Your first Ascension pays the full depth reward. Tree bonuses and completed Lab research multiply together. On later Ascensions, beating your last rewarded clear earns 20% of the base reward plus your full upgrade bonus, rounded down to whole Prisms. Clearing new depths adds more. A tie or a lower clear earns no Prisms."
+        ]
+      }
+    },
+    "boss": {
+      "fixture": "Earned Rift 175 campaign roster, resources, Forge/Lab levels placed at record 190, loaded through normal save slots.",
+      "region": {
+        "role": "region",
+        "name": "Next power"
+      },
+      "heading": {
+        "role": "heading",
+        "name": "Next power",
+        "level": 3
+      },
+      "goal": [
+        "Rift 190 · Battle Tempering 54"
+      ],
+      "detail": [
+        "Passive Wisp damage ×1.54 for 1,562,472,252 Lumen and 39,061,807 Shards."
+      ],
+      "gate": [
+        "Masterwork Tempering 16 opens at Rift 220."
+      ],
+      "action": {
+        "role": "button",
+        "name": "View Forge upgrade",
+        "focusable": true
+      },
+      "destination": {
+        "upgrade": {
+          "role": "button",
+          "name": "Lumen 1.56B Shards 39.06M Upgrade",
+          "focusable": true,
+          "focused": true
+        },
+        "cardTitle": [
+          "Battle Tempering"
+        ]
+      }
+    }
+  },
+  "limits": "Desktop Chromium with mobile touch emulation; no physical Android or TalkBack session.",
+  "browser": "158.0.8127.36",
+  "status": "pass"
+}

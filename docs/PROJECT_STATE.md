@@ -1,6 +1,6 @@
 # Lumenfall — current delivery status
 
-The [publication polish](tasks/PUBLICATION_POLISH_001.md) adds earned Wisp cues, larger wallet text, clearer Forge and Ascend explanations, and a next action at a regenerating boss. Wisp recruitment keeps its existing requirements and prices. Android delivery and device acceptance are pending.
+The [publication polish](tasks/PUBLICATION_POLISH_001.md) shipped in [Android 0.2.189](https://github.com/xariib/Lumenfall/releases/tag/android-1000189) through PR #79 at `ee25a9ad`. Players now see when they can afford their first Wisp action at the existing requirements and price. Currency text scales, Forge and Ascend explain their effects, and the guide recommends a next action at a stalled boss. The seven-day simulation matched Android 0.2.187 and the signed emulator upgrade retained both saves and paid research. Physical-phone, TalkBack and human pacing acceptance remain open. [Public APK verification](qa/publication-polish-001/android-public.json)
 
 The [endgame combat fix](tasks/ENDGAME_COMBAT_ARITHMETIC_001.md) shipped in
 [Android 0.2.187](https://github.com/xariib/Lumenfall/releases/tag/android-1000187)
