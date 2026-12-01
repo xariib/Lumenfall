@@ -1,0 +1,21 @@
+# RIFT_ENEMY_FRAMING_001 — full enemy portraits in the Rift
+
+## Request and baseline
+
+Keep the published art style and show the whole body and details of every enemy inside the big combat circle. Deliver the correction through the Android in-game updater. The player reported clipped enemies on the [game-art release](GAME_ART_001.md), Android 0.2.195. Work started from main `079f0499de02fc479f79a47b79eaf0b640f55c5d` in an isolated art worktree. The open Google Play readiness PR concerns a separate feature.
+
+## Acceptance and checkpoint
+
+- Inspect the original illustrations, the shipped symbols and their actual combat framing for all 23 enemy species. Preserve the approved painted appearance and gameplay.
+- Verify body extremities, details and boss decoration against the visible aperture across Rift looks, combat motion and phone layouts. Save visual evidence and a focused regression check.
+- Validate the integrated candidate under the existing checks. Deliver and verify the signed update and record its actual version and acceptance limits.
+
+## Implementation and local evidence
+
+The released Glass Wastes, Void Basilica and Crown of Night applied polygon clips to regular enemies after the SVGs had been laid out. The original size check passed because clipping did not change the measured bounding box. Removing those three masks keeps the full portraits at their published scale. The original bestiary plate also put two columns of the Wyvern's wing inside the Mantis cell. Both SVGs were traced from their complete, separate painted silhouettes with their original nine color layers. The other 21 enemy drawings and both game scripts are byte-identical to 0.2.195. [Before and after](../qa/rift-enemy-framing-001/before-after.webp)
+
+The existing Rift browser gate now checks unbounded source ink, actual painted hit targets and boss crests against the innermost ring. It runs all species in their regular and boss forms, tests motion and reduced motion, and includes a 320 × 640 phone at double text size. The published game failed on the Mantis at Rift 51. Reapplying one published mask or oversizing the figure triggers the corresponding regression check. All four full-state offline reference windows agreed before rebinding the source hash. The wider art audit passed 1,987 checks across 16 profiles. [Browser evidence](../qa/rift-enemy-framing-001/portrait-checks.json)
+
+Changed product bytes are confined to the enemy CSS and two SVGs in `index.html`. Tests extend `rift-visual-unlocks.cjs` with `rift-enemy-framing.cjs`, update the verified offline source binding and capture three representative encounters on the installed APK in `scripts/ci/android-upgrade.cjs`. Node 24.22.3 and Chromium 158.0.8127.36 passed the local checks. The Android fixture also passed a browser rehearsal at the previous installed viewport of 320 × 616.
+
+Across the four detailed phone and motion profiles, 1,104 encounters covered 5,520 poses and 83,916 painted hit probes. The least clearance measured between the artwork and the inside rim was 5.38 CSS pixels. Release validation is pending. Next step is to verify the proposed merge and the signed APK, then publish the in-game update. Physical-phone and exact WebView 60 art review remain open.
