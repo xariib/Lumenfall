@@ -10,7 +10,7 @@ fs.writeFileSync(path.join(stage,'index.html'),instrumented.replace('window.__lu
 let browser,server,session,seq=0,buffer='',closed=false,completion;const pending=new Map(),records=[];
 function send(method,params={},sid=session){return new Promise((resolve,reject)=>{const id=++seq,timer=setTimeout(()=>{pending.delete(id);reject(Error('CDP deadline '+method));},10000);pending.set(id,{resolve,reject,timer});browser.stdio[3].write(JSON.stringify({id,method,params,...(sid?{sessionId:sid}:{})})+'\0');});}
 async function evaluate(expression){const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;}
-async function key(key,code=key){await send('Input.dispatchKeyEvent',{type:'rawKeyDown',key,code,windowsVirtualKeyCode:key===' '?32:9});await send('Input.dispatchKeyEvent',{type:'keyUp',key,code,windowsVirtualKeyCode:key===' '?32:9});}
+async function key(key,code=key){const windowsVirtualKeyCode={' ':32,ArrowLeft:37,ArrowRight:39,Tab:9}[key];await send('Input.dispatchKeyEvent',{type:'rawKeyDown',key,code,windowsVirtualKeyCode});await send('Input.dispatchKeyEvent',{type:'keyUp',key,code,windowsVirtualKeyCode});}
 async function run(){
  server=await serve(stage);const url='http://127.0.0.1:'+server.address().port+'/index.html?qaScenario=nav-workshop-contract&qaFixture=fresh';
  browser=spawn(process.argv[2] || '/usr/bin/chromium',['--headless=new','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--remote-debugging-pipe','--user-data-dir='+path.join(stage,'profile'),'about:blank'],{stdio:['ignore','ignore','pipe','pipe','pipe']});
@@ -23,6 +23,7 @@ async function run(){
   const deadline=Date.now()+10000;while(!await evaluate("!!document.querySelector('#qa-result[data-status]')")){assert(Date.now()<deadline,'startup deadline');await new Promise(r=>setTimeout(r,20));}
   await evaluate(`(()=>{const b=window.__lumenfallQaBridge,s=b.freshStateSnapshot();s.schemaVersion=1;delete s.offline12hRefund;s.owned={offline24:true,offline48:true};s.nodes.reserves=3;s.comets=100;s.prisms=100;s.maxDepthEver=150;s.ascendCount=25;['wispascend','guardmastery','shardstudy','lumenstudy','motestudy','measuredinquiry'].forEach(function(id,i){s.longStudyLevels[id]=i<2?9:8;});s.achieved.d100=true;b.setState(s);b.upgradeClarity.render();document.documentElement.style.fontSize=${JSON.stringify(scale*100+'%')};document.querySelector('[data-tab=deeds]').focus();})()`);
   await key(' ','Space');await evaluate('document.fonts.ready');
+  await evaluate('document.getElementById("nav-deeds-milestones").focus()');await key('ArrowRight','ArrowRight');
   // The completed QA scenario pauses CSS animations as well as gameplay. Keep
   // gameplay frozen but let entrance transforms settle before target geometry.
   await evaluate("document.querySelector('#qa-result').style.display='none';document.body.classList.remove('app-paused');window.__offline12hRenderHud();document.querySelector('#toast').classList.remove('show')");
@@ -60,6 +61,7 @@ async function run(){
   const shot=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(evidence,`${width}-${scale}.png`),Buffer.from(shot.data,'base64'));
   records[records.length-1].contrast=observation.contrast;
   records[records.length-1].backgroundUpperBound=observation.backgroundUpperBound;
+  await evaluate('document.getElementById("nav-deeds-comets").focus({preventScroll:true})');await key('ArrowLeft','ArrowLeft');
   const conditions=[];
   for(const [id,target]of [['autotap-rift',250],['autotap-kills',10000],['labmaster-rift',350],['labmaster-lab',100],['labmaster-subjects',10]]){
     const row=await evaluate(`(()=>{const el=document.querySelector('[data-deed-condition="${id}"]');el.scrollIntoView({block:'center'});const r=el.getBoundingClientRect();return {id:${JSON.stringify(id)},text:el.textContent,target:Number(el.dataset.target),left:r.left,right:r.right,overflow:el.scrollWidth-el.clientWidth,visible:!!el.getClientRects().length};})()`);

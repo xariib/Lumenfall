@@ -41,7 +41,7 @@ driver=driver.slice(0,start)+String.raw`
   for(const height of [844,600]){
    await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});
    let rift;
-   for(const screen of ['battle','spirits','forge','research','ascend','deeds']){
+   for(const screen of ['battle','spirits','forge','research','ascend','deeds','comets']){
     await ev('prismQa.visualSet(prismQa.visualSeed(),'+JSON.stringify(screen)+');prismQa.ready();prismQa.tab('+JSON.stringify(screen)+')');
     const hud=await ev('('+function(){
      return Array.from(document.querySelectorAll('.hud .chip')).map(e=>{
@@ -77,11 +77,11 @@ driver=driver.slice(0,start)+String.raw`
    }
   }
   await send('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:true});
-  for(const screen of ['battle','spirits','forge','research','ascend','deeds']){
+  for(const screen of ['battle','spirits','forge','research','ascend','deeds','comets']){
    await ev('prismQa.visualSet(prismQa.visualSeed(),'+JSON.stringify(screen)+');document.querySelector("main").scrollTop=0');await pause(300);
    const measured=await ev('('+function(screen){
     const root=document.getElementById('tab-'+screen),bad=[];
-    if(screen==='deeds'){
+    if(screen==='comets'){
      const notice=root.querySelector('[data-offline-policy]'),style=getComputedStyle(notice);
      const artHeight=parseFloat(style.getPropertyValue('--notice-art-height'));
      const textTop=notice.querySelector('.info').getBoundingClientRect().top-notice.getBoundingClientRect().top;
@@ -121,7 +121,7 @@ driver=driver.slice(0,start)+String.raw`
   if(width===390&&scale===1&&motion==='reduce'||width===320&&scale===2&&motion==='reduce'){
    await shot('lab-catalogue-'+width+'-'+scale);
    await ev('prismQa.ready()');
-   for(const [screen,selector] of [['ascend','#node-list'],['deeds','#shop-list'],['deeds','#theme-list']]){
+   for(const [screen,selector] of [['ascend','#node-list'],['comets','#shop-list'],['comets','#theme-list']]){
     await ev('prismQa.visualSet(prismQa.visualSeed(),'+JSON.stringify(screen)+');document.querySelector('+JSON.stringify(selector)+').scrollIntoView({block:"start"})');await pause(300);await shot(selector.slice(1));
    }
    await ev('prismQa.visualSet(prismQa.visualSeed(),"battle")');await tap('#settings-btn');
