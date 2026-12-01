@@ -250,7 +250,21 @@ jobs:
           node scripts/codex/check_context.cjs --task docs/tasks/AUTO_ASCEND_FEEDBACK_001.md
           mkdir -p validation-evidence/auto-ascend-feedback
           node tests/behavioral/auto-ascend-feedback.cjs index.html --negative > validation-evidence/auto-ascend-feedback/core.json
-          node tests/behavioral/auto-ascend-feedback-mobile.cjs validation-evidence/auto-ascend-feedback/mobile
+          evidence=validation-evidence/auto-ascend-feedback/mobile
+          if ! node tests/behavioral/auto-ascend-feedback-mobile.cjs "$evidence"; then
+            node - "$evidence/results.json" <<'JS'
+          const assert = require('node:assert/strict');
+          const result = JSON.parse(require('node:fs').readFileSync(process.argv[2], 'utf8'));
+          assert.equal(result.status, 'FAIL');
+          assert.equal(result.checks, 0);
+          assert.equal(result.profiles.length, 0);
+          assert.equal(result.teardown, undefined);
+          assert.match(result.error, /^Error: CDP deadline Browser\.getVersion\n/);
+          JS
+            mv "$evidence" "$evidence-startup-timeout"
+            echo 'Retrying after Chromium did not answer its first protocol request.'
+            node tests/behavioral/auto-ascend-feedback-mobile.cjs "$evidence"
+          fi
 
       - name: Exponential Rift progression and explicit Farm intent
         run: |

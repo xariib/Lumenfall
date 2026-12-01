@@ -42,9 +42,10 @@ passed. The plan verifies all 189 cases exactly once and keeps the original
 negative controls, including omitting a job or giving it a non-success status.
 Actionlint 1.7.12 validates the revised workflow.
 
-The first exact-commit rehearsal recorded a Chromium `Browser.getVersion`
-timeout before the Auto Ascend UI checks ran. The same setup timeout occurred
-during the portrait release's validation. Browser assertions and
+The first exact-commit rehearsal and the next PR run recorded a Chromium
+`Browser.getVersion` timeout before the Auto Ascend UI checks ran. The workflow
+now preserves the failed launch and retries once only when the first protocol
+request times out before any checks or profiles run. Browser assertions and
 deadlines are unchanged. The rehearsal also found roughly 145 MB of tracked
 historical evidence included in each generic upload, so the workflow now
 collects the files created or changed by the current job before upload.
