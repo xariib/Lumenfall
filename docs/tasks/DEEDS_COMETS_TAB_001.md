@@ -20,4 +20,6 @@ The first staged offline UI check caught an illustration rule still targeting De
 
 Baseline Chromium 158.0.8127.36 passed the permanent-upgrade UI on 18 profiles and collection prices on 12 profiles. The candidate passed the same profiles after routing the existing checks through Comets and adding touch, keyboard, separate scroll restoration and theme-save assertions. Node 24.22.3 matched all four full offline endpoint states and canonical digests before rebinding the source hash. [Offline replay](../qa/deeds-comets-tab-001/offline-replay.json)
 
+The first signed candidate reached both Deeds sections with native touch and saved the Default and Ember themes to both slots. A later WebView connection closed during the separate Wisp migration check, so the complete signed upgrade is being rerun. Main navigation acceptance now checks both labelled Deeds panels after the old one-panel ARIA assertion was caught by CI. [Candidate run](https://github.com/xariib/Lumenfall/actions/runs/46689916150)
+
 Next, run GitHub validation and the signed Android upgrade checks for [PR #83](https://github.com/xariib/Lumenfall/pull/83). Physical-phone and exact WebView 60 acceptance are pending.
