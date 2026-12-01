@@ -22,4 +22,10 @@ Baseline Chromium 158.0.8127.36 passed the permanent-upgrade UI on 18 profiles a
 
 The signed Android 0.2.200 candidate reached both Deeds sections with native touch and saved the Default and Ember themes to both slots. The first attempt lost its WebView connection during the later Wisp migration check. The retry passed the complete upgrade, updater and retail launch checks. The final browser fixtures check both labelled Deeds panels and use Comets for the existing capped, locked and affordability checks. These test updates retain the signed candidate's production bytes. [Candidate run](https://github.com/xariib/Lumenfall/actions/runs/46689916150)
 
-Next, run GitHub validation and the signed Android upgrade checks for [PR #83](https://github.com/xariib/Lumenfall/pull/83). Physical-phone and exact WebView 60 acceptance are pending.
+## Integration and Android delivery
+
+[PR #83](https://github.com/xariib/Lumenfall/pull/83) integrated at `8e8d8e5013e19d5846d7d95d77c8d0b676bd5a72`. Eight PR workflows and nine workflows on the exact merge revision passed, including the stateful regression suite and isolated offline catch-up. The [signed Android build](https://github.com/xariib/Lumenfall/actions/runs/46712079132) published [Android 0.2.201](https://github.com/xariib/Lumenfall/releases/tag/android-1000201). [CI evidence](../qa/deeds-comets-tab-001/integrated-validation.json)
+
+The installed Android WebView accepted touch on **Deeds → Comets**, saved Default and Ember theme choices to both slots, and retained paid research during the signed upgrade. The installer opened the app and the retail image launched normally. The public updater feed offered version code `1000201`. Both public download routes returned identical signed bytes and all 33 packaged files matched the manifest. [Public APK verification](../qa/deeds-comets-tab-001/android-public.json)
+
+Physical-phone, TalkBack and exact WebView 60 acceptance remain open. The next acceptance step is a physical handset check of Deeds and Comets with touch and assistive navigation.
