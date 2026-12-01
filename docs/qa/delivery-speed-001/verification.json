@@ -1,0 +1,347 @@
+{
+  "status": "PASS",
+  "pullRequest": "https://github.com/xariib/Lumenfall/pull/84",
+  "validatedCommit": "ae99c3d62a005fdff6525bb3ec75b912dda0aac1",
+  "integrationBase": "2505696b1a6aae572af0307ca98fbd70bcb6a148",
+  "scenarioCount": 189,
+  "offlineChildDeadlineMs": 300000,
+  "pullRequestBaselineSeconds": 3348,
+  "exactCommitBaselineSeconds": 3232,
+  "publicationGateReadOnly": "PASS on exact validated SHA using GitHub API and the release gate script",
+  "pullRequestRuns": [
+    {
+      "id": 46712409962,
+      "name": "Wisp scroll validation",
+      "conclusion": "success",
+      "attempt": 1,
+      "seconds": 149,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712409962"
+    },
+    {
+      "id": 46712409954,
+      "name": "Permanent progression and direct cards validation",
+      "conclusion": "success",
+      "attempt": 1,
+      "seconds": 123,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712409954"
+    },
+    {
+      "id": 46712410185,
+      "name": "Prism feature validation",
+      "conclusion": "skipped",
+      "attempt": 1,
+      "seconds": 1,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712410185"
+    },
+    {
+      "id": 46712410275,
+      "name": "Prism mobile engine and economy acceptance",
+      "conclusion": "skipped",
+      "attempt": 1,
+      "seconds": 9,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712410275"
+    },
+    {
+      "id": 46712410184,
+      "name": "Research Lab expansion validation",
+      "conclusion": "success",
+      "attempt": 1,
+      "seconds": 200,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712410184"
+    },
+    {
+      "id": 46712410191,
+      "name": "Comet shop and Deeds validation",
+      "conclusion": "success",
+      "attempt": 1,
+      "seconds": 211,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712410191"
+    },
+    {
+      "id": 46712410098,
+      "name": "Ascension Tree focused validation",
+      "conclusion": "success",
+      "attempt": 1,
+      "seconds": 602,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712410098"
+    },
+    {
+      "id": 46712410447,
+      "name": "Pre-merge validation",
+      "conclusion": "success",
+      "attempt": 1,
+      "seconds": 802,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712410447"
+    },
+    {
+      "id": 46712410285,
+      "name": "Shared UI layout validation",
+      "conclusion": "success",
+      "attempt": 1,
+      "seconds": 941,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712410285"
+    },
+    {
+      "id": 46712410039,
+      "name": "Rift Forge expansion validation",
+      "conclusion": "success",
+      "attempt": 1,
+      "seconds": 1272,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712410039"
+    }
+  ],
+  "exactCommitRuns": [
+    {
+      "id": 46712545017,
+      "name": "Permanent progression and direct cards validation",
+      "conclusion": "success",
+      "attempt": 1,
+      "seconds": 210,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712545017"
+    },
+    {
+      "id": 46712545237,
+      "name": "Wisp scroll validation",
+      "conclusion": "success",
+      "attempt": 2,
+      "seconds": 574,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712545237"
+    },
+    {
+      "id": 46712541379,
+      "name": "Shared UI layout validation",
+      "conclusion": "success",
+      "attempt": 1,
+      "seconds": 979,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712541379"
+    },
+    {
+      "id": 46712541332,
+      "name": "Migration focused regressions",
+      "conclusion": "success",
+      "attempt": 1,
+      "seconds": 475,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712541332"
+    },
+    {
+      "id": 46712541104,
+      "name": "Ascension Tree focused validation",
+      "conclusion": "success",
+      "attempt": 1,
+      "seconds": 520,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712541104"
+    },
+    {
+      "id": 46712541192,
+      "name": "Pre-merge validation",
+      "conclusion": "success",
+      "attempt": 2,
+      "seconds": 1489,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712541192"
+    },
+    {
+      "id": 46712535845,
+      "name": "Comet shop and Deeds validation",
+      "conclusion": "success",
+      "attempt": 1,
+      "seconds": 272,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712535845"
+    },
+    {
+      "id": 46712535816,
+      "name": "Research Lab expansion validation",
+      "conclusion": "success",
+      "attempt": 1,
+      "seconds": 337,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712535816"
+    },
+    {
+      "id": 46712535933,
+      "name": "Rift Forge expansion validation",
+      "conclusion": "success",
+      "attempt": 1,
+      "seconds": 561,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712535933"
+    }
+  ],
+  "pullRequestJobs": [
+    {
+      "id": 142875429674,
+      "name": "Lab and offline UI",
+      "conclusion": "success",
+      "seconds": 485,
+      "queueSeconds": 3,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712410447/job/142875429674"
+    },
+    {
+      "id": 142875429995,
+      "name": "Lumenfall isolated offline catch-up",
+      "conclusion": "success",
+      "seconds": 102,
+      "queueSeconds": 3,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712410447/job/142875429995"
+    },
+    {
+      "id": 142875430044,
+      "name": "Wisps, tooling and defect controls",
+      "conclusion": "success",
+      "seconds": 380,
+      "queueSeconds": 2,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712410447/job/142875430044"
+    },
+    {
+      "id": 142875430079,
+      "name": "Startup and Rift UI",
+      "conclusion": "success",
+      "seconds": 558,
+      "queueSeconds": 7,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712410447/job/142875430079"
+    },
+    {
+      "id": 142875430241,
+      "name": "Progression and currencies",
+      "conclusion": "success",
+      "seconds": 520,
+      "queueSeconds": 122,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712410447/job/142875430241"
+    },
+    {
+      "id": 142875430263,
+      "name": "Stateful behavioral regression (main-2)",
+      "conclusion": "success",
+      "seconds": 573,
+      "queueSeconds": 14,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712410447/job/142875430263"
+    },
+    {
+      "id": 142875430289,
+      "name": "Stateful behavioral regression (main-1)",
+      "conclusion": "success",
+      "seconds": 371,
+      "queueSeconds": 272,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712410447/job/142875430289"
+    },
+    {
+      "id": 142875430316,
+      "name": "Stateful behavioral regression (main-3)",
+      "conclusion": "success",
+      "seconds": 435,
+      "queueSeconds": 148,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712410447/job/142875430316"
+    },
+    {
+      "id": 142875430425,
+      "name": "Stateful behavioral regression (main-4)",
+      "conclusion": "success",
+      "seconds": 310,
+      "queueSeconds": 18,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712410447/job/142875430425"
+    },
+    {
+      "id": 142875430456,
+      "name": "Purchases and boosts",
+      "conclusion": "success",
+      "seconds": 477,
+      "queueSeconds": 292,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712410447/job/142875430456"
+    },
+    {
+      "id": 142884480073,
+      "name": "Lumenfall pre-merge validation",
+      "conclusion": "success",
+      "seconds": 7,
+      "queueSeconds": 4,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712410447/job/142884480073"
+    }
+  ],
+  "exactCommitJobs": [
+    {
+      "id": 142889534369,
+      "name": "Stateful behavioral regression (main-4)",
+      "conclusion": "success",
+      "seconds": 300,
+      "queueSeconds": 3,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712541192/job/142889534369"
+    },
+    {
+      "id": 142889536465,
+      "name": "Stateful behavioral regression (main-3)",
+      "conclusion": "success",
+      "seconds": 371,
+      "queueSeconds": -842,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712541192/job/142889536465"
+    },
+    {
+      "id": 142889537016,
+      "name": "Purchases and boosts",
+      "conclusion": "success",
+      "seconds": 554,
+      "queueSeconds": -1174,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712541192/job/142889537016"
+    },
+    {
+      "id": 142889594430,
+      "name": "Startup and Rift UI",
+      "conclusion": "success",
+      "seconds": 528,
+      "queueSeconds": -1096,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712541192/job/142889594430"
+    },
+    {
+      "id": 142889596675,
+      "name": "Wisps, tooling and defect controls",
+      "conclusion": "success",
+      "seconds": 317,
+      "queueSeconds": -904,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712541192/job/142889596675"
+    },
+    {
+      "id": 142889610071,
+      "name": "Progression and currencies",
+      "conclusion": "success",
+      "seconds": 643,
+      "queueSeconds": -820,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712541192/job/142889610071"
+    },
+    {
+      "id": 142889630805,
+      "name": "Lab and offline UI",
+      "conclusion": "success",
+      "seconds": 471,
+      "queueSeconds": -639,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712541192/job/142889630805"
+    },
+    {
+      "id": 142889638950,
+      "name": "Lumenfall isolated offline catch-up",
+      "conclusion": "success",
+      "seconds": 116,
+      "queueSeconds": -724,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712541192/job/142889638950"
+    },
+    {
+      "id": 142889644430,
+      "name": "Stateful behavioral regression (main-1)",
+      "conclusion": "success",
+      "seconds": 422,
+      "queueSeconds": -717,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712541192/job/142889644430"
+    },
+    {
+      "id": 142889646877,
+      "name": "Stateful behavioral regression (main-2)",
+      "conclusion": "success",
+      "seconds": 626,
+      "queueSeconds": -667,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712541192/job/142889646877"
+    },
+    {
+      "id": 142893053133,
+      "name": "Lumenfall pre-merge validation",
+      "conclusion": "success",
+      "seconds": 4,
+      "queueSeconds": 3,
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46712541192/job/142893053133"
+    }
+  ]
+}
