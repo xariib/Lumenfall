@@ -127,6 +127,11 @@ jobs:
 
           node scripts/ci/smoke.cjs --dom /tmp/lumenfall-dom.html --chrome-log /tmp/lumenfall-chrome.log --require-guard
 
+      - &collect
+        name: Collect new and updated evidence
+        if: always()
+        run: node scripts/ci/stage-validation-evidence.cjs
+
       - &upload
         name: Preserve job evidence
         if: always()
@@ -134,12 +139,7 @@ jobs:
         with:
           name: pre-merge-evidence-${{ github.run_id }}-${{ github.job }}-${{ github.run_attempt }}
           retention-days: 14
-          path: |
-            validation-evidence/
-            /tmp/lumenfall-collection-price/
-            /tmp/lumenfall-dom.html
-            /tmp/lumenfall-chrome.log
-            /tmp/lumenfall-http.log
+          path: ci-artifacts/
 
   lab:
     name: Lab and offline UI
@@ -234,6 +234,7 @@ jobs:
           node tests/behavioral/lab-slot-challenges.cjs index.html --negative > validation-evidence/lab-longtail/slot-challenges.json
           node tests/behavioral/lab-speed-controls.cjs index.html --slot-challenges --evidence validation-evidence/lab-longtail/slot-mobile > validation-evidence/lab-longtail/slot-mobile.json
 
+      - *collect
       - *upload
 
   progression:
@@ -317,6 +318,7 @@ jobs:
           node tests/behavioral/collection-price-ui.cjs index.html /tmp/lumenfall-collection-price --negative
           node tests/behavioral/upgrade-affordability.cjs index.html validation-evidence/upgrade-affordability --negative
 
+      - *collect
       - *upload
 
   purchases:
@@ -416,6 +418,7 @@ jobs:
           JS
           done
 
+      - *collect
       - *upload
 
   wisps_tooling:
@@ -556,6 +559,7 @@ jobs:
             done
           } 2>&1 | tee validation-evidence/negative-self-tests.log
 
+      - *collect
       - *upload
 
   behavioral:
@@ -578,13 +582,14 @@ jobs:
           set -euo pipefail
           node tests/behavioral/run.cjs --web-root mobile/www --ci-group "$BEHAVIORAL_GROUP" --raw-artifacts validation-evidence/raw 2>&1 | tee validation-evidence/behavioral.log | node scripts/ci/behavioral-console.cjs
 
+      - *collect
       - name: Preserve behavioral evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: pre-merge-behavioral-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
           retention-days: 14
-          path: validation-evidence/
+          path: ci-artifacts/
 
   offline_catchup:
     name: Lumenfall isolated offline catch-up
