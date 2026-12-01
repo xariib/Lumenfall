@@ -30,4 +30,12 @@ The offline policy card may contain a refund history. It now has an illustrated 
 
 The [first Android candidate](https://github.com/xariib/Lumenfall/actions/runs/46613045996) stopped at the packaging dependency audit. Updating the locked build dependency cross-spawn from 7.0.6 to 7.1.2 cleared the critical advisory. Only that package's version, tarball URL and integrity changed. The Android security regression and npm high/critical audit passed locally. A [hosted browser startup](https://github.com/xariib/Lumenfall/actions/runs/46613035556) also timed out creating its context before loading the game.
 
-Changed product files are index.html, branding/lumenfall-mark.svg and branding/art. Verification changes are visual-audit.cjs and the source binding in offline-swift-current-golden.json. Android packaging uses the updated mobile/package-lock.json. The next step is to verify the revised public [PR #80](https://github.com/xariib/Lumenfall/pull/80), the exact integration commit and the signed Android upgrade before publishing the updater feed.
+Changed product files are index.html, branding/lumenfall-mark.svg and branding/art. Verification changes are visual-audit.cjs and the source binding in offline-swift-current-golden.json. Android packaging uses the updated mobile/package-lock.json.
+
+## Signed candidate
+
+The [signed Android candidate](https://github.com/xariib/Lumenfall/actions/runs/46620206494) was built from proposed integration `cb171aef`. Its 33 packaged assets matched the checkout byte for byte, including all 22 new art files. Android 12 with WebView 91 retained both saves and paid research, opened the updated game through the system installer and passed the normal-launch check on a retail system image. [Installed Android screenshots](../qa/game-art-001/android-preview.webp).
+
+On the final artwork, 1,987 visual checks passed across 16 profiles. The 12-screen walkthrough loaded all 22 art files, and the 58 sampled text runs had a minimum contrast ratio of 4.87. The offline refund card passed all nine profiles, and the upgrade-state suite passed 15,348 checks. [Visual measurements and signed candidate verification](../qa/game-art-001/visual.json).
+
+The full regression checks on [PR #80](https://github.com/xariib/Lumenfall/pull/80) and its proposed integration are running. The next step is to integrate the verified commit and publish and verify the in-game update. Physical-phone, TalkBack and exact WebView 60 art review remain open.

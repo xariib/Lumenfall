@@ -1,0 +1,426 @@
+{
+  "status": "PASS",
+  "sourceSha256": "f997064d85752b2e6548a86d70ccdfbada08a4072217d1d30115a6e5244fd669",
+  "node": "v24.22.3",
+  "chromium": "158.0.8127.36",
+  "stylesheetSha256": "8281dd849ca017001c2e201360ef8cc8a87fabb58fede47837e362eb0585850d",
+  "visualAudit": {
+    "command": "node tests/behavioral/visual-audit.cjs index.html <output>",
+    "checks": 1987,
+    "profiles": [
+      {
+        "width": 320,
+        "textScale": 1,
+        "motion": "no-preference"
+      },
+      {
+        "width": 320,
+        "textScale": 1,
+        "motion": "reduce"
+      },
+      {
+        "width": 320,
+        "textScale": 2,
+        "motion": "no-preference"
+      },
+      {
+        "width": 320,
+        "textScale": 2,
+        "motion": "reduce"
+      },
+      {
+        "width": 390,
+        "textScale": 1,
+        "motion": "no-preference"
+      },
+      {
+        "width": 390,
+        "textScale": 1,
+        "motion": "reduce"
+      },
+      {
+        "width": 390,
+        "textScale": 2,
+        "motion": "no-preference"
+      },
+      {
+        "width": 390,
+        "textScale": 2,
+        "motion": "reduce"
+      },
+      {
+        "width": 430,
+        "textScale": 1,
+        "motion": "no-preference"
+      },
+      {
+        "width": 430,
+        "textScale": 1,
+        "motion": "reduce"
+      },
+      {
+        "width": 430,
+        "textScale": 2,
+        "motion": "no-preference"
+      },
+      {
+        "width": 430,
+        "textScale": 2,
+        "motion": "reduce"
+      },
+      {
+        "width": 768,
+        "textScale": 1,
+        "motion": "no-preference"
+      },
+      {
+        "width": 768,
+        "textScale": 1,
+        "motion": "reduce"
+      },
+      {
+        "width": 768,
+        "textScale": 2,
+        "motion": "no-preference"
+      },
+      {
+        "width": 768,
+        "textScale": 2,
+        "motion": "reduce"
+      }
+    ],
+    "cardAndWalletHeightChecks": [
+      600,
+      844
+    ],
+    "decodedAssets": [
+      {
+        "name": "/branding/art/ascension.webp",
+        "width": 448,
+        "height": 277
+      },
+      {
+        "name": "/branding/art/aurora.webp",
+        "width": 440,
+        "height": 302
+      },
+      {
+        "name": "/branding/art/collection.webp",
+        "width": 448,
+        "height": 335
+      },
+      {
+        "name": "/branding/art/comets.webp",
+        "width": 448,
+        "height": 335
+      },
+      {
+        "name": "/branding/art/currencies.svg",
+        "width": 192,
+        "height": 32
+      },
+      {
+        "name": "/branding/art/daily.webp",
+        "width": 448,
+        "height": 280
+      },
+      {
+        "name": "/branding/art/deeds.webp",
+        "width": 448,
+        "height": 280
+      },
+      {
+        "name": "/branding/art/ember.webp",
+        "width": 440,
+        "height": 302
+      },
+      {
+        "name": "/branding/art/forge.webp",
+        "width": 448,
+        "height": 277
+      },
+      {
+        "name": "/branding/art/formation.webp",
+        "width": 448,
+        "height": 280
+      },
+      {
+        "name": "/branding/art/gale.webp",
+        "width": 439,
+        "height": 302
+      },
+      {
+        "name": "/branding/art/journal.webp",
+        "width": 448,
+        "height": 335
+      },
+      {
+        "name": "/branding/art/laboratory.webp",
+        "width": 448,
+        "height": 277
+      },
+      {
+        "name": "/branding/art/relics.webp",
+        "width": 480,
+        "height": 480
+      },
+      {
+        "name": "/branding/art/rift-crystal.webp",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "/branding/art/rift-sanctuary.webp",
+        "width": 820,
+        "height": 1230
+      },
+      {
+        "name": "/branding/art/stone.webp",
+        "width": 440,
+        "height": 302
+      },
+      {
+        "name": "/branding/art/thorn.webp",
+        "width": 440,
+        "height": 302
+      },
+      {
+        "name": "/branding/art/tide.webp",
+        "width": 439,
+        "height": 302
+      },
+      {
+        "name": "/branding/art/titan.webp",
+        "width": 439,
+        "height": 302
+      },
+      {
+        "name": "/branding/art/void.webp",
+        "width": 439,
+        "height": 302
+      }
+    ],
+    "layoutFindings": []
+  },
+  "regularInterface": {
+    "viewport": [
+      390,
+      844
+    ],
+    "touch": true,
+    "motion": "reduce",
+    "game": "Unmodified game with a local synthetic midgame save",
+    "screens": {
+      "roster": {
+        "cardsInLayout": 8,
+        "cardsWithPaint": 8,
+        "paintings": [
+          "aurora.webp",
+          "ember.webp",
+          "gale.webp",
+          "stone.webp",
+          "thorn.webp",
+          "tide.webp",
+          "titan.webp",
+          "void.webp"
+        ]
+      },
+      "managed-ember": {
+        "cardsInLayout": 1,
+        "cardsWithPaint": 1,
+        "paintings": [
+          "ember.webp"
+        ]
+      },
+      "formation": {
+        "cardsInLayout": 3,
+        "cardsWithPaint": 3,
+        "paintings": [
+          "formation.webp"
+        ]
+      },
+      "forge-maxed": {
+        "cardsInLayout": 24,
+        "cardsWithPaint": 24,
+        "paintings": [
+          "forge.webp"
+        ]
+      },
+      "laboratory": {
+        "cardsInLayout": 5,
+        "cardsWithPaint": 5,
+        "paintings": [
+          "laboratory.webp"
+        ]
+      },
+      "catalogue": {
+        "cardsInLayout": 24,
+        "cardsWithPaint": 24,
+        "paintings": [
+          "laboratory.webp"
+        ]
+      },
+      "tree": {
+        "cardsInLayout": 20,
+        "cardsWithPaint": 20,
+        "paintings": [
+          "ascension.webp"
+        ]
+      },
+      "quests": {
+        "cardsInLayout": 32,
+        "cardsWithPaint": 32,
+        "paintings": [
+          "ascension.webp",
+          "collection.webp",
+          "comets.webp",
+          "daily.webp",
+          "deeds.webp",
+          "forge.webp",
+          "laboratory.webp",
+          "rift-sanctuary.webp"
+        ]
+      },
+      "comets": {
+        "cardsInLayout": 32,
+        "cardsWithPaint": 32,
+        "paintings": [
+          "ascension.webp",
+          "collection.webp",
+          "comets.webp",
+          "daily.webp",
+          "deeds.webp",
+          "forge.webp",
+          "laboratory.webp",
+          "rift-sanctuary.webp"
+        ]
+      },
+      "collection": {
+        "cardsInLayout": 32,
+        "cardsWithPaint": 32,
+        "paintings": [
+          "ascension.webp",
+          "collection.webp",
+          "comets.webp",
+          "daily.webp",
+          "deeds.webp",
+          "forge.webp",
+          "laboratory.webp",
+          "rift-sanctuary.webp"
+        ]
+      },
+      "settings": {
+        "cardsInLayout": 7,
+        "cardsWithPaint": 7,
+        "paintings": [
+          "journal.webp"
+        ]
+      },
+      "encyclopedia": {
+        "cardsInLayout": 52,
+        "cardsWithPaint": 52,
+        "paintings": [
+          "aurora.webp",
+          "ember.webp",
+          "gale.webp",
+          "journal.webp",
+          "stone.webp",
+          "thorn.webp",
+          "tide.webp",
+          "titan.webp",
+          "void.webp"
+        ]
+      }
+    },
+    "maxedForgeExample": {
+      "name": "Swift Recovery",
+      "state": "maxed",
+      "paint": "forge.webp",
+      "border": "rgb(217, 180, 94)"
+    },
+    "artRequests": 22,
+    "allArtResponses200": true,
+    "pageErrors": []
+  },
+  "sampledPaintedText": {
+    "method": "Native 390 by 844 Chromium screenshots at default text size. For each visible text run, transparent and white captures locate glyph pixels over the actual illustration. Ratios compare the computed foreground and ancestor opacity to the sampled background, excluding text shadows.",
+    "previousMinimum": 2.8,
+    "finalMinimum": 4.87,
+    "runs": 58,
+    "glyphPixels": 76556,
+    "screens": {
+      "roster": {
+        "runs": 3,
+        "minBefore": 15,
+        "minAfter": 15
+      },
+      "managed-ember": {
+        "runs": 4,
+        "minBefore": 14.87,
+        "minAfter": 15
+      },
+      "formation": {
+        "runs": 5,
+        "minBefore": 12.85,
+        "minAfter": 12.85
+      },
+      "forge-maxed": {
+        "runs": 5,
+        "minBefore": 4.36,
+        "minAfter": 6.36
+      },
+      "laboratory": {
+        "runs": 2,
+        "minBefore": 8.68,
+        "minAfter": 8.68
+      },
+      "tree": {
+        "runs": 6,
+        "minBefore": 5.4,
+        "minAfter": 6.93
+      },
+      "quests": {
+        "runs": 6,
+        "minBefore": 3.67,
+        "minAfter": 6.28
+      },
+      "comets": {
+        "runs": 9,
+        "minBefore": 2.8,
+        "minAfter": 4.87
+      },
+      "collection": {
+        "runs": 4,
+        "minBefore": 3.02,
+        "minAfter": 5.25
+      },
+      "settings": {
+        "runs": 9,
+        "minBefore": 3.52,
+        "minAfter": 5.65
+      },
+      "encyclopedia": {
+        "runs": 5,
+        "minBefore": 14.61,
+        "minAfter": 14.63
+      }
+    }
+  },
+  "signedCandidate": {
+    "run": "https://github.com/xariib/Lumenfall/actions/runs/46620206494",
+    "commit": "cb171aef95522a35c11ee2e22ee26f74c3113b05",
+    "apkSha256": "569e77b9f41f3e059d283cc9bb257e981216b35bc84f32942c06b8d9ed1b95a1",
+    "versionCode": 1000194,
+    "verifiedAssets": 33,
+    "bundledArtFiles": 22,
+    "bundledArtBytes": 803657,
+    "upgradeFromVersionCode": 158,
+    "bothSaveSlotsRetained": true,
+    "progressAndPaidStudyRetained": true,
+    "systemApprovedInstall": true,
+    "installerOpenLaunch": true,
+    "retailNormalLaunch": true,
+    "retailVisibleGameControls": true,
+    "physicalDevice": false
+  }
+}
