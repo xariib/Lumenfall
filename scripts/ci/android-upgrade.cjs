@@ -544,6 +544,84 @@ async function verifyInstalledFiveWispMigration(page,report){
  fs.writeFileSync('release-evidence/installed-five-wisp-migration.json',JSON.stringify({commit:report.commit,apkSha256:report.apkSha256,...report.installedFiveWispMigration,first:first.map(s=>({activeParty:s.activeParty,prisms:s.prisms,receipt:s.formationSeatRefund})),cold:cold.map(s=>({activeParty:s.activeParty,prisms:s.prisms,receipt:s.formationSeatRefund}))},null,2)+'\n');
  return page;
 }
+async function verifyInstalledEnemyPortraits(page,report){
+ const samples=[];
+ const seed=await page.evaluate('JSON.parse(localStorage.getItem('+JSON.stringify(primary)+'))');
+ // A valid SVG box can precede its first painted WebView frame. Score the
+ // continuous light band against the dark arena on the captured PNG itself.
+ async function paintedRingSectors(png){
+  const image=new Image();image.src='data:image/png;base64,'+png;await image.decode();
+  const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;
+  const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);
+  const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+  const ring=document.querySelector('.rift-cosmetic-aura').getScreenCTM();
+  function light(radius,angle){
+   const x=160+radius*Math.cos(angle),y=160+radius*Math.sin(angle);
+   const px=Math.round((ring.a*x+ring.c*y+ring.e)*image.width/innerWidth);
+   const py=Math.round((ring.b*x+ring.d*y+ring.f)*image.height/innerHeight);
+   const i=(py*image.width+px)*4;return .213*pixels[i]+.715*pixels[i+1]+.072*pixels[i+2];
+  }
+  let sectors=0;
+  for(let n=0;n<24;n++){
+   const angle=(n+.5)*Math.PI/12;
+   const inside=(light(115,angle)+light(118,angle)+light(121,angle))/3;
+   let rim=0;for(let r=129;r<=141;r++)rim=Math.max(rim,light(r,angle));
+   if(rim>95&&rim-inside>32)sectors++;
+  }
+  return sectors;
+ }
+ for(const [depth,region,creature] of [[61,2,'wyvern'],[117,4,'gargoyle'],[128,5,'harrier']]){
+  const fixture={...seed,depth,enemyDepth:0,maxDepthEver:350,riftMode:'farm',farmDepth:depth,farmReturnDepth:350,
+   farmAutoResume:false,riftTheme:'default',tutorialDone:true};
+  const script=`(()=>{const s=${JSON.stringify(fixture)};s.lastSeen=Date.now();s.offlineClockHighWaterMs=s.lastSeen;
+   const raw=JSON.stringify(s);localStorage.setItem(${JSON.stringify(primary)},raw);localStorage.setItem(${JSON.stringify(recovery)},raw);
+   localStorage.setItem('lumenfall_startup_intro_last',String(s.lastSeen));})()`;
+  const injection=await page.command('Page.addScriptToEvaluateOnNewDocument',{source:script});
+  await page.command('Page.reload');
+  let painting;
+  for(let i=0;i<100;i++){
+   try {
+    painting=await page.evaluate(`(()=>{
+     const panel=document.querySelector('#tab-battle'),glyph=document.querySelector('#enemy-glyph');
+     if(!panel||!glyph||glyph.dataset.creature!==${JSON.stringify(creature)})return null;
+     if(!panel.classList.contains('active')){document.querySelector('nav [data-tab="battle"]').click();return null;}
+     const stage=panel.querySelector('.stage'),use=glyph.querySelector('.creature-art use');
+     if(Number(stage.dataset.zoneTheme)!==${region}||glyph.classList.contains('boss')||stage.querySelector('.rift-milestone'))return null;
+     const m=use.getScreenCTM(),vb=use.getBBox(),ring=stage.querySelector('.rift-cosmetic-aura').getScreenCTM();
+     const center={x:ring.a*160+ring.c*160+ring.e,y:ring.b*160+ring.d*160+ring.f};
+     const map=(x,y)=>[m.a*x+m.c*y+m.e,m.b*x+m.d*y+m.f];
+     const edge=125.65*Math.hypot(ring.a,ring.b);
+     const corners=[map(vb.x,vb.y),map(vb.x+vb.width,vb.y),map(vb.x,vb.y+vb.height),map(vb.x+vb.width,vb.y+vb.height)];
+     return {depth:${depth},region:${region},creature:glyph.dataset.creature,clip:getComputedStyle(glyph).clipPath,
+      width:vb.width,height:vb.height,boxMarginPx:edge-Math.max(...corners.map(([x,y])=>Math.hypot(x-center.x,y-center.y)))};})()`);
+   } catch(e){if(!/context|navigat/i.test(e.message))throw e;}
+   if(painting)break;
+   await pause(100);
+  }
+  await page.command('Page.removeScriptToEvaluateOnNewDocument',{identifier:injection.identifier});
+  if(!painting){
+   const actual=await page.evaluate(`(()=>{const s=JSON.parse(localStorage.getItem('lumenfall_save_v2')),p=document.querySelector('#tab-battle .stage');return {depth:s.depth,farm:s.farmDepth,mode:s.riftMode,zone:p&&p.dataset.zoneTheme,active:document.querySelector('.tab-panel.active')?.id,enemy:document.querySelector('#enemy-glyph')?.dataset.creature,banner:p?.querySelector('.rift-milestone')?.textContent};})()`);
+   throw Error('Installed app did not render '+creature+' at Rift '+depth+' '+JSON.stringify(actual));
+  }
+  assert.equal(painting.clip,'none','Full installed portrait in region '+region);
+  assert(painting.width>0&&painting.height>0&&painting.boxMarginPx>0,'Installed art fits the inner rim '+JSON.stringify(painting));
+  const screenshot='release-evidence/installed-enemy-'+creature+'.png';
+  await page.evaluate(`(async()=>{await document.fonts.ready;const panel=document.querySelector('#tab-battle');
+   await Promise.all(panel.getAnimations().filter(a=>Number.isFinite(a.effect.getTiming().iterations)).map(a=>a.finished.catch(()=>{})));
+   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));})()`);
+  let shot,sectors=0;
+  for(let n=0;n<30;n++){
+   shot=await page.command('Page.captureScreenshot',{format:'png'});
+   sectors=await page.evaluate('('+paintedRingSectors.toString()+')('+JSON.stringify(shot.data)+')');
+   if(sectors>=20)break;
+   await pause(450);
+  }
+  fs.writeFileSync(screenshot,Buffer.from(shot.data,'base64'));
+  assert(sectors>=20,'Visible installed ring around '+creature+' in captured frame, sectors '+sectors+'/24');
+  samples.push({...painting,paintedRingSectors:sectors,screenshot});
+ }
+ report.installedEnemyPortraits={status:'PASS',syntheticFixture:true,samples};
+}
 async function main(){
  assert(!fs.existsSync('release-evidence/emulator-upgrade.json'),'Fresh emulator upgrade output required');
  console.log('Android upgrade QA: starting disposable emulator check');
@@ -624,7 +702,8 @@ async function main(){
  await verifyInstalledWispCard(page,report);
  page=await verifyInstalledMidgameFarmHint(page,report,observed.save);
  await verifyInstalledRiftNavigation(page,report);
- await verifyInstalledRiftLooks(page,report);page=await verifyInstalledFiveWispMigration(page,report);page.close();
+ await verifyInstalledRiftLooks(page,report);page=await verifyInstalledFiveWispMigration(page,report);
+ await verifyInstalledEnemyPortraits(page,report);page.close();
  report.status='PASS';report.uidRetained=true;report.origin=observed.origin;report.bothSaveSlotsRetained=true;report.progressAndPaidStudyRetained=true;report.legacyCometEntitlementsRetained=true;report.legacyPurchaseCredit=350;report.autoAscendRetirementCredit=100;report.physicalDevice=false;
  fs.mkdirSync('release-evidence',{recursive:true});fs.writeFileSync('release-evidence/emulator-upgrade.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
 }

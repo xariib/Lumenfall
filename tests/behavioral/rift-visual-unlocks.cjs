@@ -16,6 +16,7 @@ one('breakdown:ascendPrismBreakdown,keys:function(){return [SAVE_KEY,RECOVERY_SA
  breakdown:ascendPrismBreakdown,keys:function(){return [SAVE_KEY,RECOVERY_SAVE_KEY];}`);
 if(process.argv.includes('--quick'))one("for(const width of [320,390,430])for(const scale of [1,2])for(const motion of ['no-preference','reduce']){","for(const width of [390])for(const scale of [1])for(const motion of ['no-preference']){");
 if(process.argv.includes('--mutate-fit'))one("source=fs.readFileSync(sourcePath,'utf8');","source=fs.readFileSync(sourcePath,'utf8').replace('width:62%;height:62%;max-width:none;max-height:none;','width:95%;height:95%;max-width:none;max-height:none;');");
+if(process.argv.includes('--mutate-mask'))one("source=fs.readFileSync(sourcePath,'utf8');",`source=fs.readFileSync(sourcePath,'utf8').replace('</style>','#tab-battle .stage[data-zone-theme="2"] .enemy-glyph:not(.boss){clip-path:polygon(50% 0,88% 18%,100% 62%,67% 100%,25% 91%,0 52%,15% 14%);}</style>');`);
 if(process.argv.includes('--mutate-dot'))one("source=fs.readFileSync(sourcePath,'utf8');","source=fs.readFileSync(sourcePath,'utf8').replace('[data-tab=\"battle\"].active::after{background:#f0c567;}','[data-tab=\"battle\"].active::after{display:none;}');");
 const start=driver.indexOf('  const samples=[];'),end=driver.indexOf("  await send('Target.disposeBrowserContext'",start);assert(start>0&&end>start);
 driver=driver.slice(0,start)+String.raw`
@@ -81,7 +82,17 @@ driver=driver.slice(0,start)+String.raw`
    for(const time of [100,200,350]){await pause(time);ok(await ev('(function(){var e=document.getElementById("enemy-stage");return e.scrollWidth<=e.clientWidth+1&&e.scrollHeight<=e.clientHeight+1;})()'),'impact animation remains bounded '+time);}
    await run('emitCombatVfx("shot",SPIRITS[0].color,"ember")');await pause(250);if(width===390&&scale===1)await shot('visible-attack');
   }
-  ok((await ev('window.__prismErrors')).length===0,'no runtime errors');records.push({width,scale,motion,samples});
+  const portraits=[];
+  if((width===390&&scale===1)||(width===320&&scale===2)){
+   if(width===320)await send('Emulation.setDeviceMetricsOverride',{width,height:640,deviceScaleFactor:1,mobile:true});
+   await ev('prismQa.fixture(true)');
+   const checkPortraits=require('./rift-enemy-framing.cjs').toString();
+   for(const [zone,id] of themeIds.entries()){
+    await run('selectRiftTheme('+JSON.stringify(id)+')');
+    portraits.push(await run('('+checkPortraits+')('+zone+')'));
+   }
+  }
+  ok((await ev('window.__prismErrors')).length===0,'no runtime errors');records.push({width,scale,motion,samples,portraits});
 `+driver.slice(end);
 const temp=path.join(__dirname,'.rift-visual-unlocks-'+process.pid+'.cjs');
 try{
@@ -101,5 +112,12 @@ try{
   assert(bad.error.includes('every enemy and boss fits circular theme'));
   assert.notEqual(bad.sourceSha256,receipt.sourceSha256);assert.equal(bad.exit.code,0);
   console.log('Oversized-enemy causal control rejected as expected.');
+  const maskOut=out+'-mask-control';
+  const mask=spawnSync(process.execPath,[__filename,source,maskOut,'--quick','--mutate-mask'],{encoding:'utf8',timeout:120000,maxBuffer:8388608});
+  if(mask.error)throw mask.error;
+  const masked=JSON.parse(fs.readFileSync(path.join(maskOut,'receipt.json')));
+  assert.equal(mask.status,1);assert.match(masked.error,/Masked enemy detail/);
+  assert.notEqual(masked.sourceSha256,receipt.sourceSha256);assert.equal(masked.exit.code,0);
+  console.log('Clipped enemy portrait rejected with the released region mask.');
  }
 }finally{fs.rmSync(temp,{force:true});}
