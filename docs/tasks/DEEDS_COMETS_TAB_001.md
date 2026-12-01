@@ -16,6 +16,8 @@ Work from main `82e68b03ab063ca6ef79f3891fee09fab497d58c` in `C:/lf-deeds-comets
 
 `index.html` reuses the existing nested tab and scroll behavior. The main Deeds button opens Deeds & Quests, while Comets contains the shop, Journal and Collection. The Encyclopedia points to the new location. Existing purchase, reward, theme and save logic is shared by the same controls. The installed Android check now opens both tabs before testing theme persistence.
 
+The first staged offline UI check caught an illustration rule still targeting Deeds. `branding/art/gallery.css` now gives the moved offline notice its original illustrated header and opaque reading surface. The driver visits Comets for the notice and returns to Deeds for milestone counters.
+
 Baseline Chromium 158.0.8127.36 passed the permanent-upgrade UI on 18 profiles and collection prices on 12 profiles. The candidate passed the same profiles after routing the existing checks through Comets and adding touch, keyboard, separate scroll restoration and theme-save assertions. Node 24.22.3 matched all four full offline endpoint states and canonical digests before rebinding the source hash. [Offline replay](../qa/deeds-comets-tab-001/offline-replay.json)
 
-Next, run GitHub validation and the signed Android upgrade checks. Physical-phone and exact WebView 60 acceptance are pending.
+Next, run GitHub validation and the signed Android upgrade checks for [PR #83](https://github.com/xariib/Lumenfall/pull/83). Physical-phone and exact WebView 60 acceptance are pending.

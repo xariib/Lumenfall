@@ -10,7 +10,7 @@ fs.writeFileSync(path.join(stage,'index.html'),instrumented.replace('window.__lu
 let browser,server,session,seq=0,buffer='',closed=false,completion;const pending=new Map(),records=[];
 function send(method,params={},sid=session){return new Promise((resolve,reject)=>{const id=++seq,timer=setTimeout(()=>{pending.delete(id);reject(Error('CDP deadline '+method));},10000);pending.set(id,{resolve,reject,timer});browser.stdio[3].write(JSON.stringify({id,method,params,...(sid?{sessionId:sid}:{})})+'\0');});}
 async function evaluate(expression){const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;}
-async function key(key,code=key){const windowsVirtualKeyCode=key===' '?32:key==='ArrowRight'?39:9;await send('Input.dispatchKeyEvent',{type:'rawKeyDown',key,code,windowsVirtualKeyCode});await send('Input.dispatchKeyEvent',{type:'keyUp',key,code,windowsVirtualKeyCode});}
+async function key(key,code=key){const windowsVirtualKeyCode={' ':32,ArrowLeft:37,ArrowRight:39,Tab:9}[key];await send('Input.dispatchKeyEvent',{type:'rawKeyDown',key,code,windowsVirtualKeyCode});await send('Input.dispatchKeyEvent',{type:'keyUp',key,code,windowsVirtualKeyCode});}
 async function run(){
  server=await serve(stage);const url='http://127.0.0.1:'+server.address().port+'/index.html?qaScenario=nav-workshop-contract&qaFixture=fresh';
  browser=spawn(process.argv[2] || '/usr/bin/chromium',['--headless=new','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--remote-debugging-pipe','--user-data-dir='+path.join(stage,'profile'),'about:blank'],{stdio:['ignore','ignore','pipe','pipe','pipe']});
@@ -61,6 +61,7 @@ async function run(){
   const shot=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(evidence,`${width}-${scale}.png`),Buffer.from(shot.data,'base64'));
   records[records.length-1].contrast=observation.contrast;
   records[records.length-1].backgroundUpperBound=observation.backgroundUpperBound;
+  await evaluate('document.getElementById("nav-deeds-comets").focus({preventScroll:true})');await key('ArrowLeft','ArrowLeft');
   const conditions=[];
   for(const [id,target]of [['autotap-rift',250],['autotap-kills',10000],['labmaster-rift',350],['labmaster-lab',100],['labmaster-subjects',10]]){
     const row=await evaluate(`(()=>{const el=document.querySelector('[data-deed-condition="${id}"]');el.scrollIntoView({block:'center'});const r=el.getBoundingClientRect();return {id:${JSON.stringify(id)},text:el.textContent,target:Number(el.dataset.target),left:r.left,right:r.right,overflow:el.scrollWidth-el.clientWidth,visible:!!el.getClientRects().length};})()`);
