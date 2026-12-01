@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "commit": "1ba6f226372561ec77af7c71fcfa79cdd80c2b8f",
+  "runId": 46674679718,
+  "tag": "android-1000198",
+  "version": "0.2.198",
+  "versionCode": 1000198,
+  "release": "https://github.com/xariib/Lumenfall/releases/tag/android-1000198",
+  "anonymous": true,
+  "package": "com.lumenfall.app",
+  "certificateSha256": "A9:1C:BF:34:27:D2:CE:B1:CD:BE:07:E5:22:5F:17:D4:71:B1:82:9E:52:F7:AB:66:49:7E:75:49:75:AD:3E:21",
+  "apkSha256": "6087ed836448406ca5d6c3801b47f5339c3680201c6b175e6c7f637292c3f167",
+  "sourceSha256": "c62fedab003bd848b486cede3b6af3194f289de1177bb2f1bd94061a240e2568",
+  "downloads": [
+    {
+      "url": "https://github.com/xariib/Lumenfall/releases/download/android-1000198/Lumenfall.apk",
+      "sha256": "6087ed836448406ca5d6c3801b47f5339c3680201c6b175e6c7f637292c3f167",
+      "bytes": 6132709
+    },
+    {
+      "url": "https://github.com/xariib/Lumenfall/releases/latest/download/Lumenfall.apk",
+      "sha256": "6087ed836448406ca5d6c3801b47f5339c3680201c6b175e6c7f637292c3f167",
+      "bytes": 6132709
+    }
+  ],
+  "native": {
+    "device": "google/sdk_gphone64_x86_64/emulator64_x86_64_arm64:12/SE1A.220826.008/10564458:userdebug/dev-keys",
+    "webview": "Current WebView Update Service state\n  Multiprocess enabled: true\n  Current WebView package (name, version): (com.google.android.webview, 91.0.4472.114)\n  Minimum targetSdkVersion: 31\n  Minimum WebView version code: 447211487\n  Number of relros started: 1\n  Number of relros finished: 1\n  WebView package dirty: false\n  Any WebView package installed: true\n  Preferred WebView package (name, version): (com.google.android.webview, 91.0.4472.114)\n  WebView packages:\n    Valid package com.google.android.webview (versionName: 91.0.4472.114, versionCode: 447211487, targetSdkVersion: 31) is  installed/enabled for all users\n    com.google.android.webview.beta is NOT installed.\n    com.google.android.webview.dev is NOT installed.\n    com.google.android.webview.canary is NOT installed.\n    com.google.android.webview.debug is NOT installed.\n    com.android.webview is NOT installed.\n",
+    "bothSaveSlotsRetained": true,
+    "paidStudyRetained": true,
+    "systemApprovedInstall": true,
+    "installerOpenLaunch": true,
+    "physicalDevice": false,
+    "retailNormalLaunch": true,
+    "retailVisibleGameControls": true,
+    "retailBuild": "user",
+    "portraits": {
+      "status": "PASS",
+      "syntheticFixture": true,
+      "samples": [
+        {
+          "depth": 61,
+          "region": 2,
+          "creature": "wyvern",
+          "clip": "none",
+          "width": 148.01397705078125,
+          "height": 133.73806762695312,
+          "boxMarginPx": 5.774365487354757,
+          "paintedRingSectors": 24,
+          "screenshot": "release-evidence/installed-enemy-wyvern.png"
+        },
+        {
+          "depth": 117,
+          "region": 4,
+          "creature": "gargoyle",
+          "clip": "none",
+          "width": 147.8300323486328,
+          "height": 142.77127075195312,
+          "boxMarginPx": 2.9665638578817948,
+          "paintedRingSectors": 24,
+          "screenshot": "release-evidence/installed-enemy-gargoyle.png"
+        },
+        {
+          "depth": 128,
+          "region": 5,
+          "creature": "harrier",
+          "clip": "none",
+          "width": 147.75173950195312,
+          "height": 139.6720733642578,
+          "boxMarginPx": 4.1956988756096365,
+          "paintedRingSectors": 24,
+          "screenshot": "release-evidence/installed-enemy-harrier.png"
+        }
+      ]
+    }
+  },
+  "updaterFeed": {
+    "endpoint": "https://api.github.com/repos/xariib/Lumenfall/releases/latest",
+    "previousVersionCode": 1000195,
+    "offeredVersionCode": 1000198
+  },
+  "releaseWorkflow": "https://github.com/xariib/Lumenfall/actions/runs/46674679718",
+  "packagedAssets": 33
+}

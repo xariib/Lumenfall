@@ -1,0 +1,177 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-12-01T15:13:54.336Z",
+  "pullRequest": "https://github.com/xariib/Lumenfall/pull/81",
+  "parent": "079f0499de02fc479f79a47b79eaf0b640f55c5d",
+  "featureHead": "5fc58ae41dbe3290d07f561e5231a34b0f1681b3",
+  "integration": "1ba6f226372561ec77af7c71fcfa79cdd80c2b8f",
+  "tree": "3ee535564dd44030a637f0596e86038eedae075e",
+  "pr": [
+    {
+      "workflow": "pre-merge-validation.yml",
+      "id": 46663808199,
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46663808199",
+      "jobs": [
+        {
+          "name": "Lumenfall pre-merge validation",
+          "conclusion": "success",
+          "url": "https://github.com/xariib/Lumenfall/actions/runs/46663808199/job/142700478178"
+        },
+        {
+          "name": "Lumenfall isolated offline catch-up",
+          "conclusion": "success",
+          "url": "https://github.com/xariib/Lumenfall/actions/runs/46663808199/job/142700477694"
+        }
+      ]
+    },
+    {
+      "workflow": "shared-ui-validation.yml",
+      "id": 46663808075,
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46663808075"
+    },
+    {
+      "workflow": "wisp-scroll-validation.yml",
+      "id": 46663808562,
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46663808562"
+    },
+    {
+      "workflow": "comet-expansion-validation.yml",
+      "id": 46663808154,
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46663808154"
+    },
+    {
+      "workflow": "forge-expansion-validation.yml",
+      "id": 46663808132,
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46663808132"
+    },
+    {
+      "workflow": "lab-expansion-validation.yml",
+      "id": 46663808403,
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46663808403"
+    },
+    {
+      "workflow": "tree-focused-qa.yml",
+      "id": 46663808109,
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46663808109"
+    },
+    {
+      "workflow": "permanent-progression-validation.yml",
+      "id": 46663808203,
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46663808203"
+    }
+  ],
+  "integrated": [
+    {
+      "workflow": "pre-merge-validation.yml",
+      "id": 46663968585,
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46663968585",
+      "jobs": [
+        {
+          "name": "Lumenfall pre-merge validation",
+          "conclusion": "success",
+          "url": "https://github.com/xariib/Lumenfall/actions/runs/46663968585/job/142700750697"
+        },
+        {
+          "name": "Lumenfall isolated offline catch-up",
+          "conclusion": "success",
+          "url": "https://github.com/xariib/Lumenfall/actions/runs/46663968585/job/142700751163"
+        }
+      ]
+    },
+    {
+      "workflow": "shared-ui-validation.yml",
+      "id": 46663972420,
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46663972420"
+    },
+    {
+      "workflow": "wisp-scroll-validation.yml",
+      "id": 46663976623,
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46663976623"
+    },
+    {
+      "workflow": "comet-expansion-validation.yml",
+      "id": 46663981001,
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46663981001"
+    },
+    {
+      "workflow": "forge-expansion-validation.yml",
+      "id": 46663985167,
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46663985167"
+    },
+    {
+      "workflow": "lab-expansion-validation.yml",
+      "id": 46663989211,
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46663989211"
+    },
+    {
+      "workflow": "tree-focused-qa.yml",
+      "id": 46663994615,
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46663994615"
+    },
+    {
+      "workflow": "permanent-progression-validation.yml",
+      "id": 46663999577,
+      "attempt": 2,
+      "conclusion": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46663999577"
+    },
+    {
+      "workflow": "migration-focused-validation.yml",
+      "id": 46664004260,
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/46664004260"
+    }
+  ],
+  "signedCandidate": {
+    "workflow": "build-android.yml",
+    "id": 46664007937,
+    "attempt": 1,
+    "conclusion": "success",
+    "url": "https://github.com/xariib/Lumenfall/actions/runs/46664007937"
+  },
+  "retry": {
+    "workflow": "permanent-progression-validation.yml",
+    "firstAttempt": "Chromium initialization timed out at Browser.getVersion before any mobile checks ran.",
+    "firstJob": "https://github.com/xariib/Lumenfall/actions/runs/46663999577/job/142700860544",
+    "successfulAttempt": 2,
+    "sha": "1ba6f226372561ec77af7c71fcfa79cdd80c2b8f"
+  },
+  "signedPublication": {
+    "workflow": "build-android.yml",
+    "id": 46674679718,
+    "attempt": 1,
+    "conclusion": "success",
+    "url": "https://github.com/xariib/Lumenfall/actions/runs/46674679718"
+  }
+}
