@@ -1,4 +1,9 @@
 # Lumenfall — current delivery status
+The [gameplay trailer](tasks/GAMEPLAY_TRAILER_001.md) follows Ember's first Rift
+through Wisp recruitment, Workshop upgrades, Ascension and the Hollow Wyvern at
+Rift 130. The 40-second 1080p cut uses the Android 0.2.198 game source and shipped
+art. The task records the export verification and how to regenerate it.
+
 
 The [enemy portrait correction](tasks/RIFT_ENEMY_FRAMING_001.md) shipped in [Android 0.2.198](https://github.com/xariib/Lumenfall/releases/tag/android-1000198) through [PR #81](https://github.com/xariib/Lumenfall/pull/81) at `1ba6f226`. The full painted enemy now fits the Rift ring in Glass Wastes, Void Basilica and Crown of Night. The browser check covered all 23 species and 5,520 poses. The signed emulator update retained both saves and displayed the three previously affected encounters. Physical-phone and exact WebView 60 visual review remain open. [All 23 portraits](qa/rift-enemy-framing-001/all-portraits.webp) · [Installed screenshots](qa/rift-enemy-framing-001/installed-portraits.webp) · [Public APK verification](qa/rift-enemy-framing-001/android-public.json)
 

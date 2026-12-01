@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lumenfall trailer plates</title>
+<style>
+@font-face { font-family: Cinzel; src: url('../../../fonts/cinzel-500.woff2'); }
+@font-face { font-family: Manrope; src: url('../../../fonts/manrope-400.woff2'); }
+* { box-sizing: border-box; }
+:root { --ink: #fff3e1; --accent: #f4d492; --position: center; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; }
+#backdrop, #lettering { position: absolute; inset: 0; }
+#backdrop { background: #070a16; overflow: hidden; }
+#backdrop::before, #backdrop::after { content: ''; position: absolute; inset: 0; }
+#backdrop::before {
+  background: var(--art) var(--position) / cover;
+  filter: saturate(.83) brightness(.76);
+}
+#backdrop::after {
+  background:
+    linear-gradient(0deg,#060910d6 0%,transparent 34%,transparent 78%,#070a13a8 100%),
+    linear-gradient(90deg,#090b17f2 4%,#090b17df 34%,#090b1755 64%,#090b1730);
+}
+.left #backdrop::after {
+  background:
+    linear-gradient(0deg,#080911de,transparent 32%,transparent 77%,#070a13b5),
+    linear-gradient(270deg,#0a0c19f7 4%,#0a0c19df 36%,#090b174d 74%,#0a0b1730);
+}
+.end #backdrop::after {
+  background: radial-gradient(ellipse at 50% 50%, #0c0b21b8, #0609134c 65%, #070b17b8),
+    linear-gradient(0deg,#050811,transparent 62%,#09101a4a);
+}
+#lettering {
+  color: var(--ink);
+  font-family: Manrope, sans-serif;
+  --screen-x: 1234px;
+  --copy-x: 140px;
+}
+.left #lettering { --screen-x: 216px; --copy-x: 873px; }
+.trim {
+  position: absolute;
+  inset: 46px 52px;
+  border: 1px solid #f4d3a342;
+  pointer-events: none;
+}
+.trim::before, .trim::after {
+  position: absolute;
+  color: var(--accent);
+  content: '◆';
+  font-size: 15px;
+  line-height: 1;
+  opacity: .8;
+}
+.trim::before { left: -7.5px; top: -8.5px; }
+.trim::after { right: -7.5px; bottom: -7.5px; }
+.brand {
+  position: absolute;
+  top: 107px;
+  left: var(--copy-x);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: 28px Cinzel, serif;
+  letter-spacing: .19em;
+  color: #fff1d2;
+}
+.brand img { width: 54px; height: 54px; }
+.copy { position: absolute; top: 50%; left: var(--copy-x); width: 865px; transform: translateY(-45%); }
+.kicker {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  color: var(--accent);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: .23em;
+  text-transform: uppercase;
+}
+.kicker::before { content: ''; background: var(--accent); height: 1px; width: 56px; box-shadow: 0 0 12px var(--accent); }
+h1 {
+  margin: 35px 0 26px -4px;
+  color: var(--ink);
+  font: 500 104px/.99 Cinzel, serif;
+  letter-spacing: -.038em;
+  text-shadow: 0 8px 55px #030510;
+}
+h1 span { color: var(--accent); }
+.copy p {
+  margin: 0;
+  max-width: 685px;
+  font-size: 34px;
+  line-height: 1.4;
+  color: #f5ebeb;
+  text-shadow: 0 3px 14px #000;
+}
+.progress { display: flex; gap: 12px; position: absolute; left: var(--copy-x); bottom: 106px; }
+.progress i { display: block; width: 34px; height: 2px; background: #f4e2c743; }
+.progress .played { background: #f4e2c792; }
+.progress .current { width: 63px; height: 3px; background: var(--accent); box-shadow: 0 0 16px var(--accent); }
+.frame {
+  position: absolute;
+  top: 54px;
+  left: calc(var(--screen-x) - 14px);
+  width: 496px;
+  height: 972px;
+  border: 1px solid #fae7cc72;
+  border-radius: 26px;
+  background: linear-gradient(140deg,#2c2d42,#0e1325 36%,#131521 70%,#2f2540);
+  box-shadow: 0 32px 95px #000b, 0 0 60px #101222c4, inset 0 0 0 4px #0e1224;
+}
+.frame::after {
+  content: '';
+  position: absolute;
+  inset: 17px 13px;
+  border: 1px solid #b2b9dda1;
+  border-radius: 5px;
+}
+.end .brand, .end .copy, .end .progress, .end .frame { display: none; }
+.hero { display: none; }
+.end .hero {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 186px;
+  text-align: center;
+}
+.hero img { width: 260px; height: 260px; filter: drop-shadow(0 0 34px #9f82ff82) drop-shadow(0 0 75px #1f133d); }
+.hero h1 {
+  margin: 25px 0 0;
+  padding-left: .11em;
+  font: 500 166px/.94 Cinzel, serif;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: #fff4d8;
+  text-shadow: 0 6px 40px #060711, 0 6px 22px #090711, 0 1px 5px #545250;
+}
+.hero p {
+  margin: 29px 0 0;
+  color: #f7e7cd;
+  font: 500 37px/1 Manrope, sans-serif;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+  text-shadow: 0 4px 20px #000;
+}
+.hero hr { width: 290px; height: 1px; border: 0; background: linear-gradient(90deg,transparent,#f4d492,transparent); margin: 37px 0 0; }
+.hero .invitation { color: #e7d4ff; margin-top: 26px; font-size: 23px; letter-spacing: .28em; }
+</style>
+</head>
+<body>
+<div id="backdrop"></div>
+<div id="lettering">
+  <div class="trim"></div>
+  <div class="brand"><img src="../../../branding/lumenfall-mark.svg" alt="">Lumenfall</div>
+  <div class="frame"></div>
+  <div class="copy">
+    <div class="kicker"></div>
+    <h1></h1>
+    <p></p>
+  </div>
+  <div class="progress"></div>
+  <div class="hero">
+    <img src="../../../branding/lumenfall-mark.svg" alt="">
+    <h1>Lumenfall</h1>
+    <p>Idle RPG for Android</p>
+    <hr>
+    <p class="invitation">Enter the Rift</p>
+  </div>
+</div>
+</body>
+</html>
