@@ -91,6 +91,7 @@ driver=driver.slice(0,start)+String.raw`
       if(!label||!price)return;
       const range=document.createRange();range.selectNodeContents(label);
       const l=range.getBoundingClientRect(),p=price.getBoundingClientRect();
+      if(Math.min(l.bottom,p.bottom)<=Math.max(l.top,p.top))bad.push({id,layout:'action and price on separate rows'});
       if(Math.min(l.right,p.right)-Math.max(l.left,p.left)>1&&Math.min(l.bottom,p.bottom)-Math.max(l.top,p.top)>1)bad.push({id,overlap:'action and price'});
      });
     }

@@ -49,8 +49,10 @@ main .tab-panel:not(#tab-battle) .card,
 .node-info .name, .theme-info .name, .shop-card .name, .ency-name {
   text-shadow: 0 1px 3px #080f1c;
 }
-#tab-spirits .wisp-card-actions .wisp-empower-action { flex-wrap: wrap; row-gap: 2px; }
+#tab-spirits .wisp-card-actions { flex-wrap: wrap; }
+#tab-spirits .wisp-card-actions .wisp-empower-action { flex: 8 1 11em; }
 #tab-spirits .wisp-card-actions .wisp-empower-action strong { flex: 1 0 auto; max-width: 100%; }
+#tab-spirits .wisp-card-actions .wisp-manage { flex: 1 0 auto; }
 .theme-card .theme-active-tag {
   border-radius: 4px;
   background-color: #122835;
