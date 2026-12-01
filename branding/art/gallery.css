@@ -1,0 +1,189 @@
+/* The painted surfaces sit underneath the game controls and their state borders. */
+#tab-spirits, #tab-formation { --card-scene: url("formation.webp"); }
+#tab-forge { --card-scene: url("forge.webp"); }
+#tab-research { --card-scene: url("laboratory.webp"); }
+#tab-ascend { --card-scene: url("ascension.webp"); }
+#tab-deeds { --card-scene: url("deeds.webp"); }
+.settings-modal, .modal, .ency-card, .legacy-upgrade, .comet-journal-card, .man-card {
+  --card-scene: url("journal.webp");
+}
+.shop-card, .comet-mark, .comet-cosmetic { --card-scene: url("comets.webp"); }
+.daily-card, #daily-overlay .modal { --card-scene: url("daily.webp"); }
+.theme-card { --card-scene: url("collection.webp"); }
+.study-confirm-overlay .modal, .study-speed-menu { --card-scene: url("laboratory.webp"); }
+.card[data-state="maxed"], .card[data-state="completed"] { --card-floor: #29261e; }
+[data-wisp-card="ember"], [data-ency-wisp="ember"] { --card-scene: url("ember.webp"); }
+[data-wisp-card="tide"], [data-ency-wisp="tide"] { --card-scene: url("tide.webp"); }
+[data-wisp-card="stone"], [data-ency-wisp="stone"] { --card-scene: url("stone.webp"); }
+[data-wisp-card="gale"], [data-ency-wisp="gale"] { --card-scene: url("gale.webp"); }
+[data-wisp-card="thorn"], [data-ency-wisp="thorn"] { --card-scene: url("thorn.webp"); }
+[data-wisp-card="void"], [data-ency-wisp="void"] { --card-scene: url("void.webp"); }
+[data-wisp-card="aurora"], [data-ency-wisp="aurora"] { --card-scene: url("aurora.webp"); }
+[data-wisp-card="titan"], [data-ency-wisp="titan"] { --card-scene: url("titan.webp"); }
+
+main .tab-panel:not(#tab-battle) .card,
+.settings-modal, .settings-modal .ency-card, .overlay .modal {
+  background-color: var(--card-floor, #111b2c);
+  background-image:
+    linear-gradient(90deg, rgba(15,24,40,.98) 0%, rgba(15,24,40,.92) 36%, rgba(15,24,40,.52) 70%, rgba(15,24,40,.25)),
+    linear-gradient(180deg, transparent 16px, rgba(15,24,40,.26) 44px, var(--card-floor, #111b2c) 99px),
+    var(--card-scene);
+  background-position: left top, left top, right -6px top -14px;
+  background-size: 100% 100%, 100% 100%, auto 132px;
+  background-repeat: no-repeat;
+}
+
+.hero-top .wisp-portrait, .formation-member .wisp-portrait { overflow: visible; }
+#tab-spirits .hero-card .hero-top .wisp-portrait {
+  padding: 3px;
+  border: 1px solid #736143;
+  border-radius: 12px 3px;
+  background: radial-gradient(ellipse at 50% 42%, #354052, #131c2a 74%);
+  box-shadow: inset 0 0 0 2px #11192a, inset 0 0 0 3px #484750;
+}
+#tab-spirits .hero-card.locked .hero-top .wisp-portrait {
+  opacity: .8;
+  filter: saturate(.63);
+}
+.hero-card .hero-id .name, .study-card .name, .ach-card .name,
+.node-info .name, .theme-info .name, .shop-card .name, .ency-name {
+  text-shadow: 0 1px 3px #080f1c;
+}
+#tab-spirits .wisp-card-actions .wisp-empower-action { flex-wrap: wrap; row-gap: 2px; }
+#tab-spirits .wisp-card-actions .wisp-empower-action strong { flex: 1 0 auto; max-width: 100%; }
+.theme-card .theme-active-tag {
+  border-radius: 4px;
+  background-color: #122835;
+  box-shadow: 0 0 0 2px #122835;
+}
+
+#tab-ascend .chapter-head, #tab-deeds .chapter-head {
+  background-color: #192439;
+  background-image: linear-gradient(90deg,#10192a 0%,rgba(16,25,42,.86) 32%,rgba(16,25,42,.18) 68%),var(--card-scene);
+  background-size: cover;
+  background-position: center, center 54%;
+}
+#tab-ascend .prism-preview::before {
+  content: "";
+  width: 1.2em;
+  height: 1.25em;
+  display: inline-block;
+  margin-right: .25em;
+  vertical-align: -.25em;
+  background: url("rift-crystal.webp") no-repeat center / contain;
+}
+
+/* Painted instruments reuse existing emblem slots. Catalogue titles reserve just
+   the left edge, so a long study name can wrap beside its illustration. */
+#tab-forge .forge-head .upgrade-emblem, #tab-ascend .node-card > .shape,
+#study-list [data-study-card] > .name::before {
+  background: transparent url("relics.webp") no-repeat var(--relic-x,33.3333%) var(--relic-y,0%) / 400% 400% !important;
+}
+#tab-forge .forge-head .upgrade-emblem { width: 36px; height: 36px; }
+#tab-forge .forge-head .upgrade-emblem use { display: none; }
+#tab-ascend .node-card > .shape {
+  -webkit-clip-path: none;
+  clip-path: none;
+  border-radius: 0;
+  filter: none;
+  --relic-x: 33.3333%;
+  --relic-y: 33.3333%;
+  background-position: var(--tree-x,var(--relic-x)) var(--tree-y,var(--relic-y)) !important;
+}
+#study-list [data-study-card] > .name {
+  position: relative;
+  padding-left: 32px;
+  min-height: 26px;
+}
+#study-list [data-study-card] > .name::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: 26px;
+  --relic-x: var(--study-x,0%);
+  --relic-y: var(--study-y,33.3333%);
+}
+
+/* Columns and rows of the four-by-four relic plate, selected by item meaning. */
+[data-forge-card="charge"], [data-forge-card="guardiancadence"],
+[data-forge-card="sustainedchannel"] { --relic-x: 0%; --relic-y: 0%; }
+[data-forge-card="sense"], [data-forge-card="harvesttempering"],
+[data-forge-card="fracturekey"] { --relic-x: 66.6667%; --relic-y: 0%; }
+[data-forge-card="cauterize"], [data-forge-card="victorycharge"],
+[data-forge-card="masterwork"] { --relic-x: 100%; --relic-y: 0%; }
+[data-forge-card="conduction"], [data-forge-card="overflowconduit"],
+[data-forge-card="spillway"] { --relic-x: 0%; --relic-y: 33.3333%; }
+[data-forge-card="arcanecal"], [data-forge-card="arcanetempering"],
+[data-forge-card="dualchannel"] { --relic-x: 33.3333%; --relic-y: 33.3333%; }
+[data-forge-card="luminoustracking"], [data-forge-card="amplifiertrim"] { --relic-x: 66.6667%; --relic-y: 33.3333%; }
+[data-forge-card="relay"], [data-forge-card="formation"], [data-forge-card="resonancecascade"] { --relic-x: 100%; --relic-y: 33.3333%; }
+[data-forge-card="focus"], [data-forge-card="resonancereclaim"] { --relic-x: 0%; --relic-y: 66.6667%; }
+[data-forge-card="resonancecells"] { --relic-x: 66.6667%; --relic-y: 66.6667%; }
+[data-forge-card="guardianseal"], [data-forge-card="resolve"] { --relic-x: 0%; --relic-y: 100%; }
+[data-forge-card="tapconduit"], [data-forge-card="resonantedge"], [data-forge-card="battletempering"] { --relic-x: 66.6667%; --relic-y: 100%; }
+
+[data-study-card="wispdamage"], [data-study-card="wispcritdamage"], [data-study-card="guardmastery"] { --study-x: 66.6667%; --study-y: 100%; }
+[data-study-card="wispcritchance"], [data-study-card="rarityappraisal"], [data-study-card="focusprotocol"] { --study-x: 66.6667%; --study-y: 33.3333%; }
+[data-study-card="supportduration"], [data-study-card="bossledger"] { --study-x: 0%; --study-y: 100%; }
+[data-study-card="wispascend"], [data-study-card="prismstudy"], [data-study-card="ultimateanalysis"] { --study-x: 33.3333%; --study-y: 33.3333%; }
+[data-study-card="riftattune"], [data-study-card="formationstudy"], [data-study-card="sigilcartography"] { --study-x: 100%; --study-y: 33.3333%; }
+[data-study-card="shardstudy"], [data-study-card="procurement"] { --study-x: 33.3333%; --study-y: 66.6667%; }
+[data-study-card="motestudy"], [data-study-card="luminousdistill"], [data-study-card="catalysis"] { --study-x: 66.6667%; --study-y: 66.6667%; }
+[data-study-card="lumenstudy"], [data-study-card="adaptivegrowth"] { --study-x: 0%; --study-y: 66.6667%; }
+[data-study-card="measuredinquiry"], [data-study-card="fieldnotes"], [data-study-card="curriculum"] { --study-x: 100%; --study-y: 66.6667%; }
+[data-study-card="modulefabrication"] { --study-x: 33.3333%; --study-y: 0%; }
+[data-study-card="resonantefficiency"] { --study-x: 33.3333%; --study-y: 100%; }
+
+[data-tree-node="steady"], [data-tree-node="swift"], [data-tree-node="swiftcharter"], [data-tree-node="phasememory"] { --tree-x: 0%; --tree-y: 0%; }
+[data-tree-node="starlight"], [data-tree-node="lumenmemory"], [data-tree-node="reserves"], [data-tree-node="recruitreserve"] { --tree-x: 0%; --tree-y: 66.6667%; }
+[data-tree-node="echo"], [data-tree-node="chargememory"], [data-tree-node="invitations"] { --tree-x: 33.3333%; --tree-y: 100%; }
+[data-tree-node="bonds"], [data-tree-node="rosterrecall"], [data-tree-node="riftstep"] { --tree-x: 100%; --tree-y: 33.3333%; }
+[data-tree-node="veteranrecruits"], [data-tree-node="supportmemory"], [data-tree-node="wallwisdom"] { --tree-x: 0%; --tree-y: 100%; }
+[data-tree-node="frontier"], [data-tree-node="momentum"] { --tree-x: 100%; --tree-y: 100%; }
+[data-tree-node="stardust"] { --tree-x: 66.6667%; --tree-y: 66.6667%; }
+[data-tree-node="gentlegrowth"], [data-tree-node="benchmentor"], [data-tree-node="empowerbatch"] { --tree-x: 100%; --tree-y: 66.6667%; }
+
+[data-deed-series="rift"], [data-deed-series="strikes"] { --card-scene: url("rift-sanctuary.webp"); }
+[data-deed-series="ascend"] { --card-scene: url("ascension.webp"); }
+[data-deed-series="forge"] { --card-scene: url("forge.webp"); }
+[data-deed-series="projects"] { --card-scene: url("laboratory.webp"); }
+[data-deed-series="rest"] { --card-scene: url("daily.webp"); }
+
+.startup-intro-bg {
+  background: linear-gradient(180deg,rgba(8,15,28,.26),rgba(8,15,28,.68) 52%,rgba(8,15,28,.35)),url("rift-sanctuary.webp") center / cover;
+  animation: none;
+}
+.rift-backdrop { background: #152038; }
+.rift-painting { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rift-backdrop::after {
+  background: linear-gradient(180deg,rgba(7,15,31,.89),rgba(7,15,31,.37) 22%,rgba(7,15,31,.08) 57%,rgba(7,15,31,.87) 100%);
+}
+.rift-backdrop::before {
+  content: "";
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: radial-gradient(ellipse at 50% 48%,transparent 23%,var(--rift-shade) 100%);
+  opacity: .27;
+}
+.rift-heading .depth-label, #enemy-name, .rift-zone-name { text-shadow: 0 1px 4px #071022; }
+.rift-projectile-layer .vfx-shot::after {
+  background: linear-gradient(128deg,#fff8d8 0%,#fff8d8 27%,var(--vfx-color) 29%,var(--vfx-color) 57%,#fff3c4 60%,var(--vfx-color) 82%);
+}
+.rift-projectile-layer .shot-ember::after { border-radius: 90% 12% 65% 38%; }
+.rift-projectile-layer .shot-gale::after { border-radius: 90% 0 90% 0; }
+.rift-projectile-layer .shot-thorn::after { border-left: 1px solid #e8f4bc; }
+.rift-projectile-layer .shot-tide::after { border-radius: 50%; background: radial-gradient(circle at 35% 30%,#e0fcff 14%,#64bace 40%,#285d89 75%); }
+
+.glyph-icon.shape, .cost-icon.shape, .ency-top > .shape {
+  -webkit-clip-path: none;
+  clip-path: none;
+  border-radius: 0;
+  background: transparent url("currencies.svg") no-repeat var(--coin-x,0%) 50% / 600% 100% !important;
+}
+.shape-hex { --coin-x: 20%; }
+.shape-pentagon { --coin-x: 40%; }
+.shape-diamond { --coin-x: 60%; }
+.shape-star { --coin-x: 80%; }
+.shape-octagon { --coin-x: 100%; }
