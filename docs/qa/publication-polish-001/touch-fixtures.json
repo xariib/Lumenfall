@@ -1,0 +1,198 @@
+{
+  "sourceSha256": "6efc797a2ff4d0b6027a73abac4657140fe488e43120cfa58cb3976f0483f2f9",
+  "wisp": {
+    "testCommit": "ec9fa3b8e4bc31822b0400bbb964b42ba9ce8534",
+    "browser": "HeadlessChrome/141.0.7390.37",
+    "checks": 758,
+    "profiles": 12,
+    "gestures": 13,
+    "restoredOffsets": {
+      "bottom": {
+        "before": {
+          "mode": "remember-bottom",
+          "before": {
+            "top": 0,
+            "centerY": 566.40625
+          },
+          "restore": {
+            "top": 817,
+            "centerY": -250.59375
+          },
+          "saved": 817
+        },
+        "after": {
+          "mode": "remember-bottom",
+          "before": {
+            "top": 0,
+            "centerY": 566.40625
+          },
+          "restore": {
+            "top": 817,
+            "centerY": -250.59375
+          },
+          "saved": 817,
+          "pointer": {
+            "target": "ember",
+            "trusted": true
+          }
+        },
+        "oldFailure": "AssertionError [ERR_ASSERTION]: native touch point is visible and hits its intended control [data-wisp-details=ember]"
+      },
+      "top": {
+        "before": {
+          "mode": "remember-top",
+          "before": {
+            "top": 0,
+            "centerY": 915.40625
+          },
+          "restore": {
+            "top": 0,
+            "centerY": 915.40625
+          },
+          "saved": 0
+        },
+        "after": {
+          "mode": "remember-top",
+          "before": {
+            "top": 0,
+            "centerY": 915.40625
+          },
+          "restore": {
+            "top": 0,
+            "centerY": 915.40625
+          },
+          "saved": 0,
+          "pointer": {
+            "target": "ember",
+            "trusted": true
+          }
+        },
+        "oldFailure": "AssertionError [ERR_ASSERTION]: native touch point is visible and hits its intended control [data-wisp-details=ember]"
+      }
+    },
+    "negativeControls": {
+      "occluded": "AssertionError [ERR_ASSERTION]: native touch point is visible and hits its intended control [data-wisp-details=ember] {\"x\":329.890625,\"y\":490.40625,\"width\":68.21875,\"height\":45,\"visible\":true,\"hit\":false}",
+      "moving": "Error: Error: Native touch position did not settle [data-wisp-details=ember] {\"scrollTop\":0,\"x\":295.78125,\"y\":546.90625,\"width\":68.21875,\"height\":45}",
+      "missingGesture": {
+        "status": "pass",
+        "sourceSha256": "6efc797a2ff4d0b6027a73abac4657140fe488e43120cfa58cb3976f0483f2f9",
+        "expectedFailure": "real touch opens Wisp management and damage breakdown",
+        "checks": 171,
+        "nativeGestureRequired": true,
+        "cleanExit": true
+      }
+    }
+  },
+  "lab": {
+    "testCommit": "d564ba57",
+    "before": {
+      "width": 390,
+      "textPercent": 100,
+      "motion": "reduce",
+      "opened": false,
+      "scrolls": [
+        0,
+        416
+      ],
+      "touch": {
+        "x": 195,
+        "y": -15.9375,
+        "trusted": true,
+        "hit": null
+      },
+      "selected": "Research for slot 0"
+    },
+    "after": [
+      {
+        "width": 390,
+        "textPercent": 100,
+        "motion": "reduce",
+        "opened": true,
+        "scrolls": [
+          0,
+          156
+        ],
+        "touch": {
+          "x": 195,
+          "y": 400.0625,
+          "trusted": true,
+          "hit": "1"
+        },
+        "selected": "Research for slot 2"
+      },
+      {
+        "width": 390,
+        "textPercent": 100,
+        "motion": "reduce",
+        "opened": true,
+        "scrolls": [
+          0,
+          156
+        ],
+        "touch": {
+          "x": 195,
+          "y": 400.0625,
+          "trusted": true,
+          "hit": "1"
+        },
+        "selected": "Research for slot 2"
+      },
+      {
+        "width": 390,
+        "textPercent": 100,
+        "motion": "reduce",
+        "opened": true,
+        "scrolls": [
+          0,
+          156
+        ],
+        "touch": {
+          "x": 195,
+          "y": 400.0625,
+          "trusted": true,
+          "hit": "1"
+        },
+        "selected": "Research for slot 2"
+      },
+      {
+        "width": 390,
+        "textPercent": 100,
+        "motion": "reduce",
+        "opened": true,
+        "scrolls": [
+          0,
+          156
+        ],
+        "touch": {
+          "x": 195,
+          "y": 400.0625,
+          "trusted": true,
+          "hit": "1"
+        },
+        "selected": "Research for slot 2"
+      },
+      {
+        "width": 390,
+        "textPercent": 100,
+        "motion": "reduce",
+        "opened": true,
+        "scrolls": [
+          0,
+          156
+        ],
+        "touch": {
+          "x": 195,
+          "y": 400.0625,
+          "trusted": true,
+          "hit": "1"
+        },
+        "selected": "Research for slot 2"
+      }
+    ],
+    "focusedChecks": 177,
+    "negativeControls": {
+      "covered": "Rejected a covered control before dispatch on check 36.",
+      "disconnected": "A trusted tap reached the slot. The original catalogue assertion failed on check 37."
+    }
+  }
+}
