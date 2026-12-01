@@ -1,0 +1,85 @@
+{
+  "status": "pass",
+  "command": "node tests/behavioral/endless-campaign.cjs index.html 7 idle_patient_checkins",
+  "node": "v24.22.3",
+  "sourceCommit": "668bc7923506ccd0568be05c12bf675d1d3f4acf",
+  "sourceSha256": "6efc797a2ff4d0b6027a73abac4657140fe488e43120cfa58cb3976f0483f2f9",
+  "reference": "docs/qa/publication-review-20261129/player-checks.json (mostlyIdle)",
+  "referenceSourceCommit": "2eb868d7108aa7d72602f07dab2a528e00b86562",
+  "referenceSourceSha256": "be8413a413657bd6e52ef438d229df29ec8fa429249358679100da7ccdb91136",
+  "policySha256": "32c53dadb587ebc7f2d0be249176732d1bb2c0adaa302dcd328baca81214281b",
+  "referencePolicySha256": "32c53dadb587ebc7f2d0be249176732d1bb2c0adaa302dcd328baca81214281b",
+  "sessionsPerDay": 3,
+  "secondsPerSession": 120,
+  "activeWispComparison": "Daily active members in roster order.",
+  "days": [
+    {
+      "day": 1,
+      "highestRift": 40,
+      "ascensions": 1,
+      "growthStudy": 8,
+      "activeWisps": "ember,tide,stone"
+    },
+    {
+      "day": 2,
+      "highestRift": 60,
+      "ascensions": 1,
+      "growthStudy": 11,
+      "activeWisps": "ember,tide,stone"
+    },
+    {
+      "day": 3,
+      "highestRift": 70,
+      "ascensions": 2,
+      "growthStudy": 13,
+      "activeWisps": "ember,tide,stone"
+    },
+    {
+      "day": 4,
+      "highestRift": 70,
+      "ascensions": 3,
+      "growthStudy": 14,
+      "activeWisps": "ember,tide,stone"
+    },
+    {
+      "day": 5,
+      "highestRift": 90,
+      "ascensions": 3,
+      "growthStudy": 15,
+      "activeWisps": "ember,tide,stone"
+    },
+    {
+      "day": 6,
+      "highestRift": 90,
+      "ascensions": 4,
+      "growthStudy": 16,
+      "activeWisps": "ember,tide,stone"
+    },
+    {
+      "day": 7,
+      "highestRift": 90,
+      "ascensions": 4,
+      "growthStudy": 16,
+      "activeWisps": "ember,tide,stone"
+    }
+  ],
+  "milestoneSeconds": {
+    "recruit.ember": 0,
+    "recruit.tide": 28800,
+    "recruit.stone": 28800,
+    "firstAscend": 28800,
+    "firstRarity": 57610
+  },
+  "fullDailyRows": {
+    "matched": 7,
+    "fieldsPerDay": 19,
+    "sha256OfJsonStringify": "cfb6dcff73b3eb8fe3c1fe1b9d5069bbe83db5185f6d4da11fa6bb2053496f20",
+    "referenceSha256OfJsonStringify": "cfb6dcff73b3eb8fe3c1fe1b9d5069bbe83db5185f6d4da11fa6bb2053496f20"
+  },
+  "comparison": {
+    "matchedDayRecords": 7,
+    "matchedMilestoneTimes": 5,
+    "differences": []
+  },
+  "matchingFeatureHead": "08da93355593fd463b56ba6af5d7b4f66bdbca5d"
+}

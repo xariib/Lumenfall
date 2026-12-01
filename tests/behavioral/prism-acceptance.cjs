@@ -8,7 +8,7 @@ const root=path.resolve(__dirname,'../..'),sourcePath=path.resolve(process.argv[
 const evidence=path.resolve(process.argv[3]||'prism-acceptance-evidence'),source=fs.readFileSync(sourcePath,'utf8');
 const chrome=process.env.LUMENFALL_QA_CDP_CHROME||['google-chrome','google-chrome-stable','chromium','chromium-browser'].find(x=>spawnSync('which',[x]).status===0);
 const {reward}=require('./prism-earning-reference.cjs');
-assert(source.includes("Ascend manually after clearing Rift 15. Each later Ascend requires a higher clear than your best rewarded Rift. Eligible records keep the full earned upgrade bonus. Check the Prism reward, then choose when to reset. Permanent progression stays."),'intro must explain manual forward progress and full earned bonus');
+assert(source.includes("Clear Rift 15, then choose when to Ascend. To earn Prisms again, clear a higher Rift than you did at your last rewarded Ascension. You keep the full bonus from your permanent upgrades."),'intro must explain manual forward progress and full earned bonus');
 assert(!source.includes("Your first Ascend sets a Prism reward benchmark. Repeating at the same depth earns a 20% reserve reward; pushing beyond the benchmark adds the newly earned depth bonus. Ascending still resets the current run while permanent progression stays."),'obsolete full-reward penalty text must not remain');
 const bridge=String.raw`
 window.prismQa={
@@ -64,6 +64,9 @@ async function run(){
   await pause(500);await ready();await ev('document.fonts.ready.then(()=>true)');
   await ev(`document.documentElement.style.fontSize=${JSON.stringify(16*scale+'px')}`);
   const samples=[];
+  ok(await ev("!document.querySelector('.prism-calculation').open && document.getElementById('prism-preview').getBoundingClientRect().height>0"),'reward is visible with the calculation closed');
+  await tap('.prism-calculation summary');
+  ok(await ev("document.querySelector('.prism-calculation').open"),'touch opens reward calculations');
   for(const [c,b,t,l] of [[14,0,0,0],[20,0,7,0],[20,89,7,0],[119,89,7,0],[25,0,10,10],[1000000,1000000,100,100]]){
    await ev(`prismQa.set(prismQa.seed(${c},${b},${t},${l}));prismQa.ready()`);const before=await ev('JSON.stringify(prismQa.get())');
    const measured=await ev(`(function(){var scope=document.getElementById('tab-ascend'),nodes=scope.querySelectorAll('#prism-preview,#prism-calculation,#prism-calculation dt,#prism-calculation dd,#ascend-note,#ascend-btn,[data-autoascend-target],[data-autoascend-toggle]');var failures=[];nodes.forEach(function(e){var r=e.getBoundingClientRect();if(r.width<=0||r.height<=0||r.left<-.5||r.right>innerWidth+.5||e.scrollWidth>e.clientWidth+1)failures.push({tag:e.tagName,id:e.id,text:e.textContent.slice(0,70),left:r.left,right:r.right,width:r.width,scroll:e.scrollWidth,client:e.clientWidth});});return {failures:failures,preview:document.getElementById('prism-preview').textContent,detail:document.getElementById('prism-calculation').textContent,disabled:document.getElementById('ascend-btn').disabled,bodyWidth:document.body.scrollWidth,inner:innerWidth};})()`);

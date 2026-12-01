@@ -1,0 +1,138 @@
+{
+  "sourceSha256": "6efc797a2ff4d0b6027a73abac4657140fe488e43120cfa58cb3976f0483f2f9",
+  "testCommit": "6e2cec7732913911e054ac8daf92d0fcdbc182cf",
+  "testSha256": "340a6480d3edffa7295c8550935ca12b85f6c5bd55a3e82d61ed7d692815cd8d",
+  "failedMerge": "cd557ebb854d497467c99200d3c191e19c37e392",
+  "failedJob": "https://github.com/xariib/Lumenfall/actions/runs/46248119316/job/141299834322",
+  "browser": "Chrome 158.0.8127.36 on Windows",
+  "node": "v24.22.3",
+  "fixture": {
+    "selector": "[data-study-queue=\"bossledger\"]",
+    "viewportCssPx": [
+      390,
+      844
+    ],
+    "deviceScaleFactor": 1,
+    "rootFontCssPx": 32,
+    "motion": "no-preference",
+    "action": "Paid 1,200 Motes for 2× Speed Up, retained speed-button focus after Escape, then tapped Repeat."
+  },
+  "projectionSweep": {
+    "animation": "upgradePanelIn",
+    "intervalMs": [
+      0,
+      220
+    ],
+    "stepMs": 0.25,
+    "releasedVersion": "0.2.187",
+    "releasedCommit": "2eb868d7108aa7d72602f07dab2a528e00b86562",
+    "results": [
+      {
+        "commit": "2eb868d7108aa7d72602f07dab2a528e00b86562",
+        "sourceSha256": "be8413a413657bd6e52ef438d229df29ec8fa429249358679100da7ccdb91136",
+        "repetitions": 2,
+        "samplesPerSweep": 881,
+        "projectedHeightRangePx": [
+          44,
+          44
+        ],
+        "samplesBelow44PerSweep": 0,
+        "settledSizePx": [
+          44,
+          44
+        ],
+        "settledCenterHit": true
+      },
+      {
+        "commit": "cd557ebb854d497467c99200d3c191e19c37e392",
+        "sourceSha256": "6efc797a2ff4d0b6027a73abac4657140fe488e43120cfa58cb3976f0483f2f9",
+        "repetitions": 2,
+        "samplesPerSweep": 881,
+        "projectedHeightRangePx": [
+          43.99993896484375,
+          44.00006103515625
+        ],
+        "samplesBelow44PerSweep": 179,
+        "settledSizePx": [
+          44,
+          44
+        ],
+        "settledCenterHit": true
+      }
+    ]
+  },
+  "focused": {
+    "status": "pass",
+    "checks": 63,
+    "positive": [
+      {
+        "case": "Unmodified entrance",
+        "layoutPx": [
+          44,
+          44
+        ],
+        "projectedHeightPx": 43.999969482421875,
+        "centerHit": true,
+        "oneTrustedClick": true,
+        "repeatOff": true,
+        "paidStudyStillRunning": true,
+        "speedButtonFocusRetained": true
+      },
+      {
+        "case": "Entrance held at 0.25 ms",
+        "layoutPx": [
+          44,
+          44
+        ],
+        "projectedHeightPx": 43.99993896484375,
+        "centerHit": true,
+        "oneTrustedClick": true,
+        "repeatOff": true,
+        "paidStudyStillRunning": true,
+        "speedButtonFocusRetained": true
+      }
+    ],
+    "negativeControls": [
+      {
+        "mutation": "43.5px layout",
+        "rejectedBy": "Immediate layout check"
+      },
+      {
+        "mutation": "0.998 element scale",
+        "rejectedBy": "Immediate projected-size check"
+      },
+      {
+        "mutation": "Covered center during entrance",
+        "rejectedBy": "Immediate center hit check"
+      },
+      {
+        "mutation": "43.75px settled box",
+        "rejectedBy": "Existing strict 44px check"
+      },
+      {
+        "mutation": "Covered center after entrance",
+        "rejectedBy": "Existing center hit check"
+      }
+    ],
+    "allNegativeControlsBlockedTheNativeTap": true
+  },
+  "fullLab": {
+    "command": "node tests/behavioral/lab-expansion-ui.cjs index.html <evidence-dir>",
+    "status": "pass",
+    "checks": 7080,
+    "profiles": 12,
+    "widthsCssPx": [
+      320,
+      390,
+      430
+    ],
+    "rootFontCssPx": [
+      16,
+      32
+    ],
+    "motions": [
+      "no-preference",
+      "reduce"
+    ]
+  }
+}

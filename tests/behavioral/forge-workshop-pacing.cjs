@@ -18,7 +18,9 @@ function verify(source){
  eq(q.defs().map(n=>n.id),b.defs().map(n=>n.id).concat(ids),'three additive long-tail identities');
  const oldDefs=F.clone(b.defs()),masterwork=oldDefs.find(n=>n.id==='masterwork');
  masterwork.priceTailStart=50;masterwork.priceTailGrowth=1.025;masterwork.desc+=' Prices rise by 35% per level through 50, then 2.5%. Completed damage Labs help reach later Rift bands.';
- eq(q.defs().filter(n=>!ids.includes(n.id)),oldDefs,'every old definition retained except the specified Masterwork future-price tail');
+ const revisedDescriptions=require('./fixtures/forge-player-descriptions.json');
+ for(const node of oldDefs)if(Object.hasOwn(revisedDescriptions,node.id))node.desc=revisedDescriptions[node.id];
+ eq(q.defs().filter(n=>!ids.includes(n.id)),oldDefs,'historical definitions retain every mechanical field, with the specified Masterwork tail and current descriptions');
  for(const [id,unlock,lumen,shard]of specs){
   const node=q.node(id);eq([node.unlockDepth,node.levelCap,node.endless,node.effectPerLevel,node.lumenBase,node.shardBase,node.lumenGrowth,node.shardGrowth,node.forgeGroup],[unlock,caps[id],undefined,.01,lumen,shard,1.1,1.1,'Enhancements'],'independent finite enhancement definition');
   // Rational 11/10, independent of geometricSum and the amount runtime.

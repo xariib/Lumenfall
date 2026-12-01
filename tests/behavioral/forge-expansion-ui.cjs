@@ -73,7 +73,7 @@ const cases=String.raw`
    var e=document.querySelector(sel);if(!e)throw Error('missing measured control '+sel);
    var r=e.getBoundingClientRect(),m=document.querySelector('main'),v=m.getBoundingClientRect(),nav=document.querySelector('nav.tabbar').getBoundingClientRect();
    var x=r.left+r.width/2,y=r.top+r.height/2,h=document.elementFromPoint(x,y),a=document.activeElement;
-   return {scrollTop:m.scrollTop,maxScroll:Math.max(0,m.scrollHeight-m.clientHeight),x:x,y:y,width:r.width,height:r.height,
+   return {scrollTop:m.scrollTop,maxScroll:Math.max(0,m.scrollHeight-m.clientHeight),viewportHeight:Math.min(v.bottom,nav.top,innerHeight)-Math.max(0,v.top),x:x,y:y,width:r.width,height:r.height,
     visible:r.top>=Math.max(0,v.top)-.5&&r.bottom<=Math.min(v.bottom,nav.top,innerHeight)+.5&&r.left>=v.left-.5&&r.right<=v.right+.5,
     hit:!!h&&(h===e||e.contains(h)),focus:a&&{queue:a.dataset.queue,research:a.dataset.research,mult:a.dataset.mult},focusVisible:!!a&&a.matches(':focus-visible')};
   }.toString()+')('+JSON.stringify(sel)+')');}
@@ -90,6 +90,14 @@ const cases=String.raw`
    });return {bad:bad,overflow:root.scrollWidth>root.clientWidth+1};
   }.toString()+')()');ok(!m.overflow&&!m.bad.length,'Forge fit '+JSON.stringify({width,scale,motion,label,measurement:m}));}
   const seed=await ev('prismQa.forgeSeed()');let paid=copy(seed);await install(seed);
+  const rechargeSummary='[data-card-details-summary="swift-recharge"]';
+  ok(await ev("!document.querySelector('[data-card-details=swift-recharge]').open && document.querySelector('[data-forge-card=charge] [data-forge-preview]').textContent.includes('5.56 s to recharge naturally')"),'first upgrade shows the next recharge time with details collapsed');
+  await prepare(rechargeSummary,true);await touchHere(rechargeSummary);await frames();
+  ok(await ev("document.querySelector('[data-card-details=swift-recharge]').open && document.querySelector('[data-charge-detail]').innerText.includes('5.5556 s')"),'touch reveals the precise next recharge time');
+  await ev('prismQa.forgeRender()');
+  ok(await ev("document.querySelector('[data-card-details=swift-recharge]').open"),'catalogue refresh keeps the details open');
+  await prepare(rechargeSummary,true);await touchHere(rechargeSummary);await frames();
+  ok(await ev("!document.querySelector('[data-card-details=swift-recharge]').open"),'touch closes recharge details');
   const nodes=(await ev('prismQa.forgeNodes()')).filter(n=>!n.retiredTo);
   ok(JSON.stringify(nodes.map(n=>n.id))===JSON.stringify(activeIds),'twenty-four approved active IDs in order');
   const catalog=await ev("({ids:Array.from(document.querySelectorAll('#research-list [data-forge-card]')).map(function(e){return e.dataset.forgeCard;}),groups:Array.from(document.querySelectorAll('#research-list [data-forge-group]')).map(function(e){return e.textContent.trim();}),legacy:document.querySelectorAll('[data-legacy-upgrade]').length})");
@@ -172,7 +180,7 @@ const cases=String.raw`
    ok(accepted.research.charge===raw&&accepted.swiftRecoveryRefund.from===10&&accepted.swiftRecoveryRefund.to===raw,'historical Swift ownership and original refund range');
    if(raw===12)ok(accepted.shards===6167,'literal original Swift10/11 Shards refund');
    const content=await ev('document.querySelector("[data-forge-card=charge]").textContent');
-   ok(content.includes('Level 10 / 10 ('+raw+' historical)')&&content.includes('Current:')&&content.includes('3.3333s natural ability cycle'),'effective cap and earned cycle bonus visible');
+   ok(content.includes('Level 10 / 10 ('+raw+' historical)')&&content.includes('Current: 3.33 s to recharge naturally')&&content.includes('6 s ÷ 1.8 recharge speed ≈ 3.3333 s'),'effective cap, recharge time and precise earned bonus');
    ok(!content.includes('Historical levels still count for Forge Deeds.')&&!content.includes('refunded in Shards'),'historic maxed card contains only bonus');
    ok(await ev('!document.querySelector("[data-research=charge]")&&!document.querySelector("[data-queue=charge]")'),'historical cap has no actions');
    await fit('historical Swift '+raw);await install(accepted);ok(JSON.stringify(await ev('prismQa.get()'))===JSON.stringify(accepted),'historical Swift normalization never refunds twice');
@@ -198,10 +206,27 @@ const cases=String.raw`
   await ev('document.activeElement.blur()');lastBefore=await measure(lastQueue);
   for(let i=0;i<2;i++){await touchHere(lastQueue);const m=await measure(lastQueue);visible(m,'last touch Queue '+i);ok(m.scrollTop===lastBefore.scrollTop,'last touch exact scroll '+i);ok(!m.focusVisible,'touch does not acquire keyboard indicator');ok(await ev('prismQa.get().researchQueue['+JSON.stringify(last)+']')===(i===0),'last native touch toggles once');queueSamples.push({touch:true,measurement:m});}
   const cap=copy(paid);cap.research[last]=300;cap.researchQueue[last]=false;
-  const finalPrice=await ev('prismQa.forgeCost('+JSON.stringify(last)+',300,1)');cap.lumen=finalPrice.lumen;cap.shards=finalPrice.shard;await install(cap);await prepare(lastBuy,true);
-  await key('Enter','Enter',13);const final=await ev('prismQa.get()'),lastCard=selector('data-forge-card',last),cappedControl=await measure(lastCard);
-  ok(final.research[last]===301&&final.lumen===0&&final.shards===0,'actual last-row Enter buys past old cap exactly');ok(cappedControl.visible,'continuing final card visible');ok(await ev('document.activeElement===document.querySelector('+JSON.stringify(lastQueue)+')'),'empty-wallet fallback stays on final Queue');
-  await frames();await pause(150);const capSettled=await measure(lastCard);ok(capSettled.visible,'settled continuing card visible');ok(await ev('document.activeElement===document.querySelector('+JSON.stringify(lastQueue)+')'),'settled continuing focus retained');
+  const finalPrice=await ev('prismQa.forgeCost('+JSON.stringify(last)+',300,1)');cap.lumen=finalPrice.lumen;cap.shards=finalPrice.shard;await install(cap);
+  const beforeLastBuy=await prepare(lastBuy,true),lastCard=selector('data-forge-card',last);
+  async function continuingRow(label){
+   const card=await measure(lastCard),queue=await measure(lastQueue),buy=await measure(lastBuy);
+   visible(queue,label+' final Queue');visible(buy,label+' final Upgrade');
+   ok(queue.focus.queue===last&&queue.focusVisible,label+' keyboard focus stays on final Queue');
+   ok(Math.abs(card.scrollTop-Math.min(beforeLastBuy.scrollTop,card.maxScroll))<=1,label+' purchase preserves scroll within the remaining range');
+   if(card.height<=card.viewportHeight)ok(card.visible,label+' entire final card stays visible when it fits');
+   return card;
+  }
+  await key('Enter','Enter',13);const final=await ev('prismQa.get()'),cappedControl=await continuingRow('immediate');
+  ok(final.research[last]===301&&final.lumen===0&&final.shards===0,'actual last-row Enter buys past old cap exactly');
+  await frames();await pause(150);const capSettled=await continuingRow('settled');
+  // With enlarged text the card can exceed the entire scrollport. Verify that
+  // its heading and both actions remain reachable, including at the list end.
+  if(capSettled.height>capSettled.viewportHeight){
+   const lastName=lastCard+' .name';
+   await ev('document.querySelector('+JSON.stringify(lastName)+').scrollIntoView({block:"center"})');
+   const nameView=await measure(lastName);ok(nameView.visible&&nameView.hit,'complete final upgrade name reachable by scrolling');
+   await point(lastBuy);visible(await measure(lastBuy),'return to final Upgrade');visible(await measure(lastQueue),'return to final Queue');
+  }
   ok(await ev('('+function(sel){const card=document.querySelector(sel);return card.dataset.state!=='maxed'&&!!card.querySelector('[data-research]')&&!!card.querySelector('[data-queue]')&&card.querySelector('[data-research]').disabled&&Array.from(card.querySelectorAll('[data-price-currency]')).filter(e=>e.style.color==='var(--danger)').length===2&&card.querySelector('[data-forge-preview]').textContent.startsWith('Current: ')&&/Next:/.test(card.textContent);}.toString()+')('+JSON.stringify(lastCard)+')'),'continuing card retains next effect and two red prices');
   await shot('forge-last-continuing-'+width+'-'+scale+'-'+motion);await fit('last continuing');
   for(const [finiteId,ceiling]of [['battletempering',375],['arcanetempering',325],['harvesttempering',315]]){
