@@ -28,9 +28,9 @@ const hook=`window.scrollQa={ready:function(){return !!els.toast;},
    var sp=SPIRITS[3];state.lumen=getSpiritBuyPlan(sp).cost;selector='[data-empower="'+sp.id+'"]';tab='spirits';read=function(){return state.spirits[sp.id];};
   }else if(kind==='shop'){
    state.ascendCount=25;['wispascend','guardmastery','shardstudy','lumenstudy','motestudy','measuredinquiry'].forEach(function(id,i){state.longStudyLevels[id]=i<2?9:8;});
-   var n=SHOP.find(function(n){return n.id==='astralecho';});state.comets=getCometBuyPlan(n).cost;selector='[data-shop="'+n.id+'"]';tab='deeds';read=function(){return state.astralUpgrades[n.id];};
+   var n=SHOP.find(function(n){return n.id==='astralecho';});state.comets=getCometBuyPlan(n).cost;selector='[data-shop="'+n.id+'"]';tab='comets';read=function(){return state.astralUpgrades[n.id];};
   }else if(kind==='astral'){
-   var n=SHOP.find(function(n){return n.id==='astralcore';});state.comets=getCometBuyPlan(n).cost;selector='[data-shop="'+n.id+'"]';tab='deeds';read=function(){return state.astralUpgrades[n.id];};
+   var n=SHOP.find(function(n){return n.id==='astralcore';});state.comets=getCometBuyPlan(n).cost;selector='[data-shop="'+n.id+'"]';tab='comets';read=function(){return state.astralUpgrades[n.id];};
   }else if(kind==='quest'){
    var n=QUEST_POOL[0];state.questIds=[n.id];state.questClaimed={};state.dailyStats[n.metric]=n.goal;selector='[data-quest-claim="'+n.id+'"]';tab='deeds';read=function(){return state.questClaimed[n.id]?1:0;};
   }else if(kind==='lab'){

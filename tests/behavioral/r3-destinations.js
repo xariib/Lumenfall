@@ -38,6 +38,7 @@ window.runR3DestinationsQa = function(b,ctx,assert){
     var labelId=btn.id;
     if(btn.dataset.tab==='workshop')labelId='nav-'+panel.id.slice(4);
     if(btn.dataset.tab==='spirits')labelId='nav-wisp-roster';
+    if(btn.dataset.tab==='deeds')labelId='nav-deeds-milestones';
     ok(controlIds.indexOf(panel.id)!==-1 && panel.getAttribute('aria-labelledby')===labelId,'navigation aria relation '+btn.dataset.tab);
     ok(document.activeElement===btn && btn.getAttribute('aria-current')==='page','selected destination retains focus');
     ok(document.querySelectorAll('nav.tabbar [aria-current="page"]').length===1,'one selected destination');
@@ -45,6 +46,8 @@ window.runR3DestinationsQa = function(b,ctx,assert){
   go('spirits');q('#nav-formation').click();
   ok(nav[0].getAttribute('aria-controls').split(' ').includes('tab-formation')&&q('#tab-formation').classList.contains('active')&&q('#tab-formation').getAttribute('aria-labelledby')==='nav-formation','main Wisps destination owns the labelled Formation subtab');
   ok(q('#bond-card .bond-row') && q('[data-formation-preset=push]'),'Bond list and existing presets retained');
+  go('deeds');q('#nav-deeds-comets').click();
+  ok(nav[4].getAttribute('aria-controls').split(' ').includes('tab-comets')&&q('#tab-comets').classList.contains('active')&&q('#tab-comets').getAttribute('aria-labelledby')==='nav-deeds-comets','main Deeds destination owns the labelled Comets subtab');
   go('research');go('battle');go('workshop');
   ok(q('#tab-research').classList.contains('active'),'Workshop remembers Lab in this session');
   go('forge');ok(q('#tab-forge').classList.contains('active'),'direct Forge overrides remembered Lab');

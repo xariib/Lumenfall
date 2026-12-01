@@ -35,7 +35,7 @@ main .tab-panel:not(#tab-battle) .card,
 
 /* The offline policy can include a long refund notice. Its illustrated header
    ends above the opaque surface used for every line of that notice. */
-main #tab-deeds .card[data-offline-policy] {
+main #tab-comets .card[data-offline-policy] {
   --notice-art-height: 35px;
   padding-top: calc(var(--notice-art-height) + 5px);
   background-image:

@@ -3,7 +3,7 @@ window.runNavWorkshopQa = function(b,ctx,assert){
   var checks=0,q=function(s){return document.querySelector(s);};
   function ok(v,m){checks++;assert(v,m);}
   function same(a,c,m){ok(JSON.stringify(a)===JSON.stringify(c),m);}
-  function go(name){q('[data-tab="'+name+'"]').click();}
+  function go(name){q(name==='comets'?'#nav-deeds-comets':'[data-tab="'+name+'"]').click();}
   function snapshot(){return {state:b.getState(),primary:b.rawSave(),recovery:b.rawRecovery(),events:b.lifecycleTrace()};}
   var original=b.getState();b.resetFeedback();
   var seed=b.freshStateSnapshot();seed.maxDepthEver=101;seed.questDay=ctx.currentDay();
@@ -57,7 +57,7 @@ window.runNavWorkshopQa = function(b,ctx,assert){
   poor.activeStudies=[{id:'guardmastery',remainingSec:90,totalDurationSec:90,speedMult:1}];
   b.setState(poor);b.renderLayout();
   var types={};
-  ['spirits','forge','research','ascend','deeds'].forEach(function(name){
+  ['spirits','forge','research','ascend','deeds','comets'].forEach(function(name){
     go(name);document.querySelectorAll('#tab-'+name+' button[data-state="unaffordable"]').forEach(function(btn){
       var copy=btn.textContent+' '+btn.getAttribute('aria-label');
       ok(btn.disabled,'unaffordable retains native disabled');
