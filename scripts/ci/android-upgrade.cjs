@@ -547,6 +547,29 @@ async function verifyInstalledFiveWispMigration(page,report){
 async function verifyInstalledEnemyPortraits(page,report){
  const samples=[];
  const seed=await page.evaluate('JSON.parse(localStorage.getItem('+JSON.stringify(primary)+'))');
+ // A valid SVG box can precede its first painted WebView frame. Score the
+ // continuous light band against the dark arena on the captured PNG itself.
+ async function paintedRingSectors(png){
+  const image=new Image();image.src='data:image/png;base64,'+png;await image.decode();
+  const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;
+  const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);
+  const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+  const ring=document.querySelector('.rift-cosmetic-aura').getScreenCTM();
+  function light(radius,angle){
+   const x=160+radius*Math.cos(angle),y=160+radius*Math.sin(angle);
+   const px=Math.round((ring.a*x+ring.c*y+ring.e)*image.width/innerWidth);
+   const py=Math.round((ring.b*x+ring.d*y+ring.f)*image.height/innerHeight);
+   const i=(py*image.width+px)*4;return .213*pixels[i]+.715*pixels[i+1]+.072*pixels[i+2];
+  }
+  let sectors=0;
+  for(let n=0;n<24;n++){
+   const angle=(n+.5)*Math.PI/12;
+   const inside=(light(115,angle)+light(118,angle)+light(121,angle))/3;
+   let rim=0;for(let r=129;r<=141;r++)rim=Math.max(rim,light(r,angle));
+   if(rim>95&&rim-inside>32)sectors++;
+  }
+  return sectors;
+ }
  for(const [depth,region,creature] of [[61,2,'wyvern'],[117,4,'gargoyle'],[128,5,'harrier']]){
   const fixture={...seed,depth,enemyDepth:0,maxDepthEver:350,riftMode:'farm',farmDepth:depth,farmReturnDepth:350,
    farmAutoResume:false,riftTheme:'default',tutorialDone:true};
@@ -583,9 +606,19 @@ async function verifyInstalledEnemyPortraits(page,report){
   assert.equal(painting.clip,'none','Full installed portrait in region '+region);
   assert(painting.width>0&&painting.height>0&&painting.boxMarginPx>0,'Installed art fits the inner rim '+JSON.stringify(painting));
   const screenshot='release-evidence/installed-enemy-'+creature+'.png';
-  const shot=await page.command('Page.captureScreenshot',{format:'png'});
+  await page.evaluate(`(async()=>{await document.fonts.ready;const panel=document.querySelector('#tab-battle');
+   await Promise.all(panel.getAnimations().filter(a=>Number.isFinite(a.effect.getTiming().iterations)).map(a=>a.finished.catch(()=>{})));
+   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));})()`);
+  let shot,sectors=0;
+  for(let n=0;n<30;n++){
+   shot=await page.command('Page.captureScreenshot',{format:'png'});
+   sectors=await page.evaluate('('+paintedRingSectors.toString()+')('+JSON.stringify(shot.data)+')');
+   if(sectors>=20)break;
+   await pause(450);
+  }
   fs.writeFileSync(screenshot,Buffer.from(shot.data,'base64'));
-  samples.push({...painting,screenshot});
+  assert(sectors>=20,'Visible installed ring around '+creature+' in captured frame, sectors '+sectors+'/24');
+  samples.push({...painting,paintedRingSectors:sectors,screenshot});
  }
  report.installedEnemyPortraits={status:'PASS',syntheticFixture:true,samples};
 }
