@@ -1,5 +1,7 @@
 # Lumenfall visual audit
 
+The owner declined the pixel-art direction. This audit describes the shipped game. Any benchmark comparisons in the evidence directory are historical. [Owner decision](../tasks/PIXEL_ART_OVERHAUL_001.md)
+
 Baseline **9756400** on origin/main. The active web game is index.html with inline SVG symbols, CSS effects and DOM layout. gallery.css layers 20 previous WebP illustrations and a six-glyph SVG atlas under card controls. The app WebView loads the local game and the Android pipeline rasterizes the canonical SVG into the launcher and splash. The audit includes rendered browser captures and source references.
 
 [Painted art and instruments](../qa/pixel-art-overhaul-001/painted-art.webp) · [23 live species and one retired symbol at the bottom](../qa/pixel-art-overhaul-001/creature-atlas.webp) · [Wisp portraits](../qa/pixel-art-overhaul-001/wisp-atlas.webp) · [Six regions, six seals, traits and Luminous example](../qa/pixel-art-overhaul-001/rift-regions-and-seals.webp) · [Screens and overlays](../qa/pixel-art-overhaul-001/menus-before.webp) · [Machine-readable inventory](ASSET_INVENTORY.json)
@@ -37,7 +39,7 @@ The eight Wisps have distinct shapes at portrait size. Tide, Gale and Aurora use
 
 The painted upgrade plate is rich as a sheet. Tap Conduit uses a narrow sword shared with damage-focused upgrades. A visible contact and lit conductor relate more directly to charge per tap. Leave the existing card layout, status, labels and painted Forge material. Collection repeated card art can be assessed later independently of the already differentiated seal previews.
 
-Lumen is a triangle, Shards a faceted hex, Motes a pentagonal gem, Prisms a narrow diamond, Comets a directional streak and Sigils a medallion. They work with text and keep distinct outlines. The benchmark changes only the Lumen triangle's rendering medium. The shipped coin set is a valid fallback for a full hybrid. Existing resource color rules and affordability stay in place.
+Lumen is a triangle, Shards a faceted hex, Motes a pentagonal gem, Prisms a narrow diamond, Comets a directional streak and Sigils a medallion. They work with text and keep distinct outlines. The shipped coin set is the visual reference for future artwork. Existing resource color rules and affordability stay in place.
 
 ## Coverage and limits
 

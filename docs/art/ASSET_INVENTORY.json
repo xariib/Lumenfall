@@ -1,11 +1,10 @@
 {
   "baselineCommit": "975640057ee9cebe791fc7c65b6ea388913d648c",
-  "definitions": "index.html and branding/art/gallery.css. Baseline classifications reflect this audit, not retirement approval.",
+  "definitions": "Shipped art at the recorded baseline. The rejected pixel benchmark is retained in Git history.",
   "provenance": {
     "painted": "GAME_ART_001 shipped painted scenes and plate. See docs/qa/game-art-001/illustration-sources.md.",
     "ink": "GAME_ART_001 shipped ink separations. RIFT_ENEMY_FRAMING_001 adjusted encounter placement.",
-    "brand": "docs/brand-reference/production.md",
-    "candidate": "Original manually authored integer-grid geometry in docs/art/source/draw-benchmark.cjs"
+    "brand": "docs/brand-reference/production.md"
   },
   "files": [
     {
@@ -241,9 +240,9 @@
     },
     {
       "path": "branding/art/gallery.css",
-      "bytes": 14789,
-      "sha256": "793b2bbb14446fa276d784597c81189e4d12b7e00ed8dc427c4ca91ab921cb76",
-      "use": "Painted card layers, icon selectors and benchmark composition",
+      "bytes": 11232,
+      "sha256": "423c9daa39a552966b6884cce5b8ac8c6ebea9d9e23c06cd865d1a7a93ac0047",
+      "use": "Painted card layers, icon selectors and Rift composition",
       "classification": "Preserve",
       "provenance": "ink"
     },
@@ -289,105 +288,6 @@
       "provenance": "brand",
       "width": 320,
       "height": 107,
-      "hasAlpha": true
-    },
-    {
-      "path": "branding/art/pixel/ember.png",
-      "bytes": 369,
-      "sha256": "a63fd6a1e43f69ff276d6214d259b9e3fe9df20254be0e07127910dc356526c8",
-      "use": "Ember in Wisp card, Rift, Formation and encyclopedia",
-      "classification": "Benchmark awaiting acceptance",
-      "provenance": "candidate",
-      "width": 32,
-      "height": 32,
-      "hasAlpha": true
-    },
-    {
-      "path": "branding/art/pixel/ember-habitat.png",
-      "bytes": 997,
-      "sha256": "b6fa5808728a62299d890140b5ea93c628d37a9b1477f073ad505e66d4dde767",
-      "use": "Ember card and encyclopedia habitat",
-      "classification": "Benchmark awaiting acceptance",
-      "provenance": "candidate",
-      "width": 144,
-      "height": 72,
-      "hasAlpha": true
-    },
-    {
-      "path": "branding/art/pixel/lumen.png",
-      "bytes": 176,
-      "sha256": "aa93654da4ec58eaa0f855cd51a3c9324f3fda0c8fc747574ec5403f638d5576",
-      "use": "Lumen triangle in HUD, costs and encyclopedia",
-      "classification": "Benchmark awaiting acceptance",
-      "provenance": "candidate",
-      "width": 16,
-      "height": 16,
-      "hasAlpha": true
-    },
-    {
-      "path": "branding/art/pixel/prowler.png",
-      "bytes": 660,
-      "sha256": "31acce78bc7e5a5828f41543624635af4ba87881f907c6d20f573f744054e80d",
-      "use": "Regular Prowler in Starlit Verge",
-      "classification": "Benchmark awaiting acceptance",
-      "provenance": "candidate",
-      "width": 64,
-      "height": 64,
-      "hasAlpha": true
-    },
-    {
-      "path": "branding/art/pixel/serpent-boss.png",
-      "bytes": 816,
-      "sha256": "fcb2f2a8c45692ee6516097fa615a71bcd2ce7af5ce2b5b7b4bacb9e6e3d2c0c",
-      "use": "Serpent boss in Starlit Verge",
-      "classification": "Benchmark awaiting acceptance",
-      "provenance": "candidate",
-      "width": 64,
-      "height": 64,
-      "hasAlpha": true
-    },
-    {
-      "path": "branding/art/pixel/ember-nova.png",
-      "bytes": 489,
-      "sha256": "22e38fb2b0394124cdb3390a9c6491255f8a588051d937852249aae5e2c209d7",
-      "use": "Ember Nova Burst 4-frame sheet",
-      "classification": "Benchmark awaiting acceptance",
-      "provenance": "candidate",
-      "width": 128,
-      "height": 32,
-      "hasAlpha": true
-    },
-    {
-      "path": "branding/art/pixel/ember-shot.png",
-      "bytes": 142,
-      "sha256": "f28855bd8b8ef2a154148b7a85f96e314fce9216491cc3848440060624c9ed26",
-      "use": "Ember passive attack projectile",
-      "classification": "Benchmark awaiting acceptance",
-      "provenance": "candidate",
-      "width": 12,
-      "height": 16,
-      "hasAlpha": true
-    },
-    {
-      "path": "branding/art/pixel/tap-conduit.png",
-      "bytes": 234,
-      "sha256": "78035a6a872c0d8196f182c4a6ad315219d873423331103f68892cb2a5722d18",
-      "use": "Tap Conduit Forge emblem",
-      "classification": "Benchmark awaiting acceptance",
-      "provenance": "candidate",
-      "width": 24,
-      "height": 24,
-      "hasAlpha": true
-    },
-    {
-      "path": "branding/art/pixel/verge.png",
-      "bytes": 2499,
-      "sha256": "5befb7a52ddff8e0517db2401ab50af644c1325b3c4ee27f9f9af1feae919409",
-      "use": "Starlit Verge and its existing Echo cycle",
-      "classification": "Benchmark awaiting acceptance",
-      "provenance": "candidate",
-      "width": 192,
-      "height": 144,
       "hasAlpha": true
     }
   ],
@@ -654,8 +554,8 @@
     },
     {
       "id": "non-Ember-ability-motion",
-      "use": "Source reviewed, motion samples missing",
-      "classification": "Not yet verified"
+      "use": "Source reviewed and three live cast frames captured per Wisp. Continuous motion review remains separate.",
+      "classification": "Minor refinement"
     },
     {
       "id": "equipped-gear",
