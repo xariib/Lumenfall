@@ -1,98 +1,52 @@
 {
   "baselineCommit": "975640057ee9cebe791fc7c65b6ea388913d648c",
-  "method": "Paired Chromium browser screenshots with matching seed, viewport, motion preference, seal and text scale. SVG alpha rasterized at 160 square and projected inside the actual crest rim.",
+  "method": "Paired Chromium browser screenshots with matching seed, viewport, motion preference, seal and text scale. Production CSS and live SVG use measured in browser.",
   "toolchain": {
     "node": "v24.22.3",
     "browser": "Chromium 158.0.8127.36"
   },
   "focus": {
-    "baseline": {
-      "status": "pass",
-      "checks": 156,
-      "profiles": [
-        {
-          "width": 320,
-          "height": 600,
-          "scale": 1,
-          "motion": "no-preference",
-          "samples": 18
-        },
-        {
-          "width": 320,
-          "height": 600,
-          "scale": 2,
-          "motion": "reduce",
-          "samples": 18
-        },
-        {
-          "width": 390,
-          "height": 844,
-          "scale": 1,
-          "motion": "reduce",
-          "samples": 19
-        },
-        {
-          "width": 430,
-          "height": 932,
-          "scale": 1,
-          "motion": "no-preference",
-          "samples": 18
-        }
-      ],
-      "sourceSha256": "8574347d254d37039473df3f9a88d059a72542ceb9af2b416c0730e4763c8454"
-    },
-    "candidate": {
-      "status": "pass",
-      "checks": 305,
-      "profiles": [
-        {
-          "width": 320,
-          "height": 600,
-          "scale": 1,
-          "motion": "no-preference",
-          "samples": 18
-        },
-        {
-          "width": 320,
-          "height": 600,
-          "scale": 2,
-          "motion": "reduce",
-          "samples": 18
-        },
-        {
-          "width": 390,
-          "height": 844,
-          "scale": 1,
-          "motion": "reduce",
-          "samples": 19
-        },
-        {
-          "width": 430,
-          "height": 932,
-          "scale": 1,
-          "motion": "no-preference",
-          "samples": 18
-        }
-      ],
-      "sourceSha256": "8574347d254d37039473df3f9a88d059a72542ceb9af2b416c0730e4763c8454"
-    },
-    "combinations": 72,
-    "minClearance": 15.39333263368092
+    "status": "pass",
+    "checks": 229,
+    "profiles": [
+      {
+        "width": 320,
+        "height": 600,
+        "scale": 1,
+        "motion": "no-preference"
+      },
+      {
+        "width": 320,
+        "height": 600,
+        "scale": 2,
+        "motion": "reduce"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "scale": 1,
+        "motion": "reduce"
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "scale": 1,
+        "motion": "no-preference"
+      }
+    ],
+    "originalPortraitCombinations": 72
   },
   "staged": {
     "indexSha256": "8574347d254d37039473df3f9a88d059a72542ceb9af2b416c0730e4763c8454",
     "matchesMain": true,
-    "gallerySha256": "8d280ce63efd0e141556237e01540125f0c78b5a808e39add1a20c1c87e331b4",
-    "portraitSha256": "d2a8aaf0d54e894b572beb50c923e5ee4eff937322f7b4ee1692bffa8fc17748",
-    "portraitBytes": 6610,
-    "webPayloadDelta": 8507
+    "gallerySha256": "d0ea55e89abe889bc3a9af7821f7baae84a173bdbaa5155c4bb8a05c1162cd7e",
+    "webPayloadDelta": 1535
   },
-  "audit": {
-    "baseline": 2307,
-    "profiles": 16,
-    "candidate": 2307,
-    "status": "pass"
+  "riftVisualUnlocks": {
+    "status": "pass",
+    "checks": 117
   },
+  "priorEvidenceCommit": "8b2e68dc4d31fd62535dffee534483de1b52395f",
   "dependencyGate": {
     "lockfileSha256": "2d6bf27ec22ca7b84d8dac263206fda90aa70f1c1511e4e1db3c116aa2306e2a",
     "matchesMain": true,
@@ -108,23 +62,5 @@
       "@capacitor/cli",
       "tar"
     ]
-  },
-  "additionalChecks": {
-    "sourceValidation": "pass",
-    "riftStatusContract": "pass",
-    "compactAccessibility": {
-      "result": "pass",
-      "profiles": 5,
-      "statesPerProfile": 16
-    },
-    "riftCosmetics": {
-      "result": "pass",
-      "samples": 169,
-      "negativeControls": true
-    },
-    "riftVisualUnlocks": {
-      "result": "pass",
-      "checks": 117
-    }
   }
 }

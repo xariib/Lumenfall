@@ -41,47 +41,24 @@ driver = driver.slice(0, start) + String.raw`
   const seals=['default','ember','void','aurora','solar','radiant'];
   const samples=[];
   const set=(depth,theme)=>ev('prismQa.riftPolishSet('+depth+','+JSON.stringify(theme)+')');
-  if(!baseline){
-   const outline=await ev('('+async function(){
-    const image=new Image();image.src='/branding/art/hollow-serpent.svg';await image.decode();
-    if(image.naturalWidth!==160||image.naturalHeight!==160)throw Error('Incorrect boss canvas');
-    const canvas=document.createElement('canvas');canvas.width=canvas.height=160;
-    const context=canvas.getContext('2d');context.drawImage(image,0,0);
-    const pixels=context.getImageData(0,0,160,160).data,outline=[];
-    for(let y=0;y<160;y++){
-     let left=160,right=-1;
-     for(let x=0;x<160;x++)if(pixels[(y*160+x)*4+3]>16){left=Math.min(left,x);right=x;}
-     if(right>=0)outline.push([left,y],[right+1,y],[left,y+1],[right+1,y+1]);
-    }
-    window.riftPolishOutline=outline;
-    return outline.length;
-   }.toString()+')()');
-   ok(outline>200,'local SVG renders real ink');
-  }
   for(const depth of [10,240,470]){
    for(const seal of seals){
     await set(depth,seal);
-    const result=await ev('('+function(seal){
+    const result=await ev('('+function(){
      const stage=document.querySelector('#enemy-stage'),glyph=document.querySelector('#enemy-glyph');
      const art=glyph.querySelector('.creature-art'),rect=art.getBoundingClientRect();
      const hit=stage.getBoundingClientRect(),at=document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
-     const aura=stage.querySelector('.rift-cosmetic-aura').getBoundingClientRect();
-     const rim=[...document.querySelectorAll('#rift-ring-'+seal+' circle[cx="160"][cy="160"]')].sort((a,b)=>a.r.baseVal.value-b.r.baseVal.value)[0];
-     const radius=(rim.r.baseVal.value-Number(rim.getAttribute('stroke-width'))/2)*Math.min(aura.width,aura.height)/320;
-     const x=rect.x+rect.width/2,y=rect.y+rect.height/2,scale=Math.min(rect.width,rect.height)/160;
-     const ink=(window.riftPolishOutline||[]).map(([ix,iy])=>Math.hypot(x+(ix-80)*scale-aura.x-aura.width/2,y+(iy-80)*scale-aura.y-aura.height/2));
+     const portrait=art.querySelector('use');
      const regalia=[...glyph.querySelectorAll('.boss-crest')].filter(e=>getComputedStyle(e).display!=='none').map(e=>e.getAttribute('class'));
      return {boss:glyph.matches('.boss[data-creature="serpent"]'),theme:stage.dataset.riftTheme,
       pointer:!!at&&stage.contains(at)&&hit.width>=44&&hit.height>=44,
-      art:getComputedStyle(art).backgroundImage,outline:getComputedStyle(art).filter,
-      regalia,clearance:ink.length?radius-Math.max(...ink):null};
-    }.toString()+')('+JSON.stringify(seal)+')');
+      originalPortrait:portrait.getAttribute('href')==='#creature-serpent'&&
+        getComputedStyle(portrait).opacity==='1'&&getComputedStyle(art).backgroundImage==='none',
+      outline:getComputedStyle(art).filter,regalia};
+    }.toString()+')()');
     ok(result.boss&&result.theme===seal,'correct boss and existing selectable seal');
     ok(result.pointer&&result.regalia.length===1&&result.outline!=='none','Guardian target and boss trait stay visible');
-    if(!baseline){
-     ok(result.art.includes('/branding/art/hollow-serpent.svg'),'new portrait appears on Serpent bosses');
-     ok(result.clearance>=4,'replacement ink and inherited rim have room inside the seal: '+JSON.stringify(result));
-    }
+    ok(result.originalPortrait,'Hollow Serpent uses the original portrait');
     samples.push({depth,seal,...result});
    }
   }
@@ -112,9 +89,7 @@ try {
   if(result.error)throw result.error;
   const receipt=JSON.parse(fs.readFileSync(path.join(evidence,'receipt.json')));
   const profiles=receipt.profiles.length;
-  const clearance=receipt.profiles.flatMap(p=>p.samples.map(s=>s.clearance).filter(Number.isFinite));
-  console.log(JSON.stringify({status:receipt.status,checks:receipt.checks,profiles,
-    minimumClearance:clearance.length?Math.min(...clearance):null,error:receipt.error}));
+  console.log(JSON.stringify({status:receipt.status,checks:receipt.checks,profiles,error:receipt.error}));
   process.exitCode=result.status;
 } finally {
   fs.rmSync(temporary,{force:true});
