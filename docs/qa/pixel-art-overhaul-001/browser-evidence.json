@@ -1,0 +1,361 @@
+{
+  "node": "v24.22.3",
+  "browser": "Chromium 158.0.8127.36",
+  "platform": "win32",
+  "method": "DPR 1, same Chromium CDP flags with software rendering, sequential samples on the same host. 8 seconds of the runtime tick and rAF frame callbacks at 390 × 844. App play renders actual combat; browser fixtures seed and present controlled starting states.",
+  "baseline": {
+    "status": "pass",
+    "sourceSha256": "8574347d254d37039473df3f9a88d059a72542ceb9af2b416c0730e4763c8454",
+    "node": "v24.22.3",
+    "browser": "C:/lf-tools/cft/chrome-win64/chrome.exe",
+    "profiles": [
+      {
+        "width": 390,
+        "height": 844,
+        "scale": 1,
+        "motion": "no-preference",
+        "assets": [],
+        "frames": {
+          "elapsedMs": 8006.600000023842,
+          "frames": 255,
+          "p95Ms": 49.900000000001455,
+          "maxMs": 83.30000000000291
+        },
+        "metrics": [
+          [
+            "TaskDuration",
+            1.0360850000000001
+          ],
+          [
+            "ScriptDuration",
+            0.149949
+          ],
+          [
+            "JSHeapUsedSize",
+            4094580
+          ]
+        ],
+        "interactionPoint": {
+          "x": 195,
+          "y": 435.484375
+        },
+        "oldHp": 1394,
+        "hp": 1389
+      },
+      {
+        "width": 320,
+        "height": 600,
+        "scale": 2,
+        "motion": "reduce",
+        "interactionPoint": {
+          "x": 160,
+          "y": 337.1796875
+        },
+        "oldHp": 1394,
+        "hp": 1389
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "scale": 1,
+        "motion": "reduce",
+        "interactionPoint": {
+          "x": 215,
+          "y": 479.484375
+        },
+        "oldHp": 1394,
+        "hp": 1389
+      }
+    ],
+    "exit": {
+      "code": 0,
+      "signal": null
+    },
+    "checks": 24,
+    "stderr": ""
+  },
+  "candidate": {
+    "status": "pass",
+    "sourceSha256": "8efd3181d1505d8133ceabef5e87d20cdae15a13c2e66508ad7d6c8da7c5a293",
+    "node": "v24.22.3",
+    "browser": "C:/lf-tools/cft/chrome-win64/chrome.exe",
+    "profiles": [
+      {
+        "width": 390,
+        "height": 844,
+        "scale": 1,
+        "motion": "no-preference",
+        "assets": [
+          {
+            "name": "ember",
+            "w": 32,
+            "h": 32,
+            "expected": [
+              32,
+              32
+            ],
+            "partial": 0,
+            "ink": 432,
+            "colors": 6,
+            "maxRadius": 15.572411502397436,
+            "bytes": 369,
+            "decodeMs": 1
+          },
+          {
+            "name": "prowler",
+            "w": 64,
+            "h": 64,
+            "expected": [
+              64,
+              64
+            ],
+            "partial": 0,
+            "ink": 1143,
+            "colors": 8,
+            "maxRadius": 30.43846251044885,
+            "bytes": 660,
+            "decodeMs": 2.799999952316284
+          },
+          {
+            "name": "serpent-boss",
+            "w": 64,
+            "h": 64,
+            "expected": [
+              64,
+              64
+            ],
+            "partial": 0,
+            "ink": 1968,
+            "colors": 9,
+            "maxRadius": 32.59601202601324,
+            "bytes": 816,
+            "decodeMs": 42.89999997615814
+          },
+          {
+            "name": "verge",
+            "w": 192,
+            "h": 144,
+            "expected": [
+              192,
+              144
+            ],
+            "partial": 0,
+            "ink": 27648,
+            "colors": 24,
+            "maxRadius": 119.30004191114101,
+            "bytes": 2499,
+            "decodeMs": 5.799999952316284
+          },
+          {
+            "name": "ember-habitat",
+            "w": 144,
+            "h": 72,
+            "expected": [
+              144,
+              72
+            ],
+            "partial": 0,
+            "ink": 10368,
+            "colors": 11,
+            "maxRadius": 79.82793997091494,
+            "bytes": 997,
+            "decodeMs": 44.699999928474426
+          },
+          {
+            "name": "ember-nova",
+            "w": 128,
+            "h": 32,
+            "expected": [
+              128,
+              32
+            ],
+            "partial": 0,
+            "ink": 549,
+            "colors": 5,
+            "maxRadius": 62.837090957491014,
+            "bytes": 489,
+            "decodeMs": 50.09999990463257
+          },
+          {
+            "name": "ember-shot",
+            "w": 12,
+            "h": 16,
+            "expected": [
+              12,
+              16
+            ],
+            "partial": 0,
+            "ink": 64,
+            "colors": 3,
+            "maxRadius": 7.905694150420948,
+            "bytes": 142,
+            "decodeMs": 51.299999952316284
+          },
+          {
+            "name": "tap-conduit",
+            "w": 24,
+            "h": 24,
+            "expected": [
+              24,
+              24
+            ],
+            "partial": 0,
+            "ink": 240,
+            "colors": 7,
+            "maxRadius": 11.510864433221338,
+            "bytes": 234,
+            "decodeMs": 51.90000009536743
+          },
+          {
+            "name": "lumen",
+            "w": 16,
+            "h": 16,
+            "expected": [
+              16,
+              16
+            ],
+            "partial": 0,
+            "ink": 127,
+            "colors": 5,
+            "maxRadius": 7.905694150420948,
+            "bytes": 176,
+            "decodeMs": 21
+          }
+        ],
+        "frames": {
+          "elapsedMs": 8002.4000000000015,
+          "frames": 419,
+          "p95Ms": 33.39999999999782,
+          "maxMs": 50.100000000000364
+        },
+        "metrics": [
+          [
+            "TaskDuration",
+            1.122232
+          ],
+          [
+            "ScriptDuration",
+            0.126538
+          ],
+          [
+            "JSHeapUsedSize",
+            4041712
+          ]
+        ],
+        "interactionPoint": {
+          "x": 195,
+          "y": 435.484375
+        },
+        "oldHp": 1394,
+        "hp": 1389
+      },
+      {
+        "width": 320,
+        "height": 600,
+        "scale": 2,
+        "motion": "reduce",
+        "interactionPoint": {
+          "x": 160,
+          "y": 337.1796875
+        },
+        "oldHp": 1394,
+        "hp": 1389
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "scale": 1,
+        "motion": "reduce",
+        "interactionPoint": {
+          "x": 215,
+          "y": 479.484375
+        },
+        "oldHp": 1394,
+        "hp": 1389
+      }
+    ],
+    "exit": {
+      "code": 0,
+      "signal": null
+    },
+    "checks": 43,
+    "stderr": ""
+  },
+  "visualAudit": {
+    "baseline": {
+      "status": "pass",
+      "checks": 2307,
+      "profiles": 16,
+      "sourceSha256": "8574347d254d37039473df3f9a88d059a72542ceb9af2b416c0730e4763c8454"
+    },
+    "candidate": {
+      "status": "pass",
+      "checks": 2307,
+      "profiles": 16,
+      "sourceSha256": "8efd3181d1505d8133ceabef5e87d20cdae15a13c2e66508ad7d6c8da7c5a293"
+    }
+  },
+  "scriptsByteIdentical": true,
+  "stage": {
+    "method": "Copy index.html, fonts and branding like Android workflow. Compare authored bytes to staged files and reject duplicates.",
+    "verified": [
+      {
+        "path": "branding/art/pixel/ember.png",
+        "bytes": 369,
+        "deflateBytes": 374,
+        "sha256": "a63fd6a1e43f69ff276d6214d259b9e3fe9df20254be0e07127910dc356526c8"
+      },
+      {
+        "path": "branding/art/pixel/prowler.png",
+        "bytes": 660,
+        "deflateBytes": 665,
+        "sha256": "31acce78bc7e5a5828f41543624635af4ba87881f907c6d20f573f744054e80d"
+      },
+      {
+        "path": "branding/art/pixel/serpent-boss.png",
+        "bytes": 816,
+        "deflateBytes": 821,
+        "sha256": "fcb2f2a8c45692ee6516097fa615a71bcd2ce7af5ce2b5b7b4bacb9e6e3d2c0c"
+      },
+      {
+        "path": "branding/art/pixel/verge.png",
+        "bytes": 2499,
+        "deflateBytes": 2492,
+        "sha256": "5befb7a52ddff8e0517db2401ab50af644c1325b3c4ee27f9f9af1feae919409"
+      },
+      {
+        "path": "branding/art/pixel/ember-habitat.png",
+        "bytes": 997,
+        "deflateBytes": 1002,
+        "sha256": "b6fa5808728a62299d890140b5ea93c628d37a9b1477f073ad505e66d4dde767"
+      },
+      {
+        "path": "branding/art/pixel/ember-nova.png",
+        "bytes": 489,
+        "deflateBytes": 494,
+        "sha256": "22e38fb2b0394124cdb3390a9c6491255f8a588051d937852249aae5e2c209d7"
+      },
+      {
+        "path": "branding/art/pixel/ember-shot.png",
+        "bytes": 142,
+        "deflateBytes": 147,
+        "sha256": "f28855bd8b8ef2a154148b7a85f96e314fce9216491cc3848440060624c9ed26"
+      },
+      {
+        "path": "branding/art/pixel/tap-conduit.png",
+        "bytes": 234,
+        "deflateBytes": 239,
+        "sha256": "78035a6a872c0d8196f182c4a6ad315219d873423331103f68892cb2a5722d18"
+      },
+      {
+        "path": "branding/art/pixel/lumen.png",
+        "bytes": 176,
+        "deflateBytes": 181,
+        "sha256": "aa93654da4ec58eaa0f855cd51a3c9324f3fda0c8fc747574ec5403f638d5576"
+      }
+    ],
+    "nativeRgbaBytes": 209408,
+    "webProductRawByteDelta": -926,
+    "apk": false
+  }
+}

@@ -1,0 +1,717 @@
+{
+  "baselineCommit": "975640057ee9cebe791fc7c65b6ea388913d648c",
+  "definitions": "index.html and branding/art/gallery.css. Baseline classifications reflect this audit, not retirement approval.",
+  "provenance": {
+    "painted": "GAME_ART_001 shipped painted scenes and plate. See docs/qa/game-art-001/illustration-sources.md.",
+    "ink": "GAME_ART_001 shipped ink separations. RIFT_ENEMY_FRAMING_001 adjusted encounter placement.",
+    "brand": "docs/brand-reference/production.md",
+    "candidate": "Original manually authored integer-grid geometry in docs/art/source/draw-benchmark.cjs"
+  },
+  "files": [
+    {
+      "path": "branding/art/ascension.webp",
+      "bytes": 28714,
+      "sha256": "e56c7fd21854241763389f7caff1437d5767eb10090cdad793c7e51a24055b0f",
+      "use": "Ascension hero, Tree and Deeds chapter",
+      "classification": "Preserve",
+      "provenance": "painted",
+      "width": 448,
+      "height": 277,
+      "hasAlpha": true
+    },
+    {
+      "path": "branding/art/collection.webp",
+      "bytes": 40202,
+      "sha256": "3594198e0539348ff201f4062f22fd63f8293bb7b3f8e3a7de33dfa08ed97928",
+      "use": "Rift seal Collection cards",
+      "classification": "Minor refinement",
+      "provenance": "painted",
+      "width": 448,
+      "height": 335,
+      "hasAlpha": true
+    },
+    {
+      "path": "branding/art/comets.webp",
+      "bytes": 33892,
+      "sha256": "0793f616ddfa1c30b62b42c70acb477ef59e857a12ae60f6e301468847032c6e",
+      "use": "Exclusive unlocks, Comet status and offline notice",
+      "classification": "Preserve",
+      "provenance": "painted",
+      "width": 448,
+      "height": 335,
+      "hasAlpha": true
+    },
+    {
+      "path": "branding/art/daily.webp",
+      "bytes": 25302,
+      "sha256": "2d63b8e4d733be47d6bc9125611e6bc4a04797a0b4fce1cf3a9fda5583ae36b1",
+      "use": "Daily reward modal and daily cards",
+      "classification": "Preserve",
+      "provenance": "painted",
+      "width": 448,
+      "height": 280,
+      "hasAlpha": true
+    },
+    {
+      "path": "branding/art/deeds.webp",
+      "bytes": 35360,
+      "sha256": "8dcf855f0064fcc86579428906a0422a32019bfb1f65d102359f1ac1bd8df6af",
+      "use": "Deeds & Quests and achievement cards",
+      "classification": "Preserve",
+      "provenance": "painted",
+      "width": 448,
+      "height": 280,
+      "hasAlpha": true
+    },
+    {
+      "path": "branding/art/forge.webp",
+      "bytes": 30366,
+      "sha256": "35c494e7b937312e45d1dc0cbfc887afa3be55c8d49d6d66059ab45233d67300",
+      "use": "Forge header, Forge and Deeds cards",
+      "classification": "Preserve",
+      "provenance": "painted",
+      "width": 448,
+      "height": 277,
+      "hasAlpha": true
+    },
+    {
+      "path": "branding/art/formation.webp",
+      "bytes": 31082,
+      "sha256": "f6e24a12d3b1fc904bf05c8cb0289bc87bc41df2ac88dccdfa62015656d57b65",
+      "use": "Wisps fallback cards and Formation",
+      "classification": "Preserve",
+      "provenance": "painted",
+      "width": 448,
+      "height": 280,
+      "hasAlpha": true
+    },
+    {
+      "path": "branding/art/journal.webp",
+      "bytes": 41320,
+      "sha256": "c778b6c26c27752d53374b2e70b4ed95dd6cb2d8e1b1e93300d0df4148c4939d",
+      "use": "Settings, offline return, encyclopedia and Comet Journal",
+      "classification": "Preserve",
+      "provenance": "painted",
+      "width": 448,
+      "height": 335,
+      "hasAlpha": true
+    },
+    {
+      "path": "branding/art/laboratory.webp",
+      "bytes": 33952,
+      "sha256": "43356fad3ba57ff4f3ef83737734fd8104e249264c8e4313392a2b59d0d39482",
+      "use": "Lab slots, catalogue, research confirmations",
+      "classification": "Preserve",
+      "provenance": "painted",
+      "width": 448,
+      "height": 277,
+      "hasAlpha": true
+    },
+    {
+      "path": "branding/art/relics.webp",
+      "bytes": 111482,
+      "sha256": "cecfb99b7dd84312178610552bc42c9c4607a23d62382568ae4916ccaa462428",
+      "use": "4 by 4 emblems reused in Forge, Tree and Lab",
+      "classification": "Minor refinement",
+      "provenance": "painted",
+      "width": 480,
+      "height": 480,
+      "hasAlpha": true
+    },
+    {
+      "path": "branding/art/rift-crystal.webp",
+      "bytes": 25902,
+      "sha256": "d14370d86108aefb7ce93ab1df67c207aefe5c02fc646be988882bf9692db3af",
+      "use": "Ascension prism-preview ornament",
+      "classification": "Preserve",
+      "provenance": "painted",
+      "width": 256,
+      "height": 256,
+      "hasAlpha": true
+    },
+    {
+      "path": "branding/art/rift-sanctuary.webp",
+      "bytes": 130492,
+      "sha256": "a019340670dc8e54f83fef8f53244e2c976aa278acda7c65eb8a67003c18213c",
+      "use": "Shared Rift field, startup and Rift/strike Deed cards",
+      "classification": "Preserve",
+      "provenance": "painted",
+      "width": 820,
+      "height": 1230,
+      "hasAlpha": false
+    },
+    {
+      "path": "branding/art/ember.webp",
+      "bytes": 29312,
+      "sha256": "4ff098a8c37b173e58fbd158c8c097de7f0af6c2d2a34a400cddc8e5d17690e9",
+      "use": "Ember habitat for Wisp and encyclopedia cards",
+      "classification": "Minor refinement",
+      "provenance": "painted",
+      "width": 440,
+      "height": 302,
+      "hasAlpha": true
+    },
+    {
+      "path": "branding/art/tide.webp",
+      "bytes": 30642,
+      "sha256": "972158cb4f6655c73abcb57cdc63307e6bbdbe4c6c488ced7488b03e7eec04cf",
+      "use": "Tide habitat for Wisp and encyclopedia cards",
+      "classification": "Preserve",
+      "provenance": "painted",
+      "width": 439,
+      "height": 302,
+      "hasAlpha": true
+    },
+    {
+      "path": "branding/art/stone.webp",
+      "bytes": 24924,
+      "sha256": "2209b26b995e9982ac18be245b6dbafc041a99f6e395b314e7c8d64a1fa5a95d",
+      "use": "Stone habitat for Wisp and encyclopedia cards",
+      "classification": "Preserve",
+      "provenance": "painted",
+      "width": 440,
+      "height": 302,
+      "hasAlpha": true
+    },
+    {
+      "path": "branding/art/gale.webp",
+      "bytes": 27924,
+      "sha256": "2d6a696862108ce7ba3e073171f3e613ba155720721a67289f509bd61cefb251",
+      "use": "Gale habitat for Wisp and encyclopedia cards",
+      "classification": "Preserve",
+      "provenance": "painted",
+      "width": 439,
+      "height": 302,
+      "hasAlpha": true
+    },
+    {
+      "path": "branding/art/thorn.webp",
+      "bytes": 32798,
+      "sha256": "c68607f4a79bac573f3c530b2a6b2fa94359aab3ebc412cc370ab41352361f89",
+      "use": "Thorn habitat for Wisp and encyclopedia cards",
+      "classification": "Preserve",
+      "provenance": "painted",
+      "width": 440,
+      "height": 302,
+      "hasAlpha": true
+    },
+    {
+      "path": "branding/art/void.webp",
+      "bytes": 27122,
+      "sha256": "45b2897130048b38640d87e8c71709a67abcac6265dc7aec91b3806f9d5f7803",
+      "use": "Void habitat for Wisp and encyclopedia cards",
+      "classification": "Preserve",
+      "provenance": "painted",
+      "width": 439,
+      "height": 302,
+      "hasAlpha": true
+    },
+    {
+      "path": "branding/art/aurora.webp",
+      "bytes": 22576,
+      "sha256": "de14dec89b01c4e8c892eb94cbe88b5d4129a3923585749f6541605d23a15518",
+      "use": "Aurora habitat for Wisp and encyclopedia cards",
+      "classification": "Preserve",
+      "provenance": "painted",
+      "width": 440,
+      "height": 302,
+      "hasAlpha": true
+    },
+    {
+      "path": "branding/art/titan.webp",
+      "bytes": 27322,
+      "sha256": "b2879bb2ae895900d5d048819f7e403cd0f0b216eea55fd4415e6ed60166aeb1",
+      "use": "Titan habitat for Wisp and encyclopedia cards",
+      "classification": "Preserve",
+      "provenance": "painted",
+      "width": 439,
+      "height": 302,
+      "hasAlpha": true
+    },
+    {
+      "path": "branding/art/currencies.svg",
+      "bytes": 1740,
+      "sha256": "6829860ceb0091bf3d5d6b602a5392cdf0cbbd38ea440d6e7bd9e4286f25b937",
+      "use": "Lumen, Shards, Motes, Prisms, Comets, Sigils in HUD, prices and reference",
+      "classification": "Preserve",
+      "provenance": "ink",
+      "width": 192,
+      "height": 32,
+      "hasAlpha": true
+    },
+    {
+      "path": "branding/art/gallery.css",
+      "bytes": 13886,
+      "sha256": "2b687d3b1376cd58a7b316a2ded28e669c9abe6447d2dcd6a33f718acac3c11e",
+      "use": "Painted card layers, icon selectors and benchmark composition",
+      "classification": "Preserve",
+      "provenance": "ink"
+    },
+    {
+      "path": "branding/lumenfall-mark.svg",
+      "bytes": 4359,
+      "sha256": "ab6b3a922b51a2af49a278132e4264e71168632d0cda7b2b9f49d6055ba41562",
+      "use": "Canonical mark, game header, startup, native launcher and splash",
+      "classification": "Preserve",
+      "provenance": "brand",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true
+    },
+    {
+      "path": "docs/brand-reference/reference-app-icon.webp",
+      "bytes": 3292,
+      "sha256": "4199e610ba768b8c6a5912a0bb3e6baebac54755a37801be4838a190577d48b3",
+      "use": "Historical approved reference, excluded from game packaging",
+      "classification": "Preserve",
+      "provenance": "brand",
+      "width": 160,
+      "height": 160,
+      "hasAlpha": false
+    },
+    {
+      "path": "docs/brand-reference/reference-ui.webp",
+      "bytes": 2666,
+      "sha256": "41e4842cc2baa56f654f0b1e2efeb5bcf80f0ae701d6896be4d47bafb43d8b62",
+      "use": "Historical approved reference, excluded from game packaging",
+      "classification": "Preserve",
+      "provenance": "brand",
+      "width": 135,
+      "height": 240,
+      "hasAlpha": false
+    },
+    {
+      "path": "docs/brand-reference/reference-wordmark.webp",
+      "bytes": 10762,
+      "sha256": "11b374536b7368f5d8e917686bc6008510131cbe1a0349372799c2bf9dd39064",
+      "use": "Historical approved reference, excluded from game packaging",
+      "classification": "Preserve",
+      "provenance": "brand",
+      "width": 320,
+      "height": 107,
+      "hasAlpha": true
+    },
+    {
+      "path": "branding/art/pixel/ember.png",
+      "bytes": 369,
+      "sha256": "a63fd6a1e43f69ff276d6214d259b9e3fe9df20254be0e07127910dc356526c8",
+      "use": "Ember in Wisp card, Rift, Formation and encyclopedia",
+      "classification": "Benchmark awaiting acceptance",
+      "provenance": "candidate",
+      "width": 32,
+      "height": 32,
+      "hasAlpha": true
+    },
+    {
+      "path": "branding/art/pixel/ember-habitat.png",
+      "bytes": 997,
+      "sha256": "b6fa5808728a62299d890140b5ea93c628d37a9b1477f073ad505e66d4dde767",
+      "use": "Ember card and encyclopedia habitat",
+      "classification": "Benchmark awaiting acceptance",
+      "provenance": "candidate",
+      "width": 144,
+      "height": 72,
+      "hasAlpha": true
+    },
+    {
+      "path": "branding/art/pixel/lumen.png",
+      "bytes": 176,
+      "sha256": "aa93654da4ec58eaa0f855cd51a3c9324f3fda0c8fc747574ec5403f638d5576",
+      "use": "Lumen triangle in HUD, costs and encyclopedia",
+      "classification": "Benchmark awaiting acceptance",
+      "provenance": "candidate",
+      "width": 16,
+      "height": 16,
+      "hasAlpha": true
+    },
+    {
+      "path": "branding/art/pixel/prowler.png",
+      "bytes": 660,
+      "sha256": "31acce78bc7e5a5828f41543624635af4ba87881f907c6d20f573f744054e80d",
+      "use": "Regular Prowler in Starlit Verge",
+      "classification": "Benchmark awaiting acceptance",
+      "provenance": "candidate",
+      "width": 64,
+      "height": 64,
+      "hasAlpha": true
+    },
+    {
+      "path": "branding/art/pixel/serpent-boss.png",
+      "bytes": 816,
+      "sha256": "fcb2f2a8c45692ee6516097fa615a71bcd2ce7af5ce2b5b7b4bacb9e6e3d2c0c",
+      "use": "Serpent boss in Starlit Verge",
+      "classification": "Benchmark awaiting acceptance",
+      "provenance": "candidate",
+      "width": 64,
+      "height": 64,
+      "hasAlpha": true
+    },
+    {
+      "path": "branding/art/pixel/ember-nova.png",
+      "bytes": 489,
+      "sha256": "22e38fb2b0394124cdb3390a9c6491255f8a588051d937852249aae5e2c209d7",
+      "use": "Ember Nova Burst 4-frame sheet",
+      "classification": "Benchmark awaiting acceptance",
+      "provenance": "candidate",
+      "width": 128,
+      "height": 32,
+      "hasAlpha": true
+    },
+    {
+      "path": "branding/art/pixel/ember-shot.png",
+      "bytes": 142,
+      "sha256": "f28855bd8b8ef2a154148b7a85f96e314fce9216491cc3848440060624c9ed26",
+      "use": "Ember passive attack projectile",
+      "classification": "Benchmark awaiting acceptance",
+      "provenance": "candidate",
+      "width": 12,
+      "height": 16,
+      "hasAlpha": true
+    },
+    {
+      "path": "branding/art/pixel/tap-conduit.png",
+      "bytes": 234,
+      "sha256": "78035a6a872c0d8196f182c4a6ad315219d873423331103f68892cb2a5722d18",
+      "use": "Tap Conduit Forge emblem",
+      "classification": "Benchmark awaiting acceptance",
+      "provenance": "candidate",
+      "width": 24,
+      "height": 24,
+      "hasAlpha": true
+    },
+    {
+      "path": "branding/art/pixel/verge.png",
+      "bytes": 2499,
+      "sha256": "5befb7a52ddff8e0517db2401ab50af644c1325b3c4ee27f9f9af1feae919409",
+      "use": "Starlit Verge and its existing Echo cycle",
+      "classification": "Benchmark awaiting acceptance",
+      "provenance": "candidate",
+      "width": 192,
+      "height": 144,
+      "hasAlpha": true
+    }
+  ],
+  "inline": [
+    {
+      "id": "creature-wisp",
+      "classification": "Preserve",
+      "use": "Species from ENEMY_NOUN, regular and boss rotations"
+    },
+    {
+      "id": "creature-serpent",
+      "classification": "Minor refinement",
+      "use": "Species from ENEMY_NOUN, regular and boss rotations"
+    },
+    {
+      "id": "creature-stalker",
+      "classification": "Preserve",
+      "use": "Species from ENEMY_NOUN, regular and boss rotations"
+    },
+    {
+      "id": "creature-husk",
+      "classification": "Preserve",
+      "use": "Species from ENEMY_NOUN, regular and boss rotations"
+    },
+    {
+      "id": "creature-warden",
+      "classification": "Preserve",
+      "use": "Species from ENEMY_NOUN, regular and boss rotations"
+    },
+    {
+      "id": "creature-shade",
+      "classification": "Preserve",
+      "use": "Species from ENEMY_NOUN, regular and boss rotations"
+    },
+    {
+      "id": "creature-leech",
+      "classification": "Preserve",
+      "use": "Species from ENEMY_NOUN, regular and boss rotations"
+    },
+    {
+      "id": "creature-prowler",
+      "classification": "Minor refinement",
+      "use": "Species from ENEMY_NOUN, regular and boss rotations"
+    },
+    {
+      "id": "creature-effigy",
+      "classification": "Preserve",
+      "use": "Species from ENEMY_NOUN, regular and boss rotations"
+    },
+    {
+      "id": "creature-wraith",
+      "classification": "Preserve",
+      "use": "Species from ENEMY_NOUN, regular and boss rotations"
+    },
+    {
+      "id": "creature-arachnid",
+      "classification": "Preserve",
+      "use": "Species from ENEMY_NOUN, regular and boss rotations"
+    },
+    {
+      "id": "creature-scorpion",
+      "classification": "Preserve",
+      "use": "Species from ENEMY_NOUN, regular and boss rotations"
+    },
+    {
+      "id": "creature-mantis",
+      "classification": "Preserve",
+      "use": "Species from ENEMY_NOUN, regular and boss rotations"
+    },
+    {
+      "id": "creature-wyvern",
+      "classification": "Preserve",
+      "use": "Species from ENEMY_NOUN, regular and boss rotations"
+    },
+    {
+      "id": "creature-gargoyle",
+      "classification": "Preserve",
+      "use": "Species from ENEMY_NOUN, regular and boss rotations"
+    },
+    {
+      "id": "creature-behemoth",
+      "classification": "Preserve",
+      "use": "Species from ENEMY_NOUN, regular and boss rotations"
+    },
+    {
+      "id": "creature-revenant",
+      "classification": "Preserve",
+      "use": "Species from ENEMY_NOUN, regular and boss rotations"
+    },
+    {
+      "id": "creature-hydra",
+      "classification": "Preserve",
+      "use": "Species from ENEMY_NOUN, regular and boss rotations"
+    },
+    {
+      "id": "creature-watcher",
+      "classification": "Preserve",
+      "use": "Species from ENEMY_NOUN, regular and boss rotations"
+    },
+    {
+      "id": "creature-carapace",
+      "classification": "Preserve",
+      "use": "Species from ENEMY_NOUN, regular and boss rotations"
+    },
+    {
+      "id": "creature-basilisk",
+      "classification": "Preserve",
+      "use": "Species from ENEMY_NOUN, regular and boss rotations"
+    },
+    {
+      "id": "creature-crawler",
+      "classification": "Preserve",
+      "use": "Species from ENEMY_NOUN, regular and boss rotations"
+    },
+    {
+      "id": "creature-harrier",
+      "classification": "Preserve",
+      "use": "Species from ENEMY_NOUN, regular and boss rotations"
+    },
+    {
+      "id": "creature-runegolem",
+      "classification": "Obsolete or unused",
+      "use": "Retained representation from retired cosmetic packs"
+    },
+    {
+      "id": "creature-crystalstag",
+      "classification": "Obsolete or unused",
+      "use": "Retained representation from retired cosmetic packs"
+    },
+    {
+      "id": "creature-templemoth",
+      "classification": "Obsolete or unused",
+      "use": "Retained representation from retired cosmetic packs"
+    },
+    {
+      "id": "creature-lanternray",
+      "classification": "Obsolete or unused",
+      "use": "Retained representation from retired cosmetic packs"
+    },
+    {
+      "id": "creature-abyssmedusa",
+      "classification": "Obsolete or unused",
+      "use": "Retained representation from retired cosmetic packs"
+    },
+    {
+      "id": "creature-reefdragon",
+      "classification": "Obsolete or unused",
+      "use": "Retained representation from retired cosmetic packs"
+    },
+    {
+      "id": "wisp-design-crystal",
+      "classification": "Obsolete or unused",
+      "use": "Retained representation from retired cosmetic packs"
+    },
+    {
+      "id": "wisp-design-wild",
+      "classification": "Obsolete or unused",
+      "use": "Retained representation from retired cosmetic packs"
+    },
+    {
+      "id": "wisp-design-astral",
+      "classification": "Obsolete or unused",
+      "use": "Retained representation from retired cosmetic packs"
+    },
+    {
+      "id": "wisp-ember",
+      "classification": "Minor refinement",
+      "use": "Live shared Wisp portrait"
+    },
+    {
+      "id": "wisp-tide",
+      "classification": "Preserve",
+      "use": "Live shared Wisp portrait"
+    },
+    {
+      "id": "wisp-stone",
+      "classification": "Preserve",
+      "use": "Live shared Wisp portrait"
+    },
+    {
+      "id": "wisp-gale",
+      "classification": "Preserve",
+      "use": "Live shared Wisp portrait"
+    },
+    {
+      "id": "wisp-thorn",
+      "classification": "Preserve",
+      "use": "Live shared Wisp portrait"
+    },
+    {
+      "id": "wisp-void",
+      "classification": "Preserve",
+      "use": "Live shared Wisp portrait"
+    },
+    {
+      "id": "wisp-aurora",
+      "classification": "Preserve",
+      "use": "Live shared Wisp portrait"
+    },
+    {
+      "id": "wisp-titan",
+      "classification": "Preserve",
+      "use": "Live shared Wisp portrait"
+    },
+    {
+      "id": "rift-ring-default",
+      "classification": "Preserve",
+      "use": "Live encounter and Collection seal"
+    },
+    {
+      "id": "rift-ring-ember",
+      "classification": "Preserve",
+      "use": "Live encounter and Collection seal"
+    },
+    {
+      "id": "rift-ring-void",
+      "classification": "Preserve",
+      "use": "Live encounter and Collection seal"
+    },
+    {
+      "id": "rift-ring-aurora",
+      "classification": "Preserve",
+      "use": "Live encounter and Collection seal"
+    },
+    {
+      "id": "rift-ring-solar",
+      "classification": "Preserve",
+      "use": "Live encounter and Collection seal"
+    },
+    {
+      "id": "rift-ring-radiant",
+      "classification": "Preserve",
+      "use": "Live encounter and Collection seal"
+    },
+    {
+      "id": "boss-crests",
+      "use": "Regrowth, Fractured, Guardian trait ornaments",
+      "classification": "Major refinement"
+    },
+    {
+      "id": "combat-css",
+      "use": "Tap, projectile, casts, hit and defeat presentation",
+      "classification": "Major refinement"
+    },
+    {
+      "id": "nav-art",
+      "use": "Rift, Wisps, Workshop, Ascend, Deeds and child tabs",
+      "classification": "Preserve"
+    },
+    {
+      "id": "area-svg-and-css",
+      "use": "Rift well, cosmetic aura, shade, decorative states",
+      "classification": "Preserve"
+    },
+    {
+      "id": "card-states",
+      "use": "Affordability, prerequisite, focus and maxed visuals",
+      "classification": "Preserve"
+    },
+    {
+      "id": "startup-and-return",
+      "use": "Mark, studio intro and Journal recap",
+      "classification": "Preserve"
+    },
+    {
+      "id": "non-Ember-ability-motion",
+      "use": "Source reviewed, motion samples missing",
+      "classification": "Not yet verified"
+    },
+    {
+      "id": "equipped-gear",
+      "use": "No live avatar equipment slot located. Upgrade instruments are catalogued as emblems.",
+      "classification": "Not yet verified"
+    }
+  ],
+  "retiredPreferences": [
+    "alternate backdrops",
+    "enemy skins",
+    "Wisp skins"
+  ],
+  "cosmeticUnlocks": [
+    [
+      "Starlight",
+      "default",
+      null
+    ],
+    [
+      "Ember Veil",
+      "ember",
+      "d50"
+    ],
+    [
+      "Void Bloom",
+      "void",
+      "asc5"
+    ],
+    [
+      "Aurora Pulse",
+      "aurora",
+      "mythic"
+    ],
+    [
+      "Solar Crown",
+      "solar",
+      "d250"
+    ],
+    [
+      "Radiant",
+      "radiant",
+      "modulemax"
+    ]
+  ],
+  "liveZones": [
+    "Starlit Verge",
+    "Ashen Canopy",
+    "Glass Wastes",
+    "Drowned Observatory",
+    "Void Basilica",
+    "Crown of Night"
+  ],
+  "nativePackaging": {
+    "appId": "com.lumenfall.app",
+    "staging": "Android workflow copies branding/ recursively under assets/public in the APK",
+    "launcherAndSplash": "rasterized from branding/lumenfall-mark.svg at build"
+  },
+  "evidenceRoot": "docs/qa/pixel-art-overhaul-001/"
+}

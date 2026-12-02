@@ -201,3 +201,62 @@ main #tab-comets .card[data-offline-policy] {
 .shape-diamond { --coin-x: 60%; }
 .shape-star { --coin-x: 80%; }
 .shape-octagon { --coin-x: 100%; }
+
+/* Pixel-art benchmark. The existing hit areas, seals, and control faces remain
+   above the artwork. Use per-asset sizes rather than imposing a grid on text. */
+#tab-battle .stage[data-zone-theme="0"] .rift-backdrop {
+  background: #152038 url("pixel/verge.png") center / cover no-repeat;
+  image-rendering: pixelated;
+}
+#tab-battle .stage[data-zone-theme="0"] .rift-painting { visibility: hidden; }
+
+#tab-battle .stage[data-zone-theme="0"] .enemy-glyph[data-creature="prowler"]:not(.boss) { --pixel-enemy: url("pixel/prowler.png"); }
+#tab-battle .stage[data-zone-theme="0"] .enemy-glyph.boss[data-creature="serpent"] { --pixel-enemy: url("pixel/serpent-boss.png"); }
+#tab-battle .stage[data-zone-theme="0"] .enemy-glyph[data-creature="prowler"]:not(.boss) .creature-art > use,
+#tab-battle .stage[data-zone-theme="0"] .enemy-glyph.boss[data-creature="serpent"] .creature-art > use { opacity: 0; }
+#tab-battle .stage[data-zone-theme="0"] .enemy-glyph[data-creature="prowler"]:not(.boss) .creature-art,
+#tab-battle .stage[data-zone-theme="0"] .enemy-glyph.boss[data-creature="serpent"] .creature-art {
+  background: var(--pixel-enemy) center / contain no-repeat;
+  image-rendering: pixelated;
+  filter: none;
+}
+
+#tab-spirits [data-wisp-card="ember"], [data-ency-wisp="ember"] {
+  --card-scene: url("pixel/ember-habitat.png");
+  image-rendering: pixelated;
+}
+#tab-forge [data-forge-card="tapconduit"] .forge-head .upgrade-emblem {
+  background: transparent url("pixel/tap-conduit.png") center / contain no-repeat !important;
+  image-rendering: pixelated;
+}
+.glyph-icon.shape-triangle, .cost-icon.shape-triangle, .ency-top > .shape-triangle {
+  background: transparent url("pixel/lumen.png") center / contain no-repeat !important;
+  image-rendering: pixelated;
+}
+
+#tab-battle .combat-vfx.cast-ember {
+  width: 64px;
+  height: 64px;
+  max-width: none;
+  border-radius: 0;
+  transform: translate(-50%, -50%);
+  background: url("pixel/ember-nova.png") 0 0 / 256px 64px no-repeat;
+  image-rendering: pixelated;
+  animation: emberNovaFrames .48s steps(1, end) forwards, emberNovaFade .48s ease-out forwards;
+}
+.cast-ember::before, .cast-ember::after { display: none; }
+@keyframes emberNovaFrames {
+  25% { background-position: -64px 0; }
+  50% { background-position: -128px 0; }
+  75%, 100% { background-position: -192px 0; }
+}
+@keyframes emberNovaFade {
+  0%, 62% { opacity: .88; }
+  100% { opacity: 0; }
+}
+#tab-battle .rift-projectile-layer .vfx-shot.shot-ember {
+  background: url("pixel/ember-shot.png") center / contain no-repeat;
+  box-shadow: none;
+  image-rendering: pixelated;
+}
+#tab-battle .rift-projectile-layer .shot-ember::after { display: none; }

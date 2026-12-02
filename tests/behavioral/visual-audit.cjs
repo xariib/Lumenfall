@@ -90,7 +90,8 @@ driver=driver.slice(0,start)+String.raw`
     if(screen==='spirits'){
      root.querySelectorAll('[data-wisp-card]').forEach(card=>{
       const id=card.dataset.wispCard;
-      if(!getComputedStyle(card).backgroundImage.includes('/'+id+'.webp'))bad.push({id,missing:'individual Wisp painting'});
+      const habitat=getComputedStyle(card).backgroundImage;
+      if(!habitat.includes('/'+id+'.webp') && !(id==='ember'&&habitat.includes('/pixel/ember-habitat.png')))bad.push({id,missing:'individual Wisp habitat'});
       const action=card.querySelector('.wisp-empower-action');
       if(!action||!action.getClientRects().length)return;
       const label=action.querySelector('strong'),price=action.querySelector('[data-price-currency]');
