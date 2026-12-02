@@ -170,9 +170,11 @@ main #tab-comets .card[data-offline-policy] {
   animation: none;
 }
 .rift-backdrop { background: #152038; }
-.rift-painting { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rift-painting { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--rift-paint-position,50% 50%); }
 .rift-backdrop::after {
-  background: linear-gradient(180deg,rgba(7,15,31,.89),rgba(7,15,31,.37) 22%,rgba(7,15,31,.08) 57%,rgba(7,15,31,.87) 100%);
+  background:
+    linear-gradient(180deg,rgba(7,15,31,.89),rgba(7,15,31,.37) 22%,rgba(7,15,31,.08) 57%,rgba(7,15,31,.87) 100%),
+    var(--rift-region-light,none);
 }
 .rift-backdrop::before {
   content: "";
@@ -201,3 +203,36 @@ main #tab-comets .card[data-offline-policy] {
 .shape-diamond { --coin-x: 60%; }
 .shape-star { --coin-x: 80%; }
 .shape-octagon { --coin-x: 100%; }
+
+/* Rift lighting follows the earned region. The original reading veil stays
+   above these washes and the shared painting is also used outside combat. */
+#tab-battle .stage[data-zone-theme="0"] {
+  --rift-paint-position: 50% 50%;
+  --rift-region-light: radial-gradient(ellipse at 86% 30%,rgba(174,130,79,.19),transparent 54%);
+}
+#tab-battle .stage[data-zone-theme="1"] {
+  --rift-paint-position: 22% 64%;
+  --rift-region-light: linear-gradient(116deg,rgba(161,82,59,.37),transparent 66%),linear-gradient(0deg,rgba(71,35,48,.26),transparent 54%);
+}
+#tab-battle .stage[data-zone-theme="2"] {
+  --rift-paint-position: 83% 42%;
+  --rift-region-light: linear-gradient(250deg,rgba(64,163,164,.31),transparent 63%),linear-gradient(0deg,rgba(25,101,110,.25),transparent 66%);
+}
+#tab-battle .stage[data-zone-theme="3"] {
+  --rift-paint-position: 68% 73%;
+  --rift-region-light: linear-gradient(0deg,rgba(31,83,147,.48),transparent 70%),linear-gradient(60deg,rgba(24,62,107,.29),transparent 52%);
+}
+#tab-battle .stage[data-zone-theme="4"] {
+  --rift-paint-position: 35% 35%;
+  --rift-region-light: linear-gradient(95deg,rgba(92,54,143,.45),transparent 66%),linear-gradient(265deg,rgba(63,39,110,.22),transparent 56%);
+}
+#tab-battle .stage[data-zone-theme="5"] {
+  --rift-paint-position: 76% 18%;
+  --rift-region-light: radial-gradient(ellipse at 81% 32%,rgba(152,63,119,.44),transparent 70%),linear-gradient(0deg,rgba(76,38,95,.29),transparent 56%);
+}
+/* The Hollow Serpent keeps the inherited hit reaction, trait outline, and
+   visible regalia. Regular Serpents still use the standard in-page symbol. */
+#enemy-glyph.boss[data-creature="serpent"] .creature-art {
+  background: url("hollow-serpent.svg") center / contain no-repeat;
+}
+#enemy-glyph.boss[data-creature="serpent"] .creature-art > use { opacity: 0; }
