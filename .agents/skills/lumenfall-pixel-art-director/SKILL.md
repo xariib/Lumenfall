@@ -5,7 +5,7 @@ description: Direct, author, integrate and audit artwork for Lumenfall's mobile 
 
 # Lumenfall Pixel Art Director
 
-Read the repository AGENTS.md and the current feature checkpoint. Work within the assigned feature and find the live render path in index.html, branding/art and the packaged Android web root. Resolve the links below from the repository root.
+Read the repository AGENTS.md and the current feature checkpoint. Work within the assigned feature and find the live render path in index.html, branding/art and the packaged Android web root. Resolve the links below relative to this skill.
 
 - Read [art direction](../../../docs/art/ART_DIRECTION.md) and [quality standards](../../../docs/art/QUALITY_STANDARDS.md) for the visual language, actual roster, benchmark palette, grid sizes and evidence criteria. Treat proposed art direction as pending acceptance.
 - Use [branding production](../../../docs/brand-reference/production.md) for the canonical logo and release pipeline. Use [shipped art](../../../docs/tasks/GAME_ART_001.md), [enemy framing](../../../docs/tasks/RIFT_ENEMY_FRAMING_001.md), [Rift themes](../../../docs/tasks/RIFT_THEME_REDESIGN_001.md), [Wisp cards](../../../docs/tasks/WISP_CARD_REDESIGN_001.md) and [upgrade states](../../../docs/tasks/UPGRADE_STATES_001.md) when working in those areas.

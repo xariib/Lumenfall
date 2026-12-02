@@ -6,6 +6,8 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const {spawnSync} = require('node:child_process');
 
+const sampleMs = Number(process.env.PIXEL_SUSTAIN_MS || 8000);
+assert(Number.isInteger(sampleMs) && sampleMs >= 1000 && sampleMs <= 300000, 'Choose a browser sample between 1 second and 5 minutes');
 const source = path.resolve(process.argv[2] || 'index.html');
 const evidence = path.resolve(process.argv[3] || 'validation-evidence/pixel-art');
 let driver = fs.readFileSync(path.join(__dirname, 'prism-acceptance.cjs'), 'utf8');
@@ -14,6 +16,7 @@ function replaceOnce(before, after) {
   driver = driver.replace(before, () => after);
 }
 
+replaceOnce("},30000);pending.set(id", "},Math.max(30000,Number(process.env.PIXEL_SUSTAIN_MS)+10000));pending.set(id");
 replaceOnce('window.setInterval=function()', 'window.pixelInterval=setInterval.bind(window);window.pixelFrame=requestAnimationFrame.bind(window);window.pixelNow=performance.now.bind(performance);window.setInterval=function()');
 replaceOnce('breakdown:ascendPrismBreakdown,keys:function(){return [SAVE_KEY,RECOVERY_SAVE_KEY];}', String.raw`
  pixelScene:function(depth,tab,budget){
@@ -86,6 +89,7 @@ driver = driver.slice(0, start) + String.raw`
    ok((await display('.rift-backdrop')).includes('/pixel/verge.png'),'regional artwork through live scene');
    ok((await display('.creature-art')).includes('/pixel/prowler.png'),'regular portrait through live encounter');
    ok((await display('.hud .glyph-icon')).includes('/pixel/lumen.png'),'Lumen silhouette in the native wallet slot');
+   ok((await display('[data-rift-wisp=ember] .wisp-portrait')).includes('/pixel/ember.png'),'Ember native portrait in the Rift party');
   }
   const interactionPoint=await point('#enemy-stage');
   await reset(10,'battle');
@@ -106,7 +110,10 @@ driver = driver.slice(0, start) + String.raw`
    await ev('document.querySelector(".cast-ember")?.remove()');
   }
   await reset(11,'spirits');
-  if(!baseline)ok((await display('[data-wisp-card=ember]')).includes('/pixel/ember-habitat.png'),'individual Ember habitat through the card');
+  if(!baseline){
+   ok((await display('[data-wisp-card=ember]')).includes('/pixel/ember-habitat.png'),'individual Ember habitat through the card');
+   ok((await display('[data-wisp-card=ember] .wisp-portrait')).includes('/pixel/ember.png'),'Ember native portrait through the card');
+  }
   await shot('ember-card-'+width);
   await reset(100,'forge');
   await ev('document.querySelector("[data-forge-card=tapconduit]").scrollIntoView({block:"start"})');
@@ -117,11 +124,10 @@ driver = driver.slice(0, start) + String.raw`
   await tap('#enemy-stage');
   ok(await ev('prismQa.get().enemyHp')!==beforeTap,'trusted tap reaches gameplay through the painted stage');
   if(width===390){
-   await reset(10,'formation');await shot('formation');
+   await reset(10,'formation');
+   if(!baseline)ok((await display('.formation-member[aria-label="Ember Wisp"] .wisp-portrait')).includes('/pixel/ember.png'),'Ember native portrait in Formation');
+   await shot('formation');
    await reset(100,'workshop');await shot('workshop');
-   await reset(100,'comets');
-   await ev('document.querySelector("#comet-journal-heading").scrollIntoView({block:"start"})');
-   await shot('comet-journal');
    await reset(1,'battle');
    await ev('prismQa.pixelRecap()');await pause(300);await shot('offline-return');
    await reset(10,'battle');
@@ -129,20 +135,22 @@ driver = driver.slice(0, start) + String.raw`
    await reset(10,'battle');await pause(450);await reset(10,'battle');
    const interval=await ev('prismQa.pixelStart()');
    const startMetrics=await send('Performance.enable').then(()=>send('Performance.getMetrics'));
-   const frames=await ev('('+function(){
+   const frames=await ev('('+function(sampleMs){
     return new Promise(resolve=>{
      const gaps=[];
      const start=pixelNow();
-     let last=start;
+     let last=start, effectsPeak=0;
      function tick(now){
       gaps.push(now-last);last=now;
-      if(now-start<8000){pixelFrame(tick);return;}
+      effectsPeak=Math.max(effectsPeak,document.querySelectorAll('.combat-vfx').length);
+      if(now-start<sampleMs){pixelFrame(tick);return;}
       gaps.shift();gaps.sort((a,b)=>a-b);
-      resolve({elapsedMs:now-start,frames:gaps.length,p95Ms:gaps[Math.floor(gaps.length*.95)],maxMs:gaps[gaps.length-1]});
+      resolve({elapsedMs:now-start,frames:gaps.length,p95Ms:gaps[Math.floor(gaps.length*.95)],maxMs:gaps[gaps.length-1],effectsPeak});
      }
      pixelFrame(tick);
     });
-   }.toString()+')()');
+   }.toString()+')('+process.env.PIXEL_SUSTAIN_MS+')');
+   ok(frames.effectsPeak<=12,'sustained combat keeps the existing effect bound');
    const stopMetrics=await send('Performance.getMetrics');
    await ev('clearInterval('+interval+');');
    const metrics=['TaskDuration','ScriptDuration','JSHeapUsedSize'].map(name=>{
@@ -157,9 +165,10 @@ driver = driver.slice(0, start) + String.raw`
 const temporary = path.join(__dirname, '.pixel-art-benchmark-' + process.pid + '.cjs');
 try {
   fs.writeFileSync(temporary, driver);
+  process.env.PIXEL_SUSTAIN_MS=String(sampleMs);
   const result = spawnSync(process.execPath, [temporary, source, evidence], {
     stdio:'inherit',
-    timeout:120000
+    timeout:120000+sampleMs
   });
   if (result.error) throw result.error;
   process.exitCode = result.status;

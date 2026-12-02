@@ -218,13 +218,32 @@ main #tab-comets .card[data-offline-policy] {
 #tab-battle .stage[data-zone-theme="0"] .enemy-glyph.boss[data-creature="serpent"] .creature-art {
   background: var(--pixel-enemy) center / contain no-repeat;
   image-rendering: pixelated;
-  filter: none;
 }
 
 #tab-spirits [data-wisp-card="ember"], [data-ency-wisp="ember"] {
   --card-scene: url("pixel/ember-habitat.png");
   image-rendering: pixelated;
 }
+/* Live placements share the raster. The original symbol is still the fallback
+   when a page loads the SVG library without this stylesheet. */
+[data-rift-wisp="ember"] .wisp-portrait,
+[data-ency-wisp="ember"] .wisp-portrait,
+.formation-member[aria-label="Ember Wisp"] .wisp-portrait {
+  background: url("pixel/ember.png") center / contain no-repeat;
+  image-rendering: pixelated;
+}
+#tab-spirits [data-wisp-card="ember"] .hero-top .wisp-portrait {
+  background-image: url("pixel/ember.png"), radial-gradient(ellipse at 50% 42%, #354052, #131c2a 74%);
+  background-position: center;
+  background-size: contain, auto;
+  background-origin: content-box, padding-box;
+  background-repeat: no-repeat;
+}
+[data-rift-wisp="ember"] .wisp-portrait > use,
+[data-ency-wisp="ember"] .wisp-portrait > use,
+[data-wisp-card="ember"] .wisp-portrait > use,
+.formation-member[aria-label="Ember Wisp"] .wisp-portrait > use { opacity: 0; }
+
 #tab-forge [data-forge-card="tapconduit"] .forge-head .upgrade-emblem {
   background: transparent url("pixel/tap-conduit.png") center / contain no-repeat !important;
   image-rendering: pixelated;
