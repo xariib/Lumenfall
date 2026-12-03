@@ -63,6 +63,16 @@ The [signed Android workflow](https://github.com/xariib/Lumenfall/actions/runs/4
 
 The Windows serial probes provide additional matched-input observations. The recorded snapshot includes the same reduced-motion and offline timeout failures before and after the dependency change. The Windows-only POSIX mode control and the browser transport observations are recorded separately from the Ubuntu results. The signed emulator used Android API 31 and WebView 91 for the in-place upgrade. Physical-phone, exact WebView 60, TalkBack and Play Protect results remain unverified. [Windows behavioral snapshot](windows-behavioral-observation.json) · [Local tooling and command exits](local-tooling-verification.json)
 
+## Integrated acceptance
+
+Owner-approved PR head `bdd0301f26e0116e0d1b770946918091f3525cb6` was merged at `b6f507e4689466c3abd59fbfb050b4b35fd074ab`. The tree is identical to the approved PR tree. Both live audit gates exited 0 with zero findings on the integrated commit. All nine integrated workflows passed, including 11 pre-merge jobs and 189 stateful scenarios. One Chromium startup timeout required an unchanged rerun of the affected shard. [Integrated workflow receipts](integrated-ci-verification.json) · [Lockfile audit](integrated-lock-audit.json) · [Installed audit](integrated-installed-audit.json)
+
+The [integrated signed Android run](https://github.com/xariib/Lumenfall/actions/runs/47229394449) passed with `publish=false`. Android 0.2.204 (1000204) used the established certificate and package `com.lumenfall.app`. Public 0.2.201 upgraded in place with matching UID, `https://localhost` origin, paid research and Wisp rarity in both save slots. The archived upgrade, offline recap, Android Back, updater, retail launch, production security, and exact packaged asset checks passed. Both Android log captures contained zero app crash or ANR matches. Local verification bound the actual artifact hash to the receipts and showed that all 33 web assets match the public APK and integrated source. [Integrated Android receipt](integrated-android-verification.json)
+
+GitHub's updated PR #86 merge tree matches the disposable integration tree exactly. Both audit gates and all visual checks passed again. PR #86 remains a separate draft with its own current-base CI and device acceptance still to complete. [Integrated Rift receipt](integrated-rift-verification.json)
+
+The intended production release is 0.2.205 (1000205) from the exact integrated main commit, subject to separate owner approval and rechecking the workflow's next run number. The established workflow assigns a new version by run number and runs its signing, APK and emulator gates on the release build before publishing. The latest public release remains 0.2.201. [Task checkpoint](../../tasks/ANDROID_DEPENDENCY_SECURITY_001.md)
+
 ## Rollback
 
-If the candidate is rejected, discard the draft or revert its remediation commit through a reviewed follow-up. Restoring the original dependency files restores the observed high-severity blocker. Keep the existing gates active and require a passing replacement candidate before APK delivery.
+If rollback is needed, revert through a reviewed follow-up on main. Restoring the original dependency files restores the observed high-severity blocker. Keep the existing gates active and require a passing replacement candidate before APK delivery.

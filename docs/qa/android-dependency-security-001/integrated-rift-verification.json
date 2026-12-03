@@ -1,0 +1,54 @@
+{
+  "candidate": "7da3329b7d0f466de009072d67139db13f612359",
+  "tree": "a40f1121d5aaf94dac7b10882f3586daaa182611",
+  "integratedMain": "b6f507e4689466c3abd59fbfb050b4b35fd074ab",
+  "visualHead": "a7b7b973b9324c7f47e7b30b916bf09802e32c2a",
+  "previousTestCandidate": "f762fd470c53426e0559e47f495957535a8a8149",
+  "productAndTestFilesMatchPrevious": true,
+  "sourceSha256": "8574347d254d37039473df3f9a88d059a72542ceb9af2b416c0730e4763c8454",
+  "browser": "C:/lf-tools/cft/chrome-win64/chrome.exe",
+  "node": "v24.19.0",
+  "originalPortraitCombinations": 72,
+  "focusMeasurementsMatchPr86": true,
+  "auditExits": {
+    "lockHigh": 0,
+    "installedHigh": 0
+  },
+  "dependencyCounts": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "cases": [
+    {
+      "name": "integrated-rift-focus",
+      "checks": 229,
+      "profiles": 4,
+      "exit": 0,
+      "recordedUtc": "2026-12-03T23:24:43.197Z"
+    },
+    {
+      "name": "integrated-rift-quick",
+      "checks": 117,
+      "profiles": 1,
+      "exit": 0,
+      "recordedUtc": "2026-12-03T23:25:13.118Z"
+    },
+    {
+      "name": "integrated-rift-unlocks",
+      "checks": 1399,
+      "profiles": 12,
+      "exit": 0,
+      "recordedUtc": "2026-12-03T23:27:54.210Z"
+    }
+  ],
+  "controls": [
+    "Oversized-enemy causal control rejected as expected.",
+    "Clipped enemy portrait rejected with the released region mask."
+  ],
+  "githubPullRequestMergeRef": "04c8bf8491d8dfe0914ce2d75d7581dcad406cab",
+  "githubMergeTreeMatchesLocal": true
+}

@@ -1,0 +1,132 @@
+{
+  "run": 47229394449,
+  "job": 144692176187,
+  "artifact": 15787000507,
+  "commit": "b6f507e4689466c3abd59fbfb050b4b35fd074ab",
+  "apkSha256": "93745559e40d654ba78291938dcfe21cb749aae2906efdd9994f29cce7dc6e76",
+  "packageId": "com.lumenfall.app",
+  "versionCode": 1000204,
+  "versionName": "0.2.204",
+  "certificateSha256": "a91cbf3427d2ceb1cdbe07e5225f17d471b1829e52f7ab66497e754975ad3e21",
+  "packagedAssets": 33,
+  "assetCheckRepeatedLocally": true,
+  "dependencyCounts": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "permissions": [
+    "android.permission.INTERNET",
+    "android.permission.REQUEST_INSTALL_PACKAGES",
+    "com.lumenfall.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+  ],
+  "releaseDebugger": false,
+  "historicUpgrade": {
+    "versionCode": 158,
+    "bothSaveSlotsRetained": true,
+    "paidStudyRetained": true,
+    "offlineRecap": true,
+    "androidBack": "PASS",
+    "device": "google/sdk_gphone64_x86_64/emulator64_x86_64_arm64:12/SE1A.220826.008/10564458:userdebug/dev-keys",
+    "webview": "Current WebView Update Service state\n  Multiprocess enabled: true\n  Current WebView package (name, version): (com.google.android.webview, 91.0.4472.114)\n  Minimum targetSdkVersion: 31\n  Minimum WebView version code: 447211487\n  Number of relros started: 1\n  Number of relros finished: 1\n  WebView package dirty: false\n  Any WebView package installed: true\n  Preferred WebView package (name, version): (com.google.android.webview, 91.0.4472.114)\n  WebView packages:\n    Valid package com.google.android.webview (versionName: 91.0.4472.114, versionCode: 447211487, targetSdkVersion: 31) is  installed/enabled for all users\n    com.google.android.webview.beta is NOT installed.\n    com.google.android.webview.dev is NOT installed.\n    com.google.android.webview.canary is NOT installed.\n    com.google.android.webview.debug is NOT installed.\n    com.android.webview is NOT installed.\n"
+  },
+  "latestPublicUpgrade": {
+    "published": {
+      "uid": "10145",
+      "versionCode": 1000201
+    },
+    "candidate": {
+      "uid": "10145",
+      "versionCode": 1000204
+    },
+    "before": {
+      "origin": "https://localhost",
+      "sentinel": "retain-both-saves",
+      "slots": [
+        {
+          "paidResearch": 4,
+          "emberRarity": 5
+        },
+        {
+          "paidResearch": 4,
+          "emberRarity": 5
+        }
+      ]
+    },
+    "after": {
+      "origin": "https://localhost",
+      "sentinel": "retain-both-saves",
+      "slots": [
+        {
+          "paidResearch": 4,
+          "emberRarity": 5
+        },
+        {
+          "paidResearch": 4,
+          "emberRarity": 5
+        }
+      ]
+    }
+  },
+  "updater": {
+    "tamperedDownloadRejected": true,
+    "installerCancellation": true,
+    "systemApprovedInstall": true,
+    "installerOpenLaunch": true
+  },
+  "retailRuntime": {
+    "status": "PASS",
+    "apkSha256": "93745559e40d654ba78291938dcfe21cb749aae2906efdd9994f29cce7dc6e76",
+    "device": "google/sdk_gphone64_x86_64/emulator64_x86_64_arm64:12/SE1A.211212.001.B1/8023802:user/release-keys",
+    "systemBuildType": "user",
+    "debuggable": false,
+    "webViewDebuggerExposed": false,
+    "runAsRejected": true,
+    "testInstrumentationAbsent": true,
+    "normalLaunch": true,
+    "visibleGameControls": true,
+    "accessibilityCapture": "live-shell",
+    "display": {
+      "width": 320,
+      "height": 640
+    },
+    "googlePlayProtect": "NOT_TESTED",
+    "physicalDevice": false
+  },
+  "toolchain": {
+    "node": "22.23.5",
+    "npm": "10.9.9",
+    "java": "Temurin 17.0.21+2",
+    "gradle": "8.2.1",
+    "androidGradlePlugin": "8.2.1",
+    "minSdk": 22,
+    "compileSdk": 34,
+    "targetSdk": 34,
+    "emulatorApiLevel": 31,
+    "emulatorBuildTools": "37.0.0"
+  },
+  "workflow": {
+    "conclusion": "success",
+    "publishInput": false,
+    "publishStep": "skipped",
+    "archiveSha256": "sha256:64ba33782cc878039607b4f8ca87d71fe8cd37a24b64293853785a66fcfa9423"
+  },
+  "publicWebParity": {
+    "latestTag": "android-1000201",
+    "exactFileMatches": 33,
+    "apkSha256": "b7312c8b149e30a7877e2f4550f8a8f93f649d378b79ebaf430c731bfad6b834"
+  },
+  "appCrashOrAnrMatches": {
+    "native-logcat.txt": 0,
+    "updater-native-logcat.txt": 0
+  },
+  "intendedPublication": {
+    "requiresSeparateOwnerApproval": true,
+    "versionName": "0.2.205",
+    "versionCode": 1000205,
+    "assignment": "Next run number at verification time. The release workflow rebuilds and verifies this version before publication."
+  }
+}

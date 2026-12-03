@@ -1,0 +1,71 @@
+{
+  "baseline": {
+    "passed": 204,
+    "failed": 15,
+    "exit": 1,
+    "failureRows": [
+      "upgrade-identity-ui [320,844,0,0]",
+      "upgrade-identity-ui [390,844,0,0]",
+      "upgrade-identity-ui [430,844,0,0]",
+      "offline-12h-core null",
+      "inquiry-ui null",
+      "tree-purchase-ui [320,844,0,0]",
+      "tree-purchase-ui [390,844,0,0]",
+      "tree-purchase-ui [430,844,0,0]",
+      "forge-balance null",
+      "research-duration null",
+      "p2-06b-live-feedback null",
+      "parity-medium-farm null",
+      "parity-long-high-power null",
+      "chronology-auto-ascend-mid-window null",
+      "chronology-boss-retry null"
+    ]
+  },
+  "candidate": {
+    "passed": 203,
+    "failed": 16,
+    "exit": 1,
+    "failureRows": [
+      "upgrade-identity-ui [320,844,0,0]",
+      "upgrade-identity-ui [390,844,0,0]",
+      "upgrade-identity-ui [430,844,0,0]",
+      "offline-12h-core null",
+      "inquiry-ui null",
+      "tree-purchase-ui [320,844,0,0]",
+      "tree-purchase-ui [390,844,0,0]",
+      "tree-purchase-ui [430,844,0,0]",
+      "forge-ui-mobile null",
+      "loadout-memory-mobile null",
+      "forge-balance null",
+      "research-duration null",
+      "layout-p2-07a-reconstruction [360,640,24,24]",
+      "p2-06b-live-feedback null",
+      "parity-medium-farm null",
+      "parity-long-high-power null"
+    ]
+  },
+  "sharedFailures": [
+    "upgrade-identity-ui [320,844,0,0]",
+    "upgrade-identity-ui [390,844,0,0]",
+    "upgrade-identity-ui [430,844,0,0]",
+    "offline-12h-core null",
+    "inquiry-ui null",
+    "tree-purchase-ui [320,844,0,0]",
+    "tree-purchase-ui [390,844,0,0]",
+    "tree-purchase-ui [430,844,0,0]",
+    "forge-balance null",
+    "research-duration null",
+    "p2-06b-live-feedback null",
+    "parity-medium-farm null",
+    "parity-long-high-power null"
+  ],
+  "baselineOnly": [
+    "chronology-auto-ascend-mid-window null",
+    "chronology-boss-retry null"
+  ],
+  "candidateOnly": [
+    "forge-ui-mobile null",
+    "loadout-memory-mobile null",
+    "layout-p2-07a-reconstruction [360,640,24,24]"
+  ]
+}

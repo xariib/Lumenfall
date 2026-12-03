@@ -1,6 +1,6 @@
 # ANDROID_DEPENDENCY_SECURITY_001 — Android dependency audit and build
 
-**Status:** Security and signed emulator acceptance passed on the implementation commit. [Draft PR #87](https://github.com/xariib/Lumenfall/pull/87) is open for owner approval after the evidence-only update completes PR checks.
+**Status:** Integrated through [PR #87](https://github.com/xariib/Lumenfall/pull/87). All nine exact-main validation workflows and signed Android verification passed. APK publication requires separate owner approval.
 
 ## Requirements and scope
 
@@ -29,6 +29,16 @@ The PR #86 rehearsal is local commit `f762fd470c53426e0559e47f495957535a8a8149` 
 
 The supplemental Windows serial runs use the same staged source hash. The snapshot records shared reduced-motion, timing and other Windows results, and the candidate's browser teardown timeout in the Forge check. The existing CDP pipe passed the three affected `upgrade-identity-ui` profiles with explicit media emulation. Ubuntu completed the full required suite and all 189 scenarios. Raw local logs, probes and receipts are under `C:/lf-tools/android-dependency-security-001`. [Windows snapshot](../qa/android-dependency-security-001/windows-behavioral-observation.json) · [Local tool verification](../qa/android-dependency-security-001/local-tooling-verification.json)
 
+## Integration
+
+The owner approved PR head `bdd0301f26e0116e0d1b770946918091f3525cb6`. GitHub merged it into main at `b6f507e4689466c3abd59fbfb050b4b35fd074ab`, with baseline `975640057ee9cebe791fc7c65b6ea388913d648c` as first parent. The merge tree exactly equals the approved tree. All 11 pre-merge jobs and 189 scenarios passed before the merge. Both local integrated dependency audit gates, APK security, and identity self-test exit 0. [Integrated pre-merge workflow](https://github.com/xariib/Lumenfall/actions/runs/47226870942)
+
+All nine dispatch-only integrated release prerequisite runs passed on the exact merge SHA, including all 11 pre-merge jobs and 189 scenarios. The first stateful `main-4` run reached a Chromium startup deadline before any `formation-collapse` assertions. The unchanged retry passed all 47 scenarios in that shard. [Integrated workflow verification](../qa/android-dependency-security-001/integrated-ci-verification.json)
+
+The [signed Android workflow](https://github.com/xariib/Lumenfall/actions/runs/47229394449) passed on exact main with `publish=false`. APK 0.2.204 (1000204) used the established certificate and package identity. The in-place upgrade from public 0.2.201 kept UID 10145, both save slots, paid research and Wisp rarity. The archived upgrade, offline recap, Android Back, updater and retail launch checks passed. Both emulator log captures contained zero Lumenfall crash or ANR matches. The APK digest and 33 packaged assets were rechecked locally, and those web assets also match the public APK byte for byte. [Integrated signed APK verification](../qa/android-dependency-security-001/integrated-android-verification.json)
+
+The integrated PR #86 rehearsal at local commit `7da3329b7d0f466de009072d67139db13f612359` matched the previously validated product and test files and the tree of GitHub's updated merge ref `04c8bf8491d8dfe0914ce2d75d7581dcad406cab`. It passed both dependency gates, 229 focused checks, 117 original unlock checks, 1,399 expanded unlock checks and both defect-control rejections. PR #86 remains open and draft at its original head. It still needs its own current-main CI and signed Android and device acceptance. [Integrated Rift verification](../qa/android-dependency-security-001/integrated-rift-verification.json)
+
 ## Validation commands
 
 From the repository root, stage `index.html`, `fonts/` and `branding/` into `mobile/www` as documented in [Codex Start](../project/CODEX_START.md).
@@ -50,4 +60,4 @@ Repeat `rift-visual-polish.cjs` and `rift-visual-unlocks.cjs` against staged `mo
 
 ## Next action
 
-Confirm draft PR checks on the evidence commit and request approval to merge the exact reviewed PR head. Physical-device, exact WebView 60, and TalkBack checks remain open. PR #86 can continue its own remaining acceptance after the dependency remediation is integrated. APK publication requires separate approval after integrated-commit verification.
+Request separate approval to publish from exact main `b6f507e4689466c3abd59fbfb050b4b35fd074ab` at intended version `0.2.205` (1000205). The release workflow assigns a new version by run number and rebuilds and verifies the release-version APK before publication. Recheck the approved SHA, version, current main and integrated gates before dispatch. Physical-device, exact WebView 60, and TalkBack checks remain open. PR #86 retains its independent validation and approval requirements.

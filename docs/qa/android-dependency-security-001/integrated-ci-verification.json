@@ -1,0 +1,182 @@
+{
+  "commit": "b6f507e4689466c3abd59fbfb050b4b35fd074ab",
+  "approvedPullRequestHead": "bdd0301f26e0116e0d1b770946918091f3525cb6",
+  "priorMain": "975640057ee9cebe791fc7c65b6ea388913d648c",
+  "tree": "b2d94ba6c82bc8bace1b03b3d707d168b9b38345",
+  "approvedTreeMatches": true,
+  "pullRequest": 87,
+  "node": "24.19.0",
+  "npm": "11.17.0",
+  "local": {
+    "lockfileHighExit": 0,
+    "installedHighExit": 0,
+    "apkSecurityExit": 0,
+    "apkIdentitySelfTestExit": 0,
+    "contextExit": 0
+  },
+  "workflows": [
+    {
+      "id": 47226871302,
+      "name": "Research Lab expansion validation",
+      "conclusion": "success"
+    },
+    {
+      "id": 47226871007,
+      "name": "Migration focused regressions",
+      "conclusion": "success"
+    },
+    {
+      "id": 47226871236,
+      "name": "Permanent progression and direct cards validation",
+      "conclusion": "success"
+    },
+    {
+      "id": 47226871587,
+      "name": "Comet shop and Deeds validation",
+      "conclusion": "success"
+    },
+    {
+      "id": 47226871106,
+      "name": "Ascension Tree focused validation",
+      "conclusion": "success"
+    },
+    {
+      "id": 47226871047,
+      "name": "Rift Forge expansion validation",
+      "conclusion": "success"
+    },
+    {
+      "id": 47226870757,
+      "name": "Wisp scroll validation",
+      "conclusion": "success"
+    },
+    {
+      "id": 47226870972,
+      "name": "Shared UI layout validation",
+      "conclusion": "success"
+    },
+    {
+      "id": 47226870942,
+      "name": "Pre-merge validation",
+      "conclusion": "success"
+    }
+  ],
+  "preMerge": {
+    "run": 47226870942,
+    "attempt": 2,
+    "pass": 11,
+    "fail": 0,
+    "skipped": 0,
+    "jobs": [
+      {
+        "id": 144689451899,
+        "name": "Stateful behavioral regression (main-4)",
+        "conclusion": "success"
+      },
+      {
+        "id": 144689453470,
+        "name": "Wisps, tooling and defect controls",
+        "conclusion": "success"
+      },
+      {
+        "id": 144689454604,
+        "name": "Progression and currencies",
+        "conclusion": "success"
+      },
+      {
+        "id": 144689455041,
+        "name": "Startup and Rift UI",
+        "conclusion": "success"
+      },
+      {
+        "id": 144689505018,
+        "name": "Purchases and boosts",
+        "conclusion": "success"
+      },
+      {
+        "id": 144689505650,
+        "name": "Stateful behavioral regression (main-2)",
+        "conclusion": "success"
+      },
+      {
+        "id": 144689506133,
+        "name": "Lab and offline UI",
+        "conclusion": "success"
+      },
+      {
+        "id": 144689524489,
+        "name": "Stateful behavioral regression (main-1)",
+        "conclusion": "success"
+      },
+      {
+        "id": 144689534363,
+        "name": "Lumenfall isolated offline catch-up",
+        "conclusion": "success"
+      },
+      {
+        "id": 144689537469,
+        "name": "Stateful behavioral regression (main-3)",
+        "conclusion": "success"
+      },
+      {
+        "id": 144691972962,
+        "name": "Lumenfall pre-merge validation",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "stateful": {
+    "pass": 189,
+    "fail": 0,
+    "skipped": 0,
+    "blocked": 0,
+    "receipts": [
+      {
+        "job": 144689451899,
+        "name": "Stateful behavioral regression (main-4)",
+        "evidence": [
+          "2026-12-03T23:35:24.7812531Z Behavioral QA coverage: main-4 47/189 cases.",
+          "2026-12-03T23:39:30.8384816Z Behavioral QA passed: 47 deterministic scenario(s)."
+        ]
+      },
+      {
+        "job": 144689505650,
+        "name": "Stateful behavioral regression (main-2)",
+        "evidence": [
+          "2026-12-03T23:24:05.3973854Z Behavioral QA coverage: main-2 47/189 cases.",
+          "2026-12-03T23:34:08.7876775Z Behavioral QA passed: 47 deterministic scenario(s)."
+        ]
+      },
+      {
+        "job": 144689524489,
+        "name": "Stateful behavioral regression (main-1)",
+        "evidence": [
+          "2026-12-03T23:25:52.4144517Z Behavioral QA coverage: main-1 47/189 cases.",
+          "2026-12-03T23:31:33.7942719Z Behavioral QA passed: 47 deterministic scenario(s)."
+        ]
+      },
+      {
+        "job": 144689534363,
+        "name": "Lumenfall isolated offline catch-up",
+        "evidence": [
+          "2026-12-03T23:24:07.5051558Z Behavioral QA coverage: offline 1/189 cases.",
+          "2026-12-03T23:25:09.0107920Z Behavioral QA passed: 1 deterministic scenario(s)."
+        ]
+      },
+      {
+        "job": 144689537469,
+        "name": "Stateful behavioral regression (main-3)",
+        "evidence": [
+          "2026-12-03T23:24:05.6892399Z Behavioral QA coverage: main-3 47/189 cases.",
+          "2026-12-03T23:31:24.8421376Z Behavioral QA passed: 47 deterministic scenario(s)."
+        ]
+      }
+    ]
+  },
+  "priorFailure": {
+    "job": 144683371146,
+    "scenario": "formation-collapse",
+    "reason": "Chromium CDP Browser.getVersion deadline before assertions"
+  },
+  "signedUnpublishedRun": 47229394449
+}
