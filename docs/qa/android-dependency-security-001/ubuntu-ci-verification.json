@@ -1,0 +1,193 @@
+{
+  "commit": "dfe1cde8ae3d3e2cd8c212bda9a0684217fece60",
+  "pullRequest": 87,
+  "pullRequestMergeRef": "4a61e3903d07496ce464e58a91259f6442ae46a7",
+  "suite": {
+    "run": 47212272051,
+    "attempt": 2,
+    "pass": 11,
+    "fail": 0,
+    "skipped": 0,
+    "jobs": [
+      {
+        "id": 144639577585,
+        "name": "Stateful behavioral regression (main-2)",
+        "conclusion": "success"
+      },
+      {
+        "id": 144639577993,
+        "name": "Stateful behavioral regression (main-1)",
+        "conclusion": "success"
+      },
+      {
+        "id": 144639579176,
+        "name": "Progression and currencies",
+        "conclusion": "success"
+      },
+      {
+        "id": 144639580306,
+        "name": "Purchases and boosts",
+        "conclusion": "success"
+      },
+      {
+        "id": 144639581042,
+        "name": "Lumenfall isolated offline catch-up",
+        "conclusion": "success"
+      },
+      {
+        "id": 144639633698,
+        "name": "Wisps, tooling and defect controls",
+        "conclusion": "success"
+      },
+      {
+        "id": 144639640094,
+        "name": "Stateful behavioral regression (main-3)",
+        "conclusion": "success"
+      },
+      {
+        "id": 144639676364,
+        "name": "Stateful behavioral regression (main-4)",
+        "conclusion": "success"
+      },
+      {
+        "id": 144639676676,
+        "name": "Lab and offline UI",
+        "conclusion": "success"
+      },
+      {
+        "id": 144639678850,
+        "name": "Startup and Rift UI",
+        "conclusion": "success"
+      },
+      {
+        "id": 144647693152,
+        "name": "Lumenfall pre-merge validation",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "stateful": {
+    "pass": 189,
+    "fail": 0,
+    "skipped": 0,
+    "blocked": 0,
+    "receipts": [
+      {
+        "job": 144639577585,
+        "name": "Stateful behavioral regression (main-2)",
+        "evidence": [
+          "2026-12-03T22:12:57.7391308Z Behavioral QA coverage: main-2 47/189 cases.",
+          "2026-12-03T22:22:10.9831547Z Behavioral QA passed: 47 deterministic scenario(s)."
+        ]
+      },
+      {
+        "job": 144639577993,
+        "name": "Stateful behavioral regression (main-1)",
+        "evidence": [
+          "2026-12-03T22:09:50.2736290Z Behavioral QA coverage: main-1 47/189 cases.",
+          "2026-12-03T22:15:51.2078922Z Behavioral QA passed: 47 deterministic scenario(s)."
+        ]
+      },
+      {
+        "job": 144639581042,
+        "name": "Lumenfall isolated offline catch-up",
+        "evidence": [
+          "2026-12-03T21:58:37.4722031Z Behavioral QA coverage: offline 1/189 cases.",
+          "2026-12-03T21:59:38.1389862Z Behavioral QA passed: 1 deterministic scenario(s)."
+        ]
+      },
+      {
+        "job": 144639640094,
+        "name": "Stateful behavioral regression (main-3)",
+        "evidence": [
+          "2026-12-03T21:58:28.6951443Z Behavioral QA coverage: main-3 47/189 cases.",
+          "2026-12-03T22:05:27.2305312Z Behavioral QA passed: 47 deterministic scenario(s)."
+        ]
+      },
+      {
+        "job": 144639676364,
+        "name": "Stateful behavioral regression (main-4)",
+        "evidence": [
+          "2026-12-03T21:58:36.5364781Z Behavioral QA coverage: main-4 47/189 cases.",
+          "2026-12-03T22:03:13.3961635Z Behavioral QA passed: 47 deterministic scenario(s)."
+        ]
+      }
+    ]
+  },
+  "companionWorkflows": [
+    {
+      "name": "Comet shop and Deeds",
+      "run": 47212272453,
+      "conclusion": "success"
+    },
+    {
+      "name": "Forge expansion",
+      "run": 47212272108,
+      "conclusion": "success"
+    },
+    {
+      "name": "Lab expansion",
+      "run": 47212272133,
+      "conclusion": "success"
+    },
+    {
+      "name": "Permanent progression",
+      "run": 47212272107,
+      "conclusion": "success"
+    },
+    {
+      "name": "Shared UI",
+      "run": 47212272278,
+      "conclusion": "success"
+    },
+    {
+      "name": "Ascension Tree",
+      "run": 47212272097,
+      "conclusion": "success"
+    },
+    {
+      "name": "Wisp scroll",
+      "run": 47212272395,
+      "conclusion": "success"
+    }
+  ],
+  "migration": {
+    "run": 47212338989,
+    "attempt": 2,
+    "pass": 3,
+    "fail": 0,
+    "skipped": 0
+  },
+  "inapplicable": [
+    {
+      "name": "Prism feature validation",
+      "run": 47212272136,
+      "reason": "Branch-specific job predicate"
+    },
+    {
+      "name": "Prism mobile engine and economy acceptance",
+      "run": 47212272301,
+      "reason": "Branch-specific job predicate"
+    }
+  ],
+  "priorNonPassingAttempts": [
+    {
+      "run": 47212272051,
+      "job": 144632510147,
+      "scenario": "wisp-rarity-scroll",
+      "failure": "Chromium CDP Browser.getVersion deadline before assertions"
+    },
+    {
+      "run": 47212272051,
+      "job": 144632510174,
+      "scenario": "lab-speed-controls",
+      "failure": "Chromium CDP Browser.getVersion deadline before assertions"
+    },
+    {
+      "run": 47212338989,
+      "job": 144632759280,
+      "scenario": "rift-status-stacking-mobile",
+      "failure": "Chromium CDP Target.createBrowserContext deadline before assertions"
+    }
+  ]
+}

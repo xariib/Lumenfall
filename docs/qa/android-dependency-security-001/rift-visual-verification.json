@@ -1,0 +1,143 @@
+{
+  "candidate": "f762fd470c53426e0559e47f495957535a8a8149",
+  "tree": "b23e98e92c9df050dcddf6430721499fe14cc5e6",
+  "visualParent": "a7b7b973b9324c7f47e7b30b916bf09802e32c2a",
+  "securityParent": "dfe1cde8ae3d3e2cd8c212bda9a0684217fece60",
+  "sourceSha256": "8574347d254d37039473df3f9a88d059a72542ceb9af2b416c0730e4763c8454",
+  "gallerySha256": "d0ea55e89abe889bc3a9af7821f7baae84a173bdbaa5155c4bb8a05c1162cd7e",
+  "node": "v24.19.0",
+  "browser": "C:/lf-tools/cft/chrome-win64/chrome.exe",
+  "allFocusMeasurementsIdentical": true,
+  "originalPortraitCombinations": 72,
+  "focusProfiles": [
+    {
+      "width": 320,
+      "height": 600,
+      "scale": 1,
+      "motion": "no-preference",
+      "portraits": 18
+    },
+    {
+      "width": 320,
+      "height": 600,
+      "scale": 2,
+      "motion": "reduce",
+      "portraits": 18
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scale": 1,
+      "motion": "reduce",
+      "portraits": 18
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "scale": 1,
+      "motion": "no-preference",
+      "portraits": 18
+    }
+  ],
+  "regions": [
+    {
+      "region": 0,
+      "depth": 1,
+      "art": [
+        "linear-gradient(rgba(7, 15, 31, 0.89), rgba(7, 15, 31, 0.37) 22%, rgba(7, 15, 31, 0.08) 57%, rgba(7, 15, 31, 0.87) 100%), radial-gradient(at 86% 30%, rgba(174, 130, 79, 0.19), rgba(0, 0, 0, 0) 54%)",
+        "50% 50%"
+      ]
+    },
+    {
+      "region": 1,
+      "depth": 26,
+      "art": [
+        "linear-gradient(rgba(7, 15, 31, 0.89), rgba(7, 15, 31, 0.37) 22%, rgba(7, 15, 31, 0.08) 57%, rgba(7, 15, 31, 0.87) 100%), linear-gradient(116deg, rgba(161, 82, 59, 0.37), rgba(0, 0, 0, 0) 66%), linear-gradient(0deg, rgba(71, 35, 48, 0.26), rgba(0, 0, 0, 0) 54%)",
+        "22% 64%"
+      ]
+    },
+    {
+      "region": 2,
+      "depth": 51,
+      "art": [
+        "linear-gradient(rgba(7, 15, 31, 0.89), rgba(7, 15, 31, 0.37) 22%, rgba(7, 15, 31, 0.08) 57%, rgba(7, 15, 31, 0.87) 100%), linear-gradient(250deg, rgba(64, 163, 164, 0.31), rgba(0, 0, 0, 0) 63%), linear-gradient(0deg, rgba(25, 101, 110, 0.25), rgba(0, 0, 0, 0) 66%)",
+        "83% 42%"
+      ]
+    },
+    {
+      "region": 3,
+      "depth": 76,
+      "art": [
+        "linear-gradient(rgba(7, 15, 31, 0.89), rgba(7, 15, 31, 0.37) 22%, rgba(7, 15, 31, 0.08) 57%, rgba(7, 15, 31, 0.87) 100%), linear-gradient(0deg, rgba(31, 83, 147, 0.48), rgba(0, 0, 0, 0) 70%), linear-gradient(60deg, rgba(24, 62, 107, 0.29), rgba(0, 0, 0, 0) 52%)",
+        "68% 73%"
+      ]
+    },
+    {
+      "region": 4,
+      "depth": 101,
+      "art": [
+        "linear-gradient(rgba(7, 15, 31, 0.89), rgba(7, 15, 31, 0.37) 22%, rgba(7, 15, 31, 0.08) 57%, rgba(7, 15, 31, 0.87) 100%), linear-gradient(95deg, rgba(92, 54, 143, 0.45), rgba(0, 0, 0, 0) 66%), linear-gradient(265deg, rgba(63, 39, 110, 0.22), rgba(0, 0, 0, 0) 56%)",
+        "35% 35%"
+      ]
+    },
+    {
+      "region": 5,
+      "depth": 126,
+      "art": [
+        "linear-gradient(rgba(7, 15, 31, 0.89), rgba(7, 15, 31, 0.37) 22%, rgba(7, 15, 31, 0.08) 57%, rgba(7, 15, 31, 0.87) 100%), radial-gradient(at 81% 32%, rgba(152, 63, 119, 0.44), rgba(0, 0, 0, 0) 70%), linear-gradient(0deg, rgba(76, 38, 95, 0.29), rgba(0, 0, 0, 0) 56%)",
+        "76% 18%"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "pr86-only-focus",
+      "command": "node tests/behavioral/rift-visual-polish.cjs mobile/www/index.html <evidence>",
+      "commit": "a7b7b973b9324c7f47e7b30b916bf09802e32c2a",
+      "checks": 229,
+      "profiles": 4,
+      "exit": 0,
+      "recordedUtc": "2026-12-03T21:52:07.352Z"
+    },
+    {
+      "name": "pr86-only-unlocks",
+      "command": "node tests/behavioral/rift-visual-unlocks.cjs mobile/www/index.html <evidence>",
+      "commit": "a7b7b973b9324c7f47e7b30b916bf09802e32c2a",
+      "checks": 1399,
+      "profiles": 12,
+      "exit": 0,
+      "recordedUtc": "2026-12-03T21:56:31.446Z"
+    },
+    {
+      "name": "combined-focus",
+      "command": "node tests/behavioral/rift-visual-polish.cjs mobile/www/index.html <evidence>",
+      "commit": "f762fd470c53426e0559e47f495957535a8a8149",
+      "checks": 229,
+      "profiles": 4,
+      "exit": 0,
+      "recordedUtc": "2026-12-03T21:59:34.236Z"
+    },
+    {
+      "name": "combined-unlocks-quick",
+      "command": "node tests/behavioral/rift-visual-unlocks.cjs mobile/www/index.html <evidence> --quick",
+      "commit": "f762fd470c53426e0559e47f495957535a8a8149",
+      "checks": 117,
+      "profiles": 1,
+      "exit": 0,
+      "recordedUtc": "2026-12-03T22:00:15.979Z"
+    },
+    {
+      "name": "combined-unlocks-full",
+      "command": "node tests/behavioral/rift-visual-unlocks.cjs mobile/www/index.html <evidence>",
+      "commit": "f762fd470c53426e0559e47f495957535a8a8149",
+      "checks": 1399,
+      "profiles": 12,
+      "exit": 0,
+      "recordedUtc": "2026-12-03T22:04:07.369Z"
+    }
+  ],
+  "controls": [
+    "Oversized-enemy causal control rejected as expected.",
+    "Clipped enemy portrait rejected with the released region mask."
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "jdk": "Temurin-17.0.21.1+2",
+  "gradle": "8.2.1",
+  "android": {
+    "minSdk": 22,
+    "compileSdk": 34,
+    "targetSdk": 34,
+    "agp": "8.2.1",
+    "localAssetsGenerated": 123
+  },
+  "checks": [
+    {
+      "command": "npm ci --prefix mobile --no-audit --no-fund",
+      "exit": 0,
+      "endedUtc": "2026-12-03T21:50:16.032Z"
+    },
+    {
+      "command": "npm ls --prefix mobile --all",
+      "exit": 0,
+      "endedUtc": "2026-12-03T21:50:17.765Z"
+    },
+    {
+      "command": "npm ls --prefix mobile @capacitor/core @capacitor/android @capacitor/cli @capacitor/assets @capacitor/status-bar tar rimraf glob minimatch --all",
+      "exit": 0,
+      "endedUtc": "2026-12-03T21:50:19.473Z"
+    },
+    {
+      "command": "npm audit --prefix mobile --audit-level=high --json",
+      "exit": 1,
+      "endedUtc": "2026-12-03T21:50:28.110Z"
+    },
+    {
+      "command": "node tests/tooling/apk-security.cjs",
+      "exit": 0,
+      "endedUtc": "2026-12-03T21:54:04.503Z"
+    },
+    {
+      "command": "node tests/tooling/run.cjs",
+      "exit": 1,
+      "endedUtc": "2026-12-03T21:54:05.635Z"
+    },
+    {
+      "command": "node scripts/verify_apk_identity.cjs --self-test",
+      "exit": 0,
+      "endedUtc": "2026-12-03T21:54:05.815Z"
+    },
+    {
+      "command": "node scripts/ci/validate_source.cjs",
+      "exit": 0,
+      "endedUtc": "2026-12-03T21:54:06.370Z"
+    },
+    {
+      "command": "node tests/behavioral/android-recap-fixture.cjs index.html --negative",
+      "exit": 0,
+      "endedUtc": "2026-12-03T21:54:06.903Z"
+    },
+    {
+      "command": "node tests/tooling/app-update-policy.cjs",
+      "exit": 0,
+      "endedUtc": "2026-12-03T21:56:15.046Z"
+    },
+    {
+      "command": "node tests/tooling/app-update-operation.cjs",
+      "exit": 0,
+      "endedUtc": "2026-12-03T22:09:24.746Z"
+    },
+    {
+      "command": "node tests/behavioral/app-updates.cjs",
+      "exit": 0,
+      "endedUtc": "2026-12-03T21:54:07.373Z"
+    },
+    {
+      "command": "node tests/behavioral/app-update-browser.cjs <evidence>",
+      "exit": 0,
+      "endedUtc": "2026-12-03T21:54:15.995Z"
+    },
+    {
+      "command": "npx capacitor-assets generate --android",
+      "exit": 0,
+      "endedUtc": "2026-12-03T21:58:43.460Z"
+    },
+    {
+      "command": "mobile/android/gradlew.bat --version",
+      "exit": 0,
+      "endedUtc": "2026-12-03T22:02:13.461Z"
+    },
+    {
+      "command": "LUMENFALL_QA_DOM_TRANSPORT=pipe node tests/behavioral/run.cjs --web-root mobile/www --scenario upgrade-identity-ui",
+      "exit": 0,
+      "endedUtc": "2026-12-03T22:00:30.580Z"
+    },
+    {
+      "command": "npm explain --prefix mobile @capacitor/cli",
+      "exit": 0,
+      "endedUtc": "2026-12-03T21:50:20.868Z"
+    },
+    {
+      "command": "npm explain --prefix mobile glob",
+      "exit": 0,
+      "endedUtc": "2026-12-03T21:50:22.201Z"
+    },
+    {
+      "command": "npm explain --prefix mobile minimatch",
+      "exit": 0,
+      "endedUtc": "2026-12-03T21:50:23.539Z"
+    },
+    {
+      "command": "npm explain --prefix mobile rimraf",
+      "exit": 0,
+      "endedUtc": "2026-12-03T21:50:24.890Z"
+    },
+    {
+      "command": "npm explain --prefix mobile tar",
+      "exit": 0,
+      "endedUtc": "2026-12-03T21:50:26.191Z"
+    }
+  ],
+  "advisoryRangesChecked": 23,
+  "defaultBranchMobileAlertRangesChecked": 8
+}
