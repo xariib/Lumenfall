@@ -1,0 +1,69 @@
+2026-12-02T21:36:11.1294293Z # npm audit report
+2026-12-02T21:36:11.1294524Z
+2026-12-02T21:36:11.1294707Z glob  9.0.0 - 13.0.7
+2026-12-02T21:36:11.1295013Z Severity: moderate
+2026-12-02T21:36:11.1295751Z Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal - https://github.com/advisories/GHSA-3g3m-2fjr-6pw4
+2026-12-02T21:36:11.1296309Z Depends on vulnerable versions of minimatch
+2026-12-02T21:36:11.1296623Z fix available via `npm audit fix --force`
+2026-12-02T21:36:11.1296977Z Will install @capacitor/cli@9.0.0, which is a breaking change
+2026-12-02T21:36:11.1297480Z node_modules/glob
+2026-12-02T21:36:11.1297687Z   rimraf  4.2.0 - 6.1.1
+2026-12-02T21:36:11.1297915Z   Depends on vulnerable versions of glob
+2026-12-02T21:36:11.1298161Z   node_modules/rimraf
+2026-12-02T21:36:11.1298392Z     @capacitor/cli  5.0.0-alpha.1 - 7.0.0-rc.1
+2026-12-02T21:36:11.1298661Z     Depends on vulnerable versions of rimraf
+2026-12-02T21:36:11.1298923Z     node_modules/@capacitor/cli
+2026-12-02T21:36:11.1299055Z
+2026-12-02T21:36:11.1299174Z minimatch  7.0.0 - 11.0.7
+2026-12-02T21:36:11.1299378Z Severity: moderate
+2026-12-02T21:36:11.1299878Z minimatch has potential denial of service via globparts amplification - https://github.com/advisories/GHSA-g3hv-75wg-m249
+2026-12-02T21:36:11.1301087Z minimatch: minimatch.escape() output matches more or less than the literal input - https://github.com/advisories/GHSA-c859-jr93-m5j4
+2026-12-02T21:36:11.1301836Z fix available via `npm audit fix --force`
+2026-12-02T21:36:11.1302185Z Will install @capacitor/cli@9.0.0, which is a breaking change
+2026-12-02T21:36:11.1302475Z node_modules/minimatch
+2026-12-02T21:36:11.1302588Z
+2026-12-02T21:36:11.1302672Z tar  <=8.0.1
+2026-12-02T21:36:11.1302848Z Severity: high
+2026-12-02T21:36:11.1303553Z node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) - https://github.com/advisories/GHSA-25mm-r35j-6hgm
+2026-12-02T21:36:11.1304679Z node-tar: Symlink containment bypass via nested symlink + '..' (lexical linkpath check) - https://github.com/advisories/GHSA-mhqm-9wj8-w7r4
+2026-12-02T21:36:11.1305488Z node-tar: Symlink linkpath containment bypass via entry paths ending in '/.' - https://github.com/advisories/GHSA-jmj2-9c5q-vw73
+2026-12-02T21:36:11.1306456Z node-tar: SymbolicLink extraction escapes the extraction directory on non-Windows hosts via a backslash separator differential - https://github.com/advisories/GHSA-hqgx-p3r3-2cfg
+2026-12-02T21:36:11.1307713Z node-tar: Symlink linkpath escape check is lexical: '..' after an in-archive symlink creates symlinks outside the extraction directory - https://github.com/advisories/GHSA-gvrf-jx37-rjv5
+2026-12-02T21:36:11.1308594Z node-tar: Nested symlink target can escape node-tar extraction root - https://github.com/advisories/GHSA-6wwr-g865-f46r
+2026-12-02T21:36:11.1309716Z node-tar: Symlink target escapes the extraction directory through an in-archive symlink chain - https://github.com/advisories/GHSA-4pf9-5fpx-xmr6
+2026-12-02T21:36:11.1310755Z node-tar: Symlink containment bypass via chained symlinks lets tar.x() create links that resolve outside the extraction directory (regression since 7.5.5) - https://github.com/advisories/GHSA-3wwj-8j6r-q339
+2026-12-02T21:36:11.1311967Z node-tar async extraction deadlocks permanently when an entry's linkpath is a hierarchical relative of its own path - https://github.com/advisories/GHSA-98v3-7xjr-fg83
+2026-12-02T21:36:11.1312961Z node-tar: Incomplete NUL-byte truncation in ustar, GNU, and PAX names causes name differentials and async crashes - https://github.com/advisories/GHSA-wpwg-r92p-fjjh
+2026-12-02T21:36:11.1314032Z node-tar parses PAX extended headers by newline-splitting instead of length-delimiting, causing record dropping and forged-field injection - https://github.com/advisories/GHSA-rgjp-p5j7-w36x
+2026-12-02T21:36:11.1315222Z node-tar: Archive framing differential from PAX size still being applied to GNU/PAX meta entries via ReadEntry and related size/precedence inconsistencies - https://github.com/advisories/GHSA-qv2w-fc3h-pm27
+2026-12-02T21:36:11.1316223Z node-tar: ReadEntry pending PAX size reapplication permits metadata-body file smuggling  - https://github.com/advisories/GHSA-p96f-8xj2-g85p
+2026-12-02T21:36:11.1317666Z node-tar: Newline injection in PAX extended-header records enables entry-attribute forgery (path overwrite → npm postinstall RCE on Windows) - https://github.com/advisories/GHSA-mpg7-vg3p-wc3m
+2026-12-02T21:36:11.1318800Z node-tar: Global PAX extended header injects attacker-controlled linkpath into tar.Parser entries, bypassing strict-mode validation - https://github.com/advisories/GHSA-ffhw-4r4q-5cwv
+2026-12-02T21:36:11.1319740Z node-tar: A small archive exhausts memory or CPU through path-reservation bookkeeping - https://github.com/advisories/GHSA-7c32-79xj-j3jp
+2026-12-02T21:36:11.1320680Z node-tar crashes the process with an uncaught exception on a 4-byte zstd magic header when the Node runtime lacks native zstd - https://github.com/advisories/GHSA-72fp-85cc-g945
+2026-12-02T21:36:11.1321721Z node-tar: Non-finite PAX size (Infinity) bypasses validation, causing extraction entry loss and an uncaught exception when re-packing - https://github.com/advisories/GHSA-ph3c-p786-j4rp
+2026-12-02T21:36:11.1322917Z node-tar PathReservations.getDirs() quadratic memory amplification via unbounded symlink linkpath depth — uncatchable OOM process kill - https://github.com/advisories/GHSA-xm6h-2993-3ch9
+2026-12-02T21:36:11.1324025Z node-tar: Decompression within the ratio limit is buffered in memory without backpressure, and zero-size entries queue without bound - https://github.com/advisories/GHSA-9hmx-4f52-v64x
+2026-12-02T21:36:11.1324646Z fix available via `npm audit fix`
+2026-12-02T21:36:11.1324861Z node_modules/tar
+2026-12-02T21:36:11.1324970Z
+2026-12-02T21:36:11.1325113Z 5 vulnerabilities (4 moderate, 1 high)
+2026-12-02T21:36:11.1325268Z
+2026-12-02T21:36:11.1325428Z To address issues that do not require attention, run:
+2026-12-02T21:36:11.1325684Z   npm audit fix
+2026-12-02T21:36:11.1325793Z
+2026-12-02T21:36:11.1325964Z To address all issues (including breaking changes), run:
+2026-12-02T21:36:11.1326227Z   npm audit fix --force
+2026-12-02T21:36:11.1686516Z ##[error]Process completed with exit code 1.
+2026-12-02T21:36:11.1784435Z [36;1mnode scripts/ci/stage-validation-evidence.cjs[0m
+2026-12-02T21:36:11.1815001Z shell: /usr/bin/bash -e {0}
+2026-12-02T21:36:11.1815212Z ##[endgroup]
+2026-12-02T21:36:11.8819751Z with:
+2026-12-02T21:36:11.8819968Z   name: pre-merge-evidence-46975974936-wisps_tooling-1
+2026-12-02T21:36:11.8820217Z   retention-days: 14
+2026-12-02T21:36:11.8820563Z   path: ci-artifacts/
+2026-12-02T21:36:11.8820749Z   if-no-files-found: warn
+2026-12-02T21:36:11.8820938Z   compression-level: 6
+2026-12-02T21:36:11.8821114Z   overwrite: false
+2026-12-02T21:36:11.8821292Z   include-hidden-files: false
+2026-12-02T21:36:11.8821488Z ##[endgroup]

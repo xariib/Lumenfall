@@ -29,6 +29,19 @@ async function evaluate(expression){
 }
 async function click(){await evaluate("document.getElementById('app-update-action').click()");}
 async function ready(){return until(()=>evaluate("document.getElementById('app-update-action').textContent==='Install update'&&!document.getElementById('app-update-action').disabled"),'verified install retry');}
+function installedPackage(){
+  const dump=adb('shell','dumpsys','package',pkg);
+  const uid=dump.match(/\buserId=(\d+)/),version=dump.match(/\bversionCode=(\d+)/);
+  assert(uid&&version,'Installed package exposes its UID and version');
+  return {uid:uid[1],versionCode:Number(version[1])};
+}
+function readUpgradeSave(){
+  return evaluate(`({origin:location.origin,sentinel:localStorage.getItem('native-updater-sentinel'),
+    slots:['lumenfall_save_v2','lumenfall_save_recovery_v1'].map(key=>{
+      const save=JSON.parse(localStorage.getItem(key));
+      return save&&{paidResearch:save.research.arcanecal,emberRarity:save.heroRarity.ember};
+    })})`);
+}
 async function tapInstallerButton(activity,label){
   const button=await until(()=>{
     if(!activity.test(foreground()))return false;
@@ -108,8 +121,19 @@ async function main(){
   socket.close();releaseProbe.launchForInspection();await connect();
   const retained=await evaluate("({sentinel:localStorage.getItem('native-updater-sentinel'),primary:!!localStorage.getItem('lumenfall_save_v2'),recovery:!!localStorage.getItem('lumenfall_save_recovery_v1'),origin:location.origin})");
   assert.equal(retained.sentinel,'retain-both-saves');assert(retained.primary&&retained.recovery);assert.equal(retained.origin,'https://localhost');
+  mark('upgrade from the published APK to the unpublished signed candidate');
+  const published=installedPackage(),before=await readUpgradeSave();
+  assert.equal(published.versionCode,expected);
+  for(const slot of before.slots)assert(slot?.paidResearch>0&&slot.emberRarity>0,'Published APK contains paid research and Wisp progression in both slots');
   socket.close();assert.match(adb('install','-r','Lumenfall.apk'),/Success/,'Restore final candidate on emulator');
-  fs.writeFileSync('release-evidence/in-app-updater.json',JSON.stringify({status:'PASS',commit:process.env.GITHUB_SHA,candidateApkSha256:require('node:crypto').createHash('sha256').update(fs.readFileSync('Lumenfall.apk')).digest('hex'),officialVersionCode:expected,downloadCancellation:{requestAcknowledged:true,automaticInstallPrevented:true,verifiedDownloadRetained:cancelRetainedDownload},permissionRefusal:true,verifiedDownloadSurvivesRestart:true,tamperedDownloadRejected:true,installerCancellation:true,systemApprovedInstall:true,installerOpenLaunch:true,retained,physicalDevice:false},null,2)+'\n');
+  const candidate=installedPackage();
+  assert.equal(candidate.uid,published.uid,'In-place upgrade retains the Android UID');
+  assert.equal(candidate.versionCode,Number(process.env.EXPECTED_VERSION_CODE));
+  assert(candidate.versionCode>published.versionCode,'Candidate advances the published version');
+  releaseProbe.launchForInspection();await connect();
+  const after=await readUpgradeSave();
+  assert.deepEqual(after,before,'Latest-public upgrade retains paid progression, both save slots and origin');
+  fs.writeFileSync('release-evidence/in-app-updater.json',JSON.stringify({status:'PASS',commit:process.env.GITHUB_SHA,candidateApkSha256:require('node:crypto').createHash('sha256').update(fs.readFileSync('Lumenfall.apk')).digest('hex'),officialVersionCode:expected,downloadCancellation:{requestAcknowledged:true,automaticInstallPrevented:true,verifiedDownloadRetained:cancelRetainedDownload},permissionRefusal:true,verifiedDownloadSurvivesRestart:true,tamperedDownloadRejected:true,installerCancellation:true,systemApprovedInstall:true,installerOpenLaunch:true,retained,latestPublicUpgrade:{published,candidate,before,after},physicalDevice:false},null,2)+'\n');
   console.log('PASS actual in-app download, permission refusal, restart, installer cancellation, approved install and launch from Open. Both saves and origin retained.');
 }
 async function diagnostics(error){
