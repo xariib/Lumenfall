@@ -71,7 +71,7 @@ The [integrated signed Android run](https://github.com/xariib/Lumenfall/actions/
 
 GitHub's updated PR #86 merge tree matches the disposable integration tree exactly. Both audit gates and all visual checks passed again. PR #86 remains a separate draft with its own current-base CI and device acceptance still to complete. [Integrated Rift receipt](integrated-rift-verification.json)
 
-The intended production release is 0.2.205 (1000205) from the exact integrated main commit, subject to separate owner approval and rechecking the workflow's next run number. The established workflow assigns a new version by run number and runs its signing, APK and emulator gates on the release build before publishing. The latest public release remains 0.2.201. [Task checkpoint](../../tasks/ANDROID_DEPENDENCY_SECURITY_001.md)
+The owner separately approved production release 0.2.205 (1000205) from exact integrated main. The established workflow assigned run 205 and passed the release, dependency, signing, APK and emulator gates on that exact SHA and version. The public tag points to the approved commit. All nine public release assets match the workflow's verified signed artifact, and the anonymous in-app feed serves the matching APK checksum. Physical-device, exact WebView 60 and TalkBack checks remain separate. [Public release](https://github.com/xariib/Lumenfall/releases/tag/android-1000205) · [Signed build](published-build-verification.json) · [Anonymous release verification](publication-verification.json) · [Task checkpoint](../../tasks/ANDROID_DEPENDENCY_SECURITY_001.md)
 
 ## Rollback
 

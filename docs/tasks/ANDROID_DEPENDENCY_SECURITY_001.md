@@ -1,6 +1,6 @@
 # ANDROID_DEPENDENCY_SECURITY_001 — Android dependency audit and build
 
-**Status:** Integrated through [PR #87](https://github.com/xariib/Lumenfall/pull/87). All nine exact-main validation workflows and signed Android verification passed. APK publication requires separate owner approval.
+**Status:** Integrated through [PR #87](https://github.com/xariib/Lumenfall/pull/87), released as [Android 0.2.205](https://github.com/xariib/Lumenfall/releases/tag/android-1000205), and verified through the anonymous update feed.
 
 ## Requirements and scope
 
@@ -58,6 +58,12 @@ node tests/behavioral/run.cjs --web-root mobile/www
 
 Repeat `rift-visual-polish.cjs` and `rift-visual-unlocks.cjs` against staged `mobile/www/index.html` on a disposable tree containing exact PR #86 and the remediation. Verify the lockfile and installed audits on this tree. Use the existing PR workflows, the dispatch-only migration validation, and `build-android.yml` exclusively with `publish=false`. The latest published version at baseline is Android 0.2.201.
 
+## Publication
+
+The owner separately approved publication from exact main `b6f507e4689466c3abd59fbfb050b4b35fd074ab` at version `0.2.205` (1000205). All nine integrated runs and 11 pre-merge jobs, both live npm audits, and the next build number were rechecked. The [publication workflow](https://github.com/xariib/Lumenfall/actions/runs/47283208995) ran with `publish=true` on that exact SHA and version. Its release gate, clean install, dependency audit, signing, in-place upgrade from public 0.2.201, updater, Android Back, offline recap, retail launch, production security and packaged asset checks passed. Both save slots kept paid research and Wisp rarity with the same UID and WebView origin.
+
+The public tag points to the approved SHA. All nine anonymously downloaded public files match the workflow's verified artifact. The latest release feed selects 1000205 and its official APK and checksum. The APK digest is `583a58cea7b3ef4a3f8164b1258f4fc0a1b70675eee595561fb43bb73a8bc428`, and its established certificate digest is `a91cbf3427d2ceb1cdbe07e5225f17d471b1829e52f7ab66497e754975ad3e21`. Both emulator log captures contained zero Lumenfall crash or ANR matches. [Signed build receipt](../qa/android-dependency-security-001/published-build-verification.json) · [Public verification](../qa/android-dependency-security-001/publication-verification.json)
+
 ## Next action
 
-Request separate approval to publish from exact main `b6f507e4689466c3abd59fbfb050b4b35fd074ab` at intended version `0.2.205` (1000205). The release workflow assigns a new version by run number and rebuilds and verifies the release-version APK before publication. Recheck the approved SHA, version, current main and integrated gates before dispatch. Physical-device, exact WebView 60, and TalkBack checks remain open. PR #86 retains its independent validation and approval requirements.
+Delivery of the dependency remediation is complete. Physical-device, exact WebView 60 and TalkBack checks remain separate. PR #86 remains open and draft at its original head, with its own current-main CI and signed Android and device acceptance still pending. The published build and release stay on the approved source SHA. Post-release documentation is recorded on the existing remediation branch and linked from the merged PR.
