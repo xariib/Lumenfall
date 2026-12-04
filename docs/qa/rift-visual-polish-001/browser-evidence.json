@@ -1,0 +1,66 @@
+{
+  "baselineCommit": "975640057ee9cebe791fc7c65b6ea388913d648c",
+  "method": "Paired Chromium browser screenshots with matching seed, viewport, motion preference, seal and text scale. Production CSS and live SVG use measured in browser.",
+  "toolchain": {
+    "node": "v24.22.3",
+    "browser": "Chromium 158.0.8127.36"
+  },
+  "focus": {
+    "status": "pass",
+    "checks": 229,
+    "profiles": [
+      {
+        "width": 320,
+        "height": 600,
+        "scale": 1,
+        "motion": "no-preference"
+      },
+      {
+        "width": 320,
+        "height": 600,
+        "scale": 2,
+        "motion": "reduce"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "scale": 1,
+        "motion": "reduce"
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "scale": 1,
+        "motion": "no-preference"
+      }
+    ],
+    "originalPortraitCombinations": 72
+  },
+  "staged": {
+    "indexSha256": "8574347d254d37039473df3f9a88d059a72542ceb9af2b416c0730e4763c8454",
+    "matchesMain": true,
+    "gallerySha256": "d0ea55e89abe889bc3a9af7821f7baae84a173bdbaa5155c4bb8a05c1162cd7e",
+    "webPayloadDelta": 1535
+  },
+  "riftVisualUnlocks": {
+    "status": "pass",
+    "checks": 117
+  },
+  "priorEvidenceCommit": "8b2e68dc4d31fd62535dffee534483de1b52395f",
+  "dependencyGate": {
+    "lockfileSha256": "2d6bf27ec22ca7b84d8dac263206fda90aa70f1c1511e4e1db3c116aa2306e2a",
+    "matchesMain": true,
+    "findings": {
+      "info": 0,
+      "low": 0,
+      "moderate": 3,
+      "high": 2,
+      "critical": 0,
+      "total": 5
+    },
+    "highPackages": [
+      "@capacitor/cli",
+      "tar"
+    ]
+  }
+}
