@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "kind": "paired independent one-second state preservation",
+  "base": "82e68b03",
+  "baselineSourceSha256": "c62fedab003bd848b486cede3b6af3194f289de1177bb2f1bd94061a240e2568",
+  "candidateSourceSha256": "8574347d254d37039473df3f9a88d059a72542ceb9af2b416c0730e4763c8454",
+  "runtime": "v24.22.3",
+  "platform": "win32",
+  "callsPerReplay": 115200,
+  "baseline": [
+    {
+      "kills": 378,
+      "ascends": 0,
+      "prisms": 0,
+      "stateSha256": "2e918dc746db71bc00bc0f10660be46571415539856d9490542eee3fc78b56dd"
+    },
+    {
+      "kills": 320,
+      "ascends": 0,
+      "prisms": 0,
+      "stateSha256": "60d6545170cd9da238605f60a07cfc0de9dedcf5a719b7aa97895f873fa3ec33"
+    },
+    {
+      "kills": 321,
+      "ascends": 0,
+      "prisms": 0,
+      "stateSha256": "75a65fdc594af70866128d5f40c09bbb3fe49f9bf32580448c51335bdcabf6b5"
+    },
+    {
+      "kills": 323,
+      "ascends": 0,
+      "prisms": 0,
+      "stateSha256": "cb3b74883efe52d53b501d885de7a9c853941f0ed6cd6a5553e94cca35a6cb53"
+    }
+  ],
+  "candidate": [
+    {
+      "kills": 378,
+      "ascends": 0,
+      "prisms": 0,
+      "stateSha256": "2e918dc746db71bc00bc0f10660be46571415539856d9490542eee3fc78b56dd"
+    },
+    {
+      "kills": 320,
+      "ascends": 0,
+      "prisms": 0,
+      "stateSha256": "60d6545170cd9da238605f60a07cfc0de9dedcf5a719b7aa97895f873fa3ec33"
+    },
+    {
+      "kills": 321,
+      "ascends": 0,
+      "prisms": 0,
+      "stateSha256": "75a65fdc594af70866128d5f40c09bbb3fe49f9bf32580448c51335bdcabf6b5"
+    },
+    {
+      "kills": 323,
+      "ascends": 0,
+      "prisms": 0,
+      "stateSha256": "cb3b74883efe52d53b501d885de7a9c853941f0ed6cd6a5553e94cca35a6cb53"
+    }
+  ],
+  "allEndpointStatesEqual": true,
+  "canonicalHashesMatch": true
+}

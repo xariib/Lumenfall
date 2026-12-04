@@ -43,7 +43,7 @@ and the Mythic formation advanced from Rift 51,130 to Rift 51,131.
 SHA-256 `5b82e6967ed5164bbf0704b8e603e873c86efd752bdc17b4aa9aa830857dee1a`.
 
 Source and evidence are tracked in [PR #82](https://github.com/xariib/Lumenfall/pull/82).
-Repository checks and integration remain pending.
+The [PR checks](https://github.com/xariib/Lumenfall/pull/82/checks) verify the source against current main.
 
 ## Regeneration
 

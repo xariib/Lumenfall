@@ -406,6 +406,9 @@ async function verifyInstalledRiftLooks(page,report){
  assert.equal(installedDeeds.history,false,'Installed Deeds omit completed milestone dropdown');
  const deedShot=await page.command('Page.captureScreenshot',{format:'png'});fs.writeFileSync('release-evidence/installed-deeds-progressive.png',Buffer.from(deedShot.data,'base64'));
  report.installedProgressiveDeeds={status:'PASS',...installedDeeds,screenshot:'release-evidence/installed-deeds-progressive.png',syntheticFixture:true};
+ assert(await page.evaluate('!!document.querySelector("#tab-deeds.active #daily-card")&&!document.querySelector("#shop-list").getClientRects().length&&!document.querySelector("#theme-list").getClientRects().length'),'Installed Deeds opens to quests and milestones');
+ await tap('#nav-deeds-comets');
+ assert(await page.evaluate('!!document.querySelector("#tab-comets.active #shop-list")&&!!document.querySelector("#tab-comets.active #theme-list")&&!document.querySelector("#ach-list").getClientRects().length&&document.querySelector("nav [data-tab=deeds]").getAttribute("aria-current")==="page"'),'Installed Comets tab opens the shop and Collection within Deeds');
  assert.equal(await page.evaluate('document.querySelectorAll("[data-look-slot],[data-look-motion]").length'),0,'Retired appearance packs and motion picker are absent');
  for(const id of ['default','ember']){
    await tap('[data-theme-select="'+id+'"]');

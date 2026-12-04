@@ -236,7 +236,7 @@ async function run() {
     }
     if (!baseline) {
       await send('Emulation.setDeviceMetricsOverride', {width:320,height:640,deviceScaleFactor:1,mobile:true});
-      await evaluate(`cosmeticQa.fixture('normal',true);document.querySelector('[data-tab="deeds"]').click();document.querySelector('[data-theme-select="ember"]').focus();`);
+      await evaluate(`cosmeticQa.fixture('normal',true);document.querySelector('[data-tab="deeds"]').click();document.getElementById('nav-deeds-comets').click();document.querySelector('[data-theme-select="ember"]').focus();`);
       await key('Enter');
       records.push(await evaluate(`(function(){var a=cosmeticQa.assert,button=document.querySelector('[data-theme-select="ember"]');
         a(state.riftTheme==='ember' && button.getAttribute('aria-pressed')==='true','native Enter selects theme: '+JSON.stringify({theme:state.riftTheme,active:document.activeElement.outerHTML.slice(0,200),inert:document.querySelector('.shell').inert,focus:document.hasFocus()}));
