@@ -12,6 +12,9 @@
     "@capacitor/cli": "6.2.2"
   },
   "overrides": {
-    "tar": "7.5.22"
+    "tar": "8.0.5",
+    "rimraf@4.4.1": {
+      "glob": "14.0.6"
+    }
   }
 }
