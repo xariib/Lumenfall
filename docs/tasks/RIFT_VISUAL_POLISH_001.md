@@ -1,6 +1,6 @@
 # RIFT_VISUAL_POLISH_001 — painted Rift presentation
 
-Status **draft candidate updated with the Android dependency remediation**. The user asked if the shipped art has room to improve and authorized implementing improvements in the existing painted and vector style.
+Status **released as [Android 0.2.207](https://github.com/xariib/Lumenfall/releases/tag/android-1000207)**. The user asked if the shipped art has room to improve and authorized implementing improvements in the existing painted and vector style.
 
 ## Owner correction
 
@@ -21,6 +21,16 @@ The revised focused suite passed 229 browser checks. All 72 boss, seal and phone
 - [320×600 comparison at 200% text](../qa/rift-visual-polish-001/compact-text.webp)
 - [Browser evidence](../qa/rift-visual-polish-001/browser-evidence.json)
 
-[Draft PR #86](https://github.com/xariib/Lumenfall/pull/86) carries the revised candidate. The December 4 follow-up brings in main at `b6f507e4` (Android 0.2.205). [PR #87](https://github.com/xariib/Lumenfall/pull/87) resolved the dependency audit failure reported by the original PR run. The merge retains the regional lighting and the original Hollow Serpent and keeps the existing test gates.
+[PR #86](https://github.com/xariib/Lumenfall/pull/86) carries the revised candidate. The December 4 follow-up brings in main at `b6f507e4` (Android 0.2.205). [PR #87](https://github.com/xariib/Lumenfall/pull/87) resolved the dependency audit failure reported by the original PR run. The merge retains the regional lighting and the original Hollow Serpent and keeps the existing test gates.
 
-Run the [PR checks](https://github.com/xariib/Lumenfall/pull/86/checks) and an unpublished signed Android build for the updated source. Physical-phone, exact WebView 60 and TalkBack acceptance remain open. The December 4 request covers fixing this draft.
+All eight [PR workflows](https://github.com/xariib/Lumenfall/pull/86/checks) passed. The [unpublished signed Android 0.2.206 candidate](https://github.com/xariib/Lumenfall/actions/runs/47288865212) retained both saves and paid progression when updating from 0.2.205. The 1,399-check Rift Visual Unlocks run passed in Chrome and on the Edge retry after an initial navigation-dot assertion failure.
+
+## Public Android delivery
+
+The owner asked for the latest Rift changes through the in-game updater. [PR #86](https://github.com/xariib/Lumenfall/pull/86) merged at `752a7f6d`. The original Hollow Serpent and the six new regional lighting and crop treatments are in the release.
+
+All nine required workflows passed on the exact integrated commit, including 189 stateful scenarios and the isolated offline catch-up. The focused run passed 229 checks, with the original Serpent in all 72 boss, seal and phone-profile combinations. The Android dependency audit reported zero findings. [Integrated checks](../qa/rift-visual-polish-001/integrated-validation.json)
+
+The [signed Android workflow](https://github.com/xariib/Lumenfall/actions/runs/47313064123) preserved both saves and paid progression when updating from public 0.2.205. The installed APK passed normal launch on a retail Android emulator. All 33 packaged game assets matched the integrated source. Anonymous downloads from the versioned and latest URLs matched the signed APK and checksum, and the in-game release feed advertised 0.2.207. [Public verification](../qa/rift-visual-polish-001/android-public.json)
+
+Players can open **Settings → App updates → Check for updates**. Physical-phone, exact WebView 60 and TalkBack acceptance remain open. Google Play work stays on hold.
