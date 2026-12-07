@@ -63,7 +63,7 @@ module.exports=async function({send,ev,ok,pause,out,suppressTouch=false}){
   ok(await ev('Array.from(document.querySelectorAll(".rift-wisp-power")).every(function(n){return n.scrollWidth<=n.clientWidth+1;})'),'six-Wisp Rift damage fits '+width+'/'+scale);
   if(width===390&&scale===100&&motion==='reduce')await shot('team-rift-390');
   await tab('ascend');ok(await ev('document.querySelector("[data-autoascend-target],[data-autoascend-toggle],[data-autoascend-unlock]")===null'),'automatic controls removed');
-  const blocked=await ev('({disabled:document.getElementById("ascend-btn").disabled,note:document.getElementById("ascend-note").textContent,reward:document.getElementById("prism-preview").textContent})');ok(blocked.disabled&&blocked.note.includes('280')&&blocked.reward.includes('+0'),'supplied benchmark explains next required clear');
+  const blocked=await ev('({disabled:document.getElementById("ascend-btn").disabled,note:document.getElementById("ascend-note").textContent,reward:document.getElementById("prism-preview").textContent})');ok(!blocked.disabled&&blocked.note.includes('280')&&blocked.reward.includes('+0'),'supplied benchmark explains next required clear');
   if(width===390&&scale===100&&motion==='reduce')await shot('team-ascend-390');
   await ev('roleQa.save();roleQa.load()');ok((await ev('roleQa.get().comets'))===120,'browser reload does not duplicate100-Comet refund');
   await tab('deeds');ok(await ev('!document.querySelector("[data-shop=autoascend]")'),'retired shop purchase removed');
@@ -73,7 +73,7 @@ module.exports=async function({send,ev,ok,pause,out,suppressTouch=false}){
  const first=await ev('roleQa.fresh()');first.maxDepthEver=16;first.depth=first.enemyDepth=16;first.enemyHp=first.enemyMaxHp=1e100;
  await ev('document.documentElement.style.fontSize="100%";roleQa.set('+JSON.stringify(first)+');roleQa.render()');await tab('ascend');ok(await ev('!document.getElementById("ascend-btn").disabled'),'first clear15 permits manual reset');
  const preview=await ev('roleQa.evaluate("ascendPrismGain()")');await touch('#ascend-btn');ok(await ev('roleQa.get().ascendCount===1&&roleQa.get().ascendRewardedDepth===15&&roleQa.get().prisms==='+preview),'real touch pays exactly one first reward');
- await ev('roleQa.evaluate("state.depth=16;state.maxDepthEver=16;state.enemyDepth=16;renderAscendSummary();")');ok(await ev('document.getElementById("ascend-btn").disabled&&document.getElementById("ascend-note").textContent.includes("16")'),'same clear cannot reset again');
+ await ev('roleQa.evaluate("state.depth=16;state.maxDepthEver=16;state.enemyDepth=16;renderAscendSummary();")');ok(await ev('!document.getElementById("ascend-btn").disabled&&document.getElementById("ascend-note").textContent.includes("16")'),'same clear can reset and shows next record');
  await ev('roleQa.evaluate("state.depth=17;state.maxDepthEver=17;state.enemyDepth=17;renderAscendSummary();")');ok(await ev('!document.getElementById("ascend-btn").disabled'),'next new clear enables manual reset');
  return {profiles,manualNativeInput:true,nativeTouches};
 };

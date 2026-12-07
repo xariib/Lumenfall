@@ -7,7 +7,7 @@ const args=process.argv.slice(2),at=args.indexOf('--source');
 const sourcePath=at<0?'index.html':args[at+1];assert(sourcePath,'--source requires a path');
 const source=fs.readFileSync(sourcePath,'utf8');
 const ascendEntry=source.match(/\{name:'Ascend', meta:'Permanent progression', desc:'([^']+)'\}/);
-assert(ascendEntry&&ascendEntry[1].includes('Each later manual Ascend requires a higher clear than your best rewarded Rift.')&&ascendEntry[1].includes('Eligible records keep the protected base and full Tree/Lab bonus, plus a new-depth bonus;'),'Encyclopedia Ascend summary matches manual records and protected earned bonuses');
+assert(ascendEntry&&ascendEntry[1].includes('Restart at any Rift.')&&ascendEntry[1].includes('New records keep the protected base and full Tree/Lab bonus, plus a new-depth bonus.'),'Encyclopedia Ascend summary matches manual records and protected earned bonuses');
 function single(name){const m=source.match(new RegExp('function '+name+'\\([^\\n]*\\}'));assert(m,'missing production function '+name);return m[0];}
 const start=source.indexOf('// PRISM_EARNING_001:'),end=source.indexOf('function ascendPrismGain(',start);
 assert(start>=0 && end>start,'candidate reward functions are not installed');

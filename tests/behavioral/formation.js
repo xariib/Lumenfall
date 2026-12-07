@@ -42,7 +42,7 @@ window.runP207FormationQa = function(b,ctx,assert,parity){
   s=get();s.achieved.labmaster=false;b.setState(s);before=get();ok(!t.tick(),'no automation before unlock');same(get().spirits,before.spirits,'locked automation zero levels');
   s=ascend(['tide']);s.empowerQueue.ember=false;s.lumen=59;b.setState(s);before=get();ok(!t.tick(),'unaffordable purchase rejected');same(get().spirits,before.spirits,'no unaffordable level');ok(get().lumen===59,'no reservation');fund(60);buy('tide');
   // Repeated Ascension during a partial rebuild retains the original target.
-  s=ascend(['void','tide','stone'],'boss');fund(60);buy('tide');s=get();s.depth=101;s.enemyDepth=101;b.setState(s);var denied=copy(get());b.ascendManual();same(get(),denied,'same-record repeat preserves entire partial rebuild');s=get();s.depth=102;s.maxDepthEver=102;s.enemyDepth=102;b.setState(s);b.ascendManual();same(get().formationRebuild.members,['void','tide','stone'],'new-record reset preserves original intent');same(get().activeParty,['ember'],'new-record reset restores startup');
+  s=ascend(['void','tide','stone'],'boss');fund(60);buy('tide');s=get();s.depth=101;s.enemyDepth=101;b.setState(s);var prior=copy(get());b.ascendManual();same(get().formationRebuild.members,prior.formationRebuild.members,'same-record reset preserves partial rebuild intent');same(get().activeParty,['ember'],'repeat returns to starting party');ok(get().prisms===prior.prisms+Math.floor(prior.ascendRecordPrisms/10),'repeat credits the record fraction');s=get();s.depth=102;s.maxDepthEver=102;s.enemyDepth=102;b.setState(s);b.ascendManual();same(get().formationRebuild.members,['void','tide','stone'],'new-record reset preserves original intent');same(get().activeParty,['ember'],'new-record reset restores startup');
   // Invalid actions retain intent; editing preserves untouched pending members.
   ok(!b.applyFormationPreset('invalid'),'unknown preset rejected');ok(!!get().formationRebuild,'failed apply retains intent');
   t.toggle('unknown');same(get().formationRebuild.members,['void','tide','stone'],'invalid Field retains intent');
@@ -257,7 +257,7 @@ window.runP207FarmReview = function(b,ctx,assert,parity,summaryParity,isolated){
   (isolated?['farm-exit']:['premature','duplicate','free']).forEach(function(kind){
     b.setState(seed);var broken=t.audit(assert,kind),message='';
     try{
-      b.simulateOfflineDirect(kind==='farm-exit'||kind==='premature'?1:3600,clock);
+      if(kind==='farm-exit'||kind==='premature') b.simulateOfflineDirect(1,clock);
       if(kind==='duplicate'){
         // The duplicate mutation needs an eligible explicit player action.
         var record=b.getState();record.riftMode='push';record.farmDepth=0;record.farmReturnDepth=0;

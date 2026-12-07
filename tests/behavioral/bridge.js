@@ -357,7 +357,7 @@ window.__lumenfallQaBridge = {
     // Observe real mutation entry points. Assertions run before and after them;
     // no replacement simulator or production-only testing switch is introduced.
     audit: function(assert,mutation){
-      var originals={retry:simulationMaybeRetryBoss,ascend:applyAscendMutation,
+      var originals={retry:simulationMaybeRetryBoss,ascend:applyAscendMutation,manual:doAscend,
         auto:simulationApplyAutoAscend,buy:autoEmpowerTick,death:simulationDefeatEnemy,
         reconcile:reconcileFormationRebuild,advance:advanceAuthoritativeTime};
       var counts={retries:0,ascends:0,purchases:0,rebuildPurchases:0,deaths:0};
@@ -383,13 +383,23 @@ window.__lumenfallQaBridge = {
         }
         return result;
       };
+      // A paid reset can occur only once per explicit player action, even when it earns zero.
+      var manualMutations=null;
+      doAscend=function(auto){
+        if(auto) return originals.manual(auto);
+        manualMutations=0;
+        try{return originals.manual(auto);}finally{manualMutations=null;}
+      };
       applyAscendMutation=function(){
+        assert(manualMutations!==null,'audit premature Ascension');
+        if(manualMutations>0)counts.failure='audit duplicate Ascension';
+        assert(manualMutations===0,'audit duplicate Ascension');
+        manualMutations++;
+        var credit=clearedProgressionRift()>=15?1:0;
         var before=copy(state),intended=before.formationRebuild?before.formationRebuild.members:before.activeParty;
-        assert(ascendEligible(),'audit premature Ascension');
         var gain=originals.ascend();
-        if(mutation==='duplicate') originals.ascend();
-        if(state.ascendCount!==before.ascendCount+1)counts.failure='audit duplicate Ascension';
-        assert(state.ascendCount===before.ascendCount+1,'audit duplicate Ascension');
+        if(mutation==='duplicate') applyAscendMutation();
+        assert(state.ascendCount===before.ascendCount+credit,'audit Ascension milestone credit');
         assert(state.depth===1 && state.riftMode==='push','audit Ascension resets progression');
         assert((state.formationRebuild?state.formationRebuild.members:state.activeParty).join(',')===intended.join(','),'audit Ascension preserves intent');
         SPIRITS.forEach(function(sp){assert(state.spirits[sp.id]===(sp.id==='ember'?1:0),'audit normal reset levels');});
@@ -441,7 +451,7 @@ window.__lumenfallQaBridge = {
       // Timer control preserves pre-reset accrual deliberately; manual reset
       // assertions must catch this stale-state defect at the actual boundary.
       return {counts:counts,restore:function(){
-        simulationMaybeRetryBoss=originals.retry;applyAscendMutation=originals.ascend;
+        simulationMaybeRetryBoss=originals.retry;applyAscendMutation=originals.ascend;doAscend=originals.manual;
         simulationApplyAutoAscend=originals.auto;autoEmpowerTick=originals.buy;
         simulationDefeatEnemy=originals.death;reconcileFormationRebuild=originals.reconcile;
         advanceAuthoritativeTime=originals.advance;

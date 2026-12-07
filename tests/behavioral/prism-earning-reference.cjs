@@ -6,12 +6,15 @@ function root(n){
   let x=1n<<BigInt(Math.ceil(n.toString(2).length/2));
   for(;;){const next=(x+n/x)/2n;if(next>=x)return x;x=next;}
 }
-function reward(clear,benchmark,tree,lab){
+function reward(clear,benchmark,tree,lab,recordPayout=0){
   for(const value of [clear,benchmark,tree*2,lab])assert(Number.isSafeInteger(value)&&value>=0,'oracle requires safe integer Rift, Lab and Tree half-rank counts');
-  if(clear<15||clear<=benchmark)return 0;
+  if(clear<15)return 0;
   const p=(50n+BigInt(2*tree))*(20n+BigInt(lab));
   const curve=q=>{const value=Number(root(4n*BigInt(clear)*q*q)/1000n);assert(Number.isSafeInteger(value),'oracle result must be exactly representable');return Math.max(1,value);};
   const full=curve(p);if(!benchmark)return full;
+  if(clear<=benchmark){
+    return Math.floor(recordPayout/10);
+  }
   let progress=0;
   if(clear>benchmark){
     const pp=p*p,upper=4n*pp*(BigInt(clear)+BigInt(benchmark)),right=64n*pp*pp*BigInt(clear)*BigInt(benchmark);

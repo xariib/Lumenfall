@@ -80,7 +80,10 @@ function frontier(clear,benchmark,rank) { return Array.from({length:Math.max(0,M
 function dust(gain,rank) { return Math.floor(rank*Math.min(10,Math.floor(gain/20))); }
 function oldBreakdown(clear,benchmark,swift=10,clarity=0) {
   const full=oldPrismReward(clear,0,swift,clarity);
-  if(!full||clear<=benchmark) return {gain:0,full,reserve:0,progressBonus:0,cleared:clear,benchmark};
+  if(full && clear<=benchmark){
+    return {gain:oldPrismReward(clear,benchmark,swift,clarity),full,reserve:0,progressBonus:0,cleared:clear,benchmark,repeat:true};
+  }
+  if(!full) return {gain:0,full,reserve:0,progressBonus:0,cleared:clear,benchmark};
   if(!benchmark) return {gain:full,full,reserve:0,progressBonus:full,cleared:clear,benchmark:0};
   const reserve=protectedPrismReserve(clear,swift,clarity);
   const progressBonus=clear>benchmark ? Math.ceil(2*(clear-benchmark)/(Math.sqrt(clear)+Math.sqrt(benchmark))*(25+swift)*(20+clarity)/500) : 0;
@@ -489,10 +492,11 @@ function frontierRepeat(t,mutate) {
     const first=oldPrismReward(75,0,10,0)+15;t.eq(q.get().prisms,initial+first,'first three milestone blocks earned');
     q.save();const loaded=app(source,a.storage);t.eq(loaded.q.get().prisms,initial+first,'load does not repeat milestone award');
     q.get().depth=q.get().enemyDepth=76;q.get().enemyHp=q.get().enemyMaxHp=1e15;
-    const before=clone(q.get());t.eq(q.ascend(),false,'repeat run cannot Ascend');
-    t.eq(q.get(),before,'repeated record has no reset, Prism or Frontier award');
+    const before=clone(q.get());t.eq(q.ascend(),true,'repeat run can Ascend');
+    t.eq(q.get().prisms,before.prisms+Math.floor(first/10),'repeat pays one tenth without another Frontier milestone');
+    t.eq(q.get().ascendRewardedDepth,75,'repeat keeps record');
     q.get().depth=q.get().enemyDepth=77;q.get().maxDepthEver=77;t.eq(q.ascend(),true,'next higher clear permits manual Ascend');
-    t.eq(q.get().prisms,before.prisms+oldPrismReward(76,75,10,0),'next clear earns Prisms without repeated Frontier block');
+    t.eq(q.get().prisms,before.prisms+Math.floor(first/10)+oldPrismReward(76,75,10,0),'next clear earns Prisms without repeated Frontier block');
   } finally {end();}
 }
 

@@ -608,7 +608,8 @@ function unsafeRunCase(html,a,route) {
   a.eq(integerAmount(after.ascendCount),BigInt(before.ascendCount)+1n,'unsafe historical Ascend counter advances exactly once');a.eq([after.enemyHp,after.enemyMaxHp],[69,69],'unsafe run blocks old Spillway damage '+route);
   Object.keys(after.heroResource).forEach(id=>a.eq(after.heroResource[id],0,'unsafe run blocks old charge/time credit '+route+'/'+id));
   a.eq(after.supportBuffs,null,'unsafe run clears old Support cast');a.eq(after.sigilResonanceUses,0,'unsafe run resets shared uses');a.eq(after.research,before.research,'unsafe run preserves all paid Forge levels');
-  a.eq(Object.keys(q.accept(after)).sort(),Object.keys(q.accept(before)).sort(),'runtime run identity adds no persisted field');
+  a.eq(after.ascendRecordPrisms,after.prisms-before.prisms,'saved record receipt equals the new award');
+  a.eq(Object.keys(q.accept(after)).sort(),Object.keys(q.accept(before)).concat('ascendRecordPrisms').sort(),'only the record receipt is added to the save');
   q.save();a.eq(app(html,x.storage).q.get(),q.get(),'unsafe run accepted cold reload');
 }
 function unsafeRunCases(html,a) {
@@ -626,7 +627,7 @@ function unsafeRunCases(html,a) {
 }
 function unsafeRepeatCase(html,a){
   const {q}=app(html);prepareUnsafeRun(q,'manual');q.get().ascendRewardedDepth=20;const before=clone(q.get());
-  a.eq(q.ascend(),false,'unsafe previously rewarded clear cannot reset');a.eq(q.get(),before,'unsafe repeat denial preserves all paid state');
+  a.eq(q.ascend(),true,'unsafe previously rewarded clear can reset');a.eq(q.get().prisms,before.prisms,'small repeat cannot replay its record payout');a.eq(q.get().ascendRewardedDepth,20,'wide counter retains record');
 }
 function oldRunGuards(source,passiveOnly) {
   const changes=passiveOnly?[
@@ -710,7 +711,7 @@ function negativeCases(html) {
   reject('finite-burst-false-wall',()=>controllerCases(html,assertions(),true),'finite remaining burst prevents automatic wall retreat');
   reject('unsafe-counter-normal-cadence-average',()=>unsafeCounterCases(html,assertions(),true),'HUD recognizes stagnant cadence ordinal');
   reject('revived-automatic-unsafe-run',()=>unsafeRunCase(html.replace('return false; // Automatic Ascension is retired, including imported ON states.','return true;'),assertions(),'support-live'),'unsafe combat must await manual Ascend');
-  reject('unsafe-repeat-reset',()=>unsafeRepeatCase(html.replace('return clearedProgressionRift()>=nextAscendClearedRift();','return clearedProgressionRift()>=15;'),assertions()),'unsafe previously rewarded clear cannot reset');
+  reject('unsafe-repeat-reset',()=>unsafeRepeatCase(html.replace('return !resetInProgress && !offlineCatchup && !offlinePending && !persistenceBlocked;','return clearedProgressionRift()>=nextAscendClearedRift();'),assertions()),'unsafe previously rewarded clear can reset');
   const bands='var bands=FORGE_RIFT_BANDS[node.id];';
   assert.equal(html.split(bands).length,2,'one Forge band gate');
   reject('forge-rift-band-bypassed',()=>progressionBandCases(html.replace(bands,'var bands=null;'),assertions()),'final Rift is visible');

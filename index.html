@@ -3314,7 +3314,7 @@
     <section class="tab-panel" id="tab-ascend">
       <div class="card ascend-summary">
         <header class="chapter-head"><div class="chapter-copy"><span class="chapter-kicker">A stronger beginning</span><h2>Ascend the Rift</h2></div></header>
-        <div style="font-size:.8rem;color:var(--ink-dim);width:100%;text-align:left;">Clear Rift 15, then choose when to Ascend. To earn Prisms again, clear a higher Rift than you did at your last rewarded Ascension. You keep the full bonus from your permanent upgrades.</div>
+        <div style="font-size:.8rem;color:var(--ink-dim);width:100%;text-align:left;">Restart at any Rift. Clear Rift 15 to start earning Prisms. Beat your best rewarded clear for a new-record payout.</div>
         <div class="ascend-breakdown">
           <div class="ab-col ab-reset"><div class="ab-head">Resets</div><ul><li>Rift depth</li><li>Wisp levels</li><li>Current Lumen</li></ul></div>
           <div class="ab-col ab-keep"><div class="ab-head">Keeps</div><ul><li>Wisp Rarity, Modules, Ultimates &amp; Mastery</li><li>Recruitment entitlements</li><li>Rift Forge upgrades</li><li>Research Lab progress</li><li>Prisms &amp; this tree</li><li>Comets, Motes, Sigils &amp; Deeds</li></ul></div>
@@ -5239,7 +5239,7 @@ function cometMeteorHpPlan(H, h, P, rank) {
 
 var MANIFESTO = [
   {eyebrow:'Our promise', title:'No real-money purchases', body:'Every currency, including Comets and Sigils, is earned in the game. Wisps, upgrades and cosmetics do not require real-money purchases.'},
-  {eyebrow:'Ascension', title:'Keep your permanent upgrades', body:'Ascend trades your current run progress for the Prism reward shown on the Ascend screen. Rarity, Rift Forge upgrades, completed Lab projects and Tree upgrades stay with you. If a boss is too strong, you can Farm for resources and improve your party.'},
+  {eyebrow:'Ascension', title:'Keep your permanent upgrades', body:'Ascend anytime. Check the Prism preview first. Permanent Wisp upgrades, other currencies, Forge, paid Lab work and Tree ranks stay. Beat your best rewarded Rift for a new-record payout.'},
   {eyebrow:'Offline play', title:'Automatic combat, with clear limits', body:'Your Wisps fight automatically. Returning simulates up to 12 hours of offline combat, using your saved upgrades and automation. Offline Lumen and Shard earnings start at 70% and improve with Echoing Rest. Previously earned Lab rate bonuses are preserved.'},
   {eyebrow:'Recruitment', title:'Discover Wisps as you progress', body:'Wisps become available as you reach their Rift unlocks. Recruit them with Lumen and choose your Active Formation. Benched Wisps do not fight.'},
   {eyebrow:'Prices and rewards', title:'No loot boxes, no gacha', body:'Upgrade prices and effects are shown before you buy. Luminous appearances follow the established encounter sequence. A qualifying kill can pay Motes once every 60 seconds; that payout is fixed for Rift depth and current bonuses. Other Luminous kills retain their Lumen and Shard rewards.'},
@@ -6021,6 +6021,11 @@ function normalizeCurrentSave(input,retainRecruitmentRefund,initializeSwiftRefun
     Number.isSafeInteger(out.maxDepthEver) ? Math.max(0,out.maxDepthEver-1) : out.maxDepthEver,
     nonNegativeInt(source.ascendRewardedDepth,fresh.ascendRewardedDepth)
   );
+  // Earlier saves keep the record depth but have no receipt for the actual payout.
+  if(out.ascendRewardedDepth>=15 && source.ascendRecordPrisms!==undefined){
+    if(!Number.isInteger(source.ascendRecordPrisms) || source.ascendRecordPrisms<0)throw persistenceError('invalid-record-payout','Invalid Ascension record payout.');
+    out.ascendRecordPrisms=source.ascendRecordPrisms;
+  }
   out.totalTaps = persistedAmountInteger(source.totalTaps,fresh.totalTaps);
   out.totalKills = persistedAmountInteger(source.totalKills,fresh.totalKills);
   out.totalOfflineSeconds = persistedAmount(source.totalOfflineSeconds,fresh.totalOfflineSeconds);
@@ -6833,7 +6838,7 @@ function clearedProgressionRift(depth){
   return state.riftLimitCleared && encounter===state.farmReturnDepth ? encounter : Math.max(0,encounter-1);
 }
 function ascendEligible(){
-  return clearedProgressionRift()>=nextAscendClearedRift();
+  return !resetInProgress && !offlineCatchup && !offlinePending && !persistenceBlocked;
 }
 function nextAscendClearedRift(){
   var record=state.ascendRewardedDepth||0,next=record+1;
@@ -8103,7 +8108,7 @@ function normalizeCometTrials(source,out){
   if(cometHasLegacy('comettrials',out) && isPlainObject(raw) && cometTrialDefinition(raw.id) &&
     Number.isInteger(raw.target) && raw.target>=15 && raw.target<out.maxDepthEver){
     if(raw.phase==='pending') out.cometTrial={id:raw.id,target:raw.target,phase:'pending'};
-    else if(raw.phase==='active' && Amount.integer(raw.startedAscend) && Amount.cmp(raw.startedAscend,out.ascendCount)===0 && Amount.gt(out.ascendCount,0)){
+    else if(raw.phase==='active' && Amount.integer(raw.startedAscend) && Amount.cmp(raw.startedAscend,out.ascendCount)===0){
       out.cometTrial={id:raw.id,target:raw.target,phase:'active',startedAscend:out.ascendCount,
         failed:raw.failed===true,reason:raw.reason==='manual' || raw.reason==='party' ? raw.reason : ''};
     }
@@ -9127,7 +9132,14 @@ function ascendPrismBreakdown(depth){
   var cleared = clearedProgressionRift(depth);
   var full = ascendFullPrismGainForCleared(cleared);
   var benchmark = Math.max(0,Math.floor(state.ascendRewardedDepth||0));
-  if(full<=0 || cleared<=benchmark){
+  if(full>0 && cleared<=benchmark){
+    // Older saves recorded the Rift alone. Only an observed payout sets a repeat reward.
+    var recordPayout=state.ascendRecordPrisms||0;
+    var recordCeiling=ascendFullPrismGainForCleared(benchmark)+treeFrontierBonus(benchmark,0);
+    var repeatGain=Math.floor(Math.min(recordPayout,recordCeiling)/10);
+    return {gain:repeatGain,full:full,reserve:0,progressBonus:0,cleared:cleared,benchmark:benchmark,repeat:true};
+  }
+  if(full<=0){
     return {gain:0,full:full,reserve:0,progressBonus:0,cleared:cleared,benchmark:benchmark};
   }
   if(benchmark<=0){
@@ -9154,7 +9166,8 @@ function applyAscendMutation(){
   state.formationRebuild = normalizeFormationRebuild(state.formationRebuild || {
     members:state.activeParty.slice(),preset:state.activeFormationPreset
   },state);
-  var runDepth=progressionDepth(),cleared=clearedProgressionRift(runDepth),nextAscends=creditAmount(state.ascendCount,1);
+  var runDepth=progressionDepth(),cleared=clearedProgressionRift(runDepth);
+  var counted=cleared>=15,nextAscends=counted ? creditAmount(state.ascendCount,1) : state.ascendCount;
   finishCometTrial(cleared);
   var recall=state.formationRebuild ? state.formationRebuild.members.filter(function(id){
     return id!=='ember' && Amount.gt(state.spirits[id]||0,0) && SPIRITS.some(function(sp){return sp.id===id && wispRecruitmentUnlocked(sp);});
@@ -9165,9 +9178,12 @@ function applyAscendMutation(){
   var dust=treeAscendMotesForWallet(gain,state.prisms);
   state.prisms=creditAmount(state.prisms,gain);
   state.motes=creditAmount(state.motes,dust);
-  state.ascendRewardedDepth = Amount.max(state.ascendRewardedDepth||0,cleared);
+  if(counted && cleared>(state.ascendRewardedDepth||0)){
+    state.ascendRewardedDepth=cleared;
+    state.ascendRecordPrisms=gain;
+  }
   state.ascendCount=nextAscends;
-  trackDaily('ascends');
+  if(counted) trackDaily('ascends');
   state.depth = 1+treeRunBonus('riftstep');
   delete state.riftLimitCleared;
   state.riftMode = 'push';
@@ -9191,7 +9207,7 @@ function applyAscendMutation(){
   }
   state.canonicalAutomationClock={};
   var oldTapPhase=state._autoTapAccum||0,oldEmpowerPhase=state._autoEmpowerAccum||0;
-  state.sigilResonanceUses = 0;
+  if(counted) state.sigilResonanceUses = 0;
   state._autoTapAccum = 0;
   state._autoEmpowerAccum = 0;
   var phaseCarry=treeLevel('phasememory');
@@ -9288,9 +9304,7 @@ function presentLiveAscendResult(sim){
   showAscendFlash(gain,true,sim.ascends);
 }
 function doAscend(auto){
-  if(auto) return false;
-  if(!auto && !flushLiveProgress())return false;
-  var cleared = clearedProgressionRift();
+  if(auto || !cometMutationOpen() || !flushLiveProgress())return false;
   if(!ascendEligible()) return false;
   var oldRun=ascendRunToken,gain=0,changed=[];
   if(!forgeCommitPaidMutation(function(){
@@ -9973,7 +9987,7 @@ function nextRiftObjective(){
 
   var candidates = [];
   if(state.ascendCount===0 && p<16){
-    candidates.push({depth:16,kind:'ASCEND',title:'Unlock Ascend',detail:'Clear Rift 15'});
+    candidates.push({depth:16,kind:'ASCEND',title:'Earn your first Prisms',detail:'Clear Rift 15'});
   }
   SPIRITS.forEach(function(sp){
     var unlock=treeWispUnlockDepth(sp);
@@ -10103,7 +10117,7 @@ var TUTORIAL_STEPS = [
   {title:'Choose your Formation', body:'Only recruited Active Wisps fight. Choose pairs to activate Formation Bonds, and save separate Push, Farm and Boss lineups. If a boss stops you, switch Rift to Farm for resources; Push returns you to your saved Rift.'},
   {title:'Upgrade your Wisps', body:'Rarity Up costs Lumen and Shards and requires the shown Wisp level. Upgrade Ability increases burst damage. Upgrade Shards, Upgrade Lumen and Upgrade Motes increase those currency rewards. These permanent upgrades are called Modules. At Mythic Rarity, Sigils buy that Wisp’s Ultimate. These upgrades stay after Ascend.'},
   {title:'Use Forge & Lab', body:'Workshop contains Rift Forge for immediate upgrades and Research Lab for timed projects. Lab bonuses apply when a level completes. Queue ON permits automatic spending when affordable. Choose Lab speed and 8, 12 or 24 hours, then activate the boost for its shown Mote price. One payment covers that Lab slot across projects and levels until the timer expires, including while offline.'},
-  {title:'Ascend & grow', body:'Clear Rift 15 to unlock your first manual Ascend. Later Ascends require a higher clear than your best rewarded Rift. Check the Prism reward before restarting your Rift run, Wisp levels and Lumen. Permanent upgrades, other currencies and paid Lab work stay. Spend Prisms in the Tree. Deeds unlock Auto-Tap and Auto-Empower.'},
+  {title:'Ascend & grow', body:'Restart at any Rift. Clear Rift 15 for your first Prism reward. Repeats from Rift 15 pay 10% of the Prisms earned at your record, rounded down. Beat your best rewarded Rift for a new-record reward. Review the preview before resetting your Rift, Wisp levels and Lumen. Permanent upgrades, other currencies and paid Lab work stay. Spend Prisms in the Tree. Deeds unlock Auto-Tap and Auto-Empower.'},
   {title:'Return & keep a backup', body:'Offline combat and its automation run for up to 12 hours per absence. Lab research uses the full time away; queued levels continue while Lumen and Shards are available. Offline Lumen and Shard rewards start at 70%; Echoing Rest improves that rate. In Settings, Save Backup lets you copy progress before reinstalling or changing device. Restoring replaces the current save. You can replay this guide without resetting progress.'}
 ];
 
@@ -11129,7 +11143,8 @@ function prismCalculationText(breakdown){
     rows.push(['Full depth reward',String(breakdown.full)+' Prisms']);
     if(breakdown.benchmark>0){
       rows.push(['Best rewarded clear','Rift '+breakdown.benchmark]);
-      rows.push(['Protected base + earned upgrade bonus',String(breakdown.reserve)+' Prisms']);
+      if(breakdown.repeat) rows.push(['10% repeat reward',String(breakdown.gain)+' Prisms']);
+      else rows.push(['Protected base + earned upgrade bonus',String(breakdown.reserve)+' Prisms']);
       if(breakdown.cleared>breakdown.benchmark) rows.push(['New-depth bonus',String(breakdown.progressBonus)+' Prisms']);
     }
   }
@@ -11137,13 +11152,13 @@ function prismCalculationText(breakdown){
   rows.push(['You receive now',String(breakdown.gain)+' Prisms']);
   if(treeLevel('stardust')) rows.push(['Ascension Dust',String(treeAscendMotesForWallet(breakdown.gain,state.prisms))+' Motes']);
   return '<dl>'+rows.map(function(row){return '<dt>'+row[0]+'</dt><dd>'+row[1]+'</dd>';}).join('')+'</dl>'+
-    '<p>Your first Ascension pays the full depth reward. Tree bonuses and completed Lab research multiply together. On later Ascensions, beating your last rewarded clear earns 20% of the base reward plus your full upgrade bonus, rounded down to whole Prisms. Clearing new depths adds more. A tie or a lower clear earns no Prisms.</p>'+
+    '<p>Clear Rift 15 for your first full reward. A new record pays 20% of base plus the full earned Tree and Lab bonus, rounded down, plus a new-depth bonus. A repeat pays 10% of the Prisms earned at your highest Ascension Rift, rounded down.</p>'+
     (breakdown.cleared>breakdown.benchmark && breakdown.benchmark>0 ? '<p>Your new-depth bonus is the difference between the two depth rewards before rounding, multiplied by your current bonuses and rounded up once. '+(treeLevel('frontier')?'Your reward before Frontier Record':'Your total')+' cannot exceed the full depth reward.</p>' : '')+
     (treeLevel('frontier')?'<p>Frontier Record adds Prisms for each new block of 25 Rifts you clear.</p>':'');
 }
 var ascendAttentionAcknowledged = false;
 function renderAscendAttention(){
-  var eligible=ascendEligible(),ascendTab=document.querySelector('.tab-btn[data-tab="ascend"]');
+  var eligible=clearedProgressionRift()>=nextAscendClearedRift(),ascendTab=document.querySelector('.tab-btn[data-tab="ascend"]');
   if(!eligible) ascendAttentionAcknowledged=false;
   if(eligible && ascendTab && ascendTab.classList.contains('active')) ascendAttentionAcknowledged=true;
   if(ascendTab) ascendTab.classList.toggle('has-attention',eligible && !ascendAttentionAcknowledged);
@@ -11164,14 +11179,15 @@ function renderAscendSummary(){
   els['ascend-btn'].setAttribute('data-state',eligible?'available':'locked');
   els['ascend-btn'].setAttribute('aria-describedby','ascend-note prism-preview');
   renderAscendAttention();
-  if(!eligible){
-    els['ascend-note'].textContent = ('Clear Rift '+nextAscendClearedRift()+' to '+(breakdown.benchmark>0?'Ascend again':'unlock your first Ascend')+'. (' + Amount.max(0,Amount.sub(nextAscendClearedRift(),cleared)) + ' to go)');
-  } else if(Amount.le(breakdown.benchmark,0)){
-    els['ascend-note'].textContent = 'First reward benchmark — this Ascend receives the full depth reward.';
-  } else if(Amount.gt(cleared,breakdown.benchmark)){
-    els['ascend-note'].textContent = ('New progress: ' + formatNum(breakdown.reserve) + ' protected reward + ' + formatNum(breakdown.progressBonus) + ' new-depth bonus, up to ' + formatNum(breakdown.full) + ' Prisms. Best rewarded clear becomes Rift ' + cleared + '.');
+  if(cleared<15){
+    els['ascend-note'].textContent='You can restart now. Clear Rift 15 for Prisms and Ascension milestone credit.';
+  } else if(!breakdown.benchmark){
+    els['ascend-note'].textContent='First rewarded Ascension. Your clear sets the record at Rift '+cleared+'.';
+  } else if(breakdown.repeat){
+    els['ascend-note'].textContent='Repeat run · Best rewarded clear: Rift '+breakdown.benchmark+'. Clear Rift '+nextAscendClearedRift()+' for a new-record reward.'+
+      (!state.ascendRecordPrisms?' Your older save recorded the Rift only. Your next record sets the repeat payout.':'');
   } else {
-    els['ascend-note'].textContent = ('Clear Rift '+nextAscendClearedRift()+' before your next manual Ascend. Previously rewarded Rifts cannot grant another Ascend.');
+    els['ascend-note'].textContent='New record · '+formatNum(breakdown.reserve)+' protected reward + '+formatNum(breakdown.progressBonus)+' new-depth bonus, up to '+formatNum(breakdown.full)+' Prisms.';
   }
   if(breakdown.frontier) els['ascend-note'].textContent=(els['ascend-note'].textContent + ' Frontier Record adds ' + formatNum(breakdown.frontier) + ' Prisms.');
   var dust=eligible ? treeAscendMotesForWallet(gain,state.prisms) : 0;
@@ -11475,14 +11491,14 @@ var ENCYCLOPEDIA_MECHANICS = [
   {name:'Wisp Mastery', meta:'Repeatable permanent growth', desc:'A Mythic Wisp with ability level 20 and its Ultimate opens Mastery. Each explicit purchase consumes Prisms and Sigils and compounds its own Power by 10%, with no training timer. Successive ranks require deeper Rift records, completed Wisp Ascendancy, Masterwork Tempering (up to level 500) and Swift Ascension. Existing upgrades and purchased ranks stay through Ascend. Support buff strength, duration and recast timing remain unchanged.'},
   {name:'Endgame Currency Utility',meta:'Sigils and permanent Comet investments',desc:'Sigils fund Ultimates and Resonate. Comets fund permanent Astral upgrades. These investments remain through Ascend.'},
   {name:'Wisp Roles', meta:'Build label', desc:'Roles describe authoritative ability output: Burst delivers the highest raw ability coefficient; Breaker delivers heavy ability hits; Amplifier buffs passive Wisp damage and your tap damage; Shard Utility and Lumen Utility add their named resource to ability casts. These are output and utility roles, not defensive combat roles.'},
-  {name:'Ascend', meta:'Permanent progression', desc:'Clear Rift 15 to unlock Ascend. It restarts Rift progress, Wisp levels and Lumen; Tree restart bonuses can retain or restore some of these. Earned recruitment access, Rarity, Modules, Ultimates, Mastery, Forge, completed and running paid Lab work, Tree upgrades and other currencies remain. Each later manual Ascend requires a higher clear than your best rewarded Rift. Eligible records keep the protected base and full Tree/Lab bonus, plus a new-depth bonus; Frontier Record can add Prisms for new 25-Rift blocks. Check the exact preview before Ascending.'},
+  {name:'Ascend', meta:'Permanent progression', desc:'Restart at any Rift. Rift progress, Wisp levels and Lumen reset according to your Tree bonuses. Recruitment access, Rarity, Modules, Ultimates, Mastery, Forge, paid Lab work, the Tree and other currencies stay. Clear Rift 15 to earn Prisms and Ascension milestone credit. New records keep the protected base and full Tree/Lab bonus, plus a new-depth bonus. Frontier Record adds Prisms for new 25-Rift blocks.'},
   {name:'Rift Forge', meta:'Workshop · immediate upgrades', desc:'Pay the shown Lumen and Shards for an immediate permanent upgrade. Current and purchase effects are shown beside the price. Queue ON authorizes automatic affordable purchases, including offline; it does not make upgrades free. Unlock requirements and level caps still apply.'},
   {name:'Research Lab', meta:'Workshop · timed projects', desc:'Pay Lumen and Shards when starting a project level. Its permanent bonus arrives only when that level completes. Slot capacity grows with your original project unlocks; Expanded Apparatus adds up to two slots. Lab Queue ON allows affordable starts in free slots. Paid running work and completed bonuses survive Ascend.'},
   {name:'Lab Speed', meta:'Mote purchases', desc:'Choose one of the 1.5x–8x speeds and 8, 12 or 24 hours. Choices do not spend Motes. Activate once for the displayed total: the timer applies to this slot across projects and levels and counts down while idle and offline. Longer packages discount the proportional price by 5% or 10%, rounded up; Mote Catalysis also applies. There is no automatic renewal. Lab Queue separately pays Lumen and Shards to start new levels. Speed already paid for an old active level remains protected after expiry.'},
   {name:'Ascension Tree', meta:'Permanent Prism upgrades', desc:'Spend Prisms on the listed effect after its Rift, Deed or other prerequisites are met. The Tree includes recruitment, restart bonuses, automation and Prism rewards. Tree purchases are manual; their levels and bonuses remain through Ascend. Each upgrade’s own cap and price still apply.'},
   {name:'Preserved Upgrades', meta:'Earlier purchases', desc:'Some older upgrades were combined into current upgrade paths. Their purchased bonuses remain, and paid Lab work can finish. The Preserved upgrades section shows which current path accepts future purchases; an old bonus is not removed just because its former purchase row is retired.'},
   {name:'Auto-Tap & Auto-Empower', meta:'Deed unlocks', desc:'Tireless Vigil unlocks Auto-Tap after 100 Ascends, Rift 250 and 10,000 enemies defeated. Online and offline defeats count. The Forge Never Sleeps unlocks Auto-Empower after 200 paid Forge levels, Rift 350, 100 completed Lab levels and 10 researched subjects. Guardian taps are manual until Auto-Tap unlocks. Previously earned Deeds remain unlocked. Auto-Empower spends Lumen on eligible Active or remembered Formation members whose toggles are ON; remembered recruits rebuild the lineup after Ascend. Steady Instruction can increase purchases per second. Benched Wisps outside that lineup are not automatically upgraded.'},
-  {name:'Manual Ascension', meta:'Progression', desc:'First clear Rift 15. Each later Ascend requires a higher clear than your best rewarded Rift. Review the Prism reward and reset manually. Auto-Ascend is retired; previous owners receive a one-time 100-Comet refund. Existing Prisms, upgrades and Ascend history stay.'},
+  {name:'Manual Ascension', meta:'Progression', desc:'From clear 15, tying or falling short of your highest Ascension Rift pays 10% of the Prisms you earned at that Rift, rounded down. Every repeat uses that same payout until you set a higher record. The Ascend screen shows the exact reward. Former Auto-Ascend owners receive their one-time 100-Comet refund.'},
   {name:'Luminous Enemies', meta:'Mote encounters', desc:'Only non-boss enemies can be Luminous. Natural appearance chance rises with depth and Luminous Tracking; Motes per kill depend on Rift depth, Luminous Sense, Dawnpriest and Active Amplifier Modules. Eligible Mote payouts are fixed for those bonuses. They require a Luminous kill and share a 60-second cooldown across Rifts; no Motes accrue just by waiting.'},
   {name:'Boss Traits', meta:'Boss mechanic', desc:'A boss appears every tenth Rift. Base traits rotate: Regrowth regenerates 0.9% max HP/s; Fractured Core regenerates 0.5%/s and takes +75% ability damage; Guardian’s Mark regenerates 0.6%/s and multiplies taps by 3. Those hit bonuses do not multiply passive Wisp damage. Vanguard reduces regeneration; Forge upgrades can reduce it further or strengthen the trait’s ability/tap multiplier.'},
   {name:'Astral Upgrades',meta:'Permanent Comet investments',desc:'Astral Core multiplies Wisp Power. Astral Echo multiplies automatic ability damage and resource rewards. Astral Convergence strengthens unlocked Ultimates. Each has ten permanent levels and a Rift gate; costs rise by 20% per level. No charges, consumables or manual activation. Former command purchases are refunded once in Comets; earned history remains.'},
