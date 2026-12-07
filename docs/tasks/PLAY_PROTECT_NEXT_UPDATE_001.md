@@ -259,3 +259,15 @@ The public update feed still serves 0.2.210 and the 0.2.213 candidate
 remains unpublished. The release acceptance blocker is an explicit green
 Play Protect scan for the same signed APK on a certified phone. After that
 result, recheck the main commit and the release gate before promotion.
+
+## 8 December one-time release exception for 0.2.213
+
+The owner wrote “Can you check if Google Play Protect has cleared 0.2.213
+yet? Even not green still publish”. This authorizes publishing the verified
+0.2.213 APK once despite the missing green result. VirusTotal reported
+0/66 for the exact SHA-256, with Google listed as undetected. The last
+confirmed Play Protect phone result remains the harmful-app block, and
+the appeal receipt supplies no classification verdict. Use the existing
+candidate and exact-commit CI evidence. The release notes and scan receipt
+will disclose the outstanding Play Protect status. The regular Android
+release workflow continues to require a green scan for later updates.
