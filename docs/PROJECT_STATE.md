@@ -1,5 +1,7 @@
 # Lumenfall — current delivery status
 
+A [30-day fresh-save simulation](tasks/ASCENSION_TREE_MONTH_001.md) of Android candidate 0.2.213 measured 37 to 134 of 678 Ascension Tree ranks across three play schedules. The highest result earned 1,589 Prisms and maxed four of 19 upgrades. Full Tree cost starts at 200,177 Prisms.
+
 [Anytime manual Ascension](tasks/GAME_REVIEW_ASCENSION_001.md) merged through [PR #90](https://github.com/xariib/Lumenfall/pull/90) at `84a423d8`. First and new-record payouts retain their existing curve. From clear 15, every tie or lower clear pays 10% of the actual record payout, rounded down. Integrated checks and signed Android acceptance are in progress.
 
 [Wisp Empower damage smoothing](tasks/WISP_EMPOWER_DAMAGE_SMOOTHING_001.md) shipped in [Android 0.2.210](https://github.com/xariib/Lumenfall/releases/tag/android-1000210) through [PR #89](https://github.com/xariib/Lumenfall/pull/89) at `908d139e`. The transition around level 70 gives all eight Wisps damage gains of at most 25% per Empower. It brings some of the bonus forward and retains the original curve at level 80 and above. All nine integrated workflows passed. Signed emulator upgrade and in-app update preserved both saves and paid progression. [Public APK and update feed verification](qa/wisp-empower-damage-smoothing-001/android-public.json)
