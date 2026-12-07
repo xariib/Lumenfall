@@ -37,3 +37,23 @@ provenance, changed APK bytes, wrong receipts, CI failure, stale versions,
 and main moving before publish. The phone scan and public release of the
 actual next game update remain pending. A release operator records Google's
 result from the phone and CI verifies the APK hash and build provenance.
+
+## 7 December integration and hosted acceptance
+
+[PR #91](https://github.com/xariib/Lumenfall/pull/91) merged at
+`a7a8310f8172072e8615d6019bfeed2b8130c975`, after the Ascension change from
+[PR #90](https://github.com/xariib/Lumenfall/pull/90). The merge tree matched
+the local rehearsal. All eight applicable PR workflows passed. Actionlint
+1.7.12 passed on both workflows. The exact merge passed 21 release-promotion
+rejection controls, 68 integrated CI checks, Android security, repository
+migration, behavioral-plan, source and task context checks on Node 24.19.0.
+A read-only promotion rehearsal matched a real 0.2.210 signed GitHub artifact
+and its receipts and rejected the already-published version.
+
+The [hosted no-scan control](https://github.com/xariib/Lumenfall/actions/runs/47924858117)
+skipped the build and stopped promotion with the expected message that an
+explicit green Google Play Protect scan is required. The latest public tag
+remained `android-1000210`. The [unpublished candidate build](https://github.com/xariib/Lumenfall/actions/runs/47925077781)
+has started on `a7a8310f`. After the build, verify the artifact checksum and
+verify the phone result before promotion. This evidence branch keeps the
+candidate's source commit stable on main.
