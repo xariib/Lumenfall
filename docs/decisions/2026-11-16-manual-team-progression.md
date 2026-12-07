@@ -52,3 +52,7 @@ the task. A local candidate or this decision document does not prove completion.
 Support timing/90-day target above is superseded by the17 November user
 correction: [year-earned Support](2026-11-17-year-earned-support.md). Other
 manual Ascension, shared damage and display decisions remain current.
+
+Android 0.2.210 distributes the damage bonus across more Empower levels
+near level 70. The original formula still applies through level 50 and from
+level 80 onward. [Empower smoothing](../tasks/WISP_EMPOWER_DAMAGE_SMOOTHING_001.md)

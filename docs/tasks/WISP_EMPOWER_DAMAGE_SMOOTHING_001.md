@@ -1,6 +1,7 @@
 # WISP_EMPOWER_DAMAGE_SMOOTHING_001
 
-Status: integrated, release acceptance pending. Owner is the current feature chat.
+Status: integrated and released as Android 0.2.210. Owner is the current feature
+chat. Physical-phone, exact WebView 60 and TalkBack checks remain open.
 
 ## Request and baseline
 
@@ -114,7 +115,16 @@ both passed with the original inputs, checks and deadlines.
 | Permanent progression and direct cards | 47884629669 |
 | Wisp scroll | 47885425455 |
 
+## Android delivery
+
 The [signed Android 0.2.210 release workflow](https://github.com/xariib/Lumenfall/actions/runs/47887312370)
-is running against the exact integrated source. Next action: verify the
-workflow result and the public updater feed. Self-review only. This feature
-is unreleased at this checkpoint.
+passed against the exact integrated source. The emulator upgrade from public
+0.2.209 retained both saves and paid progression. The updater, installer Open,
+and normal production launch on a retail emulator passed. The published APK
+uses the original package and signer. The latest and versioned downloads
+match the published checksum and all 33 packaged assets match main.
+[Public verification](../qa/wisp-empower-damage-smoothing-001/android-public.json)
+
+Players can use **Settings → App updates → Check for updates**. Self-review and
+automated and emulator checks only. Physical-phone, exact WebView 60, TalkBack
+and human pacing remain separate checks.
