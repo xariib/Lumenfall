@@ -212,7 +212,11 @@ startup path, the measured context reduction and the verification status.
 
 ## Android update verification
 
-The public Android 0.2.210 APK passed the signing, manifest, dependency and
-updater audit. The release workflow requires a green Play Protect scan tied
-to the exact signed candidate before publication. The phone scan of the next
-game update remains open. [Play Protect checkpoint](tasks/PLAY_PROTECT_NEXT_UPDATE_001.md)
+[Android 0.2.213](https://github.com/xariib/Lumenfall/releases/tag/android-1000213)
+shipped through a one-time release exception authorized by the owner. The
+last confirmed Play Protect phone scan blocked that exact APK. An appeal was
+submitted and a green result remains unconfirmed. All nine integrated
+workflows and the signed Android upgrade passed. The anonymous versioned and
+latest downloads matched the signed candidate and checksum. Future releases
+still require a green scan for the exact APK.
+[Release and Play Protect evidence](tasks/PLAY_PROTECT_NEXT_UPDATE_001.md)
