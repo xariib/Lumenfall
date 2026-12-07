@@ -271,3 +271,14 @@ the appeal receipt supplies no classification verdict. Use the existing
 candidate and exact-commit CI evidence. The release notes and scan receipt
 will disclose the outstanding Play Protect status. The regular Android
 release workflow continues to require a green scan for later updates.
+
+The owner-authorized exception was used to publish
+[Android 0.2.213](https://github.com/xariib/Lumenfall/releases/tag/android-1000213)
+at 00:26:22 CET on 8 December 2026. All nine integrated-commit CI gates were
+rechecked. The tag points to `4584896a`. The ten release assets matched
+their local hashes before publication, and fresh anonymous versioned and
+latest APK downloads matched the signed candidate and published checksum.
+The public update feed identifies `android-1000213` as latest. The
+published `play-protect.json` records `NO_GREEN_RESULT` and the one-time
+exception. No new phone verdict was observed. Keep the existing workflow
+requirement for future versions and retain the outstanding appeal record.
