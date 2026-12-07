@@ -28,7 +28,13 @@ launch timing. Run affected pre-merge gates and signed Android launch checks
 before completion. Physical timing requires a phone.
 
 Baseline passed 35 startup-order checks and 30 mobile profiles on Node 24.19.0
-and Chrome 158.0.8127.36. The initial candidate passed 42 mobile profiles,
-the native recap fixture and the production updater browser test. The final
-candidate includes a guard to keep an initially hidden launch covered until
-it can render. Next action is to verify the final candidate and run PR CI.
+and Chrome 158.0.8127.36. The final code passed 46 startup-order checks and
+42 mobile profiles. The new startup-order regression rejects the baseline.
+The native recap fixture and production updater browser test also passed
+during development. The offline UI gate initially rejected the stale golden
+source hash. The existing independent replay then matched all four released
+eight-hour endpoints exactly, so only the golden source hash changed.
+[Replay evidence](../qa/game-startup-001/offline-replay.json)
+
+[PR #88](https://github.com/xariib/Lumenfall/pull/88) is open. Next action is
+to finish PR validation, integrate, and run signed Android acceptance.
