@@ -1,0 +1,724 @@
+{
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.36",
+    "revision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "node": "v24.19.0",
+  "summary": [
+    {
+      "sha256": "8574347d254d37039473df3f9a88d059a72542ceb9af2b416c0730e4763c8454",
+      "cases": [
+        {
+          "name": "fresh",
+          "readyMs": 4057,
+          "paintMs": 4078,
+          "renderMs": 68,
+          "renderPasses": 1,
+          "recap": false
+        },
+        {
+          "name": "recent, expired intro",
+          "readyMs": 4051,
+          "paintMs": 4059,
+          "renderMs": 95,
+          "renderPasses": 2,
+          "recap": false
+        },
+        {
+          "name": "60s away, expired intro",
+          "readyMs": 4134,
+          "paintMs": 4140,
+          "renderMs": 93,
+          "renderPasses": 2,
+          "recap": true
+        },
+        {
+          "name": "8h away, expired intro",
+          "readyMs": 4456,
+          "paintMs": 4463,
+          "renderMs": 95,
+          "renderPasses": 2,
+          "recap": true
+        },
+        {
+          "name": "60s away, recent intro",
+          "readyMs": 398,
+          "paintMs": 415,
+          "renderMs": 86,
+          "renderPasses": 2,
+          "recap": true
+        }
+      ]
+    },
+    {
+      "sha256": "389ee0890a1e136d95cfd2d50278050c6ff43fb2d8b2dffec73421d2ced538af",
+      "cases": [
+        {
+          "name": "fresh",
+          "readyMs": 4058,
+          "paintMs": 4076,
+          "renderMs": 76,
+          "renderPasses": 1,
+          "recap": false
+        },
+        {
+          "name": "recent, expired intro",
+          "readyMs": 356,
+          "paintMs": 371,
+          "renderMs": 69,
+          "renderPasses": 1,
+          "recap": false
+        },
+        {
+          "name": "60s away, expired intro",
+          "readyMs": 369,
+          "paintMs": 384,
+          "renderMs": 64,
+          "renderPasses": 1,
+          "recap": true
+        },
+        {
+          "name": "8h away, expired intro",
+          "readyMs": 3127,
+          "paintMs": 3140,
+          "renderMs": 61,
+          "renderPasses": 1,
+          "recap": true
+        },
+        {
+          "name": "60s away, recent intro",
+          "readyMs": 346,
+          "paintMs": 357,
+          "renderMs": 62,
+          "renderPasses": 1,
+          "recap": true
+        }
+      ]
+    }
+  ],
+  "records": [
+    {
+      "name": "fresh",
+      "source": 0,
+      "sample": 0,
+      "readyMs": 4056.9000000059605,
+      "paintMs": 4078,
+      "renders": [
+        79
+      ],
+      "errors": [],
+      "recap": false
+    },
+    {
+      "name": "fresh",
+      "source": 1,
+      "sample": 0,
+      "readyMs": 3966.199999988079,
+      "paintMs": 3988.8999999910593,
+      "renders": [
+        59
+      ],
+      "errors": [],
+      "recap": false
+    },
+    {
+      "name": "recent, expired intro",
+      "source": 0,
+      "sample": 0,
+      "readyMs": 3977.2999999970198,
+      "paintMs": 3983.699999988079,
+      "renders": [
+        55.69999998807907,
+        21.200000002980232
+      ],
+      "errors": [],
+      "recap": false
+    },
+    {
+      "name": "recent, expired intro",
+      "source": 1,
+      "sample": 0,
+      "readyMs": 278.5,
+      "paintMs": 291.29999999701977,
+      "renders": [
+        54.1000000089407
+      ],
+      "errors": [],
+      "recap": false
+    },
+    {
+      "name": "60s away, expired intro",
+      "source": 0,
+      "sample": 0,
+      "readyMs": 4022.9000000059605,
+      "paintMs": 4027.1000000089407,
+      "renders": [
+        68.5,
+        24
+      ],
+      "errors": [],
+      "recap": true
+    },
+    {
+      "name": "60s away, expired intro",
+      "source": 1,
+      "sample": 0,
+      "readyMs": 305.3999999910593,
+      "paintMs": 318.5,
+      "renders": [
+        53
+      ],
+      "errors": [],
+      "recap": true
+    },
+    {
+      "name": "8h away, expired intro",
+      "source": 0,
+      "sample": 0,
+      "readyMs": 4017.5,
+      "paintMs": 4022.2000000029802,
+      "renders": [
+        50.900000005960464,
+        25.599999994039536
+      ],
+      "errors": [],
+      "recap": true
+    },
+    {
+      "name": "8h away, expired intro",
+      "source": 1,
+      "sample": 0,
+      "readyMs": 2746.3999999910593,
+      "paintMs": 2757.2999999970198,
+      "renders": [
+        61.3999999910593
+      ],
+      "errors": [],
+      "recap": true
+    },
+    {
+      "name": "60s away, recent intro",
+      "source": 0,
+      "sample": 0,
+      "readyMs": 356.3999999910593,
+      "paintMs": 373.19999998807907,
+      "renders": [
+        53.70000000298023,
+        30
+      ],
+      "errors": [],
+      "recap": true
+    },
+    {
+      "name": "60s away, recent intro",
+      "source": 1,
+      "sample": 0,
+      "readyMs": 329,
+      "paintMs": 341.29999999701977,
+      "renders": [
+        55.79999999701977
+      ],
+      "errors": [],
+      "recap": true
+    },
+    {
+      "name": "fresh",
+      "source": 0,
+      "sample": 1,
+      "readyMs": 4006.9000000059605,
+      "paintMs": 4017.0999999940395,
+      "renders": [
+        56.599999994039536
+      ],
+      "errors": [],
+      "recap": false
+    },
+    {
+      "name": "fresh",
+      "source": 1,
+      "sample": 1,
+      "readyMs": 3959.9000000059605,
+      "paintMs": 3978.5,
+      "renders": [
+        56.20000000298023
+      ],
+      "errors": [],
+      "recap": false
+    },
+    {
+      "name": "recent, expired intro",
+      "source": 0,
+      "sample": 1,
+      "readyMs": 3986.5,
+      "paintMs": 4001,
+      "renders": [
+        54.5,
+        29.900000005960464
+      ],
+      "errors": [],
+      "recap": false
+    },
+    {
+      "name": "recent, expired intro",
+      "source": 1,
+      "sample": 1,
+      "readyMs": 265,
+      "paintMs": 277.5,
+      "renders": [
+        55.20000000298023
+      ],
+      "errors": [],
+      "recap": false
+    },
+    {
+      "name": "60s away, expired intro",
+      "source": 0,
+      "sample": 1,
+      "readyMs": 3979.7000000029802,
+      "paintMs": 3984.5,
+      "renders": [
+        43.5,
+        26
+      ],
+      "errors": [],
+      "recap": true
+    },
+    {
+      "name": "60s away, expired intro",
+      "source": 1,
+      "sample": 1,
+      "readyMs": 348.3999999910593,
+      "paintMs": 363.09999999403954,
+      "renders": [
+        63.69999998807907
+      ],
+      "errors": [],
+      "recap": true
+    },
+    {
+      "name": "8h away, expired intro",
+      "source": 0,
+      "sample": 1,
+      "readyMs": 4245.9000000059605,
+      "paintMs": 4255.29999999702,
+      "renders": [
+        59,
+        29.599999994039536
+      ],
+      "errors": [],
+      "recap": true
+    },
+    {
+      "name": "8h away, expired intro",
+      "source": 1,
+      "sample": 1,
+      "readyMs": 3126.8999999910593,
+      "paintMs": 3139.5,
+      "renders": [
+        57
+      ],
+      "errors": [],
+      "recap": true
+    },
+    {
+      "name": "60s away, recent intro",
+      "source": 0,
+      "sample": 1,
+      "readyMs": 341.5,
+      "paintMs": 356.80000001192093,
+      "renders": [
+        56.69999998807907,
+        27.299999997019768
+      ],
+      "errors": [],
+      "recap": true
+    },
+    {
+      "name": "60s away, recent intro",
+      "source": 1,
+      "sample": 1,
+      "readyMs": 345.5,
+      "paintMs": 357.09999999403954,
+      "renders": [
+        61.79999999701977
+      ],
+      "errors": [],
+      "recap": true
+    },
+    {
+      "name": "fresh",
+      "source": 0,
+      "sample": 2,
+      "readyMs": 4036.7999999970198,
+      "paintMs": 4063.7000000029802,
+      "renders": [
+        57.69999998807907
+      ],
+      "errors": [],
+      "recap": false
+    },
+    {
+      "name": "fresh",
+      "source": 1,
+      "sample": 2,
+      "readyMs": 4214,
+      "paintMs": 4248.399999991059,
+      "renders": [
+        100.29999999701977
+      ],
+      "errors": [],
+      "recap": false
+    },
+    {
+      "name": "recent, expired intro",
+      "source": 0,
+      "sample": 2,
+      "readyMs": 4236.29999999702,
+      "paintMs": 4247.199999988079,
+      "renders": [
+        98.1000000089407,
+        37.79999999701977
+      ],
+      "errors": [],
+      "recap": false
+    },
+    {
+      "name": "recent, expired intro",
+      "source": 1,
+      "sample": 2,
+      "readyMs": 474.90000000596046,
+      "paintMs": 497.29999999701977,
+      "renders": [
+        103.70000000298023
+      ],
+      "errors": [],
+      "recap": false
+    },
+    {
+      "name": "60s away, expired intro",
+      "source": 0,
+      "sample": 2,
+      "readyMs": 4195.600000008941,
+      "paintMs": 4201,
+      "renders": [
+        76.20000000298023,
+        32.400000005960464
+      ],
+      "errors": [],
+      "recap": true
+    },
+    {
+      "name": "60s away, expired intro",
+      "source": 1,
+      "sample": 2,
+      "readyMs": 368.69999998807907,
+      "paintMs": 384.19999998807907,
+      "renders": [
+        63.400000005960464
+      ],
+      "errors": [],
+      "recap": true
+    },
+    {
+      "name": "8h away, expired intro",
+      "source": 0,
+      "sample": 2,
+      "readyMs": 5559.20000000298,
+      "paintMs": 5571.5,
+      "renders": [
+        74.29999999701977,
+        33.400000005960464
+      ],
+      "errors": [],
+      "recap": true
+    },
+    {
+      "name": "8h away, expired intro",
+      "source": 1,
+      "sample": 2,
+      "readyMs": 3823.0999999940395,
+      "paintMs": 3834.5999999940395,
+      "renders": [
+        68.40000000596046
+      ],
+      "errors": [],
+      "recap": true
+    },
+    {
+      "name": "60s away, recent intro",
+      "source": 0,
+      "sample": 2,
+      "readyMs": 483.90000000596046,
+      "paintMs": 504.70000000298023,
+      "renders": [
+        78.90000000596046,
+        35.79999999701977
+      ],
+      "errors": [],
+      "recap": true
+    },
+    {
+      "name": "60s away, recent intro",
+      "source": 1,
+      "sample": 2,
+      "readyMs": 404.79999999701977,
+      "paintMs": 420.3999999910593,
+      "renders": [
+        75.1000000089407
+      ],
+      "errors": [],
+      "recap": true
+    },
+    {
+      "name": "fresh",
+      "source": 0,
+      "sample": 3,
+      "readyMs": 4073.9000000059605,
+      "paintMs": 4088.1000000089407,
+      "renders": [
+        67.80000001192093
+      ],
+      "errors": [],
+      "recap": false
+    },
+    {
+      "name": "fresh",
+      "source": 1,
+      "sample": 3,
+      "readyMs": 4083.6000000089407,
+      "paintMs": 4097.20000000298,
+      "renders": [
+        81.69999998807907
+      ],
+      "errors": [],
+      "recap": false
+    },
+    {
+      "name": "recent, expired intro",
+      "source": 0,
+      "sample": 3,
+      "readyMs": 4061.300000011921,
+      "paintMs": 4073.800000011921,
+      "renders": [
+        61.70000000298023,
+        38.6000000089407
+      ],
+      "errors": [],
+      "recap": false
+    },
+    {
+      "name": "recent, expired intro",
+      "source": 1,
+      "sample": 3,
+      "readyMs": 458.20000000298023,
+      "paintMs": 478.30000001192093,
+      "renders": [
+        94.6000000089407
+      ],
+      "errors": [],
+      "recap": false
+    },
+    {
+      "name": "60s away, expired intro",
+      "source": 0,
+      "sample": 3,
+      "readyMs": 4171.600000008941,
+      "paintMs": 4178,
+      "renders": [
+        71,
+        36.29999999701977
+      ],
+      "errors": [],
+      "recap": true
+    },
+    {
+      "name": "60s away, expired intro",
+      "source": 1,
+      "sample": 3,
+      "readyMs": 467.70000000298023,
+      "paintMs": 483.70000000298023,
+      "renders": [
+        78.90000000596046
+      ],
+      "errors": [],
+      "recap": true
+    },
+    {
+      "name": "8h away, expired intro",
+      "source": 0,
+      "sample": 3,
+      "readyMs": 5115.100000008941,
+      "paintMs": 5120.5,
+      "renders": [
+        70.1000000089407,
+        35.400000005960464
+      ],
+      "errors": [],
+      "recap": true
+    },
+    {
+      "name": "8h away, expired intro",
+      "source": 1,
+      "sample": 3,
+      "readyMs": 3645.7000000029802,
+      "paintMs": 3659.8999999910593,
+      "renders": [
+        78.1000000089407
+      ],
+      "errors": [],
+      "recap": true
+    },
+    {
+      "name": "60s away, recent intro",
+      "source": 0,
+      "sample": 3,
+      "readyMs": 487.6000000089407,
+      "paintMs": 502.1000000089407,
+      "renders": [
+        80.20000000298023,
+        40.400000005960464
+      ],
+      "errors": [],
+      "recap": true
+    },
+    {
+      "name": "60s away, recent intro",
+      "source": 1,
+      "sample": 3,
+      "readyMs": 455.90000000596046,
+      "paintMs": 469.6000000089407,
+      "renders": [
+        77.20000000298023
+      ],
+      "errors": [],
+      "recap": true
+    },
+    {
+      "name": "fresh",
+      "source": 0,
+      "sample": 4,
+      "readyMs": 4145.29999999702,
+      "paintMs": 4164.0999999940395,
+      "renders": [
+        85.29999999701977
+      ],
+      "errors": [],
+      "recap": false
+    },
+    {
+      "name": "fresh",
+      "source": 1,
+      "sample": 4,
+      "readyMs": 4058.300000011921,
+      "paintMs": 4076.4000000059605,
+      "renders": [
+        75.6000000089407
+      ],
+      "errors": [],
+      "recap": false
+    },
+    {
+      "name": "recent, expired intro",
+      "source": 0,
+      "sample": 4,
+      "readyMs": 4051.0999999940395,
+      "paintMs": 4058.7999999970198,
+      "renders": [
+        68.3999999910593,
+        26.5
+      ],
+      "errors": [],
+      "recap": false
+    },
+    {
+      "name": "recent, expired intro",
+      "source": 1,
+      "sample": 4,
+      "readyMs": 355.6000000089407,
+      "paintMs": 370.79999999701977,
+      "renders": [
+        68.5
+      ],
+      "errors": [],
+      "recap": false
+    },
+    {
+      "name": "60s away, expired intro",
+      "source": 0,
+      "sample": 4,
+      "readyMs": 4134.29999999702,
+      "paintMs": 4139.5,
+      "renders": [
+        65,
+        28
+      ],
+      "errors": [],
+      "recap": true
+    },
+    {
+      "name": "60s away, expired intro",
+      "source": 1,
+      "sample": 4,
+      "readyMs": 387.40000000596046,
+      "paintMs": 401.70000000298023,
+      "renders": [
+        63.70000000298023
+      ],
+      "errors": [],
+      "recap": true
+    },
+    {
+      "name": "8h away, expired intro",
+      "source": 0,
+      "sample": 4,
+      "readyMs": 4456,
+      "paintMs": 4462.800000011921,
+      "renders": [
+        67.5,
+        27.100000008940697
+      ],
+      "errors": [],
+      "recap": true
+    },
+    {
+      "name": "8h away, expired intro",
+      "source": 1,
+      "sample": 4,
+      "readyMs": 2877.2999999970198,
+      "paintMs": 2885.2999999970198,
+      "renders": [
+        55.19999998807907
+      ],
+      "errors": [],
+      "recap": true
+    },
+    {
+      "name": "60s away, recent intro",
+      "source": 0,
+      "sample": 4,
+      "readyMs": 398.09999999403954,
+      "paintMs": 414.5,
+      "renders": [
+        57.8999999910593,
+        28.5
+      ],
+      "errors": [],
+      "recap": true
+    },
+    {
+      "name": "60s away, recent intro",
+      "source": 1,
+      "sample": 4,
+      "readyMs": 321.5,
+      "paintMs": 335.79999999701977,
+      "renders": [
+        61.5
+      ],
+      "errors": [],
+      "recap": true
+    }
+  ]
+}

@@ -54,5 +54,29 @@ calls per version. All four complete save states and their canonical hashes
 matched, with 378, 320, 321 and 323 kills. The offline fixture updates only
 its source binding. Source validation and task context checks pass.
 
-Next action: finish the browser and pacing checks, then verify GitHub CI and
-integrated Android acceptance. Self-review only. The candidate is unreleased.
+The focused checks cover 3,806 curve and purchase assertions, six causal
+controls, 1,924 team assertions, 907 Wisp progression assertions, 28,896
+contribution preservation assertions and 14,783 Farm recap assertions.
+Chromium 158 passed 758 browser assertions across 12 mobile profiles. A
+separate production-VM check funded one Auto-Empower at Ember level 70.
+Live and offline both bought level 71 for the same price and reached the
+same Power, enemy HP and empty wallet.
+
+A matched seven-day, three-check-in/day campaign used the existing
+`endless-campaign.cjs` `idle_checkins` policy on both source versions. Max
+Rifts matched for days 1–5 (30, 40, 47, 48, 55). At day 7 the candidate
+reached Rift 76 with 10 Ascends and the baseline reached Rift 90 with 9
+Ascends. The candidate recruited Gale a simulated day earlier. These are
+coupled spending and Ascend decisions from one policy, not calendar forecasts
+or evidence that any fixed-level Wisp lost damage.
+
+[PR #89](https://github.com/xariib/Lumenfall/pull/89) began at `81ffca9f`.
+Startup PR #88 then reached main at `b14e4552`. The changes combine without a
+product conflict. The shared golden changed its source digest in both PRs.
+The combined source `9809155b7ff91ff6483f97afdbc2b3ed5cb46f887681c74fbebcf4b6753fa48b`
+passes the focused curve check and the same paired replay against `b14e4552`.
+All four canonical endpoints still match. Only the golden source digest
+changed relative to the updated main.
+
+Next action: verify GitHub CI on the updated PR and integrated Android
+acceptance. Self-review only. The candidate is unreleased.
