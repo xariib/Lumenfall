@@ -7239,13 +7239,29 @@ function formationRecommendationText(){
  * same hit formula. Context-only Duskguard/Pathfinder damage Bonds do not
  * directly multiply Guardian Tap.
  */
-function spiritPower(sp, level){
-  if(Amount.le(level,0)) return 0;
+function wispUnsmoothedPower(sp,level){
   // One level curve for the entire roster. Later recruits gain roles and a
   // modest strength advantage, rather than an 88,000x base-Power advantage.
   var growth=Amount.mul(Amount.mul(Math.min(26,sp.basePower),level),Amount.add(1,Amount.mul(0.01,Amount.sub(level,1))));
   var developed=Amount.mul(352,Amount.pow(Amount.max(0,Amount.sub(level,70)),2));
   return Amount.add(growth,Amount.mul(developed,wispLevelStrength(sp)));
+}
+var wispDevelopmentPower={};
+function spiritPower(sp,level){
+  if(Amount.le(level,0)) return 0;
+  if(Amount.le(level,50) || Amount.ge(level,80)) return wispUnsmoothedPower(sp,level);
+  var power=wispDevelopmentPower[sp.id];
+  if(!power){
+    power=wispDevelopmentPower[sp.id]=[];
+    var next=wispUnsmoothedPower(sp,80);
+    // Work back from the established late curve. Advance only enough Power
+    // to keep each Empower within 25% without reducing paid damage.
+    for(var l=79;l>50;l--){
+      next=Amount.max(wispUnsmoothedPower(sp,l),Amount.div(next,1.25));
+      power[l]=next;
+    }
+  }
+  return power[level];
 }
 function wispLevelStrength(sp){
   return {ember:1,tide:0.8,stone:1.1,gale:0.9,thorn:0.9,void:1.15,aurora:0.9,titan:1.25}[sp.id] || 1;
