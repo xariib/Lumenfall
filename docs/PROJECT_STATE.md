@@ -211,6 +211,6 @@ startup path, the measured context reduction and the verification status.
 ## Android update verification
 
 The public Android 0.2.210 APK passed the signing, manifest, dependency and
-updater audit. Play Protect acceptance is open for the next update. Scan the
-signed release candidate on a certified phone and use the exact same bytes if
-the update is published. [Play Protect checkpoint](tasks/PLAY_PROTECT_NEXT_UPDATE_001.md)
+updater audit. The release workflow requires a green Play Protect scan tied
+to the exact signed candidate before publication. The phone scan of the next
+game update remains open. [Play Protect checkpoint](tasks/PLAY_PROTECT_NEXT_UPDATE_001.md)
