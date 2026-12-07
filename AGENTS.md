@@ -32,6 +32,11 @@ setup, and source guides as needed.
   permissions again for Lumenfall project.” Clarify missing requirements,
   including gameplay decisions. Merge, build, signing, release, reruns and
   cleanup must fit the task. Documentation work carries no APK release scope.
+- Publish a Lumenfall Android APK only after Google Play Protect shows a
+  green result for that exact signed APK on a certified phone. Use the Android
+  release workflow with the scanned SHA-256 and retained evidence. A harmful
+  warning or missing green result leaves the update unpublished.
+  [Release procedure](docs/tasks/PLAY_PROTECT_NEXT_UPDATE_001.md).
 - Create new chats, rename chats, or use subagents or messaging tools only on
   explicit request. The feature owner needs no separate Lead or writer assignment.
 - Read affected code and original requirements before editing. Verified code

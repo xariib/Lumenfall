@@ -5,12 +5,25 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: Publish only after all integrated-commit CI and APK checks pass
+        description: Publish a previously scanned signed candidate
         type: boolean
         default: false
+      candidate_run_id:
+        description: Successful signed candidate build run ID
+        type: string
+      play_protect_green:
+        description: I observed a green Google Play Protect scan on the exact APK
+        type: boolean
+        default: false
+      scanned_apk_sha256:
+        description: SHA-256 of the exact APK scanned on the phone
+        type: string
+      play_protect_evidence:
+        description: Public-safe reference to the retained scan screenshot (published in the receipt)
+        type: string
 
 permissions:
-  contents: write
+  contents: read
   actions: read
 
 concurrency:
@@ -19,6 +32,7 @@ concurrency:
 
 jobs:
   build-apk:
+    if: '!inputs.publish'
     runs-on: ubuntu-latest
 
     steps:
@@ -26,12 +40,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
-      - name: Require integrated validation before publishing
-        if: inputs.publish
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: node scripts/ci/release-ci-gate.cjs
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -374,23 +382,33 @@ jobs:
             Lumenfall.apk
             release-evidence/
 
-      - name: Publish verified APK release
-        if: inputs.publish
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/main --jq .object.sha)" = "$GITHUB_SHA"
-          node scripts/ci/android-release-version.cjs --check-published
-          TAG="android-$EXPECTED_VERSION_CODE"
-          gh release create "$TAG" Lumenfall.apk release-evidence/assets.json release-evidence/apk-sha256.txt release-evidence/emulator-upgrade.json release-evidence/in-app-updater.json release-evidence/identity.txt release-evidence/commit.txt release-evidence/security.json release-evidence/dependency-audit.json \
-            --target "$GITHUB_SHA" --latest \
-            --title "Lumenfall Android $EXPECTED_VERSION_NAME" \
-            --notes "Verified game update from $GITHUB_SHA. Changes and exact-source validation are recorded in docs/PROJECT_STATE.md and the merged pull request. Existing progression, purchases, both save slots, package identity and signing certificate are retained. Back up in Settings before updating, then install Lumenfall.apk as an update without uninstalling. Physical-phone, exact WebView60, TalkBack and human pacing acceptance remain separate checks."
-
       - name: Remove temporary signing copy
         if: always()
         shell: bash
         run: rm -f "$RUNNER_TEMP/lumenfall-signing/Lumenfall-debug.keystore" "$HOME/.android/debug.keystore"
+
+  publish-apk:
+    if: inputs.publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Publish the exact APK with a green Play Protect scan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE_RUN_ID: ${{ inputs.candidate_run_id }}
+          PLAY_PROTECT_GREEN: ${{ inputs.play_protect_green }}
+          SCANNED_APK_SHA256: ${{ inputs.scanned_apk_sha256 }}
+          PLAY_PROTECT_EVIDENCE: ${{ inputs.play_protect_evidence }}
+        run: node scripts/ci/promote_android_release.cjs

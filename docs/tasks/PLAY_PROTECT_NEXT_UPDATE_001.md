@@ -4,6 +4,8 @@ Original request, 7 December 2026: "Check everything for my game so next time i 
 
 The public APK audit passed. The next update and its Google Play Protect result are pending. The audit started from main `f5e548df` in worktree `C:/lf-play-protect-next-update`. This follow-up covers the existing GitHub APK and in-game update channel. [PR #63](https://github.com/xariib/Lumenfall/pull/63) still tracks the separate Google Play bundle and requires reconciliation with current main. [PR #90](https://github.com/xariib/Lumenfall/pull/90) owns the pending Ascension change.
 
+On 7 December 2026 the user confirmed the release decision. "Can you make sure we scan the exact next Lumenfall update with Play Protect before you publish it, and only release it if the scan is green?" The release workflow will require a human-confirmed green scan for the exact APK, the scanned SHA-256, and a reference to retained evidence. This prevents a different build from being published under the scan result. A warning or missing positive result leaves the update unpublished. The release work started from main `433fdd75` in worktree `C:/lf-play-protect-next-update` on branch `release/play-protect-gate`.
+
 ## Findings from the public APKs
 
 | Public version | SHA-256 from anonymous download | Phone evidence |
@@ -20,14 +22,18 @@ The public APK audit passed. The next update and its Google Play Protect result 
 
 ## Next update acceptance
 
-1. Build the actual update from integrated main using [Build Android APK](../../.github/workflows/build-android.yml) with `publish: false`. Use the successful run's `signed-apk-<run-id>` artifact and record its source commit, version, SHA-256 and verification receipts. Run the existing integrated-commit release validation for the same source commit. Preserve the signed artifact so publishing can use its exact bytes.
-2. On a certified Android phone with Play Protect on, open that exact APK using the Android installer over the same file-download route used by players. Keep the existing Lumenfall installation for an in-place update. If Google offers **Scan app**, allow it to finish. Record the full result, APK hash, Android/Play Protect version, install source and whether the in-place update kept both saves. A prompt asking to scan is an invitation for evaluation. An explicit harmful-app verdict needs investigation. A normal install with no prompt only establishes that the warning did not appear on that test. If testing the in-game route specifically requires serving the candidate, repeat that route on a test device after promotion and record it separately. [Google warning guidance](https://developers.google.com/android/play-protect/warning-dev-guidance)
-3. If Google flags it as harmful, capture the full warning and installation source and tie them to the exact public or candidate hash. Review the reason against Google's guidance and assemble the package, version, hash, signing fingerprint, official download, and permission and updater evidence for the classification appeal if the warning appears erroneous. This audit makes no submission. [Play Protect appeal form](https://support.google.com/googleplay/android-developer/contact/protectappeals)
-4. Use the same signed file if this update is accepted for publication. The normal `publish: true` dispatch starts a fresh build and assigns its own version. It cannot certify the previously scanned bytes. Follow the [0.2.95 promotion precedent](../qa/play-protect-001/release-1000095/release-validation.json) using the existing release gate, confirming the source is still integrated main and the candidate version code exceeds every published APK version. Run the existing [release CI gate](../../scripts/ci/release-ci-gate.cjs) and compare the candidate version with the published APKs using the [release version logic](../../scripts/ci/android-release-version.cjs). Verify the same checksum on the candidate and the anonymous versioned and latest downloads, and retain the standard release assets listed in the [build workflow](../../.github/workflows/build-android.yml).
+1. Build the actual update from integrated main using [Build Android APK](../../.github/workflows/build-android.yml) with `publish: false`. Use the successful run's `signed-apk-<run-id>` artifact. Record the run ID, source commit, version and SHA-256. Run the existing integrated-commit release validation for the same source commit.
+2. On a certified Android phone with Play Protect enabled, verify the SHA-256 of the APK to be scanned against `apk-sha256.txt`. Open the file through the normal Android installer. Keep the existing Lumenfall installation for an in-place update. If Google offers **Scan app**, allow it to finish. Record the explicit green result, APK hash, Android and Play Protect versions, install source, and whether both saves survived the update. Keep a screenshot of the result. A scan offer or a silent install leaves the release pending until there is an explicit green result. [Google warning guidance](https://developers.google.com/android/play-protect/warning-dev-guidance)
+3. If Google flags the APK as harmful, capture the full warning and exact candidate hash. Review the reason against Google's guidance and assemble the package, version, hash, signing fingerprint, official download, and permission and updater evidence for a classification appeal if the warning appears erroneous. [Play Protect appeal form](https://support.google.com/googleplay/android-developer/contact/protectappeals)
+4. Dispatch **Build Android APK** on `main` with `publish: true`, the original `candidate_run_id`, `play_protect_green: true`, the `scanned_apk_sha256` and a public-safe `play_protect_evidence` reference to the retained screenshot. The publisher downloads that run's artifact and matches the actual APK hash to the scan and build receipts. It uses the original version and rechecks the [integrated release CI](../../scripts/ci/release-ci-gate.cjs), current main commit and published version floor before publication. A moved commit or expired artifact requires a new candidate and a fresh scan. The release contains `play-protect.json` with the human confirmation, hash, build run ID and evidence reference. Compare the public versioned and latest downloads to the verified hash. Use this workflow for public APK promotion.
 
-Documentation and self-review only. No gameplay, APK, distribution, CI or signing
-changes in this audit. Acceptance stays open until a Play Protect outcome on
-the actual next update is observed. Google controls its classification.
+## Verification and continuation
 
-Next action when the next update is ready: build the unpublished signed
-candidate and capture the phone scan against its SHA-256.
+The release update changes the build workflow, promotion script and their
+tests, plus this checkpoint and project instructions. Signing, Android
+manifest, updater, gameplay and save files are outside the diff. Local
+regression controls cover missing or non-green evidence, candidate
+provenance, changed APK bytes, wrong receipts, CI failure, stale versions,
+and main moving before publish. The phone scan and public release of the
+actual next game update remain pending. A release operator records Google's
+result from the phone and CI verifies the APK hash and build provenance.
