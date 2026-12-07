@@ -207,3 +207,10 @@ against current main before implementation; this sync does not start those tasks
 
 [Codex startup and continuation](tasks/CODEX_STARTUP_001.md) records the shorter
 startup path, the measured context reduction and the verification status.
+
+## Android update verification
+
+The public Android 0.2.210 APK passed the signing, manifest, dependency and
+updater audit. Play Protect acceptance is open for the next update. Scan the
+signed release candidate on a certified phone and use the exact same bytes if
+the update is published. [Play Protect checkpoint](tasks/PLAY_PROTECT_NEXT_UPDATE_001.md)
