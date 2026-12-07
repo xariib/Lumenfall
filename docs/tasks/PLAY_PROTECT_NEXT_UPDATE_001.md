@@ -57,3 +57,9 @@ remained `android-1000210`. The [unpublished candidate build](https://github.com
 has started on `a7a8310f`. After the build, verify the artifact checksum and
 verify the phone result before promotion. This evidence branch keeps the
 candidate's source commit stable on main.
+
+The Ascension owner added a main checkpoint at `4584896a` and dispatched a
+[new unpublished build](https://github.com/xariib/Lumenfall/actions/runs/47925169778).
+The earlier candidate build was cancelled before it could delay the current
+main build. Use the replacement candidate once its exact APK and version are
+verified. Keep the public release on hold until the phone scan is green.
