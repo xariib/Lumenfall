@@ -1,6 +1,6 @@
 # WISP_EMPOWER_DAMAGE_SMOOTHING_001
 
-Status: in progress. Owner is the current feature chat.
+Status: integrated, release acceptance pending. Owner is the current feature chat.
 
 ## Request and baseline
 
@@ -78,5 +78,23 @@ passes the focused curve check and the same paired replay against `b14e4552`.
 All four canonical endpoints still match. Only the golden source digest
 changed relative to the updated main.
 
-Next action: verify GitHub CI on the updated PR and integrated Android
-acceptance. Self-review only. The candidate is unreleased.
+## Integration checkpoint
+
+All eight applicable workflows passed on PR head `6b9122b7`, including the
+full [pre-merge validation](https://github.com/xariib/Lumenfall/actions/runs/47879948514),
+all four stateful shards and isolated offline catch-up. PR #89 merged at
+`908d139e5d911774d906f0acd6fa1b6cf454ea77`, with the same tree as the tested PR.
+Dispatched all nine exact-main workflows against the merge commit. The earlier
+[signed candidate](https://github.com/xariib/Lumenfall/actions/runs/47879368830)
+passed save-preserving emulator upgrade and retail launch on the pre-startup
+reconciliation build. Startup's separate Android 0.2.209 publication preceded
+the merge to preserve its exact-main release gate.
+
+A second seven-day campaign used `idle_patient_checkins`, with idle Push and
+at least a day between later Ascends. The candidate reached Rift 100 with
+5 Ascends and the baseline reached Rift 90 with 4. A separate complete scan
+of levels 51–10,000 for each Wisp confirmed monotonic gains at or below 25%
+and no loss of base Power. The largest affected interval was Ember 53–78.
+
+Next action: verify all nine integrated workflows, then run and verify the
+signed release from exact main. Self-review only. This feature is unreleased.
