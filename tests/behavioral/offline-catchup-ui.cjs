@@ -92,18 +92,17 @@ async function run(){
  // Real page reload after interruption, no unload write may erase the debt.
  await evaluate('localStorage.setItem(window.__lumenfallQaContext.phaseKey,"1")');
  await send('Page.reload');await until('!!window.__lumenfallQaBridge && window.__lumenfallQaBridge.getFlags().offlineBusy','restart catch-up starts');await until('!window.__lumenfallQaBridge.getFlags().offlineBusy','restart catch-up');
- // Offline work can commit before this return's intro completes. Finish that
- // generation before counting callbacks for the next independent failure case;
- // otherwise cancelling this intro can be mistaken for the next intro ending.
+ // Observe the settled return before counting intro callbacks for the next
+ // independent failure case.
  await until('!window.__lumenfallQaBridge.getFlags().resumeFlowBusy&&document.getElementById("startup-intro").style.display==="none"','restart return intro finishes');
  const restarted=await stateSummary();assert(restarted.kills-resumed.kills===swiftGolden.phases[2].kills&&restarted.primaryKills===restarted.kills,'restart awards interrupted window once');
  records.push({case:'interruption/restart',interrupted,restarted});
- // Failure ends offline work immediately; presentation remains busy until the
- // real intro callback. The next real return must still retry the whole window.
+ // Failure closes the intro and exposes recovery. The next real return must
+ // still retry the whole window.
  const failureIntroCallbacks=await evaluate('window.__qaForgeStartup.callbacks');
  await evaluate('(()=>{const b=window.__lumenfallQaBridge;b.dispatchVisibility(true);b.advanceTime(28800000);b.offlineTest.failNext();b.dispatchVisibility(false);})()');
  const failedWork=await stateSummary();assert(!failedWork.flags.offlineBusy&&failedWork.flags.offlinePending,'failed simulation clears work and retains unpaid time');
- assert(failedWork.kills===restarted.kills&&failedWork.primaryLastSeen===restarted.lastSeen,'failure preserves endpoint while intro finishes');
+ assert(failedWork.kills===restarted.kills&&failedWork.primaryLastSeen===restarted.lastSeen,'failure preserves the last committed endpoint');
  await until('window.__qaForgeStartup.callbacks>'+failureIntroCallbacks,'failed return real intro callback');
  const failed=await stateSummary();assert(!failed.flags.offlineBusy&&!failed.flags.resumeFlowBusy&&failed.flags.offlinePending,'failed resume clears busy flags');assert(failed.kills===restarted.kills&&failed.primaryLastSeen===restarted.lastSeen,'failed resume preserves endpoint');
  await evaluate('(()=>{const b=window.__lumenfallQaBridge;b.dispatchVisibility(true);b.dispatchVisibility(false);})()');

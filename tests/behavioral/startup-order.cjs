@@ -72,4 +72,39 @@ for(const thrown of [false,true]){
  const a=app();a.classes.delete('startup-pending');a.document.hidden=true;a.visibility();a.clock+=500;a.document.hidden=false;a.visibility();
  eq(a.events.filter(e=>e==='clock-reset').length,1,'settled short resume restarts foreground clock');eq(a.events.includes('offline'),false,'sub-second return retains original no-offline path');
 }
+const pumpStart=source.indexOf('function cancelOfflineCatchup(){');
+const pumpEnd=source.indexOf('function fmtDuration(',pumpStart);
+assert(pumpStart>0&&pumpEnd>pumpStart);
+for(const outcome of ['commit','error','cancel']){
+ const queue=new Map(),callbackResults=[],base={lastSeen:1000};
+ let nextTimer=0,saves=0,closed=0;
+ const ctx=vm.createContext({
+  state:base,offlineCatchup:null,offlinePending:false,resumeFlowBusy:true,
+  Date:{now:()=>61000},offlineCapHours:()=>12,clonePersistedValue:structuredClone,offlineProcessingClock:()=>0,
+  setTimeout(fn){const id=++nextTimer;queue.set(id,fn);return id;},clearTimeout:id=>queue.delete(id),
+  saveState(){saves++;eq(queue.size,0,'pending timer cleared before commit');return true;},
+  offlineProgressSteps:function*(){
+   try{
+    eq(queue.size,1,'the next timer overlaps the current slice');
+    yield;
+    eq(queue.size,1,'only one timer waits during each slice');
+    if(outcome==='error')throw Error('offline slice failed');
+    return 'result';
+   }finally{closed++;}
+  }
+ });
+ vm.runInContext(source.slice(pumpStart,pumpEnd),ctx);
+ ctx.applyOfflineProgress((result,error)=>callbackResults.push(error?error.message:result));
+ eq(ctx.state===base,true,'yield keeps the authoritative state detached');
+ if(outcome==='cancel')ctx.cancelOfflineCatchup();
+ else {
+  const [id,run]=queue.entries().next().value;
+  queue.delete(id);
+  run();
+ }
+ eq(queue.size,0,'settling removes the scheduled slice');
+ eq(closed,1,'cursor closes exactly once');
+ eq(saves,outcome==='commit'?1:0,'only successful completion saves');
+ eq(callbackResults,[{commit:'result',error:'offline slice failed',cancel:'Offline catch-up cancelled'}[outcome]],'settlement callback fires once');
+}
 console.log(JSON.stringify({status:'PASS',checks,sourceSha256:crypto.createHash('sha256').update(source).digest('hex')}));

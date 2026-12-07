@@ -14685,6 +14685,9 @@ function applyOfflineProgress(done){
 
   function pump(){
     if(offlineCatchup!==job) return;
+    // Let the browser's timer delay overlap this slice of work. The next
+    // slice still runs in a separate task, with input and painting in between.
+    if(done) job.timer = setTimeout(pump,0);
     var step, error = null;
     state = job.working;
     try{ step = job.cursor.next(); }
@@ -14693,10 +14696,8 @@ function applyOfflineProgress(done){
       job.working = state;
       state = job.base;
     }
-    if(!error && !step.done){
-      if(done){ job.timer = setTimeout(pump,0); return; }
-      return;
-    }
+    if(!error && !step.done) return;
+    if(done) clearTimeout(job.timer);
     offlineCatchup = null;
     if(!error){
       state = job.working;
