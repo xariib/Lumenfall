@@ -96,13 +96,13 @@ updater only uses the public GitHub release feed and verifies the downloaded
 APK. At this check the public APK was
 [0.2.210](https://github.com/xariib/Lumenfall/releases/tag/android-1000210),
 SHA-256 `375a6f384289c08566af6b52d39cdff01812508f6b1491b49a62b0b32a7ba9a4`.
-If the warning came from Settings → App updates, that is the likely APK
-when following the current feed. The separate
+The user confirmed the red warning appeared in Settings → App updates
+while trying to install 0.2.210. The version and route are user-confirmed.
+The official release checksum was verified independently, and the phone's
+cached APK was not extracted. The separate
 [0.2.213 candidate](https://github.com/xariib/Lumenfall/actions/runs/47925169778/artifacts/16108063240),
 SHA-256 `444626705cb53bd55cf1b94f3a26cd3e5d78b3fdd1f03cac94ccd450518390a3`,
-has never been in the public update feed. Attribute the warning to either
-hash only after identifying the install source and APK. Neither the old green
-Lumenfall 0.2.95 result nor the Wyrdholt result clears the pending release.
+remains unpublished and awaits a phone scan of those exact bytes.
 
 Comparison on downloaded APKs with Android Build Tools 36.0.0. Both
 Lumenfall APKs target API 34, have min SDK 22, and declare
@@ -124,8 +124,41 @@ receipts for that review. The APKs and release workflow remain unchanged,
 and no external submission was made. [Google warning guidance](https://developers.google.com/android/play-protect/warning-dev-guidance)
 · [Play Protect appeal form](https://support.google.com/googleplay/android-developer/contact/protectappeals)
 
-Next action is to identify whether the red result was from Lumenfall's
-Settings → App updates or from the signed 0.2.213 download. If the exact
-candidate received the warning, it fails phone acceptance. If the warning
-was for 0.2.210, investigate that release's classification separately and
-retain the requirement for an explicit green scan on the exact next APK.
+## 7 December verification and Play Protect review draft for 0.2.210
+
+Fresh anonymous downloads from the versioned and latest GitHub URLs match
+the published checksum above. Android Build Tools 36.0.0 verified both APK
+signature schemes v1 and v2, package `com.lumenfall.app`, version code
+`1000210`, and the established signer with SHA-256
+`a91cbf3427d2ceb1cdbe07e5225f17d471b1829e52f7ab66497e754975ad3e21`.
+The manifest and WebView security checks passed. The release's mobile code
+and lockfile match current main, and a fresh production lockfile npm audit
+reported zero known advisories. The updater verifies size, SHA-256, package,
+version and signer again before handing the downloaded APK to Android's
+installer. The local verification does not resolve Google's classification.
+[Public release](https://github.com/xariib/Lumenfall/releases/tag/android-1000210)
+· [Signed release workflow](https://github.com/xariib/Lumenfall/actions/runs/47887312370)
+
+Draft statement for Google's review.
+
+> Please review the Google Play Protect classification of Lumenfall 0.2.210,
+> version code 1000210, package com.lumenfall.app, APK SHA-256
+> 375a6f384289c08566af6b52d39cdff01812508f6b1491b49a62b0b32a7ba9a4.
+> On 7 December 2026 a player selected Settings → App updates in Lumenfall
+> and confirmed that the offered update was 0.2.210. The Danish Play Protect
+> dialog stated “En skadelig app er blokeret.”
+>
+> The official APK is distributed through the xariib/Lumenfall GitHub release
+> android-1000210. The game requests Internet access for the update feed,
+> REQUEST_INSTALL_PACKAGES to open Android's installer for its own signed
+> update, and an app-specific signature-protected AndroidX broadcast
+> permission. The updater uses the official HTTPS release assets and verifies
+> the APK's size, checksum, package, version and signer before asking Android
+> to present its installer. Please review the exact published file above.
+
+The [Google appeal form](https://support.google.com/googleplay/android-developer/contact/protectappeals)
+requires a contact email and a VirusTotal entry for the exact APK. A public
+lookup could not verify an existing entry. No upload or appeal submission
+occurred. Continue the public 0.2.210 review using its exact hash. Keep the
+separate 0.2.213 candidate unpublished until an explicit green scan on a
+certified phone is recorded for its own hash.
