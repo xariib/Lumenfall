@@ -67,10 +67,12 @@ async function run(){
   assert(touched.state.autoAscendTargetDepth===16&&!touched.state.autoAscendEnabled,'manual choice preserves legacy target and retired flag');
   assert(JSON.stringify(touched.state.activeStudies)===JSON.stringify(before.state.activeStudies),'touch reset retains paid work');
   await evaluate('(()=>{var b=window.__lumenfallQaBridge,s=b.getState();s.depth=s.enemyDepth=45;s.enemyHp=s.enemyMaxHp=b.enemyHpFor(45);b.setState(s);b.renderLayout();})()');
-  const denied=await evaluate('autoTargetObservation(window.__lumenfallQaBridge)');
-  assert(await evaluate('document.getElementById("ascend-btn").disabled'),'same rewarded clear is disabled');
+  const repeatBefore=await evaluate('autoTargetObservation(window.__lumenfallQaBridge)');
+  assert(await evaluate('!document.getElementById("ascend-btn").disabled'),'tie permits reset');
+  const repeatGain=await evaluate('window.__lumenfallQaBridge.ascendBreakdown().gain');
   await evaluate('document.getElementById("ascend-btn").focus({preventScroll:true})');await key('Enter');
-  assert(JSON.stringify(await evaluate('autoTargetObservation(window.__lumenfallQaBridge)'))===JSON.stringify(denied),'native input cannot bypass disabled record gate');
+  const repeatAfter=await evaluate('autoTargetObservation(window.__lumenfallQaBridge)');
+  assert(repeatAfter.state.ascendRewardedDepth===44&&repeatAfter.state.prisms===repeatBefore.state.prisms+repeatGain&&repeatGain<=Math.floor(gain/10)&&repeatAfter.primary===repeatAfter.recovery,'native repeat commits capped payout and preserves record');
   await evaluate('(()=>{var b=window.__lumenfallQaBridge,s=b.getState();s.depth=s.enemyDepth=46;s.enemyHp=s.enemyMaxHp=b.enemyHpFor(46);b.setState(s);b.renderLayout();document.getElementById("ascend-btn").scrollIntoView({block:"center"});document.getElementById("ascend-btn").focus({preventScroll:true});})()');
   const next=await evaluate('autoTargetObservation(window.__lumenfallQaBridge)'),nextGain=await evaluate('window.__lumenfallQaBridge.ascendBreakdown().gain');await key('Space');
   const chosen=await evaluate('autoTargetObservation(window.__lumenfallQaBridge)');assert(chosen.state.ascendCount===next.state.ascendCount+1&&chosen.state.prisms===next.state.prisms+nextGain&&chosen.state.ascendRewardedDepth===45,'trusted keyboard commits next manual record');

@@ -52,20 +52,25 @@ function verify(html){
  const before=clone(q.get());eq(t.toggle(),false,'retired toggle unavailable');eq(t.target('15'),false,'retired target unavailable');eq(t.automatic(),false,'direct automatic Ascend rejected');eq(q.get(),before,'retired actions are pure');
  // Forward-only eligibility, exact preview, Farm return depth and actual paid
  // reset. Old lifetime Ascend count never imposes an impossible migration gate.
- eq(t.next(),280,'user next rewarded clear is280, not9046 or record reset');eq(t.eligible(),false,'Farm return280 represents clear279');eq(q.prismPreview().gain,0,'user previously rewarded clear grantszero');
+ eq(t.next(),280,'user next rewarded clear is280, not9046 or record reset');eq(t.eligible(),true,'Farm allows manual reset at clear279');eq(q.prismPreview().gain,0,'user previously rewarded clear grantszero');
  for(const benchmark of [0,15,279,1000])for(const clear of [0,14,15,16,279,280,1001])for(const farm of [false,true]){
   const s=q.fresh();s.maxDepthEver=Math.max(clear,benchmark)+2;s.ascendRewardedDepth=benchmark;s.ascendCount=benchmark?9045:0;s.prisms=1000;s.lastSeen=CLOCK;s.questDay=q.day();
   s.depth=farm?1:clear+1;s.riftMode=farm?'farm':'push';s.farmDepth=farm?1:0;s.farmReturnDepth=farm?clear+1:0;s.enemyDepth=s.depth;s.enemyHp=s.enemyMaxHp=1e100;
   s.activeStudies=[{id:'wispascend',slot:0,remainingSec:123,totalDurationSec:1000,speedMult:1}];
-  q.set(s);const allowed=clear>=Math.max(15,benchmark+1),initial=clone(q.get()),gain=q.prismPreview().gain;
-  eq(t.eligible(),allowed,'independent eligibility '+benchmark+'/'+clear+'/'+farm);eq(gain>0,allowed,'independent preview gate');
-  const success=q.ascend();eq(success,allowed,'actual manual gate');
-  if(allowed){eq(q.get().prisms,1000+gain,'exact quoted manual credit');eq(q.get().ascendRewardedDepth,clear,'benchmark advances to actual clear');eq(q.get().ascendCount,initial.ascendCount+1,'one manual reset');eq(q.get().activeStudies,initial.activeStudies,'manual reset preserves paid work');}
-  else eq(q.get(),initial,'rejected reset preserves every field');
+  q.set(s);const initial=clone(q.get()),gain=q.prismPreview().gain;
+  eq(t.eligible(),true,'anytime reset '+benchmark+'/'+clear+'/'+farm);
+  const expected=require('./prism-earning-reference.cjs').reward(clear,benchmark,0,0);
+  eq(gain,expected,'independent payout for cleared Rift');eq(q.ascend(),true,'actual manual reset');
+  eq(q.get().prisms,1000+gain,'quoted manual credit');
+  eq(q.get().ascendRewardedDepth,clear>=15?Math.max(clear,benchmark):benchmark,'record only advances');
+  eq(q.get().ascendCount,initial.ascendCount+(clear>=15?1:0),'milestone requires clear 15');
+  eq(q.get().activeStudies,initial.activeStudies,'reset preserves paid work');
  }
  for(const record of [Math.pow(2,53),1e30]){
   const s=q.fresh();s.depth=record+1;s.maxDepthEver=record*2;s.ascendRewardedDepth=record;q.set(s);const initial=clone(q.get());
-  ok(t.next()>record,'legacy-wide record shows a strictly higher representable next Rift');eq(t.eligible(),false,'legacy-wide repeated clear cannot reset');eq(q.prismPreview().gain,0,'legacy-wide repeated clear haszero reward');eq(q.ascend(),false,'actual wide repeat is rejected');eq(q.get(),initial,'wide denial preserves all progress');
+  ok(t.next()>record,'legacy-wide record shows a strictly higher representable next Rift');eq(t.eligible(),true,'wide repeat allows reset');
+  const quote=q.prismPreview().gain;ok(quote<=Math.sqrt(record)/5,'wide repeat stays capped');
+  eq(q.ascend(),true,'wide repeat commits');eq(q.get().ascendRewardedDepth,record,'wide record retained');
  }
  // Hostile imported ON state, plus hostile in-memory toggle, cannot create
  // online/offline resets or Prism rewards at a once-farmable tiny target.
@@ -146,8 +151,8 @@ function verify(html){
 }
 const mutations=[
  ['early-uptime','return Math.max(abilityCycleSeconds(),rank<8 ? 13 : 4.8);','return abilityCycleSeconds();'],
- ['repeat-reset','return clearedProgressionRift()>=nextAscendClearedRift();','return clearedProgressionRift()>=15;'],
- ['repeat-preview','if(full<=0 || cleared<=benchmark){','if(full<=0){'],
+ ['repeat-reset','return !resetInProgress && !offlineCatchup && !offlinePending && !persistenceBlocked;','return clearedProgressionRift()>=nextAscendClearedRift();'],
+ ['repeat-preview','Math.floor(Math.min(recordPayout,recordCeiling)/10)','full'],
  ['auto-reset','return false; // Automatic Ascension is retired, including imported ON states.','return true;'],
  ['duplicate-refund','retired.paid=true;','retired.paid=false;'],
  ['titan-monopoly','Math.min(26,sp.basePower)','sp.basePower'],

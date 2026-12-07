@@ -240,10 +240,11 @@ function rewardCase(source,a,mutation) {
     a.eq(q.ascend(),true,'actual Frontier/Dust Ascend');
     a.eq([q.get().prisms,q.get().motes],[1040,110],'Dust uses final40P exactly once');
     const repeat=clone(q.get());repeat.depth=repeat.enemyDepth=101;repeat.enemyHp=repeat.enemyMaxHp=1e100;q.set(repeat);
-    a.eq(q.prismPreview().gain,0,'rewarded Frontier benchmark prevents repeat rewards');
-    const before=clone(q.get());a.eq(q.ascend(),false,'same record cannot reset');a.eq(q.get(),before,'denial preserves entire paid endpoint');a.eq([q.get().prisms,q.get().motes],[1040,110],'same clear grants no Prisms or Dust');
+    a.eq(q.prismPreview().gain,4,'repeat is one tenth of actual record payout');
+    a.eq(q.ascend(),true,'tie resets');a.eq(q.get().ascendRewardedDepth,100,'repeat preserves record');
+    a.eq([q.get().prisms,q.get().motes],[1044,110],'repeat grants four Prisms and no Dust');
     const next=clone(q.get());next.depth=next.enemyDepth=102;next.enemyHp=next.enemyMaxHp=1e100;q.set(next);
-    a.eq(q.prismPreview().gain,5,'benchmark prevents repeated Frontier on next record');a.eq(q.ascend(),true,'manual next record');a.eq([q.get().prisms,q.get().motes],[1045,110],'next record pays only its earned reward');
+    a.eq(q.prismPreview().gain,5,'benchmark prevents repeated Frontier on next record');a.eq(q.ascend(),true,'manual next record');a.eq([q.get().prisms,q.get().motes],[1049,110],'next record pays only its earned reward');
     a.eq(app(source,x.storage).q.get().motes,110,'saved Dust is neither lost nor replayed');
   } finally {undo();}
 }
@@ -265,7 +266,7 @@ function rewards(source,a) {
         if(!extra)a.eq(preview,old,'complete old breakdown retained when no new milestone');
         q.set(s);previews++;
         if(previews%29===0 || (cleared===100 && benchmark===0 && swift===0 && rank===5)) {
-          a.eq(q.ascend(),cleared>=15&&cleared>benchmark,'actual sampled eligibility');
+          a.eq(q.ascend(),true,'actual sampled eligibility');
           a.eq(q.get().prisms,1000+want,'actual sampled Prism wallet');
           a.eq(q.get().motes,100+dust(want,rank),'actual sampled Mote wallet');
           a.eq(q.get().ascendRewardedDepth,cleared>=15?Math.max(cleared,benchmark):benchmark,'advance benchmark once');

@@ -2213,9 +2213,9 @@
             bridge.setState(a);var baseline=state(),quote=bridge.ascendBreakdown();assert(quote.gain===row[2],'independent manual record reward '+row.join('/'));
             ['live','offline'].forEach(function(kind){bridge.setState(baseline);var r=bridge.simulateTimeline(1,kind,PARITY_CLOCK_MS);assert(r.summary.ascends===0&&r.state.prisms===baseline.prisms&&r.state.ascendCount===baseline.ascendCount,'no live/offline automatic receipt '+kind);});
             bridge.setState(baseline);var receipt=bridge.ascendManual();assert(receipt.gain===row[2],'manual quote equals actual wallet credit');
-            assert(state().ascendCount===baseline.ascendCount+(row[2]>0?1:0),'only eligible choice resets once');
+            assert(state().ascendCount===baseline.ascendCount+1,'only eligible choice resets once');
             assertJsonEqual(state().activeStudies,baseline.activeStudies,'manual record preserves paid work');
-            if(!row[2])assertJsonEqual(state(),baseline,'same/lower clear leaves entire state unchanged');
+            if(!row[2])assert(state().depth===1&&state().ascendRewardedDepth===row[1],'same/lower reset preserves record');
             records.push({clear:row[0],benchmark:row[1],gain:receipt.gain});
           });finish('pass',{policy:'manual higher rewarded clear',records:records});return;
         }
@@ -2227,10 +2227,10 @@
           var killed=bridge.simulateTimeline(0,'offline',PARITY_CLOCK_MS);assert(killed.summary.kills===1&&killed.summary.ascends===0,'actual Boss clear keeps run');
           assert(killed.state.sigils===before.sigils+2,'Boss Sigils awarded before manual choice');assert(killed.state.depth===21,'cleared Boss advances once');
           var quoted=bridge.ascendBreakdown().gain,receipt=bridge.ascendManual();assert(receipt.gain===quoted&&state().ascendRewardedDepth===20,'one manual Boss-record receipt');assert(state().sigils===killed.state.sigils,'manual reset preserves paid Boss reward');
-          var repeat=state();repeat.riftMode='farm';repeat.depth=repeat.enemyDepth=19;repeat.farmDepth=19;repeat.farmReturnDepth=21;repeat.enemyHp=repeat.enemyMaxHp=bridge.enemyHpFor(19);bridge.setState(repeat);assert(!bridge.ascendEligibility().eligible,'Farm return at same rewarded clear cannot reset');
+          var repeat=state();repeat.riftMode='farm';repeat.depth=repeat.enemyDepth=19;repeat.farmDepth=19;repeat.farmReturnDepth=21;repeat.enemyHp=repeat.enemyMaxHp=bridge.enemyHpFor(19);bridge.setState(repeat);assert(bridge.ascendEligibility().eligible&&bridge.ascendBreakdown().gain===0,'Farm return allows reset for capped payout');
           repeat.farmReturnDepth=22;repeat.maxDepthEver=22;bridge.setState(repeat);assert(bridge.ascendEligibility().eligible&&!bridge.ascendEligibility().autoReady,'higher Farm return permits only manual choice');
           bridge.feedbackSave();var saved=JSON.parse(bridge.rawSave());bridge.setState(saved);assert(!bridge.ascendEligibility().autoReady,'saved/loaded eligibility stays manual');
-          finish('pass',{bossRewardBeforeManual:true,repeatDenied:true,farmReturnGate:true,savedAutomation:false});return;
+          finish('pass',{bossRewardBeforeManual:true,repeatCapped:true,farmReturnGate:true,savedAutomation:false});return;
         }
 
         case 'p2-wisp-progression-pacing': {

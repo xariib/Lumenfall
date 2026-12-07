@@ -11,6 +11,8 @@ per-Wisp damage, useful Support/utility damage and later recruits that do not
 make the rest of the team irrelevant. Near-continuous early Tide buffs were
 explicitly rejected. The user instructed completion without permission prompts.
 
+The reset and repeat eligibility below describe the November release. The December [anytime Ascension decision](../tasks/GAME_REVIEW_ASCENSION_001.md) supersedes them.
+
 Announced gameplay rules within that scope:
 
 - First manual Ascend requires clear15; subsequent Ascends require a clear

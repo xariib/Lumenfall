@@ -1,5 +1,7 @@
 # Lumenfall — current delivery status
 
+[Anytime manual Ascension](tasks/GAME_REVIEW_ASCENSION_001.md) is in validation. The proposed change preserves the current first and new-record rewards and pays 10% of the recorded payout on eligible repeat runs.
+
 [Wisp Empower damage smoothing](tasks/WISP_EMPOWER_DAMAGE_SMOOTHING_001.md) shipped in [Android 0.2.210](https://github.com/xariib/Lumenfall/releases/tag/android-1000210) through [PR #89](https://github.com/xariib/Lumenfall/pull/89) at `908d139e`. The transition around level 70 gives all eight Wisps damage gains of at most 25% per Empower. It brings some of the bonus forward and retains the original curve at level 80 and above. All nine integrated workflows passed. Signed emulator upgrade and in-app update preserved both saves and paid progression. [Public APK and update feed verification](qa/wisp-empower-damage-smoothing-001/android-public.json)
 
 The [Rift visual polish](tasks/RIFT_VISUAL_POLISH_001.md) shipped in [Android 0.2.207](https://github.com/xariib/Lumenfall/releases/tag/android-1000207) through [PR #86](https://github.com/xariib/Lumenfall/pull/86) at `752a7f6d`. The six regions use distinct lighting and framing with the original Hollow Serpent portrait. All nine integrated workflows passed. Signed emulator upgrade and in-app update preserved both saves and paid progression. Physical-phone, exact WebView 60 and TalkBack checks remain open. [Public APK and update feed verification](qa/rift-visual-polish-001/android-public.json)

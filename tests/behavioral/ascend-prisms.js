@@ -5,6 +5,7 @@ function prismEarningOracle(c,benchmark,tree,lab){
   function curve(q){return c<15?0:Math.max(1,Number(root(4n*BigInt(c)*q*q)/1000n));}
   var full=curve(p),reserve=benchmark>0&&full>0?curve(p-800n):0,progress=0;
   if(c<=benchmark)return {full:full,reserve:0,progressBonus:0,gain:0};
+  if(!full)return {full:0,reserve:0,progressBonus:0,gain:0};
   if(benchmark<=0)progress=full;
   else if(c>benchmark){
     var pp=p*p,upper=4n*pp*(BigInt(c)+BigInt(benchmark)),right=64n*pp*pp*BigInt(c)*BigInt(benchmark);

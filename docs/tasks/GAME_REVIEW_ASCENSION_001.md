@@ -1,0 +1,17 @@
+# Game review and anytime Ascension
+
+The owner requested a game-wide debugging and fair-play review, clearer and shorter cards, current Encyclopedia and Settings information, and manual Ascension at any point. Only clearing beyond the highest rewarded Rift should qualify for record rewards. Shorter runs should earn roughly 5–10% at most.
+
+Work started from main at f5e548df on feature/game-review-ascension-001 in C:/lf-anytime-ascension. The only open PR at startup was #63 for a separate Android Play candidate. The original checkout contains untracked attachments and is untouched.
+
+Baseline on Node 24.22.3 passed source validation, 341,654 independent Prism assertions and 1,924 team progression checks. The old code rejects manual resets before clear 15 and on all ties or lower clears. The wallet commits with both save slots. Existing save files record the highest rewarded clear but do not record its actual payout.
+
+The owner clarified that 30 was an example, the current numbers must remain, and the only implementation requested is anytime manual Ascension with 10% of the previous record payout until surpassing that record. Scope follows this correction. The UI shows the rule in Ascend, the tutorial, Settings and Encyclopedia. The unrelated catalog, menu and card changes explored locally are excluded.
+
+The first Prism reward still requires clear 15. Earlier restarts grant no currency, Deed/daily Ascension count or refresh of spent Resonate uses. From clear 15, every tie or lower clear pays a flat tenth of the actual payout at the highest rewarded Rift, rounded down to whole Prisms. Every repeat uses the same receipt. A higher clear uses the original reward formula including purchased bonuses and sets a new receipt. Old saves retained depth but omitted payout. Their record and wallet remain intact and their next record establishes the exact repeat reward. Preview also bounds an inconsistent receipt by the maximum possible payout at the recorded Rift. The payout receipt is committed alongside the wallet.
+
+Acceptance covers no-progress resets, first and repeated rewards, higher records, threshold and fractional rewards, Farm, save migration, rollback, restore, live/offline retirement of automation, mobile controls and signed-device save preservation.
+
+Local checks passed for the 341,654 independent Prism assertions, 4,734 persistence and payout checks, 15,664 Tree economy checks, 2,020 team progression checks with negative controls, 4,948 old-engine checks on Node 8.3 and the pre-existing fair-play suites (113 and 277 checks). New coverage earns a real 30-Prism reward using the original curve and verifies flat 3-Prism payouts at multiple lower depths, reloading, Farm, a zero-progress reset, a new record, failure/retry and an inconsistent receipt. Product changes are in index.html, plus the Ascension regression tests and rule documentation.
+
+Status is in progress. Next action is PR validation, integrated checks and device acceptance.

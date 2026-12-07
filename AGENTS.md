@@ -68,10 +68,13 @@ setup, and source guides as needed.
   outline or card highlight. [Decision](docs/tasks/MOBILE_FEEDBACK_001.md).
 - Forge upgrades have finite caps, target roughly 2–3 years of sustained
   progression with Lab help, and retain paid above-cap bonuses. [Calibration](docs/tasks/FORGE_YEARS_001.md).
-- Ascension is manual after clearing Rift 15. Each later Ascend requires a clear
-  above the highest previously rewarded clear. Preserve prior progress and the
-  validated one-time 100-Comet refund for former Auto-Ascend owners.
-  [Manual Ascension decision](docs/decisions/2026-11-16-manual-team-progression.md).
+- Manual Ascension can restart the run at any Rift. Clear Rift 15 to earn
+  Prisms and Ascension milestone credit. At or below the highest rewarded
+  clear, pay 10% of that record's actual payout, rounded down. A repeat keeps
+  the record and payout. Older saves without a payout receipt establish one
+  on the next new record. Preserve earlier progress and the validated one-time
+  100-Comet refund for former Auto-Ascend owners.
+  [Anytime Ascension](docs/tasks/GAME_REVIEW_ASCENSION_001.md).
   For eligible new records, calculate the bonus from the unrounded depth-curve
   difference with current Tree and completed Lab bonuses and round up once.
   Preserve first reward, protected base/earned bonus, minimum 1 for eligible

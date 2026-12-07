@@ -53,6 +53,30 @@ for(const c of [14,15,16,19,20,25,50,119,250])for(const benchmark of [0,15,c,500
  const before=clone(recovered.b.get());recovered.fail(true,false);eq(recovered.b.save(),false,'failed write returns false');recovered.fail(false,false);eq(recovered.b.save(),true,'retry succeeds');eq(recovered.b.get().prisms,before.prisms,'save retry does not award again');
  recovered.fail(false,true);eq(recovered.b.save(),false,'recovery write failure reported');recovered.fail(false,false);recovered.b.save();eq(recovered.b.get().prisms,before.prisms,'recovery retry does not award again');
 }
+// First actual clear 100 pays 30 with ten completed Clarity levels. Later
+// clears share that receipt across early resets, Farm, reload and save failure.
+{
+ const x=app(),b=x.b;
+ b.set(seed(x,100,0,0,10));eq(b.preview().gain,30,'existing first reward');
+ eq(b.manual(),true,'commit record');eq(b.get().ascendRecordPrisms,30,'persist actual payout');
+ for(const clear of [0,14,15,20,30,100,20]){
+   const s=clone(b.get()),wallet=s.prisms,count=s.ascendCount;
+   s.depth=s.enemyDepth=clear+1;s.maxDepthEver=Math.max(s.maxDepthEver,s.depth);
+   if(clear===30){s.riftMode='farm';s.farmDepth=s.depth=s.enemyDepth=1;s.farmReturnDepth=31;}
+   b.set(s);const want=clear>=15?3:0;eq(b.preview().gain,want,'flat repeat '+clear);
+   eq(b.manual(),true,'restart at '+clear);eq(b.get().prisms,wallet+want,'actual repeat wallet');
+   eq(b.get().ascendCount,count+(clear>=15?1:0),'empty resets cannot advance milestones');
+   eq(b.get().ascendRewardedDepth,100,'repeat preserves record');
+   eq(app(x.storage).b.get().ascendRecordPrisms,30,'cold load preserves receipt');
+ }
+ const deeper=clone(b.get());deeper.depth=deeper.enemyDepth=deeper.maxDepthEver=102;b.set(deeper);
+ const want=expected(101,100,0,10);eq(b.preview().gain,want,'original new-record policy');
+ const before=clone(b.get());x.fail(true,false);eq(b.manual(),false,'failed record write');eq(b.get(),before,'receipt and wallet roll back together');
+ x.fail(false,false);eq(b.manual(),true,'retry record');eq(b.get().ascendRecordPrisms,want,'higher record replaces repeat basis');
+ const saved=b.decode(b.export());eq(saved.ascendRecordPrisms,want,'backup carries actual payout');
+ const tooLarge=clone(b.get());tooLarge.depth=tooLarge.enemyDepth=16;tooLarge.ascendRecordPrisms=1e200;b.set(tooLarge);
+ eq(b.preview().gain,3,'inconsistent receipt cannot exceed physically possible record reward');
+}
 // Actual yielded offline transaction: private work, rollback, recovery failure,
 // retry and repeated return. Compare the real credited Prism wallet, not previews.
 for(const [c,benchmark,tree,lab] of [[20,100,7,0],[25,0,10,10],[50,20,9,5],[119,89,17,18]]){
