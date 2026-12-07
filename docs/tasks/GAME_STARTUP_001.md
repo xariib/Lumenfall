@@ -75,7 +75,10 @@ primary and recovery saves were preserved. Integrated commit `b14e4552`
 has the exact tree that passed the PR workflows.
 [PR validation receipt](../qa/game-startup-001/pr-validation.json)
 
-The nine workflow-dispatch runs are checking the integrated commit. The
+All nine workflow-dispatch runs passed on the integrated commit. The
 [integrated regression suite](https://github.com/xariib/Lumenfall/actions/runs/47879530449)
-includes the startup and isolated offline checks. Next action is to verify the
-nine exact-commit results and run the signed Android release workflow.
+includes the startup and isolated offline checks. [Exact-commit results](../qa/game-startup-001/integrated-validation.json)
+
+The [signed Android release workflow](https://github.com/xariib/Lumenfall/actions/runs/47882727993)
+is running on `b14e4552`. Next action is to verify its upgrade and emulator
+launch receipts, then verify the public APK, bundled assets and update feed.
