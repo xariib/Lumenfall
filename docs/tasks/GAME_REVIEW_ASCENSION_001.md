@@ -20,4 +20,6 @@ Four paired eight-hour replays made 115,200 independent one-second advances per 
 
 The second PR run at 2c8bf4dd hit the 25-second browser deadline in the Prism grid. Each fixture was rendering the same full layout twice. The revised test uses one render and verifies it against the state before rendering. All four positive browser scenarios passed locally, and all five negative controls caught their intended defects with the original timeout.
 
+At 479b4a29 the Tree suite passed on GitHub. In the broader Farm suite, the audit still treated a depth lock and an increased milestone counter as proof of a single manual action. Its updated audit observes the actual manual command and rejects a second mutation in the same command, including an otherwise zero-credit reset. It independently checks milestone eligibility. The full one-hour Farm parity scenario passed locally with all three causal defect controls.
+
 Status is in progress. Next action is PR validation, integrated checks and signed device acceptance.

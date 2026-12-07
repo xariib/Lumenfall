@@ -257,7 +257,7 @@ window.runP207FarmReview = function(b,ctx,assert,parity,summaryParity,isolated){
   (isolated?['farm-exit']:['premature','duplicate','free']).forEach(function(kind){
     b.setState(seed);var broken=t.audit(assert,kind),message='';
     try{
-      b.simulateOfflineDirect(kind==='farm-exit'||kind==='premature'?1:3600,clock);
+      if(kind==='farm-exit'||kind==='premature') b.simulateOfflineDirect(1,clock);
       if(kind==='duplicate'){
         // The duplicate mutation needs an eligible explicit player action.
         var record=b.getState();record.riftMode='push';record.farmDepth=0;record.farmReturnDepth=0;
