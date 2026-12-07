@@ -96,5 +96,25 @@ at least a day between later Ascends. The candidate reached Rift 100 with
 of levels 51–10,000 for each Wisp confirmed monotonic gains at or below 25%
 and no loss of base Power. The largest affected interval was Ember 53–78.
 
-Next action: verify all nine integrated workflows, then run and verify the
-signed release from exact main. Self-review only. This feature is unreleased.
+All nine workflows passed on the merge commit. The [full regression](https://github.com/xariib/Lumenfall/actions/runs/47884594443)
+passed every shard and the isolated offline test. The first Windows Wisp
+scroll job hit a `Browser.getVersion` deadline before running any assertions.
+The local Windows replay and [exact-commit rerun](https://github.com/xariib/Lumenfall/actions/runs/47885425455)
+both passed with the original inputs, checks and deadlines.
+
+| Integrated workflow | Successful run |
+| --- | ---: |
+| Pre-merge validation | 47884594443 |
+| Comet shop and Deeds | 47884599177 |
+| Rift Forge expansion | 47884603955 |
+| Research Lab expansion | 47884609670 |
+| Shared UI layout | 47884614168 |
+| Ascension Tree focused | 47884620148 |
+| Migration focused | 47884624691 |
+| Permanent progression and direct cards | 47884629669 |
+| Wisp scroll | 47885425455 |
+
+The [signed Android 0.2.210 release workflow](https://github.com/xariib/Lumenfall/actions/runs/47887312370)
+is running against the exact integrated source. Next action: verify the
+workflow result and the public updater feed. Self-review only. This feature
+is unreleased at this checkpoint.
