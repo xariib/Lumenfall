@@ -76,3 +76,56 @@ The connected emulator cannot establish the required phone verdict. The next
 action is to scan this APK on a certified phone and retain the explicit green
 result with the hash above. Check the current main SHA again before using that
 result for publication.
+
+## 7 December harmful-app report
+
+The user reported a red flag for Lumenfall and supplied two phone
+screenshots. Lumenfall shows Google Play Protect's Danish
+“En skadelig app er blokeret” (a harmful app was blocked), an option to
+install anyway, and Lumenfall Settings behind the dialog. Wyrdholt: Idle
+shows “Denne app ser sikker ud” (this app looks safe) and an install option.
+Its update panel shows installed version 0.15.0. Neither dialog identifies
+the pending APK version or SHA-256. The screenshot fingerprints are
+`b171b1d7a5be904dfdaae468f97c911d8333171aa2985f7478e2bd06baa10ff9`
+(Lumenfall) and
+`028b0bd4f12dce719cd966a024c6f4e9dbdb412872f1c3b9c1bc2ade527fa9d1`
+(Wyrdholt). The raw phone images remain with the user's attachments.
+
+Android update publication is on hold. The normal Lumenfall in-game
+updater only uses the public GitHub release feed and verifies the downloaded
+APK. At this check the public APK was
+[0.2.210](https://github.com/xariib/Lumenfall/releases/tag/android-1000210),
+SHA-256 `375a6f384289c08566af6b52d39cdff01812508f6b1491b49a62b0b32a7ba9a4`.
+If the warning came from Settings → App updates, that is the likely APK
+when following the current feed. The separate
+[0.2.213 candidate](https://github.com/xariib/Lumenfall/actions/runs/47925169778/artifacts/16108063240),
+SHA-256 `444626705cb53bd55cf1b94f3a26cd3e5d78b3fdd1f03cac94ccd450518390a3`,
+has never been in the public update feed. Attribute the warning to either
+hash only after identifying the install source and APK. Neither the old green
+Lumenfall 0.2.95 result nor the Wyrdholt result clears the pending release.
+
+Comparison on downloaded APKs with Android Build Tools 36.0.0. Both
+Lumenfall APKs target API 34, have min SDK 22, and declare
+`REQUEST_INSTALL_PACKAGES` for the verified, user-approved in-app install
+flow. The current public [Wyrdholt 0.16.0 APK](https://github.com/xariib/Wyrdholt/releases/tag/android-v0.16.0-37)
+matches SHA-256 `e67499e60e0a3a7a305e246fa813fa22092d7597f8fe0dfc039d3d2fa41d8bb7`,
+targets API 36, has min SDK 24, and omits that permission. Its new updater
+hands the official HTTPS download to a browser. All three signatures verified
+and the games have distinct package names and release certificates. The
+positive Wyrdholt screenshot does not establish which of these differences
+affected Google's judgement. [Wyrdholt updater source change](https://github.com/xariib/Wyrdholt/commit/e86721f6c5ddecb6d2d652979721f6243d62d4a2)
+
+The message matches Google's harmful-app category. The dialog does not
+identify a malware or unwanted-software subtype. Keep the warning in place
+and close it with **OK**. The official classification review requires the
+package name, contact email, and VirusTotal SHA-256 for the exact APK.
+Retain the screenshot, source, APK hash, signing fingerprint and verification
+receipts for that review. The APKs and release workflow remain unchanged,
+and no external submission was made. [Google warning guidance](https://developers.google.com/android/play-protect/warning-dev-guidance)
+· [Play Protect appeal form](https://support.google.com/googleplay/android-developer/contact/protectappeals)
+
+Next action is to identify whether the red result was from Lumenfall's
+Settings → App updates or from the signed 0.2.213 download. If the exact
+candidate received the warning, it fails phone acceptance. If the warning
+was for 0.2.210, investigate that release's classification separately and
+retain the requirement for an explicit green scan on the exact next APK.
