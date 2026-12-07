@@ -18,4 +18,6 @@ Local checks passed for the 341,654 independent Prism assertions, 4,734 persiste
 
 Four paired eight-hour replays made 115,200 independent one-second advances per version. All save fields, kill counts and canonical endpoint hashes matched main. Only the reference source digest changed. [Offline replay evidence](../qa/anytime-ascension-001/offline-replay.json)
 
+The second PR run at 2c8bf4dd hit the 25-second browser deadline in the Prism grid. Each fixture was rendering the same full layout twice. The revised test uses one render and verifies it against the state before rendering. All four positive browser scenarios passed locally, and all five negative controls caught their intended defects with the original timeout.
+
 Status is in progress. Next action is PR validation, integrated checks and signed device acceptance.

@@ -35,8 +35,10 @@ window.runAscendPrismsContract=function(b,ctx,assert){
   function check(c,benchmark,tree,lab,farm){
     var s=window.ascendPrismsSeed(b,c,benchmark,tree,lab),want=expected(c,benchmark,tree,lab);
     if(farm){s.riftMode='farm';s.depth=19;s.farmDepth=19;s.farmReturnDepth=c+1;s.enemyDepth=19;s.enemyHp=s.enemyMaxHp=b.enemyHpFor(19);}
-    b.setState(s);b.renderLayout();
-    var before=b.getState(),bd=b.ascendBreakdown();
+    var before=b.setState(s);
+    b.renderLayout();
+    same(b.getState(),before,'render has no state/economy effects');
+    var bd=b.ascendBreakdown();
     Object.keys(want).forEach(function(k){ok(bd[k]===want[k],'reward oracle '+[c,benchmark,tree,lab,k]+' expected '+want[k]+' got '+bd[k]);});
     ok(document.getElementById('prism-preview').textContent==='+'+want.gain+' Prisms','actual DOM preview equals oracle');
     var text=document.getElementById('prism-calculation').textContent;
@@ -44,7 +46,6 @@ window.runAscendPrismsContract=function(b,ctx,assert){
     ok(text.includes(2*tree+' ranks · +'+tree*4+'%')&&text.includes(lab+' completed levels · +'+lab*5+'%'),'actual Tree ranks and completed Lab levels explained');
     ok(text.includes('Best rewarded clearRift '+benchmark)||benchmark===0||c<15,'reward benchmark explained');
     if(c>benchmark&&benchmark>0)ok(text.includes('rounded up once'),'approved new-depth rounding explained');
-    b.renderLayout();same(b.getState(),before,'render has no state/economy effects');
     var manual=b.ascendManual();ok(manual.gain===want.gain,'manual payout equals preview/oracle');
     var after=b.getState();
     ok(after.ascendRewardedDepth===(c<15?benchmark:Math.max(c,benchmark)),'manual reward benchmark');
