@@ -14,8 +14,8 @@ const HUNKS=[
   original:"function announcePersistenceStatus(){\n  if(persistenceBlocked){\n    if(!persistenceWarningShown){"
  },
  {
-  fixed:"    if(error){\n      if(!document.hidden){\n        if(persistenceBlocked) announcePersistenceStatus(true);\n        else showToast('Offline progress is safe. Return again to retry, or restore a backup in Settings.');\n      }\n      return;\n    }",
-  original:"    if(error){\n      if(!document.hidden) showToast('Offline progress is safe. Return again to retry, or restore a backup in Settings.');\n      return;\n    }"
+  fixed:"      if(persistenceBlocked) announcePersistenceStatus(true);\n      else showToast('"+GENERIC_WARNING+"');",
+  original:"      showToast('"+GENERIC_WARNING+"');"
  }
 ];
 function replaceOnce(text,from,to,label){assert.equal(text.split(from).length,2,'exactly one '+label);return text.replace(from,()=>to);}

@@ -42,5 +42,31 @@ existing independent replay matched all four released eight-hour endpoints
 exactly, so the golden source hash advances with the product bytes.
 [Replay evidence](../qa/game-startup-001/offline-replay.json)
 
+## Timing and regression evidence
+
+The median from five paired local navigations on Chrome 158.0.8127.36 was
+measured to the second animation frame after the loading cover was removed.
+The benchmark used a 390 × 844 viewport, cold resource cache, normal motion,
+an early-game save, and a four-hour-old intro timestamp where indicated.
+
+| Launch | Android 0.2.207 source | Candidate |
+|---|---:|---:|
+| Recent save, intro eligible | 4.06 s | 0.37 s |
+| One minute of catch-up, intro eligible | 4.14 s | 0.38 s |
+| Eight hours of catch-up, intro eligible | 4.46 s | 3.14 s |
+| One minute of catch-up, intro on cooldown | 0.42 s | 0.36 s |
+| First launch, intro plays | 4.08 s | 4.08 s |
+
+[Paired browser measurements](../qa/game-startup-001/browser-timing.json)
+
+The candidate passed 67 startup-order checks, 42 mobile profiles, the native
+recap fixture with its negative control, and both eight-hour browser return
+scenarios including the legacy DOM profile. The Wisp scroll replay and its
+original causal controls passed on the candidate. A superseded Wisp CI run
+timed out before testing the page. The Comet browser lane passed all 12
+profiles, then the warning-reversion control failed to find its original
+source anchor after the startup error branch moved. The updated anchor still
+reverts the same warning behavior and retains the original assertion.
+
 [PR #88](https://github.com/xariib/Lumenfall/pull/88) is open. Next action is
 to finish PR validation, integrate, and run signed Android acceptance.
