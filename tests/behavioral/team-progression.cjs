@@ -5,6 +5,15 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const {app,clone,CLOCK,P,R}=require('./forge-expansion-harness.cjs');
 const user=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/team-progression-user-save.json')));
 const marker="if(document.readyState==='loading'){";
+function establishedPower(sp,level){
+ const strengths={ember:1,tide:.8,stone:1.1,gale:.9,thorn:.9,void:1.15,aurora:.9,titan:1.25};
+ return Math.min(26,sp.basePower)*level*(1+.01*(level-1))+352*Math.max(0,level-70)**2*strengths[sp.id];
+}
+function expectedPower(sp,level){
+ const power=establishedPower(sp,level);
+ if(level<=50 || level>=80)return power;
+ return Math.max(power,...Array.from({length:80-level},(_,i)=>establishedPower(sp,level+i+1)/1.25**(i+1)));
+}
 function world(html){
  assert.equal(html.split(marker).length,2);
  const w=app(html.replace(marker,`window.endlessQa={
@@ -75,7 +84,7 @@ function verify(html){
   for(const id of Object.keys(weights)){s.spirits[id]=level;s.heroRarity[id]=3;}
   q.set(s);
   let total=0;const powers={};for(const id of Object.keys(weights)){
-   const base=Math.min(26,q.sp(id).basePower),expected=(base*level*(1+.01*(level-1))+352*Math.max(0,level-70)**2*weights[id])*rarity[3];
+   const expected=expectedPower(q.sp(id),level)*rarity[3];
    near(q.power(id),expected,'independent shared power '+id+'/'+level);ok(q.power(id,level+1)>q.power(id),'every Empower increases own Power '+id+'/'+level);powers[id]=q.power(id);total+=powers[id];
    if(id==='gale'||id==='thorn')near(q.resourcePower(id),q.sp(id).basePower*level*(1+.01*(level-1))*rarity[3],'independent original utility-resource curve '+id+'/'+level);
   }
@@ -148,5 +157,5 @@ function run(html,negative){const result={status:'PASS',sourceSha256:crypto.crea
  if(negative)for(const [name,a,b] of mutations){assert.equal(html.split(a).length,2,'unique mutation '+name);let caught;try{verify(html.replace(a,b));}catch(e){caught=e.message;}assert(caught,'actual assertion catches '+name);result.controls.push({name,caught});}
  return result;
 }
-module.exports={run,world};
+module.exports={run,world,establishedPower,expectedPower};
 if(require.main===module)try{console.log(JSON.stringify(run(fs.readFileSync(process.argv[2]||'index.html','utf8'),process.argv.includes('--negative'))));}catch(e){console.error(e);process.exitCode=1;}
