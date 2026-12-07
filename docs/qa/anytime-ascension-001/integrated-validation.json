@@ -1,0 +1,62 @@
+{
+  "commit": "4584896a172a1f5b52f24b0c0149975d8b847483",
+  "validatedAt": "2026-12-07T21:56:33.7207878Z",
+  "check": "node scripts/ci/release-ci-gate.cjs",
+  "status": "PASS",
+  "workflows": [
+    {
+      "path": ".github/workflows/comet-expansion-validation.yml",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/47925185611",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "path": ".github/workflows/forge-expansion-validation.yml",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/47925192036",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "path": ".github/workflows/lab-expansion-validation.yml",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/47925199858",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "path": ".github/workflows/migration-focused-validation.yml",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/47925223483",
+      "attempt": 2,
+      "conclusion": "success"
+    },
+    {
+      "path": ".github/workflows/permanent-progression-validation.yml",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/47925230592",
+      "attempt": 2,
+      "conclusion": "success"
+    },
+    {
+      "path": ".github/workflows/pre-merge-validation.yml",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/47925178450",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "path": ".github/workflows/shared-ui-validation.yml",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/47925208165",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "path": ".github/workflows/tree-focused-qa.yml",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/47925214666",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "path": ".github/workflows/wisp-scroll-validation.yml",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/47925237870",
+      "attempt": 1,
+      "conclusion": "success"
+    }
+  ]
+}
