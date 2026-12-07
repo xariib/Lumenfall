@@ -2,7 +2,7 @@
 
 Original request, 7 December 2026: "Check everything for my game so next time i do an update, when it scans the Google play protection should be green for this game, it should not say it's a harmful app do you want to install anyway"
 
-The public APK audit passed. The next update and its Google Play Protect result are pending. The audit started from main `f5e548df` in worktree `C:/lf-play-protect-next-update`. This follow-up covers the existing GitHub APK and in-game update channel. [PR #63](https://github.com/xariib/Lumenfall/pull/63) still tracks the separate Google Play bundle and requires reconciliation with current main. [PR #90](https://github.com/xariib/Lumenfall/pull/90) owns the pending Ascension change.
+The public APK audit passed. Google Play Protect blocked the 0.2.210 in-game update and the 0.2.213 candidate opened from its ZIP on the reported phone. The 0.2.213 candidate failed phone acceptance and remains unpublished. The audit started from main `f5e548df` in worktree `C:/lf-play-protect-next-update`. This follow-up covers the existing GitHub APK and in-game update channel. [PR #63](https://github.com/xariib/Lumenfall/pull/63) still tracks the separate Google Play bundle and requires reconciliation with current main. [PR #90](https://github.com/xariib/Lumenfall/pull/90) owns the pending Ascension change.
 
 On 7 December 2026 the user confirmed the release decision. "Can you make sure we scan the exact next Lumenfall update with Play Protect before you publish it, and only release it if the scan is green?" The release workflow will require a human-confirmed green scan for the exact APK, the scanned SHA-256, and a reference to retained evidence. This prevents a different build from being published under the scan result. A warning or missing positive result leaves the update unpublished. The release work started from main `433fdd75` in worktree `C:/lf-play-protect-next-update` on branch `release/play-protect-gate`.
 
@@ -12,7 +12,7 @@ On 7 December 2026 the user confirmed the release decision. "Can you make sure w
 | --- | --- | --- |
 | [0.2.95](https://github.com/xariib/Lumenfall/releases/tag/android-1000095) | `3f95ee3e46d28ae160a04f9328f905abeaf86606e2caf617bbfba1c5cb6d587e` | Google displayed “This app looks safe.” The user identified the APK from the supplied ZIP. The phone did not show a version or hash. [Phone receipt](../qa/play-protect-001/phone-scan-2026-11-04.json) |
 | [0.2.139](https://github.com/xariib/Lumenfall/releases/tag/android-1000139) | `cd5ad9f74c45ac0c71482219603caf46889fa2e29c58579ab15af7a225e44bd9` | User reported a harmful-app warning for this GitHub release. The exact dialog and phone-side hash remain unknown. [Prior investigation](https://github.com/xariib/Lumenfall/pull/63) |
-| [0.2.210](https://github.com/xariib/Lumenfall/releases/tag/android-1000210) | `375a6f384289c08566af6b52d39cdff01812508f6b1491b49a62b0b32a7ba9a4` | No fresh Play Protect verdict. The only ADB device was an emulator in use. No device or Play Protect settings were changed. |
+| [0.2.210](https://github.com/xariib/Lumenfall/releases/tag/android-1000210) | `375a6f384289c08566af6b52d39cdff01812508f6b1491b49a62b0b32a7ba9a4` | User supplied a harmful-app screenshot and confirmed Settings → App updates offered 0.2.210. The phone hash was not independently measured. |
 
 - All three downloaded APKs share the same package, signer, target SDK 34 and permission list. Android Build Tools 36.0.0 verified v1 and v2 signatures and the established Lumenfall certificate SHA-256 `a91cbf3427d2ceb1cdbe07e5225f17d471b1829e52f7ab66497e754975ad3e21`. The current APK passed ZIP alignment and the production manifest/WebView guard. The v1 verifier reported metadata entries outside its coverage. APK-wide v2 verification and the published SHA-256 matched.
 - The versioned and latest 0.2.210 links delivered identical 6,133,475-byte APKs. The 33 bundled game assets matched the published receipt and the game source from `908d139e5d911774d906f0acd6fa1b6cf454ea77`. The lockfile and relevant Android security and updater source are the same in that commit and baseline main. [Public receipt](../qa/wisp-empower-damage-smoothing-001/android-public.json)
@@ -175,3 +175,48 @@ build have passed on `4584896a`. The updater controller and 21 publication
 rejection controls passed when rerun. No green 0.2.213 result is recorded and
 no certified phone was connected. The candidate remains unpublished pending
 that result. [Signed 0.2.213 APK](https://github.com/xariib/Lumenfall/actions/runs/47925169778/artifacts/16108063240)
+
+## 8 December phone block for the 0.2.213 candidate
+
+The user reported “Still error” after being directed to open the signed
+0.2.213 candidate. The screenshot shows Play Protect blocking Lumenfall
+with “En skadelig app er blokeret” (a harmful app was blocked). The archive
+viewer behind the dialog shows `Lumenfall.apk`, 6.13 MB, last modified
+7 December 2026 at 21:42, alongside the 43-entry `release-evidence` folder.
+These details match the fresh [GitHub Actions artifact](https://github.com/xariib/Lumenfall/actions/runs/47925169778/artifacts/16108063240)
+download. The downloaded ZIP matched GitHub's artifact SHA-256, and the APK
+entry is 6,133,704 bytes with timestamp 7 December 2026 at 21:42 and SHA-256
+`444626705cb53bd55cf1b94f3a26cd3e5d78b3fdd1f03cac94ccd450518390a3`.
+The screenshot SHA-256 is
+`d75dc4a44e5e73cd2835548c1ea3e281b1dcc8cd6da5820fc2fbec063c21aca4`.
+The raw screenshot stays in the user attachments. We matched the archive
+metadata and did not independently read the phone's APK hash.
+
+Phone acceptance for 0.2.213 failed. Hold publication and leave Play Protect
+enabled. The public updater still serves 0.2.210, which the user reported
+was blocked through a different install route. The two APKs share the same
+signing identity, target SDK and native updater code. The different install
+routes mean the in-app installer alone cannot explain both reported blocks.
+The reason for the classification is still unknown. No APK, Settings or
+release workflow change was made. [Google warning guidance](https://developers.google.com/android/play-protect/warning-dev-guidance)
+
+Draft statement for a separate Google review of 0.2.213.
+
+> Please review the Google Play Protect classification of the unpublished
+> Lumenfall 0.2.213 release candidate, version code 1000213, package
+> com.lumenfall.app, APK SHA-256
+> 444626705cb53bd55cf1b94f3a26cd3e5d78b3fdd1f03cac94ccd450518390a3.
+> The player opened Lumenfall.apk from GitHub Actions artifact
+> signed-apk-47925169778 on an Android phone. Play Protect displayed the
+> Danish harmful-app block. The archive timestamp, APK size and evidence
+> folder in the screenshot match that artifact. The APK uses the same
+> established Lumenfall signing key as the public release. The candidate
+> passed local signature and manifest checks and GitHub's Android upgrade
+> checks. We have kept it out of the public update feed pending review.
+
+The [Google appeal form](https://support.google.com/googleplay/android-developer/contact/protectappeals)
+requires a developer contact email and a VirusTotal entry for the exact APK
+under review. Neither candidate nor public APK was uploaded for this report
+and no appeal was sent. The next action is an official classification review
+using the affected APK's own SHA-256. Retain the release hold until Google
+Play Protect shows a green result for the exact candidate on a certified phone.
