@@ -220,3 +220,21 @@ under review. Neither candidate nor public APK was uploaded for this report
 and no appeal was sent. The next action is an official classification review
 using the affected APK's own SHA-256. Retain the release hold until Google
 Play Protect shows a green result for the exact candidate on a certified phone.
+
+## 8 December appeal retry
+
+The user authorized uploading the exact 0.2.213 APK to VirusTotal and
+submitting its Play Protect appeal. A fresh local SHA-256 and length check
+matched the signed artifact. The official VirusTotal API requires an API
+key and no key was configured. The browser extension reached both official
+forms. VirusTotal reported that this exact SHA-256 has no existing entry.
+Its upload states that submission accepts the Terms of Service and shares
+the sample with its security community. Awaiting the user's acceptance of
+those terms before sending the APK.
+
+The official Google appeal form is staged with the developer name, package,
+exact SHA-256 and a checked 814-character description. The signed-in Google
+account prefilled the contact field. The upload and appeal are still
+unsubmitted. Keep 0.2.213 unpublished until the exact APK receives a green
+Play Protect scan. [VirusTotal](https://www.virustotal.com/gui/home/upload)
+· [Google appeal form](https://support.google.com/googleplay/android-developer/contact/protectappeals)
