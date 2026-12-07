@@ -162,3 +162,16 @@ lookup could not verify an existing entry. No upload or appeal submission
 occurred. Continue the public 0.2.210 review using its exact hash. Keep the
 separate 0.2.213 candidate unpublished until an explicit green scan on a
 certified phone is recorded for its own hash.
+
+## 8 December Settings update request
+
+The user requested access to the newest version from Settings. The existing
+**Settings → App updates → Check for updates** already checks the latest
+public GitHub release. The public feed still serves 0.2.210, which the user
+reported was blocked. To offer 0.2.213 in Settings, promote the exact signed
+candidate through the Android release workflow after its green Play Protect
+phone scan. All nine integrated-commit workflows and the signed candidate
+build have passed on `4584896a`. The updater controller and 21 publication
+rejection controls passed when rerun. No green 0.2.213 result is recorded and
+no certified phone was connected. The candidate remains unpublished pending
+that result. [Signed 0.2.213 APK](https://github.com/xariib/Lumenfall/actions/runs/47925169778/artifacts/16108063240)
