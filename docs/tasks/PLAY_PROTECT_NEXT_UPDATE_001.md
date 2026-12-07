@@ -238,3 +238,24 @@ account prefilled the contact field. The upload and appeal are still
 unsubmitted. Keep 0.2.213 unpublished until the exact APK receives a green
 Play Protect scan. [VirusTotal](https://www.virustotal.com/gui/home/upload)
 · [Google appeal form](https://support.google.com/googleplay/android-developer/contact/protectappeals)
+
+## 8 December upload and appeal confirmation
+
+The user accepted the VirusTotal terms and sample sharing. The local
+6,133,704-byte signed APK matched SHA-256
+`444626705cb53bd55cf1b94f3a26cd3e5d78b3fdd1f03cac94ccd450518390a3` again.
+The browser's native file picker was used after the extension's automated
+file selection was unavailable. The exact VirusTotal SHA-256 report opened
+a live analysis. The browser displayed vendor results while analysis was
+still in progress. This is separate from the Play Protect phone verdict.
+[VirusTotal SHA-256 report](https://www.virustotal.com/gui/file/444626705cb53bd55cf1b94f3a26cd3e5d78b3fdd1f03cac94ccd450518390a3)
+
+The staged Google appeal tab displayed **“Your email has been sent”** on
+reopening it. That is the observed submission confirmation. No duplicate
+was sent, and the page displayed no case number. Google says it does not
+send a decision response for this form. [Google Play Protect appeals](https://support.google.com/googleplay/android-developer/contact/protectappeals)
+
+The public update feed still serves 0.2.210 and the 0.2.213 candidate
+remains unpublished. The release acceptance blocker is an explicit green
+Play Protect scan for the same signed APK on a certified phone. After that
+result, recheck the main commit and the release gate before promotion.
