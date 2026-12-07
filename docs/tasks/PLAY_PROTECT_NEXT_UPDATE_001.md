@@ -63,3 +63,16 @@ The Ascension owner added a main checkpoint at `4584896a` and dispatched a
 The earlier candidate build was cancelled before it could delay the current
 main build. Use the replacement candidate once its exact APK and version are
 verified. Keep the public release on hold until the phone scan is green.
+
+The current-main signed candidate [0.2.213](https://github.com/xariib/Lumenfall/actions/runs/47925169778/artifacts/16108063240)
+(version code 1000213) passed the Android build, save-preserving emulator
+upgrade, updater and retail launch checks. A fresh download passed APK
+signature, package, production manifest and all 33 bundled asset checks.
+The APK is 6,133,704 bytes with SHA-256
+`444626705cb53bd55cf1b94f3a26cd3e5d78b3fdd1f03cac94ccd450518390a3`.
+It was built from `4584896a172a1f5b52f24b0c0149975d8b847483`, which was still
+main when verified. The public release was still Android 0.2.210.
+The connected emulator cannot establish the required phone verdict. The next
+action is to scan this APK on a certified phone and retain the explicit green
+result with the hash above. Check the current main SHA again before using that
+result for publication.
