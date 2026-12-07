@@ -1,0 +1,155 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const { createHash } = require('node:crypto');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { promote } = require('../../scripts/ci/promote_android_release.cjs');
+
+const sha = '1'.repeat(40);
+const apk = Buffer.from('exact signed candidate fixture');
+const digest = createHash('sha256').update(apk).digest('hex');
+const env = {
+  GITHUB_REPOSITORY: 'xariib/Lumenfall',
+  GITHUB_REF: 'refs/heads/main',
+  GITHUB_SHA: sha,
+  GITHUB_ACTOR: 'release-operator',
+  PLAY_PROTECT_GREEN: 'true',
+  PLAY_PROTECT_EVIDENCE: 'Retained screenshot of the green result',
+  SCANNED_APK_SHA256: digest.toUpperCase(),
+  CANDIDATE_RUN_ID: '12345'
+};
+const candidate = {
+  id: 12345,
+  run_number: 211,
+  path: '.github/workflows/build-android.yml',
+  head_branch: 'main',
+  head_sha: sha,
+  event: 'workflow_dispatch',
+  status: 'completed',
+  conclusion: 'success'
+};
+
+function exercise(options = {}, expectedError) {
+  let directory;
+  let publication;
+  let testedIntegratedCommit = false;
+
+  function run(command, args) {
+    if (command === 'git') {
+      assert.deepEqual(args, ['rev-parse', 'HEAD']);
+      return (options.checkout || sha) + '\n';
+    }
+    if (command === process.execPath) {
+      assert.equal(path.basename(args[0]), 'release-ci-gate.cjs');
+      if (options.ciFailure) throw Error('Integrated release validation failed');
+      testedIntegratedCommit = true;
+      return;
+    }
+    assert.equal(command, 'gh');
+    if (args[0] === 'api') {
+      switch (args.at(-1)) {
+        case 'repos/xariib/Lumenfall/actions/runs/12345':
+          return JSON.stringify({ ...candidate, ...options.run });
+        case 'repos/xariib/Lumenfall/git/ref/heads/main':
+          return JSON.stringify({ object: { sha: options.main || sha } });
+        case 'repos/xariib/Lumenfall/releases?per_page=100':
+          return JSON.stringify([[{
+            tag_name: 'android-' + (options.publishedVersion || 1000210),
+            assets: [{ name: 'Lumenfall.apk' }]
+          }]]);
+      }
+    }
+
+    if (args[0] === 'run') {
+      assert.deepEqual(args.slice(0, -1), [
+        'run', 'download', '12345', '--repo', env.GITHUB_REPOSITORY,
+        '--name', 'signed-apk-12345', '--dir'
+      ]);
+      directory = args.at(-1);
+      const receipts = path.join(directory, 'release-evidence');
+      fs.mkdirSync(receipts);
+      fs.writeFileSync(path.join(directory, 'Lumenfall.apk'), options.apk || apk);
+      const files = {
+        'assets.json': '{}',
+        'apk-sha256.txt': digest + '  Lumenfall.apk\n',
+        'emulator-upgrade.json': '{}',
+        'in-app-updater.json': '{}',
+        'identity.txt': 'verified build identity',
+        'commit.txt': sha + '\n',
+        'security.json': '{}',
+        'dependency-audit.json': '{}',
+        'version-code.txt': '1000211\n',
+        'production-runtime.json': JSON.stringify({ status: 'PASS', apkSha256: digest }),
+        ...options.files
+      };
+      for (const [name, content] of Object.entries(files)) {
+        if (content !== null) fs.writeFileSync(path.join(receipts, name), content);
+      }
+      return;
+    }
+
+    assert.deepEqual(args.slice(0, 3), ['release', 'create', 'android-1000211']);
+    assert(testedIntegratedCommit, 'Integrated CI must pass before publishing');
+    assert.deepEqual(fs.readFileSync(args[3]), apk, 'Publish the candidate bytes');
+    assert.deepEqual(args.slice(args.indexOf('--target'), args.indexOf('--target') + 2), ['--target', sha]);
+    const receiptPath = args.find(arg => arg.endsWith('play-protect.json'));
+    publication = JSON.parse(fs.readFileSync(receiptPath, 'utf8'));
+  }
+
+  try {
+    const invoke = () => promote({ ...env, ...options.env }, run);
+    if (expectedError) {
+      assert.throws(invoke, expectedError);
+      assert.equal(publication, undefined, 'Rejected candidate must never publish');
+      return;
+    }
+    invoke();
+    assert.equal(publication.result, 'GREEN');
+    assert.equal(publication.apkSha256, digest);
+    assert.equal(publication.candidateRunId, env.CANDIDATE_RUN_ID);
+    assert.equal(publication.versionName, '0.2.211', 'The promotion run must use the original build version');
+    assert.equal(publication.evidence, env.PLAY_PROTECT_EVIDENCE);
+  } finally {
+    if (directory) {
+      assert.equal(path.dirname(directory), fs.realpathSync(os.tmpdir()));
+      assert.match(path.basename(directory), /^lumenfall-android-promotion-/);
+      fs.rmSync(directory, { recursive: true, force: true });
+    }
+  }
+}
+
+exercise();
+const negatives = [
+  [{ env: { PLAY_PROTECT_GREEN: undefined } }, /explicit green/],
+  [{ env: { PLAY_PROTECT_GREEN: 'false' } }, /explicit green/],
+  [{ env: { SCANNED_APK_SHA256: '' } }, /Enter the SHA-256/],
+  [{ env: { PLAY_PROTECT_EVIDENCE: ' ' } }, /scan evidence/],
+  [{ env: { CANDIDATE_RUN_ID: '--help' } }, /build run ID/],
+  [{ env: { GITHUB_REF: 'refs/heads/test' } }, /integrated main/],
+  [{ checkout: '2'.repeat(40) }, /Checkout does not match/],
+  [{ run: { conclusion: 'failure' } }, /Android tests must pass/],
+  [{ run: { status: 'in_progress' } }, /build to finish/],
+  [{ run: { path: 'other.yml' } }, /Build Android APK/],
+  [{ run: { head_branch: 'test' } }, /built from main/],
+  [{ run: { head_sha: '2'.repeat(40) } }, /publication commit/],
+  [{ apk: Buffer.from('different APK') }, /does not match the candidate APK/],
+  [{ files: { 'apk-sha256.txt': '2'.repeat(64) + '  Lumenfall.apk' } }, /checksum does not match/],
+  [{ files: { 'commit.txt': '2'.repeat(40) } }, /receipt commit mismatch/],
+  [{ files: { 'version-code.txt': '1000212' } }, /receipt version mismatch/],
+  [{ files: { 'production-runtime.json': '{"status":"PASS","apkSha256":"other"}' } }, /receipt does not identify/],
+  [{ files: { 'identity.txt': null } }, /ENOENT/],
+  [{ ciFailure: true }, /Integrated release validation failed/],
+  [{ publishedVersion: 1000211 }, /versionCode must exceed/],
+  [{ main: '2'.repeat(40) }, /Main moved/]
+];
+for (const [options, expectedError] of negatives) exercise(options, expectedError);
+
+const workflowText = fs.readFileSync('.github/workflows/build-android.yml', 'utf8');
+assert.match(workflowText, /build-apk:\s*if: '!inputs\.publish'/);
+assert.match(workflowText, /publish-apk:\s*if: inputs\.publish/);
+assert.match(workflowText, /PLAY_PROTECT_GREEN: \$\{\{ inputs\.play_protect_green \}\}/);
+assert.match(workflowText, /run: node scripts\/ci\/promote_android_release\.cjs/);
+assert.doesNotMatch(workflowText, /gh release create/);
+console.log('PASS: publish the scanned APK bytes and original version, ' + negatives.length + ' release rejection controls');

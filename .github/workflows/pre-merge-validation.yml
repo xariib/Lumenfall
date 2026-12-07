@@ -504,6 +504,8 @@ jobs:
           node tests/tooling/process-tree.cjs
           node tests/tooling/behavioral-plan.cjs
           node tests/tooling/release-ci-job-gate.cjs
+          node tests/tooling/android-promotion.cjs
+          node scripts/codex/check_context.cjs --task docs/tasks/PLAY_PROTECT_NEXT_UPDATE_001.md
           node tests/tooling/offline-parallel.cjs
 
       - name: Validate game source
