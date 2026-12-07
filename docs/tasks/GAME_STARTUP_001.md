@@ -1,6 +1,6 @@
 # GAME_STARTUP_001 — faster Rift startup
 
-Owner is the feature chat. Status is in progress.
+Owner is the feature chat. Integrated into main. Android delivery is pending.
 
 The user reported that loading feels slow and cited Wyrdholt as a near-instant
 comparison. The goal is to reduce the time from opening Lumenfall to a usable
@@ -36,7 +36,7 @@ queueing before each simulation slice and clearing the timer on commit, failure
 or cancellation. The new regression rejects the baseline. The first candidate
 passed 42 mobile profiles, the native recap fixture, production updater and
 formation-collapse browser tests. The optional historical Formation Best Now
-driver cannot find its retired action on either the baseline or the candidate.
+driver expects a control absent from both the baseline and the candidate.
 The offline UI gate initially rejected the stale golden source hash. The
 existing independent replay matched all four released eight-hour endpoints
 exactly, so the golden source hash advances with the product bytes.
@@ -68,5 +68,14 @@ profiles, then the warning-reversion control failed to find its original
 source anchor after the startup error branch moved. The updated anchor still
 reverts the same warning behavior and retains the original assertion.
 
-[PR #88](https://github.com/xariib/Lumenfall/pull/88) is open. Next action is
-to finish PR validation, integrate, and run signed Android acceptance.
+[PR #88](https://github.com/xariib/Lumenfall/pull/88) passed all eight PR
+workflows at `0c66ecd7`. The updated Comet warning control failed on the
+intended protected-warning assertion in its reverted build, and the original
+primary and recovery saves were preserved. Integrated commit `b14e4552`
+has the exact tree that passed the PR workflows.
+[PR validation receipt](../qa/game-startup-001/pr-validation.json)
+
+The nine workflow-dispatch runs are checking the integrated commit. The
+[integrated regression suite](https://github.com/xariib/Lumenfall/actions/runs/47879530449)
+includes the startup and isolated offline checks. Next action is to verify the
+nine exact-commit results and run the signed Android release workflow.
