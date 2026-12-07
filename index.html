@@ -14685,6 +14685,9 @@ function applyOfflineProgress(done){
 
   function pump(){
     if(offlineCatchup!==job) return;
+    // Let the browser's timer delay overlap this slice of work. The next
+    // slice still runs in a separate task, with input and painting in between.
+    if(done) job.timer = setTimeout(pump,0);
     var step, error = null;
     state = job.working;
     try{ step = job.cursor.next(); }
@@ -14693,10 +14696,8 @@ function applyOfflineProgress(done){
       job.working = state;
       state = job.base;
     }
-    if(!error && !step.done){
-      if(done){ job.timer = setTimeout(pump,0); return; }
-      return;
-    }
+    if(!error && !step.done) return;
+    if(done) clearTimeout(job.timer);
     offlineCatchup = null;
     if(!error){
       state = job.working;
@@ -14771,13 +14772,18 @@ function playStartupIntro(done){
     document.getElementById('startup-skip').onclick = null;
     clearStartupIntroTimers();
     markStartupIntroShown();
-    intro.classList.add('is-leaving');
     intro.setAttribute('aria-hidden','true');
-    setTimeout(function(){
+    function closeIntro(){
       intro.className = 'startup-intro';
       closeOverlay(intro);
       if(done) done();
-    },430);
+    }
+    if(isNewGame){
+      intro.classList.add('is-leaving');
+      setTimeout(closeIntro,430);
+    }else{
+      closeIntro();
+    }
   }
 
   intro.className = 'startup-intro is-visible phase-brand';
@@ -14957,10 +14963,8 @@ function init(){
   });
 
   applyRiftTheme();
-  renderAll();
+  if(isNewGame) renderAll();
   announcePersistenceStatus();
-
-  var welcomeOverlay = document.getElementById('welcome-overlay');
 
   var appHiddenAt = 0;
   if(document.hidden)appHiddenAt=Date.now();
@@ -14979,17 +14983,16 @@ function init(){
   }
   function finishReturn(dailyWasRolled,error,generation){
     if(generation!==returnFlowGeneration) return;
-    document.documentElement.classList.remove('startup-pending');
     resumeFlowBusy = false;
     document.body.classList.toggle('app-paused',document.hidden);
+    if(document.hidden) return;
+    document.documentElement.classList.remove('startup-pending');
     if(error){
-      if(!document.hidden){
-        if(persistenceBlocked) announcePersistenceStatus(true);
-        else showToast('Offline progress is safe. Return again to retry, or restore a backup in Settings.');
-      }
+      renderAll();
+      if(persistenceBlocked) announcePersistenceStatus(true);
+      else showToast('Offline progress is safe. Return again to retry, or restore a backup in Settings.');
       return;
     }
-    if(document.hidden) return;
     resetLiveClock();
     renderAll();
     var settingsOverlay = document.getElementById('settings-overlay');
@@ -15001,24 +15004,26 @@ function init(){
   function beginReturn(dailyWasRolled){
     var generation = ++returnFlowGeneration;
     resumeFlowBusy = true;
-    var introDone=false,offlineDone=false,failure=null;
-    function presentWhenReady(){
-      if(introDone && offlineDone) finishReturn(dailyWasRolled,failure,generation);
+    document.documentElement.classList.add('startup-pending');
+    function completeReturn(error){
+      if(generation!==returnFlowGeneration) return;
+      if(startupIntroFinish) startupIntroFinish();
+      finishReturn(dailyWasRolled,error,generation);
     }
-    // Begin the intro before the first cooperative simulation batch. The boot
-    // cover stays until both paths finish, so an inert Rift is never exposed.
-    playStartupIntro(function(){introDone=true;presentWhenReady();});
+    // The intro can play during catch-up. The cover protects input until the
+    // transaction settles, and neither the intro timers nor its fade delay return.
+    playStartupIntro();
     try{
       applyOfflineProgress(function(offline,error){
         if(!error && !offline) saveState();
-        // Catch-up can commit before an intro or visibility change settles.
+        // Catch-up can commit before a visibility change settles.
         // Keep the recap separate from the return generation that owns input.
         if(!error && offline)retainOfflineRecap(offline);
-        failure=error;offlineDone=true;presentWhenReady();
+        completeReturn(error);
       });
     }catch(error){
       offlinePending = true;
-      failure=error;offlineDone=true;presentWhenReady();
+      completeReturn(error);
     }
   }
   document.addEventListener('visibilitychange', function(){
@@ -15037,7 +15042,7 @@ function init(){
     if(isNewGame || resumeFlowBusy || !appHiddenAt) return;
     var awayMs = Date.now()-appHiddenAt;
     appHiddenAt = 0;
-    // A short interruption also invalidates the intro's generation. Restart
+    // A short interruption also invalidates the return generation. Restart
     // while the boot cover is present, even if offline work already committed.
     if(awayMs < 1000 && !offlinePending && !pendingOfflineRecap && !document.documentElement.classList.contains('startup-pending')){resetLiveClock();return;}
     beginReturn(ensureDaily());

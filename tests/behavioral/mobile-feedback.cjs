@@ -13,7 +13,7 @@ window.feedbackQa={events:[],release:null};
 window.setInterval=function(){return 0;};Object.defineProperty(performance,'now',{configurable:true,value:function(){return 0;}});
 localStorage.clear();
 if(${JSON.stringify(mode)}!=='fresh'){
- var seed=freshState();seed.lastSeen=Date.now()-60000;seed.questDay=todayStr();seed.tutorialDone=true;
+ var seed=freshState();seed.lastSeen=Date.now()-(${JSON.stringify(mode)}==='recent'?0:60000);seed.questDay=todayStr();seed.tutorialDone=true;
  localStorage.setItem(SAVE_KEY,JSON.stringify(seed));
 }
 if(${JSON.stringify(mode)}==='cooldown')localStorage.setItem(STARTUP_INTRO_KEY,String(Date.now()));
@@ -22,9 +22,16 @@ applyOfflineProgress=function(done){
  feedbackQa.events.push({event:'offline-start',intro:startupIntroPlaying});
  offlinePending=true;
  feedbackQa.release=function(){
-  if(${JSON.stringify(mode)}==='failure'){offlinePending=true;done(null,new Error('QA simulated failure'));return;}
-  originalApply(function(result,error){feedbackQa.events.push({event:'offline-end',error:!!error});done(result,error);});
+  function settled(result,error){
+   feedbackQa.events.push({event:'offline-end',error:!!error});
+   done(result,error);
+   feedbackQa.coverAfterOffline=document.documentElement.classList.contains('startup-pending');
+   feedbackQa.introAfterOffline=startupIntroPlaying;
+  }
+  if(${JSON.stringify(mode)}==='failure'){settled(null,new Error('QA simulated failure'));return;}
+  originalApply(settled);
  };
+ if(${JSON.stringify(mode)}==='recent')feedbackQa.release();
 };
 var originalReturn=showReturnFlow;
 showReturnFlow=function(){feedbackQa.events.push({event:'return',intro:startupIntroPlaying});return originalReturn.apply(this,arguments);};
@@ -54,7 +61,7 @@ async function run(){
  const identity=await send('Browser.getVersion',{},null),tab=await send('Target.createTarget',{url:'about:blank'},null);session=(await send('Target.attachToTarget',{targetId:tab.targetId,flatten:true},null)).sessionId;
  await send('Page.enable');await send('Runtime.enable');await send('DOM.enable');
  await send('Page.addScriptToEvaluateOnNewDocument',{source:"window.feedbackErrors=[];addEventListener('error',e=>feedbackErrors.push(e.message));addEventListener('unhandledrejection',e=>feedbackErrors.push(String(e.reason)));"});
- for(const width of [320,390,430])for(const motion of ['no-preference','reduce'])for(mode of ['fresh','return','cooldown','failure','interrupted']){
+ for(const width of [320,390,430])for(const motion of ['no-preference','reduce'])for(mode of ['fresh','return','auto-return','recent','cooldown','failure','interrupted']){
   gateResponse=null;releaseGate=false;
   await send('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:true});await send('Emulation.setTouchEmulationEnabled',{enabled:true});await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:motion}]});
   await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/?case='+records.length});
@@ -64,34 +71,39 @@ async function run(){
   releaseGate=true;if(gateResponse)gateResponse.end('');
   await until('!!window.feedbackQa && (typeof document.getElementById("startup-skip").onclick==="function" || !!feedbackQa.release)');
   if(mode==='interrupted'){
-   await ev('feedbackQa.release()');
-   await until('feedbackQa.events.some(e=>e.event==="offline-end")');
    // Control only the visibility boundary; use the real handler, timers, intro
-   // and offline implementation. Regression: completed catch-up + <1s away.
+   // and offline implementation. Interrupt pending catch-up for less than 1s.
    await ev('window.qaHidden=true;Object.defineProperty(document,"hidden",{configurable:true,get:()=>qaHidden});document.dispatchEvent(new Event("visibilitychange"))');
    await new Promise(r=>setTimeout(r,500));
    await ev('qaHidden=false;document.dispatchEvent(new Event("visibilitychange"))');
    assert(await ev('feedbackQa.events.filter(e=>e.event==="offline-start").length===2'),'short interruption restarts invalidated startup');
   }
-  if(mode!=='cooldown'){
+  if(mode!=='cooldown'&&mode!=='recent'){
    assert(await ev('getComputedStyle(document.getElementById("startup-intro")).display==="flex"'),'intro is visible');
    if(mode!=='fresh')assert(await ev('feedbackQa.events[0].intro===true'),'intro begins before offline work');
-   await touch('#startup-skip');
-   await until('getComputedStyle(document.getElementById("startup-intro")).display==="none"');
+   if(mode==='fresh'||mode==='return'){
+    await touch('#startup-skip');
+    await until('getComputedStyle(document.getElementById("startup-intro")).display==="none"');
+   }
   }
-  if(mode!=='fresh'){
+  if(mode!=='fresh'&&mode!=='recent'){
    assert(await ev('getComputedStyle(document.querySelector(".shell")).visibility==="hidden"'),'skip/cooldown keeps busy game covered');
    assert(await ev('feedbackQa.events.every(e=>e.event!=="return")'),'return waits for offline completion');
    await ev('feedbackQa.release()');
   }
+  if(mode!=='fresh'){
+   await until('feedbackQa.coverAfterOffline!==undefined');
+   assert(await ev('!feedbackQa.coverAfterOffline && !feedbackQa.introAfterOffline'),'settlement clears cover and intro in the callback without waiting for animation');
+  }
   await until('!document.documentElement.classList.contains("startup-pending")');
   assert(await ev('getComputedStyle(document.querySelector(".shell")).visibility==="visible"'),'ready or recovery UI revealed');
-  if(mode==='return'||mode==='cooldown'){
+  if(['return','auto-return','cooldown','interrupted'].includes(mode)){
    assert(await ev('feedbackQa.events.filter(e=>e.event==="return").length===1 && feedbackQa.events.filter(e=>e.event==="return").every(e=>!e.intro)'),'one return flow after intro and offline');
    await until('getComputedStyle(document.getElementById("welcome-overlay")).display!=="none"');
    await touch('#welcome-claim');
    assert(await ev('getComputedStyle(document.activeElement).outlineStyle==="none"'),'claim has no pointer focus highlight');
   }
+  if(mode==='recent')assert(await ev('feedbackQa.events.filter(e=>e.event==="return").length===1 && document.getElementById("welcome-overlay").style.display==="none"'),'recent save opens the Rift without a recap');
   if(mode==='failure')assert(await ev('feedbackQa.events.every(e=>e.event!=="return")'),'failure never presents successful rewards');
   // Dismiss any daily prompt with its real existing action before navigation.
   if(await ev('getComputedStyle(document.getElementById("daily-overlay")).display!=="none"'))await touch('#daily-claim');
