@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "verifiedAt": "2026-12-07T17:55:13.119Z",
+  "commit": "b14e4552bc6af96b47e00c3604608f8cfda13dff",
+  "runId": 47882727993,
+  "tag": "android-1000209",
+  "version": "0.2.209",
+  "versionCode": 1000209,
+  "apkSha256": "385bb916610b52119966a1ded5432f34a91f990de84044b96d71be009cb0c261",
+  "bytes": 6133288,
+  "package": "com.lumenfall.app",
+  "assetsVerified": 33,
+  "anonymousDownloads": true,
+  "feed": "https://api.github.com/repos/xariib/Lumenfall/releases/latest",
+  "feedVerifiedWithGitHubCli": true,
+  "release": "https://github.com/xariib/Lumenfall/releases/tag/android-1000209",
+  "downloads": [
+    {
+      "name": "Lumenfall.apk",
+      "bytes": 6133288,
+      "sha256": "385bb916610b52119966a1ded5432f34a91f990de84044b96d71be009cb0c261"
+    },
+    {
+      "name": "apk-sha256.txt",
+      "bytes": 80,
+      "sha256": "ae5be756d0a0ed8ffd946c92338ef0c4f34b6fde0759ca280be9468d3d06c1ed"
+    },
+    {
+      "name": "assets.json",
+      "bytes": 5504,
+      "sha256": "78e43fcef81bab9024aaae48a931881feb9570e03370050f952944b3b595d62c"
+    },
+    {
+      "name": "commit.txt",
+      "bytes": 41,
+      "sha256": "a67ed7c70103833e9e45f625943443afa0dc0b9ab023656078beeb9e88aea1a3"
+    },
+    {
+      "name": "identity.txt",
+      "bytes": 263,
+      "sha256": "3d4bd8ebb767917318b74b1736b062a3df60e7d7fe0d86a9c82a68930bce691b"
+    },
+    {
+      "name": "emulator-upgrade.json",
+      "bytes": 35896,
+      "sha256": "f6b367c83e0035d317035e28614fba07478caebb33410d35388423fbc7d44700"
+    },
+    {
+      "name": "in-app-updater.json",
+      "bytes": 1453,
+      "sha256": "bdf939d6513094758fb74de4f0fa8505f521557140502e4741ae2367c44ed486"
+    }
+  ],
+  "latest": {
+    "url": "https://github.com/xariib/Lumenfall/releases/latest/download/Lumenfall.apk",
+    "sha256": "385bb916610b52119966a1ded5432f34a91f990de84044b96d71be009cb0c261"
+  },
+  "updaterVerified": true,
+  "publicLatestPage": "https://github.com/xariib/Lumenfall/releases/tag/android-1000209",
+  "anonymousApiVerification": "GitHub REST rate limit returned HTTP 403 from the local network",
+  "signedArtifactMatches": true,
+  "certificateSha256": "A9:1C:BF:34:27:D2:CE:B1:CD:BE:07:E5:22:5F:17:D4:71:B1:82:9E:52:F7:AB:66:49:7E:75:49:75:AD:3E:21",
+  "upgrade": {
+    "bothSaveSlotsRetained": true,
+    "progressAndPaidStudyRetained": true,
+    "offlineRecapDismissed": true,
+    "publicUpgradeFromVersionCode": 1000207
+  },
+  "retailRuntime": {
+    "status": "PASS",
+    "apkSha256": "385bb916610b52119966a1ded5432f34a91f990de84044b96d71be009cb0c261",
+    "device": "google/sdk_gphone64_x86_64/emulator64_x86_64_arm64:12/SE1A.211212.001.B1/8023802:user/release-keys",
+    "systemBuildType": "user",
+    "debuggable": false,
+    "webViewDebuggerExposed": false,
+    "runAsRejected": true,
+    "testInstrumentationAbsent": true,
+    "normalLaunch": true,
+    "visibleGameControls": true,
+    "accessibilityCapture": "live-shell",
+    "display": {
+      "width": 320,
+      "height": 640
+    },
+    "googlePlayProtect": "NOT_TESTED",
+    "physicalDevice": false
+  },
+  "productionRuntimeReceiptSha256": "f87eb199a61a2135cae546ecaddb3334dd6c1045fb5d8dba553e28771f728074"
+}

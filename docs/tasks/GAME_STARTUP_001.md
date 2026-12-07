@@ -1,6 +1,7 @@
 # GAME_STARTUP_001 — faster Rift startup
 
-Owner is the feature chat. Integrated into main. Android delivery is pending.
+Owner is the feature chat. Released in Android 0.2.209. Physical-phone timing
+acceptance remains open.
 
 The user reported that loading feels slow and cited Wyrdholt as a near-instant
 comparison. The goal is to reduce the time from opening Lumenfall to a usable
@@ -80,5 +81,15 @@ All nine workflow-dispatch runs passed on the integrated commit. The
 includes the startup and isolated offline checks. [Exact-commit results](../qa/game-startup-001/integrated-validation.json)
 
 The [signed Android release workflow](https://github.com/xariib/Lumenfall/actions/runs/47882727993)
-is running on `b14e4552`. Next action is to verify its upgrade and emulator
-launch receipts, then verify the public APK, bundled assets and update feed.
+passed on `b14e4552` and published [Android 0.2.209](https://github.com/xariib/Lumenfall/releases/tag/android-1000209).
+The Android emulator verified the in-app upgrade from 0.2.207, both save
+slots, paid progression, the native offline recap and normal retail launch.
+The APK identity, signature, all 33 bundled game assets, and anonymous
+versioned and latest downloads matched. The public latest release page
+resolved to 0.2.209. The local anonymous REST request hit GitHub's rate limit,
+so the REST feed was confirmed through authenticated GitHub CLI access.
+[Android delivery evidence](../qa/game-startup-001/android-public.json)
+
+The timings are from Chromium. Physical-phone timing, exact WebView 60 and
+TalkBack acceptance remain open. Next action is to time a recent return and
+an overnight return on the user's phone when device access is available.
