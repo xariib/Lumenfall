@@ -14,4 +14,8 @@ Acceptance covers no-progress resets, first and repeated rewards, higher records
 
 Local checks passed for the 341,654 independent Prism assertions, 4,734 persistence and payout checks, 15,664 Tree economy checks, 2,020 team progression checks with negative controls, 4,948 old-engine checks on Node 8.3 and the pre-existing fair-play suites (113 and 277 checks). New coverage earns a real 30-Prism reward using the original curve and verifies flat 3-Prism payouts at multiple lower depths, reloading, Farm, a zero-progress reset, a new record, failure/retry and an inconsistent receipt. Product changes are in index.html, plus the Ascension regression tests and rule documentation.
 
-Status is in progress. Next action is PR validation, integrated checks and device acceptance.
+[PR #90](https://github.com/xariib/Lumenfall/pull/90) first ran at be4aa4bd. Initial CI found an extra zero receipt on untouched saves and two Lab negative controls anchored to the prior reset line. The correction writes the field only after a record and keeps the original paid-slot defect controls active. The actual formation rebuild test now checks that repeats preserve the intended team and reset the run. The browser Prism layout/input suite passed 504 checks. A local browser contract timed out during concurrent tests and passed on its isolated retry.
+
+Four paired eight-hour replays made 115,200 independent one-second advances per version. All save fields, kill counts and canonical endpoint hashes matched main. Only the reference source digest changed. [Offline replay evidence](../qa/anytime-ascension-001/offline-replay.json)
+
+Status is in progress. Next action is PR validation, integrated checks and signed device acceptance.

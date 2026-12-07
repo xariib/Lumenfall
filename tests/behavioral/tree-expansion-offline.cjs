@@ -121,7 +121,7 @@ function observeTransitions(q,a) {
   const report={ascends:0,nominalPrisms:0,representedPrisms:0,motes:0,frontier:0,first:null,last:null};
   const undo=q.observeAscends(({before,after,gain})=>{
     const cleared=before.riftMode==='farm'?before.farmReturnDepth-1:before.depth-1;
-    const bonus=frontier(cleared,before.ascendRewardedDepth,before.nodes.frontier),want=reward(cleared,before.ascendRewardedDepth,before.nodes.swift,before.longStudyLevels.prismstudy)+bonus;
+    const bonus=frontier(cleared,before.ascendRewardedDepth,before.nodes.frontier),want=reward(cleared,before.ascendRewardedDepth,before.nodes.swift,before.longStudyLevels.prismstudy,before.ascendRecordPrisms)+bonus;
     a.eq(gain,want,'8h actual mutation uses independent unchanged kernel plus new milestones');
     a.eq(after.prisms-before.prisms,want,'8h represented Prism credit equals quote');
     a.eq(after.motes-before.motes,dust(want,before.nodes.stardust),'8h Dust is credited once per actual Ascend');
@@ -176,11 +176,13 @@ function runLong(source,initial,a,config) {
   a.eq(after.prisms,before.prisms,'8h grants no automatic Prisms '+config.id);a.eq(after.ascendCount,before.ascendCount,'8h keeps the current run '+config.id);
   a.eq(x.storage.get(P),x.storage.get(R),'8h primary/recovery endpoint bytes agree '+config.id);
   compareState(app(source,x.storage).q.get(),after,a,'8h cold restart '+config.id);
-  const clear=after.riftMode==='farm'?after.farmReturnDepth-1:after.depth-1,eligible=clear>=15&&clear>after.ascendRewardedDepth;
-  a.eq(q.ascend(),eligible,'explicit manual choice after eight-hour return '+config.id);
-  if(eligible){const gain=reward(clear,after.ascendRewardedDepth,after.nodes.swift,after.longStudyLevels.prismstudy)+frontier(clear,after.ascendRewardedDepth,after.nodes.frontier);a.eq(q.get().prisms,after.prisms+gain,'manual return pays independent record reward '+config.id);for(const field of ['nodes','research','longStudyLevels','owned'])a.eq(q.get()[field],after[field],'manual return retains paid '+field);}
+  const clear=after.riftMode==='farm'?after.farmReturnDepth-1:after.depth-1;
+  const gain=reward(clear,after.ascendRewardedDepth,after.nodes.swift,after.longStudyLevels.prismstudy,after.ascendRecordPrisms)+frontier(clear,after.ascendRewardedDepth,after.nodes.frontier);
+  a.eq(q.ascend(),true,'explicit manual choice after eight-hour return '+config.id);
+  a.eq(q.get().prisms,after.prisms+gain,'manual return pays independent reward '+config.id);
+  for(const field of ['nodes','research','longStudyLevels','owned'])a.eq(q.get()[field],after[field],'manual return retains paid '+field);
   return {state:after,report:{id:config.id,kind:config.kind||'offline',seconds,sourceSha256:hash(source),callbacks,yields,
-    result,transitions:observer.report,manualReturn:{clear,eligible},stateSha256:hash(JSON.stringify(after))}};
+    result,transitions:observer.report,manualReturn:{clear,gain},stateSha256:hash(JSON.stringify(after))}};
 }
 function longRuns(source,a) {
   const initial=longSeed(source,a),narrow=replaceOne(source,'var SIM_BATCH_EVENTS = 256;','var SIM_BATCH_EVENTS = 31;','authoritative batch-size control');
