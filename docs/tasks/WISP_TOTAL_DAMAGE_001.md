@@ -13,3 +13,9 @@ Self-review and local checks passed with Chrome 158.0.8127.36 and Node 24.22.3. 
 Next run PR and integrated validation and follow the [Android acceptance procedure](PLAY_PROTECT_NEXT_UPDATE_001.md). Physical-phone acceptance and publication remain pending.
 
 [PR #93](https://github.com/xariib/Lumenfall/pull/93) at `25bfd308` initially failed the offline reference source binding. Ran `node scripts/qa/verify-deeds-offline.cjs --write` with TZ=UTC. All four 28,800-second windows matched the existing full save-state hashes and rewards (378, 320, 321 and 323 kills). Only the source fingerprint in `tests/behavioral/offline-swift-current-golden.json` changed to `63f3ff97c478e7069c2969253df773bee231c242e4ac8a22a1aba9b18c3ad28b`. Next validate the corrected PR.
+
+## Integrated version
+
+[PR #93](https://github.com/xariib/Lumenfall/pull/93) merged into main at `924467d796ea4f34bd3a997c9ce12eeb5470fa20` after all eight PR workflows passed. GitHub's purchase browser initially timed out at startup before its first assertion. The local stationary-purchase suite passed all 496 checks and the CI retry passed. The [320-pixel roster screenshot](../qa/wisp-total-damage-001/roster-320.png) shows the placement on the integrated product source.
+
+Nine integrated workflows and the [unpublished Android candidate build](https://github.com/xariib/Lumenfall/actions/runs/47962361811) are running. No phone was attached through ADB. Retain the signed candidate and verify its package, version, certificate and hash. Record results here on the evidence branch so the scanned candidate can still be promoted from its integrated commit.
