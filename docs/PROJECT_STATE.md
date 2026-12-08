@@ -209,6 +209,8 @@ against current main before implementation; this sync does not start those tasks
 
 ## Agent workflow
 
+The [next gameplay test](tasks/GAMEPLAY_TEST_SITES_001.md) will run in ChatGPT Sites.
+
 [Codex startup and continuation](tasks/CODEX_STARTUP_001.md) records the shorter
 startup path, the measured context reduction and the verification status.
 

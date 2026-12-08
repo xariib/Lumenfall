@@ -27,6 +27,7 @@ setup, and source guides as needed.
 
 ## Authorization and safeguards
 
+- Use ChatGPT Sites for the next gameplay test. Skip the Android emulator.
 - The user's current instructions and standing approval cover necessary work
   within scope. On 17 November 2026 the user instructed, “Never ask for
   permissions again for Lumenfall project.” Clarify missing requirements,
