@@ -6,7 +6,7 @@ The [existing in-app updater](IN_APP_UPDATES_001.md) offers voluntary installati
 
 Acceptance requires a fresh native check on cold launch, a blocking prompt for confirmed newer versions, installation and retry from the prompt, no gameplay bypass after cancellation or permission refusal, and ordinary startup when current. Keep previously known requirements offline. A connection failure alone allows offline play when the installed app has no recorded update. No save migration.
 
-Status in progress. Next implement and verify startup, release checks and [phone acceptance](PLAY_PROTECT_NEXT_UPDATE_001.md).
+**Delivered in Android 0.2.216.** Players on 0.2.213 can update through Settings. See the release verification below.
 
 The Android cold-launch path now presents the updater before game initialization. The required screen reuses Settings download, progress, cancellation, permission and installation controls. The app checks the network on every cold launch. A cached verified download can still be installed if the feed is unreachable. During play the existing save-before-install protection still applies. Native verification code, save format and gameplay formulas are unchanged.
 
@@ -35,3 +35,9 @@ The public latest release currently resolves to android-1000213. A public-feed d
 ## One-time release authorization for 0.2.216
 
 The owner directed, “I don't care if it gives green, just give the update possibility.” This authorizes publishing the existing signed 0.2.216 candidate to the official in-game feed without a confirmed green Play Protect result. Record the phone verdict as unverified. This exception is limited to version code 1000216 and SHA-256 `8923c0ddd341fe7bacdc8cb1f2d16da9aa26085648b4a0b1e79ba8cd86544430`.
+
+## Public release verification
+
+[Android 0.2.216](https://github.com/xariib/Lumenfall/releases/tag/android-1000216) is the published latest stable release. The anonymous feed used by 0.2.213 returned android-1000216. Its APK and checksum downloaded successfully from the versioned and latest URLs. The 6,134,348-byte APK matched the signed candidate and all ten published asset digests matched their local files. The release tag resolves to the integrated build commit. [Verification receipt](../qa/mandatory-update-001/public-release.json)
+
+Players upgrading from 0.2.213 can select Settings → App updates → Check for updates → Download & install and approve the Android prompt. From 0.2.216 onward, a confirmed newer version is mandatory at startup. The certified-phone Play Protect verdict is unverified under the authorization above.

@@ -1,8 +1,8 @@
 # Lumenfall — current delivery status
 
-The [mandatory Android update](tasks/MANDATORY_UPDATE_001.md) checks the official release on launch and requires a confirmed newer version before play. All nine integrated checks and the signed 0.2.216 build passed. Public release awaits a green Play Protect scan on the exact candidate.
+The [mandatory Android update](tasks/MANDATORY_UPDATE_001.md) checks the official release on launch and requires a confirmed newer version before play. All nine integrated checks and the signed 0.2.216 build passed. Version 0.2.213 can now discover and install [0.2.216](https://github.com/xariib/Lumenfall/releases/tag/android-1000216) in Settings. The owner waived the certified-phone scan for this release. [Public feed and download verification](qa/mandatory-update-001/public-release.json)
 
-The [combined Wisp damage display](tasks/WISP_TOTAL_DAMAGE_001.md) shows the active party’s current passive DPS above the roster. Browser acceptance passed. Android delivery remains open.
+The [combined Wisp damage display](tasks/WISP_TOTAL_DAMAGE_001.md) shows the active party’s current passive DPS above the roster. Browser acceptance passed and the display shipped in Android 0.2.216.
 
 [Anytime manual Ascension](tasks/GAME_REVIEW_ASCENSION_001.md) merged through [PR #90](https://github.com/xariib/Lumenfall/pull/90) at `84a423d8`. First and new-record payouts retain their existing curve. From clear 15, every tie or lower clear pays 10% of the actual record payout, rounded down. Integrated checks and signed Android acceptance are in progress.
 
