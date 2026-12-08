@@ -80,6 +80,15 @@ the Rift 2,500 fixture reaches 2,520. Live and offline Push agree on the clear
 and kill count. The historical comparison and first-Mastery fixture keep their
 original party. The game source and hosted candidate are unchanged by this fix.
 
+The separate capped-Forge test also used high-level Ember as a solo damage
+dealer. Its Rift 490 boss now fields Stone at the same level. It still
+records zero kills without the completed combat Labs and reaches Rift 508
+with them in both live and offline play. The full Forge regression and its
+negative controls passed. The scheduler's historical rounded-clock control
+restores its original Ember Power so it still reproduces the captured stall.
+Its 444 endpoint, parity and clock checks passed with the positive cases
+running the candidate's actual Power.
+
 Next action: rerun [PR #97](https://github.com/xariib/Lumenfall/pull/97) and
 exact-main checks. Android release requires a signed candidate and a green
 certified-phone Play Protect scan.

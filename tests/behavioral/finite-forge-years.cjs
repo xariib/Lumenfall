@@ -66,6 +66,7 @@ function verify(html){
  const walls=[];
  for(const kind of ['live','offline'])for(const researched of [false,true]){
   const wall=F.clone(s);wall.depth=wall.enemyDepth=490;wall.enemyHp=wall.enemyMaxHp=q.enemyHp(490);
+  wall.activeParty=['stone'];wall.spirits.stone=s.spirits.ember;
   for(const node of q.defs())wall.research[node.id]=node.levelCap;
   Object.assign(wall.longStudyLevels,{wispdamage:researched?100:0,wispcritchance:researched?100:0,wispcritdamage:researched?100:0});q.set(wall);
   const assessment=q.assessment(490);eq(assessment.verdict,researched?'sustained':'wall','actual boss wall depends on completed Labs '+kind);
