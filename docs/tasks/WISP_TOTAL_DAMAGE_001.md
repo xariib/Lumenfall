@@ -12,5 +12,4 @@ Self-review and local checks passed with Chrome 158.0.8127.36 and Node 24.22.3. 
 
 Next run PR and integrated validation and follow the [Android acceptance procedure](PLAY_PROTECT_NEXT_UPDATE_001.md). Physical-phone acceptance and publication remain pending.
 
-[PR #93](https://github.com/xariib/Lumenfall/pull/93) at 25bfd308 initially failed the offline reference source binding. Ran 
-ode scripts/qa/verify-deeds-offline.cjs --write with TZ=UTC. All four 28,800-second windows matched the existing full save-state hashes and rewards (378, 320, 321 and 323 kills). Only the source fingerprint in tests/behavioral/offline-swift-current-golden.json changed to 63f3ff97c478e7069c2969253df773bee231c242e4ac8a22a1aba9b18c3ad28b. Next validate the corrected PR.
+[PR #93](https://github.com/xariib/Lumenfall/pull/93) at `25bfd308` initially failed the offline reference source binding. Ran `node scripts/qa/verify-deeds-offline.cjs --write` with TZ=UTC. All four 28,800-second windows matched the existing full save-state hashes and rewards (378, 320, 321 and 323 kills). Only the source fingerprint in `tests/behavioral/offline-swift-current-golden.json` changed to `63f3ff97c478e7069c2969253df773bee231c242e4ac8a22a1aba9b18c3ad28b`. Next validate the corrected PR.
