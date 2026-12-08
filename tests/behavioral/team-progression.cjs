@@ -11,8 +11,14 @@ function establishedPower(sp,level){
 }
 function expectedPower(sp,level){
  const power=establishedPower(sp,level);
- if(level<=50 || level>=80)return power;
- return Math.max(power,...Array.from({length:80-level},(_,i)=>establishedPower(sp,level+i+1)/1.25**(i+1)));
+ if(level<=50 || level>=124)return power;
+ let multiplier=1,minimum=power;
+ for(let target=level+1;target<=124;target++){
+  const limit=target>=95?1.04:target<=83?1.25:1.23-(target-85)*.019;
+  multiplier*=limit;
+  minimum=Math.max(minimum,establishedPower(sp,target)/multiplier);
+ }
+ return minimum;
 }
 function world(html){
  assert.equal(html.split(marker).length,2);

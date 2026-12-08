@@ -8,6 +8,7 @@ assert.equal(crypto.createHash('sha256').update(baseline).digest('hex'),'d81ae87
 if(process.env.EARLY_WISP_MUTANT){
  const changes={missing:['Amount.mul(352,Amount.pow(Amount.max(0,Amount.sub(level,70)),2))','0'],boundary:['Amount.sub(level,70)','Amount.sub(level,69)'],titan:['Math.min(26,sp.basePower)','sp.basePower'],
   spike:['return power[level];','return wispUnsmoothedPower(sp,level);'],
+  'late-spike':['1+maxGainPercent/100','1.25'],
   'forge-cap':['unlockDepth:12, levelCap:20, effectPerLevel:0.03','unlockDepth:12, levelCap:10, effectPerLevel:0.03'],
   'forge-price':['lumenBase:15000, lumenGrowth:1.60, shardBase:120','lumenBase:15001, lumenGrowth:1.60, shardBase:120']};
  const p=changes[process.env.EARLY_WISP_MUTANT];assert(p);assert.equal(html.split(p[0]).length,2);html=html.replace(p[0],p[1]);
@@ -19,7 +20,7 @@ let checks=0;const eq=(a,b,m)=>{checks++;assert.deepEqual(a,b,m);};
 const ok=(condition,message)=>{checks++;assert(condition,message);};
 const ids=['ember','tide','stone','gale','thorn','void','aurora','titan'];
 function oldState(s){const old=clone(s);old.schemaVersion=4;return old;}
-const levels=[0,1,25,50,51,69,70,71,72,79,80,100,170,250,500];
+const levels=[0,1,25,50,51,69,70,71,72,79,80,83,84,94,95,96,100,123,124,170,250,500];
 const rarity=[1,1.5,2.25,3.5,5.5,9];
 const prices=[];
 for(const id of ids)for(const level of levels)for(let tier=0;tier<6;tier++){
@@ -28,7 +29,7 @@ for(const id of ids)for(const level of levels)for(let tier=0;tier<6;tier++){
  const before=clone(q.get());
  const expected=expectedPower(q.sp(id),level)*rarity[tier];
  const message='independent approved power '+id+'/'+level+'/'+tier;
- if(level<=50 || level>=80)eq(q.power(id,level),expected,message);
+ if(level<=50 || level>=124)eq(q.power(id,level),expected,message);
  else ok(Math.abs(q.power(id,level)-expected)<=expected*1e-12,message);
  if(['ember','tide','stone'].includes(id)&&level<=50)eq(q.power(id,level),p.power(id,level),'first three early Wisp curves bit-identical');
  eq(q.get(),before,'power lookup does not alter any saved field');
@@ -47,29 +48,36 @@ for(const id of ids){
  s.research.masterwork=5;s.research.formation=5;s.longStudyLevels.wispdamage=5;
  q.set(s);
  const sp=q.sp(id);
- const paidFactor=q.power(id,80)/establishedPower(sp,80);
- let maxGain=0;
- for(let level=51;level<=100;level++){
-  const power=q.power(id,level),gain=power/q.power(id,level-1);
-  ok(gain>1 && gain<=1.25+1e-12,'smooth single-level gain '+id+'/'+level);
-  ok(power>=paidFactor*establishedPower(sp,level)*(1-1e-12),'previous paid damage is retained '+id+'/'+level);
-  maxGain=Math.max(maxGain,gain);
+ const paidFactor=q.power(id,124)/establishedPower(sp,124);
+ let priorPower=q.power(id,50);
+ for(let level=51;level<=10000;level++){
+  const power=q.power(id,level),gain=power/priorPower;
+  const maxGain=level>=95?1.04:level<=83?1.25:1.23-(level-85)*.019;
+  ok(gain>1 && gain<=maxGain+1e-12,'smooth single-level gain '+id+'/'+level);
+  const releasedPower=level<80?Math.max(...Array.from({length:81-level},(_,i)=>establishedPower(sp,level+i)/1.25**i)):establishedPower(sp,level);
+  ok(power>=paidFactor*releasedPower*(1-1e-12),'released paid damage is retained '+id+'/'+level);
+  if(level<=81 || level>=124)ok(Math.abs(power-paidFactor*releasedPower)<=power*1e-12,'published curve preserved beyond taper '+id+'/'+level);
+  priorPower=power;
  }
- const power=q.power(id),passive=q.passive(s.depth),hit=q.abilityDamage(id);
- const resourcePower=q.resourcePower(id),cost=q.empowerCost(id);
- q.get().lumen=cost;
- ok(q.empower(id),'real paid Empower at Lv70 '+id);
- eq(q.get().spirits[id],71,'paid exactly one level '+id);
- eq(q.get().lumen,0,'paid exact original price '+id);
- const gain=q.power(id)/power;
- ok(Math.abs(q.passive(s.depth)/passive-gain)<1e-12,'combat inherits same passive gain '+id);
- if(hit>0)ok(Math.abs(q.abilityDamage(id)/hit-gain)<1e-12,'ability inherits same hit gain '+id);
- if(id==='gale'||id==='thorn'){
-  const resourceGain=(71*1.70)/(70*1.69);
-  ok(Math.abs(q.resourcePower(id)/resourcePower-resourceGain)<1e-12,'utility reward keeps the original level growth '+id);
+ for(const [level,cap] of [[70,1.25],[95,1.04]]){
+  s.spirits[id]=level;q.set(s);
+  const power=q.power(id),passive=q.passive(s.depth),hit=q.abilityDamage(id);
+  const resourcePower=q.resourcePower(id),cost=q.empowerCost(id);
+  q.get().lumen=cost;
+  ok(q.empower(id),'real paid Empower '+id+'/'+level);
+  eq(q.get().spirits[id],level+1,'paid exactly one level '+id);
+  eq(q.get().lumen,0,'paid exact original price '+id);
+  const gain=q.power(id)/power;
+  ok(Math.abs(gain-cap)<1e-12,'purchase hits expected Empower gain '+id+'/'+level);
+  ok(Math.abs(q.passive(s.depth)/passive-gain)<1e-12,'combat inherits same passive gain '+id);
+  if(hit>0)ok(Math.abs(q.abilityDamage(id)/hit-gain)<1e-12,'ability inherits same hit gain '+id);
+  if(id==='gale'||id==='thorn'){
+   const resourceGain=((level+1)*(1+.01*level))/(level*(1+.01*(level-1)));
+   ok(Math.abs(q.resourcePower(id)/resourcePower-resourceGain)<1e-12,'utility reward keeps the original level growth '+id);
+  }
+  const paid=clone(q.get());q.load();eq(q.get(),paid,'paid level and modifiers survive a cold reload '+id);
+  transition.push({id,level,gain});
  }
- const paid=clone(q.get());q.load();eq(q.get(),paid,'paid level and modifiers survive a cold reload '+id);
- transition.push({id,maxGain,level71Gain:gain});
 }
 eq(q.sp('titan'),p.sp('titan'),'Titan definition unchanged');
 // Compare the full historical catalog with the approved caps and the current
@@ -92,7 +100,7 @@ eq(q.defs().filter(n=>enhancements.includes(n.id)).map(n=>[n.id,n.unlockDepth,n.
 eq(q.defs().filter(n=>n.id!=='masterwork'&&!enhancements.includes(n.id)),expectedForge,'Forge definitions preserved except approved cap20 and finite cap250 values');
 eq(q.defs().filter(n=>n.id==='masterwork').length,1,'one new Masterwork track; no duplicate legacy entries');
 const controls=[];
-if(process.argv.includes('--negative'))for(const id of ['missing','boundary','titan','spike','forge-cap','forge-price']){
+if(process.argv.includes('--negative'))for(const id of ['missing','boundary','titan','spike','late-spike','forge-cap','forge-price']){
  const r=require('node:child_process').spawnSync(process.execPath,[__filename,process.argv[2]||'index.html'],{encoding:'utf8',env:{...process.env,EARLY_WISP_MUTANT:id}});
  assert(!r.error);assert.equal(r.status,1);assert(r.stderr.includes('AssertionError'));
  assert(r.stderr.includes(id.startsWith('forge-')?'Forge definitions preserved except approved cap20 and finite cap250 values':'independent approved power'),'expected causal assertion: '+id);
