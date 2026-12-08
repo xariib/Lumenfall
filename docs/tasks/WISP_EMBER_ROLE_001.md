@@ -70,5 +70,16 @@ Chromium also opened the three deployment archive entries at 390px, showed the
 matchup and late DPS and Bonds, and exercised Stone's Recruit button. The
 browser check used those packaged bytes. No Android emulator was used.
 
-Next action: run PR and exact-main checks. Android release will require the
-signed candidate and explicit phone approval under the Play Protect procedure.
+The [first PR validation](https://github.com/xariib/Lumenfall/actions/runs/48068011638)
+found that the previous Ember-led pacing fixture stalled at both Rift 1,500
+and Rift 2,500 after its longer Farm. The current pacing fixture fields Ember,
+Stone, Gale, Thorn and Void. It retains the same starting investment, Farm
+budgets, reinvestment and assertions. One hour still stalls at both bosses.
+After eight hours the Rift 1,500 fixture reaches 1,510, and after four hours
+the Rift 2,500 fixture reaches 2,520. Live and offline Push agree on the clear
+and kill count. The historical comparison and first-Mastery fixture keep their
+original party. The game source and hosted candidate are unchanged by this fix.
+
+Next action: rerun [PR #97](https://github.com/xariib/Lumenfall/pull/97) and
+exact-main checks. Android release requires a signed candidate and a green
+certified-phone Play Protect scan.

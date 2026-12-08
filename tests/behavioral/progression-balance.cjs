@@ -22,10 +22,10 @@ function openGame() {
   return app(instrumented, undefined, {clockDate: true, retainWrites: false});
 }
 
-function roster(q, depth, level, masterwork, lab) {
+function roster(q, depth, level, masterwork, lab, party = ['ember', 'tide', 'gale', 'thorn', 'void']) {
   const save = q.fresh();
   Object.assign(save, {depth, maxDepthEver: depth, totalKills: 20000, ascendCount: 60});
-  save.activeParty = ['ember', 'tide', 'gale', 'thorn', 'void'];
+  save.activeParty = party;
   for (const id of save.activeParty) {
     save.spirits[id] = level;
     save.heroRarity[id] = 5;
@@ -73,7 +73,9 @@ function firstMastery() {
 
 function farmAndPush(depth, level, masterwork, lab, hours, kind = 'live') {
   const {q, clock} = openGame();
-  const save = roster(q, depth, level, masterwork, lab);
+  // Give the developed party Stone's damage and keep Ember's boss Bonds.
+  const party = historical ? undefined : ['ember', 'stone', 'gale', 'thorn', 'void'];
+  const save = roster(q, depth, level, masterwork, lab, party);
   for (const id of save.activeParty) {
     save.wispUltimate[id] = true;
     save.wispMastery[id] = Math.min(90, Math.floor((depth - 200) / 25));
