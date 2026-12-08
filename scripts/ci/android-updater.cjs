@@ -72,6 +72,7 @@ async function main(){
   releaseProbe.launchForInspection();await connect();
   await until(()=>evaluate("document.getElementById('app-update-action')&&document.getElementById('app-update-action').textContent==='Download & install'&&!document.getElementById('app-update-action').disabled"),'automatic official release discovery');
   mark('cancel download, including queued successful completion');
+  assert(await evaluate("document.getElementById('app-update-dialog').open && document.getElementById('app-update-dialog').contains(document.getElementById('app-update-action'))"),'Older installed build offers the required update before play');
   await evaluate("localStorage.setItem('native-updater-sentinel','retain-both-saves')");
   // Issue both actions in one WebView turn. A second DevTools round trip can
   // arrive after a fast download has already opened Android's installer.
@@ -90,6 +91,7 @@ async function main(){
   assert(await evaluate("document.getElementById('app-update-status').textContent.includes('not allowed')"),'Permission refusal is explained');
   mark('cold restart with verified download');
   socket.close();adb('shell','am','force-stop',pkg);releaseProbe.launchForInspection();await connect();await ready();
+  assert(await evaluate("document.getElementById('app-update-dialog').open"),'Cold restart retains the required update');
   mark('reject tampered cached APK');
   // Corrupt an already verified private download: installation must reverify it.
   const tampered=cp.execFileSync('adb',['exec-out','run-as',pkg,'cat','cache/updates/update.apk'],{maxBuffer:256*1024*1024});
