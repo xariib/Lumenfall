@@ -115,12 +115,14 @@ function preservation(html,baseline){
  approvedRule('return sp.basePower * level * (1 + 0.01*(level-1));',
   "var weights={ember:1,tide:.8,stone:1.1,gale:.9,thorn:.9,void:1.15,aurora:.9,titan:1.25};\n"+
   "  function directPower(l){return Math.min(26,sp.basePower)*l*(1+.01*(l-1))+352*Math.pow(Math.max(0,l-70),2)*weights[sp.id];}\n"+
-  "  if(level<=50 || level>=124)return directPower(level);\n"+
-  "  var value=directPower(124);\n"+
-  "  for(var target=124;target>level;target--){\n"+
-  "    var gain=target>=95?4:target<=83?25:4+1.9*(95-target);\n"+
-  "    value=Math.max(directPower(target-1),value/(1+gain/100));\n"+
-  "  }\n  return value;");
+  "  var value=directPower(level);\n"+
+  "  if(level>50 && level<124){\n"+
+  "    value=directPower(124);\n"+
+  "    for(var target=124;target>level;target--){\n"+
+  "      var gain=target>=95?4:target<=83?25:4+1.9*(95-target);\n"+
+  "      value=Math.max(directPower(target-1),value/(1+gain/100));\n"+
+  "    }\n"+
+  "  }\n  return sp.id==='ember'&&level>75?value*Math.sqrt(20/(level-55)):value;");
  // Use the current Rift currency input ceiling for the depths exercised by
  // this oracle. The frozen rounding, multipliers and chronology stay intact.
  approvedRule('function abilityRewardRaw(sp,level,conductionLevel){',

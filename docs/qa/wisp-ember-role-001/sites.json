@@ -1,0 +1,40 @@
+{
+  "status": "pass",
+  "revision": 6,
+  "checks": [
+    {
+      "name": "index.html",
+      "url": "https://lumenfall-gameplay-test.xarib.chatgpt.site/ember-role/",
+      "sourceSha256": "d30328463e7f65be1db12ddc4d7f353753c3d184936c709fda20b6b12f14b3bd",
+      "hostedSha256": "6a38b5b5043339ae0901c5bcc99afa8c3d924544e745e8326590f8b582db4da8",
+      "ember": 1044918.6789339104,
+      "stone": 1735459.9681401844,
+      "stoneToEmber": 1.6608564887660024
+    },
+    {
+      "name": "recruit.html",
+      "url": "https://lumenfall-gameplay-test.xarib.chatgpt.site/ember-role/recruit.html",
+      "sourceSha256": "d30328463e7f65be1db12ddc4d7f353753c3d184936c709fda20b6b12f14b3bd",
+      "hostedSha256": "1f672870567bbdb147670ba70d62ed2ab03daf9820e05fa30b1a20dbe1cbd9a8",
+      "ember": 669819.665983276,
+      "stone": 65,
+      "cost": 360
+    },
+    {
+      "name": "late.html",
+      "url": "https://lumenfall-gameplay-test.xarib.chatgpt.site/ember-role/late.html",
+      "sourceSha256": "d30328463e7f65be1db12ddc4d7f353753c3d184936c709fda20b6b12f14b3bd",
+      "hostedSha256": "2a3d9f5298e3fca770461170cce800b4c44655d4172ed98ff67d6b3dfc62ab76",
+      "depth": 51130,
+      "passiveShare": 0.01008260940194638,
+      "directShare": 0.01062391395660267,
+      "bonds": [
+        "starcaller",
+        "duskguard",
+        "vanguard"
+      ],
+      "regenWithEmber": 0.00576,
+      "saveReload": true
+    }
+  ]
+}

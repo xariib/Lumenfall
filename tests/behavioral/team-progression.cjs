@@ -9,7 +9,7 @@ function establishedPower(sp,level){
  const strengths={ember:1,tide:.8,stone:1.1,gale:.9,thorn:.9,void:1.15,aurora:.9,titan:1.25};
  return Math.min(26,sp.basePower)*level*(1+.01*(level-1))+352*Math.max(0,level-70)**2*strengths[sp.id];
 }
-function expectedPower(sp,level){
+function expectedSharedPower(sp,level){
  const power=establishedPower(sp,level);
  if(level<=50 || level>=124)return power;
  let multiplier=1,minimum=power;
@@ -20,6 +20,10 @@ function expectedPower(sp,level){
  }
  return minimum;
 }
+function expectedPower(sp,level){
+ const power=expectedSharedPower(sp,level);
+ return sp.id==='ember'&&level>75?power/Math.sqrt(1+(level-75)/20):power;
+}
 function world(html){
  assert.equal(html.split(marker).length,2);
  const w=app(html.replace(marker,`window.endlessQa={
@@ -29,7 +33,8 @@ function world(html){
    automatic:function(){return doAscend(true);},autoReady:autoAscendReady,
    rawEnable:function(){state.autoAscendEnabled=true;},idle:idleDps,
    field:toggleActive,
-   globals:passiveGlobalPowerMult,normalize:normalizeCurrentSave
+   globals:passiveGlobalPowerMult,normalize:normalizeCurrentSave,
+   roles:function(depth){return wispRoleComparison(depth,Date.now()).steady;}
  };`+marker));
  w.t=w.q.endless;return w;
 }
@@ -99,16 +104,45 @@ function verify(html){
    near(q.power(id),expected,'independent shared power '+id+'/'+level);ok(q.power(id,level+1)>q.power(id),'every Empower increases own Power '+id+'/'+level);powers[id]=q.power(id);total+=powers[id];
    if(id==='gale'||id==='thorn')near(q.resourcePower(id),q.sp(id).basePower*level*(1+.01*(level-1))*rarity[3],'independent original utility-resource curve '+id+'/'+level);
   }
+  ok(powers.stone>powers.ember,'Stone leads Ember at equal development '+level);
   if(level>=100){for(const id of ['tide','gale','aurora'])ok(powers[id]/total>.08,'Support and utility retain material direct damage '+id+'/'+level);ok(powers.titan/total<.2,'Titan cannot dominate equal development');shares.push({level,shares:Object.fromEntries(Object.keys(powers).map(id=>[id,powers[id]/total]))});}
   if(level>=100)for(const ids of [['ember','tide','stone','gale','titan'],['ember','tide','stone','void','titan']]){
    const team=clone(q.get());// Preserve the original paid-node/refund receipt while testing legal five-Wisp teams.
    team.activeParty=ids;q.set(team);eq(q.get().activeParty,ids,'actual legal formation capacity '+ids.length);
    const sum=ids.reduce((n,id)=>n+q.chip(id),0),titanShare=q.chip('titan')/sum;near(sum,t.idle(),'legal formation DPS equals actual passive combat');
-   ok(titanShare<(ids.length===5?.3:.25),'Titan cannot take over an equally developed legal party '+ids.length+'/'+level);
+   ok(titanShare<.31&&q.chip('titan')<q.chip('stone')*1.15,'Titan cannot take over a team with a Bond specialist '+level);
    for(const id of ids.filter(id=>['tide','gale'].includes(id)))ok(q.chip(id)/sum>.1,'Support/utility remain material in legal party '+id+'/'+ids.length+'/'+level);
    legalPartyShares.push({level,members:ids,titanShare});
   }
  }
+ const matchup=q.fresh();matchup.maxDepthEver=100;matchup.depth=matchup.enemyDepth=100;
+ matchup.activeParty=['ember','stone'];matchup.spirits.ember=100;matchup.spirits.stone=1;
+ q.set(matchup);
+ ok(q.chip('ember')>q.chip('stone'),'developed Ember leads a freshly recruited Stone');
+ matchup.spirits.stone=100;q.set(matchup);
+ const level100Ratio=q.chip('stone')/q.chip('ember');
+ ok(level100Ratio>1.6&&level100Ratio<1.7,'equal level 100 gives Stone a substantial passive lead');
+ ok(q.abilityDamage('stone')>q.abilityDamage('ember'),'equal level 100 also gives Stone a stronger damaging ability');
+
+ const late=q.fresh();late.depth=late.maxDepthEver=51130;
+ late.activeParty=['ember','stone','titan','void','thorn'];late.achieved.autotap=true;
+ for(const id of Object.keys(late.spirits)){
+  late.spirits[id]=10000;late.heroRarity[id]=5;late.wispMastery[id]=2000;late.wispModules[id]=20;late.wispUltimate[id]=true;
+ }
+ for(const node of q.defs())if(Number.isInteger(node.levelCap))late.research[node.id]=node.levelCap;
+ q.set(late);
+ const role=t.roles(late.depth),emberRole=role.rows.find(row=>row.id==='ember');
+ const lateShare=q.chip('ember')/q.passive(late.depth),lateDirectShare=emberRole.rawDps/role.rawDps;
+ ok(lateShare>.009&&lateShare<.012,'late Ember deals roughly one percent of team passive damage');
+ ok(lateDirectShare>.009&&lateDirectShare<.015,'late Ember contributes roughly one percent including abilities');
+ const regenWithEmber=q.regen(late.depth),stable=clone(q.get());
+ eq(role.bonds.map(bond=>bond.id),['starcaller','duskguard','vanguard'],'Ember retains its late boss formation Bonds');
+ late.activeParty=late.activeParty.slice(1);q.set(late);
+ near(regenWithEmber,q.regen(late.depth)*.8,'Vanguard still suppresses boss regeneration when Ember is fielded with Stone');
+ ok(!t.roles(late.depth).bonds.some(bond=>bond.id==='starcaller'),'Starcaller reward depends on fielding Ember');
+ q.set(stable);q.save();q.load();eq(q.get(),stable,'late role keeps all paid progression after reload');
+ records.push({level100Ratio,lateShare,lateDirectShare});
+
  const recruitWorld=world(html),future=clone(user);future.longStudyLevels.wispascend=47;future.lumen=1e15;future.activeStudies=[];future.pausedStudies=[];for(const id of Object.keys(future.studyQueue))future.studyQueue[id]=false;
  recruitWorld.q.set(future);const recruitmentBefore=clone(recruitWorld.q.get()),recruitPrice=recruitWorld.q.empowerCost('titan');
  ok(recruitWorld.q.empower('titan'),'actual future Titan recruitment pays its original quote');eq(recruitWorld.q.get().lumen,recruitmentBefore.lumen-recruitPrice,'future recruitment debits Lumen exactly');if(!recruitWorld.q.get().activeParty.includes('titan'))ok(recruitWorld.t.field('titan'),'new recruit fields through actual handler');ok(recruitWorld.q.get().activeParty.includes('titan'),'new recruit is actually active');
@@ -116,7 +150,7 @@ function verify(html){
  ok(recruitShare>0&&recruitShare<.01,'active new Titan cannot take over the supplied developed roster');for(const id of user.activeParty)eq(recruitWorld.q.get().spirits[id],user.spirits[id],'recruitment preserves developed investment '+id);
  q.set(user);q.get().supportBuffs=null;const rows=user.activeParty.map(id=>({id,power:q.power(id),dps:q.chip(id)}));
  const total=rows.reduce((n,row)=>n+row.dps,0);near(total,t.idle(),'individual displayed DPS adds to actual passive combat');
- ok(rows.find(n=>n.id==='ember').power>Math.max(...rows.filter(n=>n.id!=='ember').map(n=>n.power)),'user Ember remains strongest');
+ ok(rows.find(n=>n.id==='stone').power>rows.find(n=>n.id==='ember').power,'developed Stone passes Ember in the supplied roster');
  ok(rows.find(n=>n.id==='tide').dps/total>.1,'user Tide direct damage exceeds10%');ok(rows.find(n=>n.id==='gale').dps/total>.05,'user Gale direct damage exceeds5%');
  for(const depth of [176,180]){
   q.get().depth=depth;q.get().supportBuffs=null;const base=user.activeParty.map(id=>q.chip(id)),burst=user.activeParty.map(id=>q.abilityDamage(id));
@@ -168,5 +202,5 @@ function run(html,negative){const result={status:'PASS',sourceSha256:crypto.crea
  if(negative)for(const [name,a,b] of mutations){assert.equal(html.split(a).length,2,'unique mutation '+name);let caught;try{verify(html.replace(a,b));}catch(e){caught=e.message;}assert(caught,'actual assertion catches '+name);result.controls.push({name,caught});}
  return result;
 }
-module.exports={run,world,establishedPower,expectedPower};
+module.exports={run,world,establishedPower,expectedSharedPower,expectedPower};
 if(require.main===module)try{console.log(JSON.stringify(run(fs.readFileSync(process.argv[2]||'index.html','utf8'),process.argv.includes('--negative'))));}catch(e){console.error(e);process.exitCode=1;}
