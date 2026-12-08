@@ -39,13 +39,22 @@ module.exports=async function({send,ev,ok,pause,out,suppressTouch=false}){
   fs.writeFileSync(path.join(out,'team-native-inputs.json'),JSON.stringify(nativeTouches,null,2));
  }
  async function shot(name){const image=await send('Page.captureScreenshot',{format:'png'});fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,name+'.png'),Buffer.from(image.data,'base64'));}
+ async function checkPartyDps(){
+  const expected=await ev('roleQa.evaluate("formatRiftNumber(SPIRITS.reduce(function(total,sp){return Amount.add(total,chipEffectivePower(sp.id));},0))")');
+  const shown=await ev('document.getElementById("wisp-party-dps").textContent');
+  ok(shown===expected+' DPS','roster total matches combined Wisp damage');
+  return shown;
+ }
  for(const width of [320,390,430])for(const scale of [100,200])for(const motion of ['reduce','no-preference']){
   await send('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:true});await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:motion}]});
   const s=JSON.parse(JSON.stringify(user));s.lastSeen=Date.now();s.offlineClockHighWaterMs=s.lastSeen;s.supportBuffs=null;s.supportRecastUntil={tide:0,aurora:0};
   await ev('roleQa.set('+JSON.stringify(s)+');roleQa.render();document.documentElement.style.fontSize="'+scale+'%"');await tab('spirits');
   const base=await ev('roleQa.damage("ember")');await ev('roleQa.rift();roleQa.readout()');
+  const baseParty=await checkPartyDps();
+  ok(await ev('(()=>{const n=document.getElementById("wisp-party-dps"),box=n.parentElement,r=n.getBoundingClientRect();return box===document.getElementById("tab-spirits").firstElementChild&&r.width>0&&r.left>=0&&r.right<=innerWidth+1;})()'),'total fits above roster');
   ok(await ev('document.querySelector("[data-wisp-current-dps=ember]").textContent.replace(" DPS","")===document.querySelector("[data-rift-wisp=ember] .rift-wisp-power").textContent.replace("/s","")'),'same visible damage before Support '+width+'/'+scale);
   await ev('roleQa.cast("tide");roleQa.rift();roleQa.readout()');const boosted=await ev('roleQa.damage("ember")');
+  ok(await checkPartyDps()!==baseParty,'party DPS changes with live Support');
   ok(Math.abs(boosted.current/base.current-1.3)<1e-10,'actual Tide adds displayed30%');ok(boosted.base===base.base,'base DPS stays stable');ok(boosted.ability===base.ability,'ability hit stays separate');
   ok(await ev('document.querySelector("[data-wisp-current-dps=ember]").textContent.replace(" DPS","")===document.querySelector("[data-rift-wisp=ember] .rift-wisp-power").textContent.replace("/s","")'),'same visible damage during Support');
   await ev('roleQa.close()');const summary='[data-wisp-details=ember]';await touch(summary);ok(await ev('!document.querySelector("[data-wisp-card=ember] .wisp-management").hidden&&document.querySelector("[data-wisp-damage=ember]").getClientRects().length>0'),'real touch opens Wisp management and damage breakdown');
@@ -61,6 +70,7 @@ module.exports=async function({send,ev,ok,pause,out,suppressTouch=false}){
   // Six developed Wisps expose width problems hidden by a four-member save.
   await ev('(()=>{var s=roleQa.get();s.longStudyLevels.wispascend=100;s.maxDepthEver=1000;s.activeParty=["ember","tide","stone","gale","aurora","titan"];s.spirits.aurora=s.spirits.titan=300;s.recruitmentEntitlements.aurora=s.recruitmentEntitlements.titan=true;roleQa.set(s);roleQa.render();})()');
   ok(await ev('Array.from(document.querySelectorAll(".rift-wisp-power")).every(function(n){return n.scrollWidth<=n.clientWidth+1;})'),'six-Wisp Rift damage fits '+width+'/'+scale);
+  await checkPartyDps();
   if(width===390&&scale===100&&motion==='reduce')await shot('team-rift-390');
   await tab('ascend');ok(await ev('document.querySelector("[data-autoascend-target],[data-autoascend-toggle],[data-autoascend-unlock]")===null'),'automatic controls removed');
   const blocked=await ev('({disabled:document.getElementById("ascend-btn").disabled,note:document.getElementById("ascend-note").textContent,reward:document.getElementById("prism-preview").textContent})');ok(!blocked.disabled&&blocked.note.includes('280')&&blocked.reward.includes('+0'),'supplied benchmark explains next required clear');

@@ -2121,6 +2121,9 @@
   /* Keep at least44px through the existing scale(.995) tab entrance. */
   #tab-spirits button,#tab-formation button{min-width:45px;min-height:45px;}
   #tab-spirits .hero-card{padding:12px;border-radius:16px;}
+  .wisp-party-damage{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin:0 0 10px;}
+  .wisp-party-damage dt{font-weight:600;}
+  .wisp-party-damage dd{margin:0;color:var(--lumen);font-size:1.15rem;font-weight:700;}
   #tab-spirits .hero-card::after{content:none;}
   #tab-formation .formation-preset-card{padding:10px 12px;}
   #tab-formation .formation-lineup{padding:5px 8px;margin:6px 0;min-height:32px;}
@@ -3284,6 +3287,10 @@
     </section>
 
     <section class="tab-panel" id="tab-spirits">
+      <dl class="card wisp-party-damage">
+        <dt>Total passive Wisp damage</dt>
+        <dd class="mono" id="wisp-party-dps"></dd>
+      </dl>
       <section class="card late-power-guide" id="late-power-guide" aria-labelledby="late-power-title" hidden>
         <h3 id="late-power-title">Next power</h3>
         <p id="late-power-action"></p><p class="section-sub" id="late-power-detail"></p>
@@ -9673,7 +9680,7 @@ function setupOverlayFocus(){
 
 function cacheEls(){
   ['hud-lumen','hud-shard','hud-mote','hud-prism','hud-comet','hud-sigil','wisp-action-cue','depth-label','rift-back-one','rift-forward-one','rift-push-btn','rift-farm-btn','lab-capacity-badge','enemy-name','buff-indicator','enemy-stage','enemy-glyph',
-   'hp-fill','hp-text','stat-tap','stat-idle','spirit-list','formation-presets','bond-card','bond-summary','rift-party','boss-combat','research-list','study-list',
+   'hp-fill','hp-text','stat-tap','stat-idle','spirit-list','wisp-party-dps','formation-presets','bond-card','bond-summary','rift-party','boss-combat','research-list','study-list',
    'prism-preview','ascend-btn','ascend-note','auto-ascend-controls','node-list','ach-list','shop-list','comet-commands','comet-journal','legacy-comet-trials','comet-claim-history','theme-list','manifesto','toast',
    'daily-streak-badge','daily-quest-list','settings-overlay','settings-home','settings-encyclopedia','settings-title','settings-back','encyclopedia-content'
   ].forEach(function(id){ els[id]=document.getElementById(id); });
@@ -10309,19 +10316,21 @@ function wispDamageMarkup(sp){
 }
 function renderWispDamage(){
   if(!els['spirit-list']) return;
+  var buffFactor=simulationBuffMult(gameplayNowMs());
+  setLiveText(els['wisp-party-dps'],formatRiftNumber(idleDps(buffFactor))+' DPS');
   SPIRITS.forEach(function(sp){
     var root=els['spirit-list'].querySelector('[data-wisp-damage="'+sp.id+'"]');if(!root) return;
     function value(selector,text){var node=root.querySelector(selector);if(node && node.textContent!==text)node.textContent=text;}
     var current=els['spirit-list'].querySelector('[data-wisp-current-dps="'+sp.id+'"]');
     var active=state.activeParty.indexOf(sp.id)!==-1,level=state.spirits[sp.id]||0,power=wispPower(sp,level);
-    var text=formatRiftNumber(chipEffectivePower(sp.id))+' DPS';
+    var text=formatRiftNumber(chipEffectivePower(sp.id,buffFactor))+' DPS';
     if(current && current.textContent!==text)current.textContent=text;
     value('[data-damage-base-value]',active ? 'Base '+formatRiftNumber(wispBaseDps(sp))+' DPS' : 'Benched');
-    value('[data-damage-buff-value]',active ? 'Support ×'+Number(simulationBuffMult(gameplayNowMs()).toFixed(3)) : 'No team damage');
+    value('[data-damage-buff-value]',active ? 'Support ×'+Number(buffFactor.toFixed(3)) : 'No team damage');
     value('[data-damage-power]',formatRiftNumber(power));
     value('[data-damage-passive]','×'+Number(passiveGlobalPowerMult().toFixed(3)));
     value('[data-damage-bonds]',active ? '×'+Number(formationContextDamageMult(state.depth).toFixed(3)) : 'Inactive');
-    value('[data-damage-support]',active ? '×'+Number(simulationBuffMult(gameplayNowMs()).toFixed(3)) : 'Inactive');
+    value('[data-damage-support]',active ? '×'+Number(buffFactor.toFixed(3)) : 'Inactive');
     value('[data-damage-ability]',active && level>0 ? formatRiftNumber(abilityBurstDamage(sp,state.depth))+' damage' : 'Inactive');
     value('[data-damage-next]',level>0 && level<10000 ? '+'+Number((100*(Amount.ratio(wispPower(sp,level+1),power)-1)).toFixed(2))+'% Power' : level>=10000 ? 'Level maxed' : 'Recruit first');
   });
