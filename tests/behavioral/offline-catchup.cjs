@@ -371,6 +371,7 @@ let legacyBalanceSource=legacyPrismPolicy(oldRewardSource,baseline,['enemyHpFor'
 // Both sides use the same pre-team-growth curve, including the previously
 // accepted Ember/Stone development bonus added by supportRuleReference.
 legacyBalanceSource=legacyPrismPolicy(legacyBalanceSource,correctedClockBaseline,['spiritPower']);
+legacyBalanceSource=require('./legacy-ember-power-reference.cjs')(legacyBalanceSource);
 // Longer manual runs can now afford the later, intentionally increased Forge
 // cap. Restore its original10 only for this frozen-price chronology oracle;
 // actual current caps and transactions remain tested above and in the Lab lane.

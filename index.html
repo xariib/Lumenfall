@@ -7296,7 +7296,11 @@ function wispPower(sp,level){
   // value until an actual input changes, including bought Forge development.
   var key=[level,sp.basePower,tier,RARITY_MULT[tier],wispMasteryLevel(sp.id),researchLevel('masterwork'),ENDLESS_PROGRESSION.masterworkPowerPerLevel,astralLevel('astralcore')].join('|');
   var cached=wispPowerCache[sp.id];if(cached && cached.key===key)return cached.value;
-  var value=Amount.mul(Amount.mul(Amount.mul(spiritPower(sp,level),RARITY_MULT[tier]),wispMasteryFactor(sp.id)),masterworkPowerFactor());
+  var levelPower=spiritPower(sp,level);
+  // Ember carries early runs, then earns its slot chiefly through Bonds.
+  // Its own Power still rises with every Empower and paid upgrade.
+  if(sp.id==='ember' && level>75)levelPower=Amount.mul(levelPower,Math.sqrt(20/(20+level-75)));
+  var value=Amount.mul(Amount.mul(Amount.mul(levelPower,RARITY_MULT[tier]),wispMasteryFactor(sp.id)),masterworkPowerFactor());
   value=Amount.mul(value,astralFactor('astralcore'));
   wispPowerCache[sp.id]={key:key,value:value};return value;
 }
@@ -10323,7 +10327,8 @@ function wispDamageMarkup(sp){
     '<dt>Wisp Power</dt><dd data-damage-power></dd><dt>Passive upgrades</dt><dd data-damage-passive></dd>'+
     '<dt>Rift damage Bonds</dt><dd data-damage-bonds></dd><dt>Current Support</dt><dd data-damage-support></dd>'+
     '<dt>Ability per cast</dt><dd data-damage-ability></dd><dt>Empower gain</dt><dd data-damage-next></dd></dl>'+
-    '<p>Passive DPS = Wisp Power × passive upgrades × Rift damage Bonds × current Support. Ability damage is a separate hit. From Lv. 95 onward, each Empower adds up to 4% Power.</p>'+
+    '<p>Passive DPS = Wisp Power × passive upgrades × Rift damage Bonds × current Support. Ability damage is a separate hit. From Lv. 95 onward, each Empower adds up to 4% Power.'+
+    (sp.id==='ember'?' Ember’s direct damage grows more slowly after Lv. 75. Its Formation Bonds benefit the team.':'')+'</p>'+
     '</section></div>';
 }
 function renderWispDamage(){
