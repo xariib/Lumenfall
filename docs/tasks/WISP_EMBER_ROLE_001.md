@@ -1,6 +1,8 @@
 # Wisp Ember and Stone damage roles
 
-Status: in progress. This feature chat owns the balance change.
+Status: integrated in [PR #97](https://github.com/xariib/Lumenfall/pull/97) at
+`dab12968e59116cd0fa2bc09c72566e9dde03ca6`. Android acceptance is pending. This
+feature chat owns the balance change.
 
 ## Request and baseline
 
@@ -98,6 +100,34 @@ with the clock control. Both one-hour modes passed their full legacy summary
 and state comparisons and the current whole/split and purchase assertions.
 The long windows and other current checks retain the candidate's actual Power.
 
-Next action: rerun [PR #97](https://github.com/xariib/Lumenfall/pull/97) and
-exact-main checks. Android release requires a signed candidate and a green
-certified-phone Play Protect scan.
+The full local offline validation passed all 18 cases, and the runner's 12
+negative controls passed. All eight PR workflows passed. A first-attempt
+Chromium startup timeout ran zero purchase assertions. The
+[pre-merge retry](https://github.com/xariib/Lumenfall/actions/runs/48070295767/attempts/2)
+passed every job. The merge tree is identical to the validated PR tree
+`0a5431e9a8b265bb9672bc8631c53d935a261c4e`.
+
+## Integration and Android
+
+All nine workflows passed on the integrated commit. Pre-merge validation and
+permanent progression passed on retry after their first attempts timed out
+during Chromium startup. Self-review covered the full diff and the automated
+and hosted evidence. There was no independent reviewer or device test.
+
+| Integrated workflow | Evidence |
+| --- | --- |
+| Pre-merge validation | [48074088031, attempt 2](https://github.com/xariib/Lumenfall/actions/runs/48074088031/attempts/2) |
+| Comet shop and Deeds | [48074093253](https://github.com/xariib/Lumenfall/actions/runs/48074093253) |
+| Rift Forge | [48074098536](https://github.com/xariib/Lumenfall/actions/runs/48074098536) |
+| Research Lab | [48074103101](https://github.com/xariib/Lumenfall/actions/runs/48074103101) |
+| Shared UI | [48074107413](https://github.com/xariib/Lumenfall/actions/runs/48074107413) |
+| Ascension Tree | [48074111873](https://github.com/xariib/Lumenfall/actions/runs/48074111873) |
+| Migration | [48074116574](https://github.com/xariib/Lumenfall/actions/runs/48074116574) |
+| Permanent progression and direct cards | [48074120685, attempt 2](https://github.com/xariib/Lumenfall/actions/runs/48074120685/attempts/2) |
+| Wisp scroll | [48074125489](https://github.com/xariib/Lumenfall/actions/runs/48074125489) |
+
+The Android candidate build was held because its workflow automatically starts
+the Android emulator, which the project instructions say to skip for this task.
+Android 0.2.216 remains public. The next release requires a signed candidate from
+main and a green certified-phone Play Protect scan for its exact SHA-256. Keep
+this task and its owner chat open pending Android acceptance.

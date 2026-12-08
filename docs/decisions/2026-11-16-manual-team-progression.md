@@ -58,3 +58,8 @@ manual Ascension, shared damage and display decisions remain current.
 Android 0.2.210 distributes the damage bonus across more Empower levels
 near level 70. The original formula still applies through level 50 and from
 level 80 onward. [Empower smoothing](../tasks/WISP_EMPOWER_DAMAGE_SMOOTHING_001.md)
+
+Current main caps Empower Power gains at 4% from Lv. 95. Ember’s direct
+Power grows more slowly after Lv. 75 so Stone leads at matched development
+and Ember chiefly provides Bonds in a mature formation.
+[Late Ember role](../tasks/WISP_EMBER_ROLE_001.md)
