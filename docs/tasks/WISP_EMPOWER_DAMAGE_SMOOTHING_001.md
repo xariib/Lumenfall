@@ -188,7 +188,17 @@ the intentional damage-curve input to the frozen scheduler comparison.
 
 [PR #96](https://github.com/xariib/Lumenfall/pull/96) passed all eight applicable
 checks and merged at `cb982946d94d6a374574e6176824db74b271530a`. The merge tree
-matches the tested PR head `b6e2cfce`. All nine exact-main workflows were
-dispatched. Product work is integrated. Await exact-main validation and the
-certified-phone release acceptance. The Android workflow's build candidate
-currently includes emulator checks, so it was not run for this Sites test.
+matches the tested PR head `b6e2cfce`. All nine exact-main workflows passed,
+including all 11 jobs in [pre-merge validation](https://github.com/xariib/Lumenfall/actions/runs/48062774322)
+and the isolated offline catch-up. The first stateful shard 4 timed out on
+`Browser.getVersion` before any Formation assertions. The local exact-source
+Formation check passed 517 assertions, and the unchanged shard passed on the
+same-commit retry.
+
+Integrated run IDs: Comet `48062778144`, Forge `48062782343`, Lab `48062787307`,
+shared UI `48062791091`, Tree `48062794796`, migration `48062799464`, permanent
+progression `48062803699`, and Wisp scroll `48062808628`. Self-review and automated
+tests only. Next Android action is to prepare an exact signed candidate and
+retain the certified-phone scan before publication. The official build
+candidate workflow currently includes Android emulator checks. No Android
+workflow was started during this Sites test. Acceptance remains open.

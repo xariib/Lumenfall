@@ -1,5 +1,7 @@
 # Lumenfall — current delivery status
 
+[Late Wisp Empower pacing](tasks/WISP_EMPOWER_DAMAGE_SMOOTHING_001.md) merged in [PR #96](https://github.com/xariib/Lumenfall/pull/96) at `cb982946`. All eight Wisps gain at most 4% Power per Empower from level 95 onward. The curve matches the previous version through level 81 and from level 124 onward. All nine integrated workflows and the packaged Sites purchase comparison passed. Android publication is pending a signed APK with a certified-phone green Play Protect result. [Sites verification](qa/wisp-empower-damage-smoothing-001/sites-late-empower.json)
+
 The [mandatory Android update](tasks/MANDATORY_UPDATE_001.md) checks the official release on launch and requires a confirmed newer version before play. All nine integrated checks and the signed 0.2.216 build passed. Version 0.2.213 can now discover and install [0.2.216](https://github.com/xariib/Lumenfall/releases/tag/android-1000216) in Settings. The owner waived the certified-phone scan for this release. [Public feed and download verification](qa/mandatory-update-001/public-release.json)
 
 The [combined Wisp damage display](tasks/WISP_TOTAL_DAMAGE_001.md) shows the active party’s current passive DPS above the roster. Browser acceptance passed and the display shipped in Android 0.2.216.
