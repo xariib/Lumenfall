@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "commit": "9da2589b94a06efdebaf2d5c417b9757c429bc71",
+  "candidateApkSha256": "8923c0ddd341fe7bacdc8cb1f2d16da9aa26085648b4a0b1e79ba8cd86544430",
+  "officialVersionCode": 1000213,
+  "downloadCancellation": {
+    "requestAcknowledged": true,
+    "automaticInstallPrevented": true,
+    "verifiedDownloadRetained": false
+  },
+  "permissionRefusal": true,
+  "verifiedDownloadSurvivesRestart": true,
+  "tamperedDownloadRejected": true,
+  "installerCancellation": true,
+  "systemApprovedInstall": true,
+  "installerOpenLaunch": true,
+  "retained": {
+    "sentinel": "retain-both-saves",
+    "primary": true,
+    "recovery": true,
+    "origin": "https://localhost"
+  },
+  "latestPublicUpgrade": {
+    "published": {
+      "uid": "10145",
+      "versionCode": 1000213
+    },
+    "candidate": {
+      "uid": "10145",
+      "versionCode": 1000216
+    },
+    "before": {
+      "origin": "https://localhost",
+      "sentinel": "retain-both-saves",
+      "slots": [
+        {
+          "paidResearch": 4,
+          "emberRarity": 5
+        },
+        {
+          "paidResearch": 4,
+          "emberRarity": 5
+        }
+      ]
+    },
+    "after": {
+      "origin": "https://localhost",
+      "sentinel": "retain-both-saves",
+      "slots": [
+        {
+          "paidResearch": 4,
+          "emberRarity": 5
+        },
+        {
+          "paidResearch": 4,
+          "emberRarity": 5
+        }
+      ]
+    }
+  },
+  "physicalDevice": false
+}

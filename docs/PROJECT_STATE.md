@@ -1,6 +1,6 @@
 # Lumenfall — current delivery status
 
-The [mandatory Android update](tasks/MANDATORY_UPDATE_001.md) checks the official release on launch and requires a confirmed newer version before play. Signed-device acceptance and release are pending.
+The [mandatory Android update](tasks/MANDATORY_UPDATE_001.md) checks the official release on launch and requires a confirmed newer version before play. All nine integrated checks and the signed 0.2.216 build passed. Public release awaits a green Play Protect scan on the exact candidate.
 
 The [combined Wisp damage display](tasks/WISP_TOTAL_DAMAGE_001.md) shows the active party’s current passive DPS above the roster. Browser acceptance passed. Android delivery remains open.
 
