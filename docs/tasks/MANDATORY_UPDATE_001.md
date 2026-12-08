@@ -1,0 +1,15 @@
+# Mandatory Android startup updates
+
+Request: “when the game is opening look for an update if there's one make it mandatory to update”. This feature chat owns implementation and delivery. Baseline main `e4c8ad2b`, branch `feature/mandatory-update-001`. PR #63 is a separate Play candidate without the APK updater and #92 is a progression analysis. Neither edits the startup controller.
+
+The [existing in-app updater](IN_APP_UPDATES_001.md) offers voluntary installation via Settings, with a six-hour native check cache. Baseline controller and source validation passed on Node 24.22.3. Preserve official stable feed, signer and APK verification, user-approved Android installation, both saves, offline rewards and browser startup.
+
+Acceptance requires a fresh native check on cold launch, a blocking prompt for confirmed newer versions, installation and retry from the prompt, no gameplay bypass after cancellation or permission refusal, and ordinary startup when current. Keep previously known requirements offline. A connection failure alone allows offline play when the installed app has no recorded update. No save migration.
+
+Status in progress. Next implement and verify startup, release checks and [phone acceptance](PLAY_PROTECT_NEXT_UPDATE_001.md).
+
+The Android cold-launch path now presents the updater before game initialization. The required screen reuses Settings download, progress, cancellation, permission and installation controls. The app checks the network on every cold launch. A cached verified download can still be installed if the feed is unreachable. During play the existing save-before-install protection still applies. Native verification code, save format and gameplay formulas are unchanged.
+
+Local acceptance passed on Node 24.22.3 and Chrome 158.0.8127.36. The updater controller, three browser profiles including 320 px at 200% text, 67 startup assertions, 37 native trust assertions and native operation ordering passed. Browser tests exercised the production HTML with a native plugin double. Escape, external focus, download cancellation and installer cancellation could not open gameplay. With the GHA purchase-cancellation mutation applied, the expected assertion failed. Four independent eight-hour, one-second offline replays matched all existing full-state hashes and rewards. Only the golden source binding changed. The Android workflow now checks for the mandatory screen on discovery and restart. Source, diff and context checks passed. Self-review covered the UI, bootstrap, controller, acceptance drivers, replay fingerprint, README and project status.
+
+Next run the PR gates, integrate, verify the integrated version and retain the unpublished signed candidate for the required certified-phone scan.

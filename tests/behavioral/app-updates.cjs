@@ -8,7 +8,15 @@ if(process.argv.includes('--mutate-late-cancel')){
 const controller=html.slice(html.indexOf('var appUpdate = {'),html.indexOf('\nfunction closeSettings(){'));
 assert(controller.includes('function initAppUpdater()'),'Production controller found');
 const elements=new Map(),listeners={},calls=[];
-const element=id=>{if(!elements.has(id))elements.set(id,{style:{},value:0,attributes:{},addEventListener(type,fn){this[type]=fn;},setAttribute(k,v){this.attributes[k]=v;}});return elements.get(id);};
+function element(id){
+  if(!elements.has(id))elements.set(id,{
+    style:{},value:0,attributes:{},handlers:{},
+    addEventListener(type,fn){this.handlers[type]=fn;},click(){this.handlers.click();},
+    setAttribute(k,v){this.attributes[k]=v;},appendChild(child){child.parentElement=this;},
+    focus(){},showModal(){this.open=true;},close(){this.open=false;}
+  });
+  return elements.get(id);
+}
 let info={currentVersion:'0.2.69',available:false,ready:false},saveResult=true,installResult={status:'cancelled'},checkError=null,downloadError=null,downloadWait=null;
 const plugin={
   getState:async()=>({...info}),
@@ -21,14 +29,20 @@ const plugin={
 const document={hidden:false,getElementById:element,addEventListener(type,fn){listeners[type]=fn;}};
 const context=vm.createContext({document,window:{},Promise,Error,Math,showToast:message=>calls.push(['toast',message]),resetInProgress:false,reloadInProgress:false,flushLiveProgress:()=>{calls.push(['flush']);return true;},saveState:()=>{calls.push(['save']);return saveResult;}});
 vm.runInContext(controller,context);
+context.init=()=>calls.push(['game-start']);
 const settle=async()=>{for(let i=0;i<20;i++)await Promise.resolve();};
 async function main(){
   context.initAppUpdater();assert.equal(context.appUpdate.plugin,null,'Browser makes no native/network calls');
   context.window.Capacitor={isNativePlatform:()=>true,isPluginAvailable:()=>true,Plugins:{AppUpdater:plugin}};
-  context.initAppUpdater();await settle();assert.equal(element('app-update-section').style.display,'block');
-  assert(calls.some(c=>c[0]==='check'&&c[1].force===false),'Startup automatic check');
+  context.initAppUpdater();
+  const gate=element('app-update-dialog');
+  assert(gate.open && !calls.some(c=>c[0]==='game-start'),'Cold launch waits before gameplay');
+  await settle();assert.equal(element('app-update-section').style.display,'block');
+  assert(calls.some(c=>c[0]==='check'&&c[1].force===true),'Cold launch checks the release feed even during the throttle window');
+  assert(!gate.open && calls.filter(c=>c[0]==='game-start').length===1,'Current version starts once');
   info={...info,available:true,version:'0.2.70',bytes:10485760};
   await context.checkAppUpdate(true);assert.equal(element('app-update-action').textContent,'Download & install');
+  assert(gate.open,'A newer release discovered during play requires installation');
   assert(element('app-update-status').textContent.includes('10.0 MB'));
   const toastCount=calls.filter(c=>c[0]==='toast').length;
   await context.checkAppUpdate(false);assert.equal(calls.filter(c=>c[0]==='toast').length,toastCount,'No repeated notification');
@@ -57,6 +71,22 @@ async function main(){
   document.hidden=true;finish();await settle();assert.equal(calls.filter(c=>c[0]==='install').length,installs+1,'Background completion does not launch installer');
   assert.equal(element('app-update-action').textContent,'Install update');
   document.hidden=false;listeners.visibilitychange();await settle();assert.equal(context.appUpdate.busy,false);
+  assert(gate.open,'Cancelled installation and background completion keep gameplay blocked');
+  checkError='Offline';info.ready=true;
+  const cold=vm.createContext({...context,init:()=>{throw Error('Cached newer version must block offline startup');}});
+  vm.runInContext(controller,cold);cold.initAppUpdater();await settle();
+  assert(cold.appUpdate.startup && gate.open && cold.appUpdate.info.ready,'Verified cached update remains installable offline');
+  const coldCalls=calls.length;downloadWait=null;installResult={status:'cancelled'};
+  cold.startAppUpdate();await settle();
+  assert.deepEqual(calls.slice(coldCalls).map(c=>c[0]),['install'],'Cold retry leaves both unloaded saves untouched');
+  assert(gate.open,'Installer cancellation keeps the startup gate');
+  let reopened=0;cold.window.location={reload(){reopened++;}};
+  installResult={status:'installed'};cold.startAppUpdate();await settle();
+  assert.equal(reopened,1,'Confirmed installation reopens the updated app');
+  info={currentVersion:'0.2.70',available:false,ready:false};
+  let starts=0;const offline=vm.createContext({...context,init(){starts++;}});
+  vm.runInContext(controller,offline);offline.initAppUpdater();await settle();
+  assert(!gate.open && starts===1,'Offline launch without a known update can play');
   console.log('PASS production updater controller: browser fallback, automatic/manual checks, download/progress/cancel/retry, save-before-install, denied save, offline retention, background completion');
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});

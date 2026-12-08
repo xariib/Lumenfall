@@ -37,7 +37,10 @@ async function main(){
     await send('Page.addScriptToEvaluateOnNewDocument',{source:prelude(fixtures['mid-game'].save)});
     await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/index.html'});
     await until(()=>evaluate("document.getElementById('app-update-action')?.textContent==='Download & install'&&!document.getElementById('app-update-action').disabled"));
-    await evaluate(`document.documentElement.style.fontSize='${16*scale}px';document.getElementById('settings-btn').click();document.getElementById('app-update-action').scrollIntoView({block:'center'});`);
+    assert(await evaluate("document.getElementById('app-update-dialog').open && document.getElementById('app-update-dialog').contains(document.activeElement)"),'Mandatory prompt opens before play');
+    await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+    assert(await evaluate("document.getElementById('app-update-dialog').open && (document.getElementById('settings-btn').focus(),document.activeElement!==document.getElementById('settings-btn'))"),'Escape and keyboard focus cannot bypass the prompt');
+    await evaluate(`document.documentElement.style.fontSize='${16*scale}px';document.getElementById('app-update-action').scrollIntoView({block:'center'});`);
     const layout=await evaluate(`['app-update-action','app-update-check'].map(id=>{const e=document.getElementById(id),r=e.getBoundingClientRect();return {id,width:r.width,height:r.height,overflow:e.scrollWidth>e.clientWidth+1,inside:r.left>=0&&r.right<=innerWidth};})`);
     for(const row of layout){assert(row.height>=44&&row.width>=44,row.id+' touch target');assert(!row.overflow&&row.inside,row.id+' label/viewport fit');}
     await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
@@ -52,10 +55,14 @@ async function main(){
     await evaluate("document.getElementById('app-update-action').click();document.getElementById('app-update-cancel').click();updateTestFinish()");
     await until(()=>evaluate("!document.getElementById('app-update-action').disabled"));
     assert.equal(await evaluate('updateTestInstallCalls'),1,'Late successful download completion must honor Cancel');
+    assert(await evaluate("document.getElementById('app-update-dialog').open"),'Cancel download keeps the required update on screen');
     assert((await evaluate("document.getElementById('app-update-status').textContent")).includes('cancelled'));
     assert.deepEqual(await evaluate('updateTestErrors'),[],'No production runtime errors');
     await evaluate("document.getElementById('app-update-action').scrollIntoView({block:'center'})");
     const shot=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(out,width+'-'+scale+'x.png'),Buffer.from(shot.data,'base64'));
+    await evaluate("updateTestInfo.available=false;updateTestInfo.ready=false;document.getElementById('app-update-check').click()");
+    await until(()=>evaluate("!document.getElementById('app-update-dialog').open && document.querySelector('[data-wisp-card]')!==null"));
+    assert(await evaluate("document.getElementById('app-update-home').contains(document.getElementById('app-update-action'))"),'Current release starts normal gameplay and restores Settings controls');
     records.push({width,height,scale,layout,progress:true,installerRetry:true,lateCancelPreventsInstaller:true});
     await send('Target.disposeBrowserContext',{browserContextId:context.browserContextId},null);session=null;
   }

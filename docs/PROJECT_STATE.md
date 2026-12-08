@@ -1,5 +1,7 @@
 # Lumenfall — current delivery status
 
+The [mandatory Android update](tasks/MANDATORY_UPDATE_001.md) checks the official release on launch and requires a confirmed newer version before play. Signed-device acceptance and release are pending.
+
 The [combined Wisp damage display](tasks/WISP_TOTAL_DAMAGE_001.md) shows the active party’s current passive DPS above the roster. Browser acceptance passed. Android delivery remains open.
 
 [Anytime manual Ascension](tasks/GAME_REVIEW_ASCENSION_001.md) merged through [PR #90](https://github.com/xariib/Lumenfall/pull/90) at `84a423d8`. First and new-record payouts retain their existing curve. From clear 15, every tie or lower clear pays 10% of the actual record payout, rounded down. Integrated checks and signed Android acceptance are in progress.

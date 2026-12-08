@@ -541,6 +541,11 @@
     padding:10px;font-family:monospace;font-size:.65rem;line-height:1.4;
   }
   .save-backup-actions{display:flex;gap:8px;margin-top:10px;}
+  #app-update-dialog{box-sizing:border-box;width:calc(100% - 32px);max-width:26rem;max-height:85vh;overflow:auto;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--bg-elev);color:var(--ink);}
+  #app-update-dialog::backdrop{background:#0d0a16;}
+  #app-update-dialog h2{margin:0 0 12px;}
+  #app-update-dialog .settings-section-title{display:none;}
+  #app-update-dialog .save-backup-actions{flex-wrap:wrap;}
   .save-backup-actions button{
     flex:1;padding:10px 8px;border-radius:10px;border:1px solid var(--line);
     background:var(--bg-elev-2);color:var(--ink);font-size:.72rem;font-weight:800;cursor:pointer;
@@ -3362,6 +3367,9 @@
   </main>
 </div>
 
+<dialog id="app-update-dialog" closedby="none" aria-labelledby="app-update-title">
+  <h2 id="app-update-title" tabindex="-1">Checking for updates…</h2>
+</dialog>
 <div class="overlay settings-overlay" id="settings-overlay" style="display:none;">
   <div class="settings-modal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div class="settings-head">
@@ -3388,7 +3396,7 @@
           </button>
         </div>
 
-        <div id="app-update-section" style="display:none;">
+        <div id="app-update-home"><div id="app-update-section" style="display:none;">
           <div class="settings-section-title">App updates</div>
           <p class="save-backup-note" id="app-update-status" role="status" aria-live="polite">Checking installed version…</p>
           <progress id="app-update-progress" max="100" value="0" aria-label="Update download" style="display:none;width:100%;"></progress>
@@ -3397,8 +3405,8 @@
             <button type="button" id="app-update-check" style="display:none;">Check again</button>
             <button type="button" id="app-update-cancel" style="display:none;">Cancel download</button>
           </div>
-          <p class="fine-print">Checks automatically when you play. Downloads use your internet connection. Android asks you to approve installation. Your progress stays on this device.</p>
-        </div>
+          <p class="fine-print">Install the latest version to play. Android asks you to approve installation. Your progress stays on this device.</p>
+        </div></div>
 
         <div class="settings-section-title">Fair Play</div>
         <div class="manifesto settings-about" id="manifesto"></div>
@@ -9662,10 +9670,12 @@ function setupOverlayFocus(){
     if(e.key!=='Shift' && e.key!=='Control' && e.key!=='Alt' && e.key!=='Meta') document.documentElement.classList.remove('pointer-input');
   },true);
   document.addEventListener('focusin',function(e){
+    if(document.getElementById('app-update-dialog').open)return;
     if(overlayFocus && overlayVisible(overlayFocus.el) && !overlayFocus.modal.contains(e.target)) focusOverlay();
   });
   document.addEventListener('keydown',function(e){
     if(!overlayFocus || !overlayVisible(overlayFocus.el)) return;
+    if(document.getElementById('app-update-dialog').open)return;
     if(e.key==='Escape'){
       e.preventDefault();e.stopImmediatePropagation();overlayFocus.dismiss();return;
     }
@@ -10467,6 +10477,7 @@ function closeWispManagement(){
   wispRosterScroll=null;
 }
 function handleGameBack(){
+  if(document.getElementById('app-update-dialog').open)return false;
   if(startupIntroPlaying)return false;
   if(document.getElementById('settings-overlay').style.display!=='none'){
     closeSettings();
@@ -11758,7 +11769,29 @@ function openSettings(){
 
 // Native updater owns release URLs, verification, storage and Android permissions.
 // Keep this controller ES2017-compatible for WebView60; saves stay in the game.
-var appUpdate = {plugin:null, info:null, busy:false, downloading:false, cancelRequested:false, notified:false};
+var appUpdate = {plugin:null, info:null, busy:false, downloading:false, cancelRequested:false, startup:false};
+function syncAppUpdateDialog(){
+  var dialog=document.getElementById('app-update-dialog'),section=document.getElementById('app-update-section');
+  var required=appUpdate.info && appUpdate.info.available;
+  if(required || (appUpdate.startup && (appUpdate.busy || !appUpdate.info))){
+    var title=document.getElementById('app-update-title');
+    title.textContent=required ? 'Update required' : (appUpdate.busy ? 'Checking for updates…' : 'Update check unavailable');
+    if(!dialog.open){
+      dialog.appendChild(section);
+      dialog.showModal();
+      title.focus();
+    }
+    return;
+  }
+  if(dialog.open){
+    dialog.close();
+    document.getElementById('app-update-home').appendChild(section);
+  }
+  if(appUpdate.startup){
+    appUpdate.startup=false;
+    init();
+  }
+}
 function renderAppUpdate(message){
   var info=appUpdate.info || {}, action=document.getElementById('app-update-action');
   action.disabled=appUpdate.busy;
@@ -11773,15 +11806,11 @@ function renderAppUpdate(message){
   document.getElementById('settings-btn').setAttribute('aria-label',info.available ? 'Open settings — update available' : 'Open settings');
 }
 function checkAppUpdate(force){
-  if(!appUpdate.plugin || appUpdate.busy || document.hidden)return;
+  if(!appUpdate.plugin || appUpdate.busy || (document.hidden && !appUpdate.startup))return;
   appUpdate.busy=true;
   renderAppUpdate(force ? 'Checking for updates…' : 'Checking installed version…');
   return appUpdate.plugin.check({force:!!force}).then(function(info){
     appUpdate.info=info;
-    if(info.available && !appUpdate.notified){
-      appUpdate.notified=true;
-      showToast('Lumenfall '+info.version+' is available in Settings → App updates.');
-    }
   }).catch(function(error){
     appUpdate.busy=false;
     renderAppUpdate(force ? (error.message || 'Could not check for updates. Try again.') : 'Automatic check unavailable. You can check again here.');
@@ -11789,15 +11818,23 @@ function checkAppUpdate(force){
   }).then(function(result){
     appUpdate.busy=false;
     if(result!==false)renderAppUpdate();
+    syncAppUpdateDialog();
   });
 }
 function installAppUpdate(){
   // Flush real elapsed play time before Android can stop the application.
-  if(resetInProgress || reloadInProgress || !flushLiveProgress())throw Error('Finish loading your save before updating.');
-  if(saveState()!==true)throw Error('Your progress could not be saved. Make a Save Backup before updating.');
+  // A cold launch reaches the updater before loading either save slot.
+  if(!appUpdate.startup){
+    if(resetInProgress || reloadInProgress || !flushLiveProgress())throw Error('Finish loading your save before updating.');
+    if(saveState()!==true)throw Error('Your progress could not be saved. Retry before installing.');
+  }
   renderAppUpdate('Approve the update in Android. If asked, allow Lumenfall to install this update.');
   return appUpdate.plugin.install().then(function(result){
-    return result.status==='cancelled' ? 'Installation cancelled. Your verified update is ready to retry.' : 'Update installed.';
+    if(result.status==='installed'){
+      window.location.reload();
+      return 'Opening the updated game…';
+    }
+    return 'Installation cancelled. Your verified update is ready to retry.';
   });
 }
 function startAppUpdate(){
@@ -11810,7 +11847,7 @@ function startAppUpdate(){
   else{
     appUpdate.downloading=true;
     document.getElementById('app-update-progress').value=0;
-    renderAppUpdate('Downloading update… You can keep playing.');
+    renderAppUpdate('Downloading update…');
     operation=appUpdate.plugin.download().then(function(info){appUpdate.info=info;});
   }
   operation.then(function(){
@@ -11818,21 +11855,36 @@ function startAppUpdate(){
     // Native completion can be queued behind a touch while the WebView is busy.
     if(appUpdate.cancelRequested)return 'Update cancelled. The verified download is ready to install later.';
     // Do not suddenly interrupt a player who switched away while downloading.
-    if(document.hidden)return 'Update verified. Return to Settings to install it.';
+    if(document.hidden)return 'Update verified. Return to Lumenfall to install it.';
     return installAppUpdate();
   }).then(function(message){
     appUpdate.busy=false; appUpdate.downloading=false; renderAppUpdate(message);
   }).catch(function(error){
-    appUpdate.busy=false; appUpdate.downloading=false;
+    appUpdate.downloading=false;
     var message=error.message || 'Update failed. Please try again.';
-    appUpdate.plugin.getState().then(function(info){appUpdate.info=info;renderAppUpdate(message);},function(){renderAppUpdate(message);});
+    appUpdate.plugin.getState().then(function(info){appUpdate.info=info;},function(){}).then(function(){
+      appUpdate.busy=false;renderAppUpdate(message);syncAppUpdateDialog();
+    });
   });
 }
 function initAppUpdater(){
   var cap=window.Capacitor;
   if(!cap || !cap.isNativePlatform || !cap.isNativePlatform() || !cap.isPluginAvailable('AppUpdater'))return;
   appUpdate.plugin=(cap.Plugins && cap.Plugins.AppUpdater) || cap.registerPlugin('AppUpdater');
+  appUpdate.startup=true;
+  appUpdate.busy=true;
+  var dialog=document.getElementById('app-update-dialog');
+  dialog.addEventListener('cancel',function(e){e.preventDefault();});
+  dialog.addEventListener('keydown',function(e){
+    if(e.key==='Escape')e.preventDefault();
+    e.stopPropagation();
+  });
+  dialog.addEventListener('close',function(){
+    if(!dialog.open && (appUpdate.startup || (appUpdate.info && appUpdate.info.available)))syncAppUpdateDialog();
+  });
   document.getElementById('app-update-section').style.display='block';
+  renderAppUpdate('Checking for updates…');
+  syncAppUpdateDialog();
   document.getElementById('app-update-action').addEventListener('click',startAppUpdate);
   document.getElementById('app-update-check').addEventListener('click',function(){checkAppUpdate(true);});
   document.getElementById('app-update-cancel').addEventListener('click',function(){
@@ -11848,8 +11900,12 @@ function initAppUpdater(){
     document.getElementById('app-update-progress').value=percent;
     document.getElementById('app-update-status').textContent=percent===100 ? 'Verifying update…' : 'Downloading update: '+percent+'%';
   })).catch(function(){});
-  appUpdate.plugin.getState().then(function(info){appUpdate.info=info;renderAppUpdate();checkAppUpdate(false);},function(){renderAppUpdate('Use Check for updates to try again.');});
+  appUpdate.plugin.getState().then(function(info){appUpdate.info=info;},function(){}).then(function(){
+    appUpdate.busy=false;
+    checkAppUpdate(true);
+  });
   document.addEventListener('visibilitychange',function(){if(!document.hidden)checkAppUpdate(false);});
+  return true;
 }
 function closeSettings(){
   cancelSaveRestore();
@@ -15092,6 +15148,7 @@ function init(){
   // state. Suspend gameplay input/autosave until that transaction settles.
   ['pointerdown','click','keydown','change','input'].forEach(function(type){
     document.addEventListener(type,function(e){
+      if(e.target.closest && e.target.closest('#app-update-dialog'))return;
       var recoveryInput = e.target.closest && (e.target.closest('#settings-overlay') || e.target.closest('#settings-btn'));
       var introInput = e.target.closest && e.target.closest('#startup-intro');
       var disclosureInput=e.target.closest&&e.target.closest('[data-wisp-details],[data-wisp-back],summary[data-damage-details],summary[data-ability-details]');
@@ -15128,7 +15185,6 @@ function init(){
     // The visibility handlers exist before the first cooperative batch.
     beginReturn(dailyRolled);
   }
-  initAppUpdater();
   if(window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform()==='android'){
     document.documentElement.classList.add('native-android');
     window.lumenfallHandleBack=handleGameBack;
@@ -15168,10 +15224,13 @@ function init(){
   });
 }
 
+function launchLumenfall(){
+  if(!initAppUpdater())init();
+}
 if(document.readyState==='loading'){
-  document.addEventListener('DOMContentLoaded', init);
+  document.addEventListener('DOMContentLoaded', launchLumenfall);
 } else {
-  init();
+  launchLumenfall();
 }
 })();
 </script>
