@@ -50,7 +50,9 @@ canonical endpoints and their hashes. A seven-day idle check-in simulation
 matched the baseline exactly. Both runs stalled at Rift 10 and exercised no
 high-level Ember progression. In the previously supplied level-290 Ember and
 level-245 Stone roster, Ember falls from 3.61B to 1.05B DPS and Stone stays at
-2.52B. The whole roster falls from 8.17B to 5.61B with matched buffs.
+2.52B. The whole roster falls from 8.17B to 5.61B with matched buffs. At Lv. 95
+to 96, Ember's shared 4% Empower gain is multiplied by `sqrt(40 / 41)`, for
+about a 2.72% gain at fixed investment. The user's screenshots showed 8.14%.
 
 Private Sites version 6 deployed from Site source `b30686969f8aec0f3cba6fe6dbf70fb5beb488c0`.
 The [level-100 matchup](https://lumenfall-gameplay-test.xarib.chatgpt.site/ember-role/)
@@ -88,6 +90,13 @@ negative controls passed. The scheduler's historical rounded-clock control
 restores its original Ember Power so it still reproduces the captured stall.
 Its 444 endpoint, parity and clock checks passed with the positive cases
 running the candidate's actual Power.
+
+The [isolated offline regression](https://github.com/xariib/Lumenfall/actions/runs/48069327118)
+also detected the changed combat input in its frozen one-hour chronology
+comparison. That historical lane now shares the earlier Ember Power reference
+with the clock control. Both one-hour modes passed their full legacy summary
+and state comparisons and the current whole/split and purchase assertions.
+The long windows and other current checks retain the candidate's actual Power.
 
 Next action: rerun [PR #97](https://github.com/xariib/Lumenfall/pull/97) and
 exact-main checks. Android release requires a signed candidate and a green
