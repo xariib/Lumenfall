@@ -156,7 +156,7 @@ function catalogueCases(html, a) {
 
 function progressionBandCases(html, a) {
   const x = app(html), q = x.q;
-  const finalRifts = {charge:140,arcanecal:450,conduction:550,luminoustracking:320,cauterize:275,
+  const finalRifts = {charge:500,arcanecal:450,conduction:550,luminoustracking:320,cauterize:275,
     fracturekey:340,guardianseal:365,spillway:425,sustainedchannel:500,tapconduit:310,
     guardiancadence:350,relay:400,resonantedge:480,victorycharge:520,amplifiertrim:600,
     dualchannel:650,overflowconduit:750,resonancecells:500,resonancecascade:900,resonancereclaim:1100};
@@ -187,12 +187,31 @@ function progressionBandCases(html, a) {
     a.eq(app(html, x.storage).q.get().research[id], cap, 'old paid ranks survive cold reload '+id);
     a.eq(q.plan(id, 1).reason, 'maxed', 'paid historical levels remain complete '+id);
   }
+  // Each record boundary applies to manual buys, Max and the enabled queue.
+  for (const [rank, record] of [[5,25], [8,140], [9,300], [10,500]]) {
+    const s = seed(q);
+    s.depth = s.enemyDepth = 1;
+    s.maxDepthEver = record - 1;
+    s.researchQueue.charge = true;
+    q.set(s);
+    a.eq(q.plan('charge', 'max').buyCount, rank - 1, 'Max stops before Swift rank '+rank);
+    q.buy('charge', 'max');
+    const before = clone(q.get());
+    a.eq(q.plan('charge', 1).requiredDepth, record, 'Swift names next unlock Rift');
+    a.eq(q.buy('charge', 1), false, 'manual cannot cross Swift gate');
+    a.eq(q.queue(), false, 'queue waits at Swift gate');
+    a.eq(q.get(), before, 'waiting preserves wallet and paid Swift ranks');
+    before.maxDepthEver = record;
+    q.set(before);
+    a.eq(q.buy('charge', 1), true, 'record unlocks Swift while farming a lower Rift');
+    a.eq(q.get().research.charge, rank, 'exact Swift rank purchased');
+  }
   const funded = seed(q);
   funded.maxDepthEver = 300;
   funded.lumen = funded.shards = '1e30';
   q.set(funded);
   a.eq(Object.keys(finalRifts).filter(id => q.plan(id, 'max').buyCount===q.node(id).levelCap).sort(),
-    ['cauterize','charge'], 'only two short tracks can finish even with unlimited currency at Rift 300');
+    ['cauterize'], 'only Cauterize can finish even with unlimited currency at Rift 300');
   funded.maxDepthEver = 15;
   funded.depth = funded.enemyDepth = 1;
   q.set(funded);

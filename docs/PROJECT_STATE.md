@@ -1,5 +1,7 @@
 # Lumenfall — current delivery status
 
+[Swift Recovery pacing](tasks/SWIFT_RECOVERY_PACING_001.md) moves the last three purchases to record Rifts 140, 300 and 500. The candidate passed the focused Forge, Swift and late-game Support checks and is on the private gameplay test Site. Hosted gameplay and Android acceptance are open.
+
 The [mandatory Android update](tasks/MANDATORY_UPDATE_001.md) checks the official release on launch and requires a confirmed newer version before play. All nine integrated checks and the signed 0.2.216 build passed. Version 0.2.213 can now discover and install [0.2.216](https://github.com/xariib/Lumenfall/releases/tag/android-1000216) in Settings. The owner waived the certified-phone scan for this release. [Public feed and download verification](qa/mandatory-update-001/public-release.json)
 
 The [combined Wisp damage display](tasks/WISP_TOTAL_DAMAGE_001.md) shows the active party’s current passive DPS above the roster. Browser acceptance passed and the display shipped in Android 0.2.216.
