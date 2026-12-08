@@ -128,3 +128,54 @@ match the published checksum and all 33 packaged assets match main.
 Players can use **Settings → App updates → Check for updates**. Self-review and
 automated and emulator checks only. Physical-phone, exact WebView 60, TalkBack
 and human pacing remain separate checks.
+
+## 8 December follow-up — reported jump at 95→96
+
+Status: in progress. The user supplied roster screenshots showing Uncommon
+Ember at Lv. 95 with 2.58M DPS and Lv. 96 with 2.79M DPS. Tide and Stone show
+the same DPS across both images. The earlier fix resumed the quadratic curve
+at Lv. 80. A single level 95→96 on that curve gives about 8.15% more Power,
+consistent with the displayed increase. The owner's exact save is unavailable.
+
+Baseline is current main `e111a796` and the public Android 0.2.216 gameplay
+code. Branch `fix/wisp-empower-damage-taper` uses `C:/lf-wisp-empower-taper`.
+PR #95 touches separate Swift Recovery pacing and PRs #92 and #63 are separate
+Ascension analysis and Google Play work. Verify overlap before integration.
+
+Test a taper to 4% for the purchase of Lv. 95 and all levels afterward. Keep
+the 25% maximum around Lv. 70. Beginning with Lv. 84, lower the maximum to
+24.9%, then by 1.9 percentage points per level to the 4% floor. Retain the
+original high-level curve from Lv. 124. Give some development damage earlier
+to avoid a loss at any level. Keep Empower prices, paid multipliers, saved
+levels and utility rewards. Assess the before/after using the same gear and
+buff state and check the transition boundaries for all eight Wisps.
+
+Acceptance includes the production Empower flow in [ChatGPT Sites](GAMEPLAY_TEST_SITES_001.md)
+using synthetic fixtures and publishing evidence. The Android emulator is
+out of scope. An APK remains unpublished pending an explicit green Play
+Protect result on a certified phone for that exact signed APK. Follow the
+[release procedure](PLAY_PROTECT_NEXT_UPDATE_001.md).
+
+Candidate game HTML SHA-256 `09a9bad8e6c844a73db67829078e44c9e8b081b752d8ec83c98a3c47989adc5d`.
+Node 24.22.3 passed 242,878 curve/purchase checks, seven negative controls,
+2,020 team checks, and 907 Wisp progression checks. The all-level scan found
+no loss of damage at fixed level. The revised game matches through Lv. 81
+and from Lv. 124 onward. All four paired eight-hour replay windows match
+their original full-state hashes, with 378, 320, 321 and 323 kills.
+
+With the screenshot's constant damage multipliers inferred from 2.58M at
+Lv. 95, the old curve projects 2.79M at Lv. 96. The candidate projects
+3.87M → 4.03M and reduces the increment from about 210k to 155k. The level
+95 starting damage is higher because the earlier levels grant more Power.
+
+The private [Sites candidate](https://lumenfall-gameplay-test.xarib.chatgpt.site/empower-check/)
+and [baseline](https://lumenfall-gameplay-test.xarib.chatgpt.site/empower-check/before.html)
+use isolated synthetic saves on two routes. Site version 4 was deployed from
+Site source `cad147e0c5bcecc02c9fb1339ac1ccf7e7849bb5`, preserving the root game
+and its audience. The actual roster Empower button was exercised at 390px in
+Chromium on the two deployed archive entries. The old card went 2.65M → 2.87M,
+and the candidate went 3.98M → 4.14M. Both charged exactly 1,102,687 Lumen in
+the production purchase test and preserved the purchase on reload. Hosted Site
+browser verification reached ChatGPT sign-in and remains pending. The archive
+test establishes the behavior of the packaged bytes. No Android emulator was
+used for this follow-up.

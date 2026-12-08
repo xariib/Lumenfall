@@ -110,10 +110,17 @@ function preservation(html,baseline){
   'if(m.support){until[i]=u+m.duration;available[i]=u+1;pending+=relay;} else charge[i]=refund;');
  approvedRule('charge.forEach(function(value){dt=Math.min(dt,Math.max(0,(100-value)/100));});',
   'charge.forEach(function(value,i){dt=Math.min(dt,Math.max(0,(100-value)/100,members[i].support ? available[i]-u : 0));});');
- // The approved shared-development inputs replace the old Ember/Stone-only
- // curve. Prices, resource factors and the frozen scheduler stay original.
+ // Supply the paced damage input to the frozen scheduler so its chronology,
+ // rewards and readouts are still compared at the same per-Wisp Power.
  approvedRule('return sp.basePower * level * (1 + 0.01*(level-1));',
-  "var weights={ember:1,tide:.8,stone:1.1,gale:.9,thorn:.9,void:1.15,aurora:.9,titan:1.25};\n  return Math.min(26,sp.basePower)*level*(1+.01*(level-1))+(352*Math.pow(Math.max(0,level-70),2))*weights[sp.id];");
+  "var weights={ember:1,tide:.8,stone:1.1,gale:.9,thorn:.9,void:1.15,aurora:.9,titan:1.25};\n"+
+  "  function directPower(l){return Math.min(26,sp.basePower)*l*(1+.01*(l-1))+352*Math.pow(Math.max(0,l-70),2)*weights[sp.id];}\n"+
+  "  if(level<=50 || level>=124)return directPower(level);\n"+
+  "  var value=directPower(124);\n"+
+  "  for(var target=124;target>level;target--){\n"+
+  "    var gain=target>=95?4:target<=83?25:4+1.9*(95-target);\n"+
+  "    value=Math.max(directPower(target-1),value/(1+gain/100));\n"+
+  "  }\n  return value;");
  // Use the current Rift currency input ceiling for the depths exercised by
  // this oracle. The frozen rounding, multipliers and chronology stay intact.
  approvedRule('function abilityRewardRaw(sp,level,conductionLevel){',

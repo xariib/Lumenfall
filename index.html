@@ -7269,15 +7269,17 @@ function wispUnsmoothedPower(sp,level){
 var wispDevelopmentPower={};
 function spiritPower(sp,level){
   if(Amount.le(level,0)) return 0;
-  if(Amount.le(level,50) || Amount.ge(level,80)) return wispUnsmoothedPower(sp,level);
+  if(Amount.le(level,50) || Amount.ge(level,124)) return wispUnsmoothedPower(sp,level);
   var power=wispDevelopmentPower[sp.id];
   if(!power){
     power=wispDevelopmentPower[sp.id]=[];
-    var next=wispUnsmoothedPower(sp,80);
-    // Work back from the established late curve. Advance only enough Power
-    // to keep each Empower within 25% without reducing paid damage.
-    for(var l=79;l>50;l--){
-      next=Amount.max(wispUnsmoothedPower(sp,l),Amount.div(next,1.25));
+    var next=wispUnsmoothedPower(sp,124);
+    // Work backward from the established curve so earlier levels earn just
+    // enough Power to taper single-level gains from 25% down to 4% at Lv. 95.
+    for(var l=123;l>50;l--){
+      var nextLevel=l+1;
+      var maxGainPercent=Math.max(4,Math.min(25,4+1.9*(95-nextLevel)));
+      next=Amount.max(wispUnsmoothedPower(sp,l),Amount.div(next,1+maxGainPercent/100));
       power[l]=next;
     }
   }
@@ -10321,7 +10323,7 @@ function wispDamageMarkup(sp){
     '<dt>Wisp Power</dt><dd data-damage-power></dd><dt>Passive upgrades</dt><dd data-damage-passive></dd>'+
     '<dt>Rift damage Bonds</dt><dd data-damage-bonds></dd><dt>Current Support</dt><dd data-damage-support></dd>'+
     '<dt>Ability per cast</dt><dd data-damage-ability></dd><dt>Empower gain</dt><dd data-damage-next></dd></dl>'+
-    '<p>Passive DPS = Wisp Power × passive upgrades × Rift damage Bonds × current Support. Ability damage is a separate hit. All Wisps gain development power after level 70; later recruits have a modest strength advantage.</p>'+
+    '<p>Passive DPS = Wisp Power × passive upgrades × Rift damage Bonds × current Support. Ability damage is a separate hit. From Lv. 95 onward, each Empower adds up to 4% Power.</p>'+
     '</section></div>';
 }
 function renderWispDamage(){
@@ -11501,7 +11503,7 @@ var ENCYCLOPEDIA_MECHANICS = [
   {name:'Rift Regions', meta:'World progression', desc:'The Rift changes region every 25 levels, moving through the Starlit Verge, Ashen Canopy, Glass Wastes, Drowned Observatory, Void Basilica and Crown of Night before deeper echoes begin.'},
   {name:'Farm', meta:'Rift mode', desc:'Repeat the highest non-boss Rift cleared in your current run for resources. Push returns to your saved progression Rift with a fresh enemy; it does not preserve that enemy’s partially depleted HP.'},
   {name:'Formation & Presets', meta:'Wisp selection', desc:'Choose up to five Active Wisps. All eight Wisps can be recruited, with reserves kept on the bench. The retired Sixth Companion purchase returns its original 120 Prisms once. Only recruited Active Wisps fight and activate Bonds. Push, Farm and Boss presets save chosen lineups but do not switch automatically with Rift mode. After Ascend, remembered members return as they are recruited again.'},
-  {name:'Wisp Power', meta:'Combat stat', desc:'All Wisps gain the same development curve after level 70, with modest Wisp-specific strength. Early base strength is bounded at 26. Level, Rarity and permanent Mastery set each Wisp’s Power. It feeds passive damage and damaging abilities. Utility resource rewards retain their original level curve and paid factors, shown per cast. Power does not strengthen Support buffs; their base strength comes from the ability and Ultimate, with Amplifier Trim adding a separate bonus.'},
+  {name:'Wisp Power', meta:'Combat stat', desc:'Empower spreads the development bonus across several levels. From Lv. 95 onward, each Empower adds up to 4% Power. Level, Rarity and permanent Mastery set each Wisp’s Power. It feeds passive damage and damaging abilities. Utility resource rewards retain their original level curve and paid factors, shown per cast. Power does not strengthen Support buffs; their base strength comes from the ability and Ultimate, with Amplifier Trim adding a separate bonus.'},
   {name:'Passive Wisp Damage', meta:'Combat rule', desc:'Active Wisp Power is multiplied by passive-only permanent upgrades, applicable damage Bonds and active Support buffs. Modules and Ultimates do not increase passive damage.'},
   {name:'Ability Charge', meta:'Automatic combat', desc:'Recruited Active Wisps fill their resource bars automatically. At 100 charge, an eligible ability fires without a manual ability button. Charge Rate speeds the natural fill up to its cap; some Forge upgrades grant extra charge. Support still has a minimum interval between its own casts, even with extra charge.'},
   {name:'Ability Output', meta:'Combat / economy rule', desc:'Ability damage uses Wisp Power, Burst/Breaker damage Modules, Ultimates, Arcane Calibration, damage Bonds and boss ability modifiers. Gale/Thorn resources use their resource Modules, Ultimates, Resource Conduction and reward Bonds; Dual Channel and Overflow Conduit can add resources. Passive-only upgrades and Support buffs do not multiply ability damage or resources.'},
