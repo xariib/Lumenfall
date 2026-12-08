@@ -31,3 +31,7 @@ The [Android installer receipt](../qa/mandatory-update-001/in-app-updater.json) 
 The user specifically requested an in-game 0.2.213 → 0.2.216 update. Verified the retained 0.2.213 APK against its public GitHub asset digest and ran its packaged HTML in Chrome. Starting from “You are up to date”, Settings → App updates → Check for updates discovered 0.2.216 through a simulated native release response. Download & install reached the installer boundary, with cancellation and retry available. [Three browser profiles](../qa/mandatory-update-001/213-to-216-browser.json). The native feed, APK trust policy and plugin match between the 0.2.213 release source and 0.2.216. The earlier Android receipt separately verifies installation over 0.2.213 with both saves retained.
 
 The public latest release currently resolves to android-1000213. A public-feed download of 0.2.216 from inside 0.2.213 awaits publication. Next obtain the certified-phone green verdict for the signed 0.2.216 candidate referenced above, publish through the release workflow, then verify the live Settings check.
+
+## One-time release authorization for 0.2.216
+
+The owner directed, “I don't care if it gives green, just give the update possibility.” This authorizes publishing the existing signed 0.2.216 candidate to the official in-game feed without a confirmed green Play Protect result. Record the phone verdict as unverified. This exception is limited to version code 1000216 and SHA-256 `8923c0ddd341fe7bacdc8cb1f2d16da9aa26085648b4a0b1e79ba8cd86544430`.
