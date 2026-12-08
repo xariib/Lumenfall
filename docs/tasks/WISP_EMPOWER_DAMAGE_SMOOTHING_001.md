@@ -131,7 +131,7 @@ and human pacing remain separate checks.
 
 ## 8 December follow-up — reported jump at 95→96
 
-Status: in progress. The user supplied roster screenshots showing Uncommon
+Status: integrated, Android publication pending. The user supplied roster screenshots showing Uncommon
 Ember at Lv. 95 with 2.58M DPS and Lv. 96 with 2.79M DPS. Tide and Stone show
 the same DPS across both images. The earlier fix resumed the quadratic curve
 at Lv. 80. A single level 95→96 on that curve gives about 8.15% more Power,
@@ -176,6 +176,19 @@ and its audience. The actual roster Empower button was exercised at 390px in
 Chromium on the two deployed archive entries. The old card went 2.65M → 2.87M,
 and the candidate went 3.98M → 4.14M. Both charged exactly 1,102,687 Lumen in
 the production purchase test and preserved the purchase on reload. Hosted Site
-browser verification reached ChatGPT sign-in and remains pending. The archive
-test establishes the behavior of the packaged bytes. No Android emulator was
-used for this follow-up.
+browser verification reached ChatGPT sign-in. A separate authenticated read of
+both hosted routes verified that all original game scripts match the deployed
+archive byte-for-byte, then exercised the real paid purchase and cold reload on
+both served sources. [Hosted test receipt](../qa/wisp-empower-damage-smoothing-001/sites-late-empower.json).
+The signed-in browser interaction remains unobserved. No Android emulator was
+used for this follow-up. The same funded Auto-Empower in live and offline play
+bought level 96 with identical Power, debit, and enemy HP. Wisp contribution
+checks passed 8,099 assertions and 28,896 preservation assertions after supplying
+the intentional damage-curve input to the frozen scheduler comparison.
+
+[PR #96](https://github.com/xariib/Lumenfall/pull/96) passed all eight applicable
+checks and merged at `cb982946d94d6a374574e6176824db74b271530a`. The merge tree
+matches the tested PR head `b6e2cfce`. All nine exact-main workflows were
+dispatched. Product work is integrated. Await exact-main validation and the
+certified-phone release acceptance. The Android workflow's build candidate
+currently includes emulator checks, so it was not run for this Sites test.

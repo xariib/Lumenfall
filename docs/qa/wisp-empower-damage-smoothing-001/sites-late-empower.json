@@ -1,0 +1,29 @@
+{
+  "status": "pass",
+  "revision": 4,
+  "scope": "Hosted source, production Empower and card markup, synthetic in-memory save",
+  "checks": [
+    {
+      "name": "before.html",
+      "url": "https://lumenfall-gameplay-test.xarib.chatgpt.site/empower-check/before.html",
+      "sourceSha256": "d10a0871eb6135363b13a80e698de93d641c3b59ac96dd5d21fce7aa52ab5a6b",
+      "hostedSha256": "e81f196f6da0c362447d8300d9e120a02a317b0e99963fa1fe8d142ea9c4f462",
+      "before": 2652945.584625,
+      "after": 2869279.6860000007,
+      "cost": 1102687,
+      "gain": 0.08154486945708683,
+      "saveReload": true
+    },
+    {
+      "name": "index.html",
+      "url": "https://lumenfall-gameplay-test.xarib.chatgpt.site/empower-check/",
+      "sourceSha256": "09a9bad8e6c844a73db67829078e44c9e8b081b752d8ec83c98a3c47989adc5d",
+      "hostedSha256": "613202df6540a76db30f3f7700692ce38bcc7b82e4e1641a03e9e8b9ef4fc503",
+      "before": 3980012.5498057553,
+      "after": 4139213.0517979856,
+      "cost": 1102687,
+      "gain": 0.040000000000000036,
+      "saveReload": true
+    }
+  ]
+}
