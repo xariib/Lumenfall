@@ -143,6 +143,39 @@ function verify(html){
  q.set(stable);q.save();q.load();eq(q.get(),stable,'late role keeps all paid progression after reload');
  records.push({level100Ratio,lateShare,lateDirectShare});
 
+ // Put the other Wisps ahead of both damage dealers in Tap Conduit's order.
+ // Both tested competitors then receive the same natural and shared charge.
+ const equalCharge=clone(late);
+ equalCharge.activeParty=['gale','thorn','tide','titan','void'];
+ equalCharge.research={...q.fresh().research};
+ for(const id of ['arcanecal','arcanetempering','tapconduit','relay','sustainedchannel','fracturekey','charge']){
+  equalCharge.research[id]=q.defs().find(node=>node.id===id).levelCap;
+ }
+ const titanMatchups=[];
+ eq(q.coefficient('stone'),4,'Stone keeps its existing hit strength');
+ for(const level of [70,100,10000])for(const depth of [51129,51130,51140,51150]){
+  equalCharge.depth=equalCharge.enemyDepth=depth;
+  for(const id of equalCharge.activeParty)equalCharge.spirits[id]=level;
+  q.set(equalCharge);
+  const team=t.roles(depth),titan=team.rows.find(row=>row.id==='titan');
+  const peers=team.rows.filter(row=>row.active&&row.id!=='titan');
+  ok(peers.every(row=>titan.rawDps>row.rawDps),'Titan leads equal-charge damage at '+level+'/'+depth);
+  ok(titan.rawDps<team.rawDps*.42,'the rest of the team supplies most direct DPS at '+level+'/'+depth);
+  ok(q.abilityDamage('titan')>q.abilityDamage('void'),'Titan also leads damage per cast at '+level+'/'+depth);
+  titanMatchups.push({level,depth,share:titan.rawDps/team.rawDps,lead:titan.rawDps/Math.max(...peers.map(row=>row.rawDps))});
+ }
+ equalCharge.depth=equalCharge.enemyDepth=100;
+ for(const id of equalCharge.activeParty)equalCharge.spirits[id]=100;
+ q.set(equalCharge);
+ const titanHit=q.abilityDamage('titan');
+ equalCharge.enemyHp=equalCharge.enemyMaxHp=titanHit*10;
+ for(const kind of ['live','offline']){
+  q.set(equalCharge);
+  q.cast('titan',kind,CLOCK);
+  near(equalCharge.enemyHp-q.get().enemyHp,titanHit,'Titanic Slam preview settles the actual '+kind+' hit');
+ }
+ records.push({titanMatchups});
+
  const recruitWorld=world(html),future=clone(user);future.longStudyLevels.wispascend=47;future.lumen=1e15;future.activeStudies=[];future.pausedStudies=[];for(const id of Object.keys(future.studyQueue))future.studyQueue[id]=false;
  recruitWorld.q.set(future);const recruitmentBefore=clone(recruitWorld.q.get()),recruitPrice=recruitWorld.q.empowerCost('titan');
  ok(recruitWorld.q.empower('titan'),'actual future Titan recruitment pays its original quote');eq(recruitWorld.q.get().lumen,recruitmentBefore.lumen-recruitPrice,'future recruitment debits Lumen exactly');if(!recruitWorld.q.get().activeParty.includes('titan'))ok(recruitWorld.t.field('titan'),'new recruit fields through actual handler');ok(recruitWorld.q.get().activeParty.includes('titan'),'new recruit is actually active');
@@ -196,6 +229,7 @@ const mutations=[
  ['auto-reset','return false; // Automatic Ascension is retired, including imported ON states.','return true;'],
  ['duplicate-refund','retired.paid=true;','retired.paid=false;'],
  ['titan-monopoly','Math.min(26,sp.basePower)','sp.basePower'],
+ ['void-overtakes-titan',"if(sp.id==='titan') return 4.7;",''],
  ['missing-context','var shareMult = Amount.mul(passiveGlobalPowerMult(),formationContextDamageMult(state.depth));','var shareMult = Amount.mul(passiveGlobalPowerMult(),formationGeneralDamageMult());']
 ];
 function run(html,negative){const result={status:'PASS',sourceSha256:crypto.createHash('sha256').update(html).digest('hex'),...verify(html),controls:[]};

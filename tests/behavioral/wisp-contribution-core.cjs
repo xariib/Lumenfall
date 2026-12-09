@@ -112,6 +112,7 @@ function preservation(html,baseline){
   'charge.forEach(function(value,i){dt=Math.min(dt,Math.max(0,(100-value)/100,members[i].support ? available[i]-u : 0));});');
  // Supply the paced damage input to the frozen scheduler so its chronology,
  // rewards and readouts are still compared at the same per-Wisp Power.
+ approvedRule("if(sp.abilityType==='breaker') return 4;","if(sp.id==='titan') return 4.7;\n  if(sp.abilityType==='breaker') return 4;");
  approvedRule('return sp.basePower * level * (1 + 0.01*(level-1));',
   "var weights={ember:1,tide:.8,stone:1.1,gale:.9,thorn:.9,void:1.15,aurora:.9,titan:1.25};\n"+
   "  function directPower(l){return Math.min(26,sp.basePower)*l*(1+.01*(l-1))+352*Math.pow(Math.max(0,l-70),2)*weights[sp.id];}\n"+
