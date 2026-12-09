@@ -1,5 +1,7 @@
 # Lumenfall — current delivery status
 
+The [whole-game damage schema](project/DAMAGE_SCHEMA.md) models one Empower curve, eight Wisp roles, late-recruit prices, team damage and enemy pacing. In the proposed curve, Ember gains 1.32% from Lv. 95 to 96. Titan supplies 23.65–32.73% of personal team damage in the sampled late build. This is a design study. [Same-upgrade numbers for all eight Wisps](qa/game-damage-schema-001/comparison.md) · [Task and checks](tasks/GAME_DAMAGE_SCHEMA_001.md)
+
 [Titan's damage role](tasks/WISP_TITAN_ROLE_001.md) merged in [PR #98](https://github.com/xariib/Lumenfall/pull/98) at `9ed8e37b`. Titanic Slam uses 4.7× Power, putting a developed Titan ahead at matched upgrades and charge. Titan supplies 25.1% of personal team damage in the private five-Wisp Sites test. Solo Titan stalled at the tested Fractured Core boss, which its full formation cleared in both live and offline play. All nine integrated workflows passed. Android acceptance remains pending.
 
 [Ember and Stone’s damage roles](tasks/WISP_EMBER_ROLE_001.md) merged in [PR #97](https://github.com/xariib/Lumenfall/pull/97) at `dab12968`. Stone deals about 1.66× Ember’s passive DPS at matched Lv. 100. In the matched five-Wisp Lv. 10,000 test, Ember deals roughly 1% of damage and retains its team Bonds. The private Sites and all nine integrated workflows passed. Android publication remains pending.
