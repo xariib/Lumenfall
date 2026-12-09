@@ -7618,6 +7618,7 @@ function averageSupportBuffMult(depth){
 }
 function abilityDamageCoefficient(sp){
   if(!sp) return 0;
+  if(sp.id==='titan') return 4.7;
   if(sp.abilityType==='breaker') return 4;
   if(sp.abilityType==='dps') return 5;
   if(sp.abilityType==='ranged' || sp.abilityType==='druid') return 3;

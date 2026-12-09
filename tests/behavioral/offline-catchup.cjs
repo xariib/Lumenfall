@@ -372,6 +372,9 @@ let legacyBalanceSource=legacyPrismPolicy(oldRewardSource,baseline,['enemyHpFor'
 // accepted Ember/Stone development bonus added by supportRuleReference.
 legacyBalanceSource=legacyPrismPolicy(legacyBalanceSource,correctedClockBaseline,['spiritPower']);
 legacyBalanceSource=require('./legacy-ember-power-reference.cjs')(legacyBalanceSource);
+const titanRoleAdjustment="  if(sp.id==='titan') return 4.7;";
+assert.equal(legacyBalanceSource.split(titanRoleAdjustment).length,2,'one Titan adjustment in the historical witness');
+legacyBalanceSource=legacyBalanceSource.replace(titanRoleAdjustment,'');
 // Longer manual runs can now afford the later, intentionally increased Forge
 // cap. Restore its original10 only for this frozen-price chronology oracle;
 // actual current caps and transactions remain tested above and in the Lab lane.
