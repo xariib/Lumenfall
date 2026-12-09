@@ -131,3 +131,40 @@ the Android emulator, which the project instructions say to skip for this task.
 Android 0.2.216 remains public. The next release requires a signed candidate from
 main and a green certified-phone Play Protect scan for its exact SHA-256. Keep
 this task and its owner chat open pending Android acceptance.
+
+## 9 December roster review
+
+The user asked whether the damage schema makes sense across the roster. The
+analysis used main `8979ba0d`, game source SHA-256 `d30328463e7f65be1db12ddc4d7f353753c3d184936c709fda20b6b12f14b3bd`.
+The matched passive numbers below use Stone as 100 at each level, with the
+same Rarity and paid ranks. Shared modifiers cancel in the ratio.
+
+| Wisp | Lv. 100 | Lv. 10,000 |
+| --- | ---: | ---: |
+| Ember | 60.2 | 4.1 |
+| Tide | 72.4 | 72.7 |
+| Stone | 100.0 | 100.0 |
+| Gale | 81.9 | 81.8 |
+| Thorn | 81.9 | 81.8 |
+| Void | 104.5 | 104.5 |
+| Aurora | 81.9 | 81.8 |
+| Titan | 113.5 | 113.6 |
+
+The production estimator ranked all 56 legal five-Wisp formations in regular
+Rifts and against each boss trait. At Rift 50,020 with Support Endurance Lv. 0,
+the best Ember party had 32.6% more sustained damage after enemy regeneration
+than the best party without Ember, while Ember provided 1.04% of personal
+damage. At Support Endurance Lv. 8, the strongest Ember party trailed by 5.3%
+at Regrowth Rift 50,140 and led by 24.8% at Guardian's Mark Rift 50,370.
+The sampled regular-Rift leader used Tide, Gale, Thorn, Aurora and Titan.
+
+Equal Empower spending can produce very different levels. A budget of 1B
+Lumen from already-recruited Lv. 1 with no discounts funds Ember 134 and
+Stone 104, so Ember leads passive damage by 39%. With 1e15 Lumen, Stone 217
+leads Ember 247, and Titan reaches 30. These comparisons sum production
+Empower quotes. Recruitment, other paid upgrades and earned income are
+outside this comparison. Titan's next Empower at Lv. 100 costs 637.64 quadrillion
+Lumen in this setup versus Stone's 73.14 million. The review found plausible
+combat roles and a price gap that merits a broader economy study before tuning.
+No game changes were made. The team regression on this source passed 2,038
+assertions and all causal controls.
