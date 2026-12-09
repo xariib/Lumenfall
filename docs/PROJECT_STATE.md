@@ -1,5 +1,7 @@
 # Lumenfall — current delivery status
 
+[Titan's damage role](tasks/WISP_TITAN_ROLE_001.md) merged in [PR #98](https://github.com/xariib/Lumenfall/pull/98) at `9ed8e37b`. Titanic Slam uses 4.7× Power, putting a developed Titan ahead at matched upgrades and charge. Titan supplies 25.1% of personal team damage in the private five-Wisp Sites test. Solo Titan stalled at the tested Fractured Core boss, which its full formation cleared in both live and offline play. All nine integrated workflows passed. Android acceptance remains pending.
+
 [Ember and Stone’s damage roles](tasks/WISP_EMBER_ROLE_001.md) merged in [PR #97](https://github.com/xariib/Lumenfall/pull/97) at `dab12968`. Stone deals about 1.66× Ember’s passive DPS at matched Lv. 100. In the matched five-Wisp Lv. 10,000 test, Ember deals roughly 1% of damage and retains its team Bonds. The private Sites and all nine integrated workflows passed. Android publication remains pending.
 
 [Late Wisp Empower pacing](tasks/WISP_EMPOWER_DAMAGE_SMOOTHING_001.md) merged in [PR #96](https://github.com/xariib/Lumenfall/pull/96) at `cb982946`. All eight Wisps gain at most 4% Power per Empower from level 95 onward. The curve matches the previous version through level 81 and from level 124 onward. All nine integrated workflows and the packaged Sites purchase comparison passed. Android publication is pending a signed APK with a certified-phone green Play Protect result. [Sites verification](qa/wisp-empower-damage-smoothing-001/sites-late-empower.json)

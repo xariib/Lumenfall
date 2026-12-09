@@ -1,6 +1,8 @@
 # Titan's damage role
 
-Status: candidate. The Wisp balance owner handles this follow-up.
+Status: integrated in [PR #98](https://github.com/xariib/Lumenfall/pull/98) at
+`9ed8e37bdd2518b4f0beba7195d1e1f1ce8940c5`. Android acceptance is pending. The
+Wisp balance owner handles this follow-up.
 
 The user wants Titan to be the strongest individual Wisp without carrying the
 fight alone. Use comparable development and charge when establishing the base
@@ -23,8 +25,15 @@ The probe covered 96 combinations per candidate, with plain, capped Forge,
 and ability-focused builds over two matched levels, four encounter traits,
 and representative party orders. Titan wins every tested equal-charge case.
 Void can still lead with first-slot priority. In the capped Forge example at
-Rift 51,130, Titan's personal share is 28.9%. Even the most Titan-heavy tested
-case, which maxes attack research and gives it the leading slot, is 42.5%.
+Rift 51,130, Titan's personal share is 28.9%. The maximum within those 96
+cases was 42.5%. A separate intentional one-attacker build with Ember, Tide,
+Gale and Aurora reached 54.8% personal share on Fractured Core with heavy
+ability investment and first-slot charge. Its Bonds and Support still matter.
+
+A ten-minute actual fight at Rift 50,150 used Lv. 10,000, matched Mastery
+2,000 and capped Forge. Solo Titan stalled online and fell back to Farm
+offline without clearing the boss. The same Titan with Stone, Void, Tide and
+Aurora cleared four Rifts and reached 50,154 in both combat modes.
 
 ## Candidate checks
 
@@ -55,5 +64,31 @@ that reference. The short-window economy and state assertions and the current
 live/offline whole/split purchase checks passed. The current gameplay tests
 still use 4.7×.
 
-Next: run PR checks, integrate and verify the exact merge commit. Android
-release requires the [Play Protect procedure](PLAY_PROTECT_NEXT_UPDATE_001.md).
+## Integration and Android
+
+All eight PR checks passed. The [pre-merge run](https://github.com/xariib/Lumenfall/actions/runs/48195504854/attempts/3)
+passed after retrying Chromium startup failures. The same Lab browser check
+passed locally with 1,182 assertions. The exact merge tree is identical to
+the tested PR tree `7bb623bac5e6bf5ccae04fe569cce21a67f1e166`. The independent
+offline runner passed all 18 cases and the tooling rejected 12 causal defects.
+All nine workflows on the exact merge commit passed on their first attempt.
+The review was self-review and automated verification.
+
+| Integrated workflow | Evidence |
+| --- | --- |
+| Pre-merge validation | [48199911071](https://github.com/xariib/Lumenfall/actions/runs/48199911071) |
+| Comet shop and Deeds | [48199914859](https://github.com/xariib/Lumenfall/actions/runs/48199914859) |
+| Rift Forge | [48199918541](https://github.com/xariib/Lumenfall/actions/runs/48199918541) |
+| Research Lab | [48199922564](https://github.com/xariib/Lumenfall/actions/runs/48199922564) |
+| Shared UI | [48199925657](https://github.com/xariib/Lumenfall/actions/runs/48199925657) |
+| Ascension Tree | [48199929048](https://github.com/xariib/Lumenfall/actions/runs/48199929048) |
+| Migration | [48199931475](https://github.com/xariib/Lumenfall/actions/runs/48199931475) |
+| Permanent progression and direct cards | [48199934580](https://github.com/xariib/Lumenfall/actions/runs/48199934580) |
+| Wisp scroll | [48199938067](https://github.com/xariib/Lumenfall/actions/runs/48199938067) |
+
+The candidate was tested in the private Site. The Android workflow starts an
+emulator, which the project instructions say to skip for this task, so the
+signed candidate and device acceptance remain pending. A release must have a
+certified-phone green Play Protect scan for its exact signed SHA-256. The public
+release feed still identifies [Android 0.2.216](https://github.com/xariib/Lumenfall/releases/tag/android-1000216).
+Keep this task and its owner chat open until [Android acceptance](PLAY_PROTECT_NEXT_UPDATE_001.md).
