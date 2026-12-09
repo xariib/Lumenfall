@@ -1,15 +1,15 @@
 'use strict';
 const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const {app,clone,CLOCK}=require('./forge-expansion-harness.cjs');
-const {run,establishedPower,expectedSharedPower,expectedPower}=require('./team-progression.cjs');
+const {run,expectedPower}=require('./team-progression.cjs');
 let html=fs.readFileSync(process.argv[2]||'index.html','utf8');
 const baseline=fs.readFileSync(require('node:path').join(__dirname,'../../docs/qa/finish-development-release-001/early-wisps/baseline-support.html'),'utf8');
 assert.equal(crypto.createHash('sha256').update(baseline).digest('hex'),'d81ae87e388b52a0cd575fe45534ac85236dbab9374adb91bbde9be6878bd735');
 if(process.env.EARLY_WISP_MUTANT){
- const changes={missing:['Amount.mul(352,Amount.pow(Amount.max(0,Amount.sub(level,70)),2))','0'],boundary:['Amount.sub(level,70)','Amount.sub(level,69)'],titan:['Math.min(26,sp.basePower)','sp.basePower'],
-  spike:['return power[level];','return wispUnsmoothedPower(sp,level);'],
-  'late-spike':['1+maxGainPercent/100','1.25'],
-  'ember-carry':["if(sp.id==='ember' && level>75)levelPower=Amount.mul(levelPower,Math.sqrt(20/(20+level-75)));",''],
+ const changes={missing:['return level*(level+99)/80*weight;','return level*weight;'],boundary:['level*(level+99)','level*(level+100)'],titan:['titan:1.14','titan:11.4'],
+  spike:['return level*(level+99)/80*weight;','return level*(level+99)/80*weight*(level>=70?2:1);'],
+  'late-spike':['return level*(level+99)/80*weight;','return level*(level+99)/80*weight*(level>=95?2:1);'],
+  'ember-carry':['.8*Math.pow(200/(level+199),.75)','.8'],
   'forge-cap':['unlockDepth:12, levelCap:20, effectPerLevel:0.03','unlockDepth:12, levelCap:10, effectPerLevel:0.03'],
   'forge-price':['lumenBase:15000, lumenGrowth:1.60, shardBase:120','lumenBase:15001, lumenGrowth:1.60, shardBase:120']};
  const p=changes[process.env.EARLY_WISP_MUTANT];assert(p);assert.equal(html.split(p[0]).length,2);html=html.replace(p[0],p[1]);
@@ -30,9 +30,7 @@ for(const id of ids)for(const level of levels)for(let tier=0;tier<6;tier++){
  const before=clone(q.get());
  const expected=expectedPower(q.sp(id),level)*rarity[tier];
  const message='independent approved power '+id+'/'+level+'/'+tier;
- if(level<=50 || (level>=124&&id!=='ember'))eq(q.power(id,level),expected,message);
- else ok(Math.abs(q.power(id,level)-expected)<=expected*1e-12,message);
- if(['ember','tide','stone'].includes(id)&&level<=50)eq(q.power(id,level),p.power(id,level),'first three early Wisp curves bit-identical');
+ ok(Math.abs(q.power(id,level)-expected)<=expected*1e-12,message);
  eq(q.get(),before,'power lookup does not alter any saved field');
  // Compare real cost paths including Tree discounts and Gentle Growth.
  for(const rank of [0,5]){
@@ -50,7 +48,7 @@ for(const id of ids){
  s.research.masterwork=5;s.research.formation=5;s.longStudyLevels.wispdamage=5;
  q.set(s);
  const sp=q.sp(id);
- const paidFactor=q.power(id,50)/establishedPower(sp,50);
+ const paidFactor=q.power(id,50)/expectedPower(sp,50);
  let priorPower=q.power(id,50);
  for(let level=51;level<=10000;level++){
   const power=q.power(id,level),gain=power/priorPower;
@@ -59,7 +57,7 @@ for(const id of ids){
   if(id==='ember' && level>75){
    ok(Math.abs(power-paidFactor*expectedPower(sp,level))<=power*1e-12,'gradual Ember role scaling '+level);
   }else{
-   const releasedPower=expectedSharedPower(sp,level);
+   const releasedPower=expectedPower(sp,level);
    ok(Math.abs(power-paidFactor*releasedPower)<=power*1e-12,'preserved shared Power '+id+'/'+level);
   }
   if(id==='stone')ok(power>q.power('ember',level),'Stone leads equal-development Ember '+level);
@@ -74,7 +72,7 @@ for(const id of ids){
   eq(q.get().spirits[id],level+1,'paid exactly one level '+id);
   eq(q.get().lumen,0,'paid exact original price '+id);
   const gain=q.power(id)/power;
-  const expectedGain=id==='ember'&&level>75?expectedPower(sp,level+1)/expectedPower(sp,level):cap;
+  const expectedGain=expectedPower(sp,level+1)/expectedPower(sp,level);
   ok(Math.abs(gain-expectedGain)<1e-12,'purchase hits expected Empower gain '+id+'/'+level);
   ok(Math.abs(q.passive(s.depth)/passive-gain)<1e-12,'combat inherits same passive gain '+id);
   if(hit>0)ok(Math.abs(q.abilityDamage(id)/hit-gain)<1e-12,'ability inherits same hit gain '+id);

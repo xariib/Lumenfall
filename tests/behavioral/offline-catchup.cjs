@@ -256,15 +256,15 @@ function baselineState(actual,expected,seed,label,currentSummary,oldSummary,seco
  assert.deepEqual(actual.canonicalAutomationClock,{},label+' legacy Native fallback has no exact-clock basis');
  assert.deepEqual(actual.pausedStudies,[],label+' legacy save creates no paused paid work');
  const assigned=new Set();actual.activeStudies.forEach(record=>{assert.ok(Number.isInteger(record.slot)&&record.slot>=0&&record.slot<7&&!assigned.has(record.slot),label+' legacy paid Study has one stable slot');assigned.add(record.slot);delete record.slot;});
- const {pausedStudies,canonicalAutomationClock,studyUseMotes,studySpeedTargets,cometTrial,cometTrialResult,cometTrialMarks,cometCosmetics,legacyCometPurchases,offline12hRefund,feedbackMigration,refundCredits,...existing}=actual;
+ const {legacyDamagePending,reachedRiftProtection,pausedStudies,canonicalAutomationClock,studyUseMotes,studySpeedTargets,cometTrial,cometTrialResult,cometTrialMarks,cometCosmetics,legacyCometPurchases,offline12hRefund,feedbackMigration,refundCredits,...existing}=actual;
  // F14 changes only the selected destination during a matching partial rebuild.
  const intent=expected.formationRebuild;
  const selected=intent&&intent.preset&&expected.formationPresets[intent.preset]&&
    expected.formationPresets[intent.preset].join(',')===intent.members.join(',')
    ? intent.preset : expected.activeFormationPreset;
  let refund=0;for(let i=0;i<(seed.nodes?.reserves||0);i++)refund+=Math.ceil(6*Math.pow(1.6,i));
- assert.equal(actual.schemaVersion,6,label+' migrated schema');
- assert.deepEqual(existing,{...expected,schemaVersion:6,owned:oldOwnership,activeFormationPreset:selected,
+ assert.equal(actual.schemaVersion,7,label+' migrated schema');
+ assert.deepEqual(existing,{...expected,schemaVersion:7,owned:oldOwnership,activeFormationPreset:selected,
   prisms:expected.prisms+refund+echoFixtureRefund,comets:expected.comets+(legacy.offline24?140:0)+(legacy.offline48?160:0)+deedRewards,motes:expected.motes-oldSummary.motesGained+currentSummary.motesGained},label);
 }
 function runAsync(seed,seconds,batch=256){

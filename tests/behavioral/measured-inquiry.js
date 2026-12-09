@@ -37,7 +37,7 @@ window.runInquiryQa=function(b,ctx,assert,assertProtectedParity,assertSummaryPar
     var legacy=seed();delete legacy.schemaVersion;delete legacy.studyQueue;legacy.owned.autostudy=true;
     var migrated=b.forge.canonical(legacy);
     window.inquiryOriginals.forEach(function(id){ok(migrated.studyQueue[id],'v0 original auto-study '+id);});
-    ok(!migrated.studyQueue.measuredinquiry && migrated.schemaVersion===6,'v0 InquiryOFF, current schema5');
+    ok(!migrated.studyQueue.measuredinquiry && migrated.schemaVersion===7,'v0 InquiryOFF, current schema5');
     // Independent integer oracle for the accepted90-day minimum at8x. For
     // levels2..9: ceil(1555200250*(level-1)^3/18144), before earned discounts.
     [[0,30000,1200,600],[5,566870,22675,5485716],[9,5950779,238031,43885722],[10,10711402,428456,43885722]].forEach(function(v){
@@ -187,7 +187,7 @@ window.runInquiryPersistence=function(b,ctx,assert,phase,nextPhase,backupCode,fi
   }
   var state=b.getState(),expected=JSON.parse(localStorage.getItem('inquiry-expected'));
   if(ctx.scenario==='inquiry-reset'){
-    assert(state.schemaVersion===6&&state.longStudyLevels.measuredinquiry===0&&!state.studyQueue.measuredinquiry&&!state.activeStudies.length,'Reset new fields0/OFF and no paid work');
+    assert(state.schemaVersion===7&&state.longStudyLevels.measuredinquiry===0&&!state.studyQueue.measuredinquiry&&!state.activeStudies.length,'Reset new fields0/OFF and no paid work');
     finish('pass',{reset:true});return;
   }
   keys.forEach(function(key){assert(JSON.stringify(state[key])===JSON.stringify(expected[key]),'actual '+ctx.scenario+' preserves '+key);});

@@ -5299,7 +5299,7 @@ var RIFT_ZONES = [
 
 var SAVE_KEY = 'lumenfall_save_v2';
 var RECOVERY_SAVE_KEY = 'lumenfall_save_recovery_v1';
-var SAVE_SCHEMA_VERSION = 6;
+var SAVE_SCHEMA_VERSION = 7;
 var PRODUCTIVE_OFFLINE_CAP_SEC = 12 * 3600;
 var OFFLINE_12H_REFUND_POLICY = 'OFFLINE_12H_001:140/160:sum-ceil-6x1.6^level';
 var RESET_PENDING_KEY = 'lumenfall_reset_pending_v1';
@@ -5323,7 +5323,7 @@ function freshState(){
   RESEARCH.forEach(function(r){ research[r.id] = 0; researchQueue[r.id] = false; });
   LONG_STUDIES.forEach(function(l){ longStudyLevels[l.id] = 0; studyQueue[l.id] = false; studyUseMotes[l.id] = false; studySpeedTargets[l.id] = 1.5; studyBoostHours[l.id]=8; });
   return {
-    schemaVersion:SAVE_SCHEMA_VERSION, offline12hRefund:null,
+    schemaVersion:SAVE_SCHEMA_VERSION, legacyDamagePending:false, reachedRiftProtection:null, offline12hRefund:null,
     astralUpgrades:{astralcore:0,astralecho:0,astralconvergence:0},commandRefund:{policy:"commands-retired-v1",total:0,paid:true},
     swiftRecoveryRefund:null, swiftRecoveryRefundAudit:null,
     feedbackMigration:{version:1,applied:true,bondsCreditAuditVersion:1,echoCreditAuditVersion:1,receipts:{},history:{bonds:{levels:0},echo:{levels:0}}}, refundCredits:{prisms:[]},
@@ -5718,7 +5718,14 @@ var SAVE_MIGRATIONS = {
   2: migrateSaveV2ToV3,
   3: migrateSaveV3ToV4,
   4: migrateSaveV4ToV5,
-  5: migrateSaveV5ToV6
+  5: migrateSaveV5ToV6,
+  6: function(input){
+    var migrated=clonePersistedValue(input);
+    migrated.schemaVersion=7;
+    migrated.legacyDamagePending=true;
+    migrated.reachedRiftProtection=null;
+    return migrated;
+  }
 };
 function migratePersistedState(input){
   var migrated = clonePersistedValue(input);
@@ -5803,6 +5810,15 @@ function normalizeCurrentSave(input,retainRecruitmentRefund,initializeSwiftRefun
   var source = isPlainObject(input) ? input : {};
 
   out.schemaVersion = SAVE_SCHEMA_VERSION;
+  out.legacyDamagePending=source.legacyDamagePending===true;
+  var protection=source.reachedRiftProtection;
+  if(protection!=null){
+    if(!isPlainObject(protection) || !(Number.isFinite(protection.scale) && protection.scale>0 && protection.scale<=1) ||
+       !(Number.isFinite(protection.depth) && protection.depth>=1 && Math.floor(protection.depth)===protection.depth)){
+      throw persistenceError('invalid-rift-protection','Saved Rift difficulty needs recovery');
+    }
+    out.reachedRiftProtection={depth:protection.depth,scale:protection.scale};
+  }
   out.offline12hRefund = normalizeOffline12hRefund(source.offline12hRefund);
   // Paid capacity must be known before canonicalizing Formation snapshots.
   var nodes = isPlainObject(source.nodes) ? source.nodes : {};
@@ -7267,23 +7283,28 @@ function wispUnsmoothedPower(sp,level){
   return Amount.add(growth,Amount.mul(developed,wispLevelStrength(sp)));
 }
 var wispDevelopmentPower={};
-function spiritPower(sp,level){
-  if(Amount.le(level,0)) return 0;
-  if(Amount.le(level,50) || Amount.ge(level,124)) return wispUnsmoothedPower(sp,level);
+// The shipped 0.2.216 curve settles time already earned on a pre-schema save.
+function legacySpiritPower(sp,level){
+  if(level<=0)return 0;
+  if(level<=50 || level>=80)return wispUnsmoothedPower(sp,level);
   var power=wispDevelopmentPower[sp.id];
   if(!power){
     power=wispDevelopmentPower[sp.id]=[];
-    var next=wispUnsmoothedPower(sp,124);
-    // Work backward from the established curve so earlier levels earn just
-    // enough Power to taper single-level gains from 25% down to 4% at Lv. 95.
-    for(var l=123;l>50;l--){
-      var nextLevel=l+1;
-      var maxGainPercent=Math.max(4,Math.min(25,4+1.9*(95-nextLevel)));
-      next=Amount.max(wispUnsmoothedPower(sp,l),Amount.div(next,1+maxGainPercent/100));
+    var next=wispUnsmoothedPower(sp,80);
+    for(var l=79;l>50;l--){
+      next=Math.max(wispUnsmoothedPower(sp,l),next/1.25);
       power[l]=next;
     }
   }
   return power[level];
+}
+var damageRoleWeights={tide:.73,stone:1,gale:.82,thorn:.82,void:1.05,aurora:.82,titan:1.14};
+function schemaSpiritPower(sp,level){
+  var weight=sp.id==='ember' ? .8*Math.pow(200/(level+199),.75) : damageRoleWeights[sp.id];
+  return level*(level+99)/80*weight;
+}
+function spiritPower(sp,level){
+  return state.legacyDamagePending ? legacySpiritPower(sp,level) : schemaSpiritPower(sp,level);
 }
 function wispLevelStrength(sp){
   return {ember:1,tide:0.8,stone:1.1,gale:0.9,thorn:0.9,void:1.15,aurora:0.9,titan:1.25}[sp.id] || 1;
@@ -7294,12 +7315,9 @@ function wispPower(sp,level){
   var tier = state.heroRarity[sp.id]||0;
   // A rank can produce hundreds of digits. Reuse its immutable own-Power
   // value until an actual input changes, including bought Forge development.
-  var key=[level,sp.basePower,tier,RARITY_MULT[tier],wispMasteryLevel(sp.id),researchLevel('masterwork'),ENDLESS_PROGRESSION.masterworkPowerPerLevel,astralLevel('astralcore')].join('|');
+  var key=[state.legacyDamagePending,level,sp.basePower,tier,RARITY_MULT[tier],wispMasteryLevel(sp.id),researchLevel('masterwork'),ENDLESS_PROGRESSION.masterworkPowerPerLevel,astralLevel('astralcore')].join('|');
   var cached=wispPowerCache[sp.id];if(cached && cached.key===key)return cached.value;
   var levelPower=spiritPower(sp,level);
-  // Ember carries early runs, then earns its slot chiefly through Bonds.
-  // Its own Power still rises with every Empower and paid upgrade.
-  if(sp.id==='ember' && level>75)levelPower=Amount.mul(levelPower,Math.sqrt(20/(20+level-75)));
   var value=Amount.mul(Amount.mul(Amount.mul(levelPower,RARITY_MULT[tier]),wispMasteryFactor(sp.id)),masterworkPowerFactor());
   value=Amount.mul(value,astralFactor('astralcore'));
   wispPowerCache[sp.id]={key:key,value:value};return value;
@@ -7367,13 +7385,25 @@ function treeRationalEmpowerCost(sp,level,rank){
   if(Amount.gt(treeEmpowerPriceKeys.length,256)) delete treeEmpowerPriceCache[treeEmpowerPriceKeys.shift()];
   return result;
 }
-function spiritCost(sp){
-  var level = state.spirits[sp.id];
+function originalSpiritQuote(sp,level){
   if(level===0)return Math.round(Math.max(ENDLESS_PROGRESSION.recruitLumen[sp.id],wispInvestmentBase(sp))*(1-costReduction()));
   var rank=treeLevel('gentlegrowth');
   if(rank && Amount.gt(level,25)) return treeRationalEmpowerCost(sp,level,rank);
   var base = Amount.mul(wispInvestmentBase(sp),Amount.pow(1.13,level));
   return Amount.round(Amount.mul(base,Amount.sub(1,costReduction())),'round');
+}
+var lateEmpowerPremium={gale:1.25,thorn:1.25,void:1.5,aurora:1.5,titan:2};
+function spiritCost(sp){
+  var level=state.spirits[sp.id],premium=lateEmpowerPremium[sp.id];
+  if(level<=25 || !premium || state.legacyDamagePending)return originalSpiritQuote(sp,level);
+  var stone=SPIRITS[2],stoneQuote=originalSpiritQuote(stone,level);
+  var mature=Amount.mul(premium,stoneQuote);
+  // Past the crossover the mature term grows five times faster in log space.
+  var reference=originalSpiritQuote(stone,25),start=originalSpiritQuote(sp,25);
+  var logGrowth=Amount.log10(stoneQuote)-Math.log10(reference);
+  if(logGrowth*.8>=Math.log10(start/(premium*reference)))return Amount.round(mature,'round');
+  var introductory=start*Math.pow(Amount.ratio(stoneQuote,reference),.2);
+  return Amount.round(Amount.max(introductory,mature),'round');
 }
 function nodeCost(node){
   var level = state.nodes[node.id];
@@ -7618,7 +7648,7 @@ function averageSupportBuffMult(depth){
 }
 function abilityDamageCoefficient(sp){
   if(!sp) return 0;
-  if(sp.id==='titan') return 4.7;
+  if(sp.id==='titan' && !state.legacyDamagePending) return 4.7;
   if(sp.abilityType==='breaker') return 4;
   if(sp.abilityType==='dps') return 5;
   if(sp.abilityType==='ranged' || sp.abilityType==='druid') return 3;
@@ -7799,15 +7829,51 @@ function endlessCurveDepth(depth){
   if(depth>1e9)return endlessCurveDepth(1e9)+40*Math.log(depth/1e9);
   return lower[1]+(depth-lower[0])*g.tailSlope;
 }
+// Log interpolation gives a continuous adjustment between funded campaign checkpoints.
+var riftHealthScales=[[1,1],[10,.86],[25,.39],[50,.055],[80,.0042],[110,.0006],[200,.00019],[490,.00010],[1500,.000078],[2500,.000084],[50000,.000033]];
+function riftHealthScale(depth){
+  if(!state || state.legacyDamagePending)return 1;
+  var anchors=riftHealthScales,scale=anchors[anchors.length-1][1];
+  for(var i=1;i<anchors.length;i++){
+    var hi=anchors[i],lo=anchors[i-1];
+    if(depth<=hi[0]){
+      var t=Math.max(0,(depth-lo[0])/(hi[0]-lo[0]));
+      scale=lo[1]*Math.pow(hi[1]/lo[1],t);
+      break;
+    }
+  }
+  var saved=state.reachedRiftProtection;
+  if(saved){
+    // Ease back to the common curve after this run's previously reached frontier.
+    scale=Math.min(scale,saved.scale*Math.exp(Math.min(50,.01*Math.max(0,depth-saved.depth))));
+  }
+  return scale;
+}
+function finishDamageMigration(){
+  if(!state.legacyDamagePending)return;
+  var scale=1;
+  SPIRITS.forEach(function(sp){
+    var level=state.spirits[sp.id];
+    if(level>0)scale=Math.min(scale,schemaSpiritPower(sp,level)/legacySpiritPower(sp,level));
+  });
+  state.reachedRiftProtection={depth:state.maxDepthEver,scale:scale};
+  state.legacyDamagePending=false;
+  restoreEnemyOrSpawn();
+}
 function enemyHpFor(depth){
   var encounterMultiplier=isMilestoneBoss(depth)?9:isBoss(depth)?6:1;
-  return Amount.round(Amount.mul(Amount.mul(ENDLESS_PROGRESSION.hpBase,Amount.pow(1.145,endlessCurveDepth(depth))),encounterMultiplier),'round');
+  var prior=Amount.round(Amount.mul(Amount.mul(ENDLESS_PROGRESSION.hpBase,Amount.pow(1.145,endlessCurveDepth(depth))),encounterMultiplier),'round');
+  return Amount.mul(prior,riftHealthScale(depth));
+}
+function farmKillIncomeFactor(depth){
+  if(state.riftMode!=='farm' || state.legacyDamagePending)return 1;
+  return 1+.10*Math.min(1,Math.max(0,(depth-10)/90));
 }
 function enemyRewardFor(depth,luminous){
-  return labEncounterReward(Amount.round(Amount.mul(Amount.mul(Amount.mul(Amount.mul(5,Amount.pow(1.11,endlessCurveDepth(depth))),isBoss(depth)?8:1),lumenMult()),formationRewardMult()),'round'),depth,luminous);
+  return labEncounterReward(Amount.round(Amount.mul(Amount.mul(Amount.mul(Amount.mul(5,Amount.pow(1.11,endlessCurveDepth(depth))),isBoss(depth)?8:1),lumenMult()),formationRewardMult()*farmKillIncomeFactor(depth)),'round'),depth,luminous);
 }
 function shardRewardFor(depth,luminous){
-  return labEncounterReward(Amount.round(Amount.mul(Amount.mul(Amount.mul(Amount.mul(1,Amount.pow(1.09,endlessCurveDepth(depth))),isBoss(depth)?5:1),shardMult()),formationRewardMult()),'round'),depth,luminous);
+  return labEncounterReward(Amount.round(Amount.mul(Amount.mul(Amount.mul(Amount.mul(1,Amount.pow(1.09,endlessCurveDepth(depth))),isBoss(depth)?5:1),shardMult()),formationRewardMult()*farmKillIncomeFactor(depth)),'round'),depth,luminous);
 }
 function enemyNameFor(depth){
   var adj = ENEMY_ADJ[depth % ENEMY_ADJ.length];
@@ -9183,6 +9249,7 @@ function ascendPrismGain(depth){
   return ascendPrismBreakdown(depth).gain;
 }
 function applyAscendMutation(){
+  state.reachedRiftProtection=null;
   ascendRunToken = {};
   // Capture before reset/temporary party mutation; repeated Ascension keeps intent.
   state.formationRebuild = normalizeFormationRebuild(state.formationRebuild || {
@@ -14777,6 +14844,7 @@ function applyOfflineProgress(done){
   var lastSeen = Math.max(state.lastSeen||now,state.offlineClockHighWaterMs||0);
   var elapsedSec = Math.max(0,(now-lastSeen)/1000);
   if(elapsedSec < 5){
+    finishDamageMigration();
     offlinePending = false;
     if(done) done(null,null);
     return null;
@@ -14806,6 +14874,7 @@ function applyOfflineProgress(done){
     offlineCatchup = null;
     if(!error){
       state = job.working;
+      finishDamageMigration();
       offlinePending = false;
       if(done){
         // No intermediate save advances lastSeen. Primary success owns the

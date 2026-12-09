@@ -5,24 +5,9 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const {app,clone,CLOCK,P,R}=require('./forge-expansion-harness.cjs');
 const user=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/team-progression-user-save.json')));
 const marker="if(document.readyState==='loading'){";
-function establishedPower(sp,level){
- const strengths={ember:1,tide:.8,stone:1.1,gale:.9,thorn:.9,void:1.15,aurora:.9,titan:1.25};
- return Math.min(26,sp.basePower)*level*(1+.01*(level-1))+352*Math.max(0,level-70)**2*strengths[sp.id];
-}
-function expectedSharedPower(sp,level){
- const power=establishedPower(sp,level);
- if(level<=50 || level>=124)return power;
- let multiplier=1,minimum=power;
- for(let target=level+1;target<=124;target++){
-  const limit=target>=95?1.04:target<=83?1.25:1.23-(target-85)*.019;
-  multiplier*=limit;
-  minimum=Math.max(minimum,establishedPower(sp,target)/multiplier);
- }
- return minimum;
-}
 function expectedPower(sp,level){
- const power=expectedSharedPower(sp,level);
- return sp.id==='ember'&&level>75?power/Math.sqrt(1+(level-75)/20):power;
+ const weights={ember:.8/(1+(level-1)/200)**.75,tide:.73,stone:1,gale:.82,thorn:.82,void:1.05,aurora:.82,titan:1.14};
+ return (level*(1+(level-1)/100))*1.25*weights[sp.id];
 }
 function world(html){
  assert.equal(html.split(marker).length,2);
@@ -181,7 +166,7 @@ function verify(html){
  ok(recruitWorld.q.empower('titan'),'actual future Titan recruitment pays its original quote');eq(recruitWorld.q.get().lumen,recruitmentBefore.lumen-recruitPrice,'future recruitment debits Lumen exactly');if(!recruitWorld.q.get().activeParty.includes('titan'))ok(recruitWorld.t.field('titan'),'new recruit fields through actual handler');ok(recruitWorld.q.get().activeParty.includes('titan'),'new recruit is actually active');
  const recruitedTotal=recruitWorld.q.get().activeParty.reduce((n,id)=>n+recruitWorld.q.chip(id),0),recruitShare=recruitWorld.q.chip('titan')/recruitedTotal;
  ok(recruitShare>0&&recruitShare<.01,'active new Titan cannot take over the supplied developed roster');for(const id of user.activeParty)eq(recruitWorld.q.get().spirits[id],user.spirits[id],'recruitment preserves developed investment '+id);
- q.set(user);q.get().supportBuffs=null;const rows=user.activeParty.map(id=>({id,power:q.power(id),dps:q.chip(id)}));
+ q.set(user);q.get().lastSeen=user.lastSeen;q.offline();q.get().supportBuffs=null;const rows=user.activeParty.map(id=>({id,power:q.power(id),dps:q.chip(id)}));
  const total=rows.reduce((n,row)=>n+row.dps,0);near(total,t.idle(),'individual displayed DPS adds to actual passive combat');
  ok(rows.find(n=>n.id==='stone').power>rows.find(n=>n.id==='ember').power,'developed Stone passes Ember in the supplied roster');
  ok(rows.find(n=>n.id==='tide').dps/total>.1,'user Tide direct damage exceeds10%');ok(rows.find(n=>n.id==='gale').dps/total>.05,'user Gale direct damage exceeds5%');
@@ -228,13 +213,13 @@ const mutations=[
  ['repeat-preview','Math.floor(Math.min(recordPayout,recordCeiling)/10)','full'],
  ['auto-reset','return false; // Automatic Ascension is retired, including imported ON states.','return true;'],
  ['duplicate-refund','retired.paid=true;','retired.paid=false;'],
- ['titan-monopoly','Math.min(26,sp.basePower)','sp.basePower'],
- ['void-overtakes-titan',"if(sp.id==='titan') return 4.7;",''],
+ ['titan-monopoly','aurora:.82,titan:1.14','aurora:.82,titan:114'],
+ ['void-overtakes-titan',"if(sp.id==='titan' && !state.legacyDamagePending) return 4.7;",''],
  ['missing-context','var shareMult = Amount.mul(passiveGlobalPowerMult(),formationContextDamageMult(state.depth));','var shareMult = Amount.mul(passiveGlobalPowerMult(),formationGeneralDamageMult());']
 ];
 function run(html,negative){const result={status:'PASS',sourceSha256:crypto.createHash('sha256').update(html).digest('hex'),...verify(html),controls:[]};
  if(negative)for(const [name,a,b] of mutations){assert.equal(html.split(a).length,2,'unique mutation '+name);let caught;try{verify(html.replace(a,b));}catch(e){caught=e.message;}assert(caught,'actual assertion catches '+name);result.controls.push({name,caught});}
  return result;
 }
-module.exports={run,world,establishedPower,expectedSharedPower,expectedPower};
+module.exports={run,world,expectedPower};
 if(require.main===module)try{console.log(JSON.stringify(run(fs.readFileSync(process.argv[2]||'index.html','utf8'),process.argv.includes('--negative'))));}catch(e){console.error(e);process.exitCode=1;}
