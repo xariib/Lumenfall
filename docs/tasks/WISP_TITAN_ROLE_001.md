@@ -44,7 +44,16 @@ is revision 7, deployed from `367671b5434404c45397ec05fbe98846e62dca53`. The
 hosted scripts match the packaged source. At Rift 51,140, Titan leads Void
 by 8.6% in personal sustained damage and supplies 25.1% of the five-Wisp
 team's personal damage. Both combat modes used the new hit. Save reload
-preserved all ranks. [Hosted receipt](../qa/wisp-titan-role-001/sites.json)
+preserved all ranks. Chromium at 390px opened the packaged Wisp cards,
+showed Titanic Slam's 4.7× coefficient, and displayed 1.58e98 damage per
+hit versus Void's 1.55e98. [Hosted receipt](../qa/wisp-titan-role-001/sites.json)
+
+The [first PR run](https://github.com/xariib/Lumenfall/actions/runs/48194930262)
+found the new hit leaking into the historical short-window reference. The
+frozen comparator now restores Titan's original 4× multiplier only in
+that reference. The short-window economy and state assertions and the current
+live/offline whole/split purchase checks passed. The current gameplay tests
+still use 4.7×.
 
 Next: run PR checks, integrate and verify the exact merge commit. Android
 release requires the [Play Protect procedure](PLAY_PROTECT_NEXT_UPDATE_001.md).
