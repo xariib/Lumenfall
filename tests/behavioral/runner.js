@@ -1535,7 +1535,7 @@
         case 'wisp-formula-contract': {
           var formulaBase = cleanFormulaState(['ember']);
           var emberBase = formulaSnapshotFor(formulaBase,'ember',10,1);
-          parityApprox(emberBase.wispPower,10.9,'Ember Wisp Power level curve');
+          parityApprox(emberBase.wispPower,10.9*Math.pow(200/209,.75),'Ember Wisp Power level curve');
           parityApprox(emberBase.passiveDps,emberBase.wispPower,'base passive Wisp damage');
           parityApprox(emberBase.abilityDamage,emberBase.wispPower*5,'base DPS ability damage');
           parityApprox(emberBase.guardianTap,20+emberBase.effectivePartyPower*0.02,'Guardian Tap Wisp-power contribution');

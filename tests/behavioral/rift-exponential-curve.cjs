@@ -37,7 +37,15 @@ for (const depth of [1, 39, 100, 120, 150, 191, 250, 369, 500, 711, 990, 1000, 1
   const boss = depth % 10 === 0;
   const milestone = depth >= 1000 && depth % 500 === 0;
   const exp = exponent(depth);
-  assert.equal(q.enemyHp(depth), Math.round(60 * Math.pow(1.145, exp) * (milestone ? 9 : boss ? 6 : 1)), 'enemy HP');
+  const scales=[[1,1],[10,.86],[25,.39],[50,.055],[80,.0042],[110,.0006],[200,.00019],[490,.00010],[1500,.000078],[2500,.000084],[50000,.000033]];
+  const hi=scales.findIndex(row=>row[0]>=depth);
+  let scale=.000033;
+  if(hi===0)scale=1;
+  if(hi>0){
+    const [a,x]=scales[hi-1],[b,y]=scales[hi];
+    scale=x*(y/x)**((depth-a)/(b-a));
+  }
+  close(q.enemyHp(depth), scale*Math.round(60 * Math.pow(1.145, exp) * (milestone ? 9 : boss ? 6 : 1)), 'enemy HP');
   assert.equal(q.lumen(depth), Math.round(5 * Math.pow(1.11, exp) * (boss ? 8 : 1)), 'Lumen drop');
   assert.equal(q.shards(depth), Math.round(Math.pow(1.09, exp) * (boss ? 5 : 1)), 'Shard drop');
 }

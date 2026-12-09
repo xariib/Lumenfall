@@ -115,7 +115,7 @@ function app(seed,html=source,seconds=0){
   if((primaryFail&&k==='lumenfall_save_v2')||(recoveryFail&&k==='lumenfall_save_recovery_v1'))throw Error('injected storage failure');
   storage.set(k,v);writes.push({key:k,state:JSON.parse(v)});
  },removeItem:k=>storage.delete(k)};
- const bridge=`window.qa={set:s=>state=acceptPersistedState(s),get:()=>state,apply:applyOfflineProgress,advance:advanceAuthoritativeTime,study:advanceStudyOnlyTime,summary:simulationSummary,load:loadState,backup:currentSaveBackup,decode:decodeSaveBackup,save:saveState,cancel:typeof cancelOfflineCatchup==='function'?cancelOfflineCatchup:()=>{},flags:()=>({busy:typeof offlineCatchup!=='undefined'&&!!offlineCatchup,pending:typeof offlinePending!=='undefined'&&offlinePending,resume:typeof resumeFlowBusy!=='undefined'&&resumeFlowBusy}),batch:n=>{if(typeof SIM_BATCH_EVENTS!=='undefined')SIM_BATCH_EVENTS=n;},fault:()=>{simulationResolveTimestamp=function(){throw Error('injected simulation failure');};}};`;
+ const bridge=`window.qa={set:s=>state=acceptPersistedState(s),get:()=>state,finishBalance:function(){if(typeof finishDamageMigration==="function")finishDamageMigration();},apply:applyOfflineProgress,advance:advanceAuthoritativeTime,study:advanceStudyOnlyTime,summary:simulationSummary,load:loadState,backup:currentSaveBackup,decode:decodeSaveBackup,save:saveState,cancel:typeof cancelOfflineCatchup==='function'?cancelOfflineCatchup:()=>{},flags:()=>({busy:typeof offlineCatchup!=='undefined'&&!!offlineCatchup,pending:typeof offlinePending!=='undefined'&&offlinePending,resume:typeof resumeFlowBusy!=='undefined'&&resumeFlowBusy}),batch:n=>{if(typeof SIM_BATCH_EVENTS!=='undefined')SIM_BATCH_EVENTS=n;},fault:()=>{simulationResolveTimestamp=function(){throw Error('injected simulation failure');};}};`;
  const script=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1].replace("if(document.readyState==='loading'){",bridge+"if(document.readyState==='loading'){");
  new Function('window','document','localStorage','Date','setTimeout','clearTimeout','performance',script)(window,document,localStorage,date,(fn)=>{queue.push({id:++seq,fn});return seq;},id=>{const i=queue.findIndex(x=>x.id===id);if(i>=0)queue.splice(i,1);},{now:()=>monotonic});
  const b=window.qa;b.set(copy(seed));
@@ -294,7 +294,7 @@ const start=performance.now();
 function oneSecondReference(seed,seconds){
  const x=app(seed,source,seconds),before=copy(x.b.get());
  for(let i=0;i<seconds;i++)x.b.advance(1,{kind:'offline',visual:false,clockStartMs:seed.lastSeen+i*1000,offlineWindowStartMs:seed.lastSeen});
- x.b.get().totalOfflineSeconds+=seconds;x.b.get().lastSeen=seed.lastSeen+seconds*1000;x.b.save();
+ x.b.finishBalance();x.b.get().totalOfflineSeconds+=seconds;x.b.get().lastSeen=seed.lastSeen+seconds*1000;x.b.save();
  return {state:copy(x.b.get()),kills:x.b.get().totalKills-before.totalKills,ascends:x.b.get().ascendCount-before.ascendCount,prisms:x.b.get().prisms-before.prisms};
 }
 if(process.argv.includes('--generate-swift-golden')){
@@ -371,8 +371,8 @@ let legacyBalanceSource=legacyPrismPolicy(oldRewardSource,baseline,['enemyHpFor'
 // Both sides use the same pre-team-growth curve, including the previously
 // accepted Ember/Stone development bonus added by supportRuleReference.
 legacyBalanceSource=legacyPrismPolicy(legacyBalanceSource,correctedClockBaseline,['spiritPower']);
-legacyBalanceSource=require('./legacy-ember-power-reference.cjs')(legacyBalanceSource);
-const titanRoleAdjustment="  if(sp.id==='titan') return 4.7;";
+// The frozen spiritPower above supplies the entire historical level curve.
+const titanRoleAdjustment="  if(sp.id==='titan' && !state.legacyDamagePending) return 4.7;";
 assert.equal(legacyBalanceSource.split(titanRoleAdjustment).length,2,'one Titan adjustment in the historical witness');
 legacyBalanceSource=legacyBalanceSource.replace(titanRoleAdjustment,'');
 // Longer manual runs can now afford the later, intentionally increased Forge

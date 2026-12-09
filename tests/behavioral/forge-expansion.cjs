@@ -586,7 +586,7 @@ function prepareUnsafeRun(q,route) {
   q.set(s);
   if(route.indexOf('support')===0){q.get().heroResource.tide=100;q.get().enemyHp=q.abilityDamage('tide',20)/2;}
   if(route.indexOf('tap')===0){q.get().enemyHp=q.tap()/2;if(route.indexOf('tap-auto')===0)q.get()._autoTapAccum=1000;}
-  if(passive){const net=q.passive(20)-q.get().enemyMaxHp*q.regen(20);assert(net>0,'passive endpoint really kills');q.get().enemyHp=net/8;}
+  if(passive){q.restoreEnemy();const net=q.passive(20)-q.get().enemyMaxHp*q.regen(20);assert(net>0,'passive endpoint really kills');q.get().enemyHp=net/8;}
   return clone(q.get());
 }
 function unsafeRunCase(html,a,route) {
