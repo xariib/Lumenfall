@@ -1,0 +1,165 @@
+{
+  "status": "PASS",
+  "commit": "bc9eda50ae40947b07fd7a361fa81676bb3561ca",
+  "sourceSha256": "329e9704ca91360050d22c872ad3c1b0689d04847bd2c7bcabd46150a14fca0c",
+  "runs": [
+    {
+      "name": "Shared UI layout validation",
+      "id": 48513992323,
+      "status": "completed",
+      "conclusion": "success",
+      "event": "workflow_dispatch",
+      "html_url": "https://github.com/xariib/Lumenfall/actions/runs/48513992323"
+    },
+    {
+      "name": "Rift Forge expansion validation",
+      "id": 48513992520,
+      "status": "completed",
+      "conclusion": "success",
+      "event": "workflow_dispatch",
+      "html_url": "https://github.com/xariib/Lumenfall/actions/runs/48513992520"
+    },
+    {
+      "name": "Permanent progression and direct cards validation",
+      "id": 48513992549,
+      "status": "completed",
+      "conclusion": "success",
+      "event": "workflow_dispatch",
+      "html_url": "https://github.com/xariib/Lumenfall/actions/runs/48513992549"
+    },
+    {
+      "name": "Migration focused regressions",
+      "id": 48513992490,
+      "status": "completed",
+      "conclusion": "success",
+      "event": "workflow_dispatch",
+      "html_url": "https://github.com/xariib/Lumenfall/actions/runs/48513992490"
+    },
+    {
+      "name": "Ascension Tree focused validation",
+      "id": 48513992345,
+      "status": "completed",
+      "conclusion": "success",
+      "event": "workflow_dispatch",
+      "html_url": "https://github.com/xariib/Lumenfall/actions/runs/48513992345"
+    },
+    {
+      "name": "Wisp scroll validation",
+      "id": 48513992227,
+      "status": "completed",
+      "conclusion": "success",
+      "event": "workflow_dispatch",
+      "html_url": "https://github.com/xariib/Lumenfall/actions/runs/48513992227"
+    },
+    {
+      "name": "Research Lab expansion validation",
+      "id": 48513992121,
+      "status": "completed",
+      "conclusion": "success",
+      "event": "workflow_dispatch",
+      "html_url": "https://github.com/xariib/Lumenfall/actions/runs/48513992121"
+    },
+    {
+      "name": "Comet shop and Deeds validation",
+      "id": 48513992284,
+      "status": "completed",
+      "conclusion": "success",
+      "event": "workflow_dispatch",
+      "html_url": "https://github.com/xariib/Lumenfall/actions/runs/48513992284"
+    },
+    {
+      "name": "Pre-merge validation",
+      "id": 48513992242,
+      "status": "completed",
+      "conclusion": "success",
+      "event": "workflow_dispatch",
+      "html_url": "https://github.com/xariib/Lumenfall/actions/runs/48513992242"
+    }
+  ],
+  "preMergeJobs": [
+    {
+      "name": "Purchases and boosts",
+      "id": 149045982239,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "name": "Lumenfall isolated offline catch-up",
+      "id": 149045985106,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "name": "Stateful behavioral regression (main-3)",
+      "id": 149045985435,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "name": "Stateful behavioral regression (main-4)",
+      "id": 149045986858,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "name": "Lab and offline UI",
+      "id": 149046045614,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "name": "Wisps, tooling and defect controls",
+      "id": 149046050544,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "name": "Startup and Rift UI",
+      "id": 149046063474,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "name": "Stateful behavioral regression (main-1)",
+      "id": 149046068126,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "name": "Stateful behavioral regression (main-2)",
+      "id": 149046069772,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "name": "Progression and currencies",
+      "id": 149046084965,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "name": "Lumenfall pre-merge validation",
+      "id": 149051585849,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    }
+  ],
+  "browserStartupRetry": {
+    "localAssertions": 496,
+    "passedJob": 149045982239,
+    "failedJob": 149039176255,
+    "localDefectControls": 3,
+    "failedBeforeAssertions": true
+  }
+}
