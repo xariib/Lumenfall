@@ -13,3 +13,9 @@ Acceptance covers publication using the trusted signed artifact, preserving all 
 ## Local checks
 
 Node 24.22.3 passed promotion for both a completed candidate and a successful build in the current release workflow. The 23 rejection controls still block unverified, altered, stale or wrong-source candidates. The integrated gate's 68 controls, APK security, repository migration, Actionlint 1.7.12 and context checks passed. The game and native updater files are byte-identical to the five-change baseline. Self-review covered the workflow conditions, artifact provenance, version, checksum, release receipt and stable latest tag.
+
+## Integrated release candidate
+
+[PR #102](https://github.com/xariib/Lumenfall/pull/102) merged at `40138ae777278d428a87680718d0478772d3ba04` after eight applicable PR checks passed. The Startup and Rift UI worker timed out before it produced a formula test result. Formula and Rift acceptance passed locally with 715 Rift checks and five defect controls. The hosted retry passed unchanged. The merge tree matches the reviewed tree. [Pre-merge checks](https://github.com/xariib/Lumenfall/actions/runs/48525190027)
+
+All nine exact-commit workflows and the signed Android 0.2.218 build (1000218) are running. Next verify the signed artifact, installer upgrade and normal Android launch receipts, then promote that artifact to the stable feed and check anonymous downloads and 0.2.216 updater eligibility. [Android build](https://github.com/xariib/Lumenfall/actions/runs/48528419385) · [Integrated checks](https://github.com/xariib/Lumenfall/actions/runs/48528420999)
