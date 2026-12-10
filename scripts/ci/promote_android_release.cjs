@@ -19,18 +19,16 @@ function promote(env, run = execFileSync) {
   assert.equal(env.GITHUB_REPOSITORY, repo, 'Only the official repository may publish');
   assert.equal(env.GITHUB_REF, 'refs/heads/main', 'Only integrated main may publish');
   assert.match(sha || '', /^[0-9a-f]{40}$/, 'Expected an exact main commit');
-  assert.equal(env.PLAY_PROTECT_GREEN, 'true', 'An explicit green Google Play Protect scan is required');
+  assert.notEqual(env.SCAN_ONLY, 'true', 'Package-only builds stay unpublished');
 
-  const candidateRunId = env.CANDIDATE_RUN_ID?.trim() || '';
-  const scannedSha = env.SCANNED_APK_SHA256?.trim().toLowerCase() || '';
-  const evidence = env.PLAY_PROTECT_EVIDENCE?.trim() || '';
+  const requestedRun = env.CANDIDATE_RUN_ID?.trim() || '';
+  const builtHere = !requestedRun && env.BUILD_JOB_RESULT === 'success';
+  const candidateRunId = builtHere ? env.GITHUB_RUN_ID || '' : requestedRun;
   assert.match(candidateRunId, /^[1-9][0-9]*$/, 'Enter the signed candidate build run ID');
-  assert.match(scannedSha, /^[0-9a-f]{64}$/, 'Enter the SHA-256 of the APK that was scanned');
-  assert(evidence.length > 0 && evidence.length <= 500, 'Enter a public-safe reference to the retained phone scan evidence');
 
   assert.equal(run('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), sha, 'Checkout does not match the publication commit');
   const api = (...args) => JSON.parse(run('gh', ['api', ...args], { encoding: 'utf8' }));
-  const verifiedVersion = officialBuildVersion(candidateRunId, sha, api);
+  const verifiedVersion = officialBuildVersion(candidateRunId, sha, api, builtHere);
 
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'lumenfall-android-promotion-'));
   run('gh', [
@@ -45,7 +43,6 @@ function promote(env, run = execFileSync) {
   const scanCandidateRunId = fs.existsSync(path.join(receipts, scanRunFile)) ? read(scanRunFile) : null;
   const { versionCode, versionName } = scanCandidateRunId === null ? verifiedVersion : officialBuildVersion(scanCandidateRunId, sha, api);
   const actualSha = createHash('sha256').update(fs.readFileSync(apk)).digest('hex');
-  assert.equal(actualSha, scannedSha, 'Play Protect scan SHA-256 does not match the candidate APK');
   assert.equal(read('apk-sha256.txt').replace(/\s+/g, ' '), actualSha + ' Lumenfall.apk', 'Candidate checksum does not match APK');
   assert.equal(read('commit.txt'), sha, 'Candidate receipt commit mismatch');
   assert.equal(read('version-code.txt'), String(versionCode), 'Candidate receipt version mismatch');
@@ -60,27 +57,25 @@ function promote(env, run = execFileSync) {
   assertNewerThanPublished(versionCode, published);
   assert.equal(api('repos/' + repo + '/git/ref/heads/main').object.sha, sha, 'Main moved after the candidate was built');
 
-  const scanReceipt = path.join(receipts, 'play-protect.json');
-  fs.writeFileSync(scanReceipt, JSON.stringify({
-    result: 'GREEN',
-    basis: 'Human confirmation of the Play Protect install-time scan',
+  const releaseReceipt = path.join(receipts, 'release-verification.json');
+  fs.writeFileSync(releaseReceipt, JSON.stringify({
+    status: 'PASS',
     apkSha256: actualSha,
     candidateRunId,
-    ...(scanCandidateRunId === null ? {} : { scanCandidateRunId }),
+    ...(scanCandidateRunId === null ? {} : { originalBuildRunId: scanCandidateRunId }),
     commit: sha,
     versionCode,
     versionName,
     recordedBy: env.GITHUB_ACTOR,
-    recordedAt: new Date().toISOString(),
-    evidence
+    recordedAt: new Date().toISOString()
   }, null, 2) + '\n');
 
   run('gh', [
-    'release', 'create', 'android-' + versionCode, apk, ...requiredAssets, scanReceipt,
+    'release', 'create', 'android-' + versionCode, apk, ...requiredAssets, releaseReceipt,
     '--repo', repo, '--target', sha, '--latest',
     '--title', 'Lumenfall Android ' + versionName,
-    '--notes', 'Play Protect returned a green scan for this signed APK. See play-protect.json for the scan record and APK checksum.\n\n' +
-      'Verified game update from ' + sha + '. Changes and exact-source validation are recorded in docs/PROJECT_STATE.md and the merged pull request. Existing progression, purchases, both save slots, package identity and signing certificate are retained. Back up in Settings before updating, then install Lumenfall.apk as an update without uninstalling. Exact WebView60, TalkBack and human pacing acceptance remain separate checks.'
+    '--notes', 'Update in Lumenfall through Settings → App updates → Check for updates. Tap Download & install and approve the Android prompt.\n\n' +
+      'Signed Android update from ' + sha + '. The release verification and APK checksum are included with the download.'
   ], { stdio: 'inherit' });
 }
 

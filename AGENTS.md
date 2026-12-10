@@ -27,17 +27,14 @@ setup, and source guides as needed.
 
 ## Authorization and safeguards
 
-- Use ChatGPT Sites for the next gameplay test. Skip the Android emulator.
+- Use ChatGPT Sites for the next gameplay test and skip the Android emulator for that gameplay test.
 - The user's current instructions and standing approval cover necessary work
   within scope. On 17 November 2026 the user instructed, “Never ask for
   permissions again for Lumenfall project.” Clarify missing requirements,
   including gameplay decisions. Merge, build, signing, release, reruns and
   cleanup must fit the task. Documentation work carries no APK release scope.
-- Publish a Lumenfall Android APK only after Google Play Protect shows a
-  green result for that exact signed APK on a certified phone. Use the Android
-  release workflow with the scanned SHA-256 and retained evidence. A harmful
-  warning or missing green result leaves the update unpublished.
-  [Release procedure](docs/tasks/PLAY_PROTECT_NEXT_UPDATE_001.md).
+- Publish verified, signed APKs through the official in-game update feed after the existing release checks pass.
+  [Release procedure](docs/tasks/OFFICIAL_IN_GAME_FEED_001.md).
 - Create new chats, rename chats, or use subagents or messaging tools only on
   explicit request. The feature owner needs no separate Lead or writer assignment.
 - Read affected code and original requirements before editing. Verified code

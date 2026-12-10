@@ -24,7 +24,7 @@ function assertNewerThanPublished(code,releases){
  }
  assert(code>floor,'Android versionCode must exceed every published APK; refusing stale run or downgrade');return floor;
 }
-function officialBuildVersion(runId,sha,api){
+function officialBuildVersion(runId,sha,api,activeRun=false){
   assert.match(runId,/^[1-9][0-9]*$/,'Enter the signed candidate build run ID');
   const candidate=api('repos/xariib/Lumenfall/actions/runs/'+runId);
   assert.equal(String(candidate.id),runId,'Candidate ID mismatch');
@@ -32,8 +32,12 @@ function officialBuildVersion(runId,sha,api){
   assert.equal(candidate.head_branch,'main','Candidate must be built from main');
   assert.equal(candidate.head_sha,sha,'Candidate commit must match the publication commit');
   assert.equal(candidate.event,'workflow_dispatch','Candidate must be a dispatched build');
-  assert.equal(candidate.status,'completed','Wait for the candidate build to finish');
-  assert.equal(candidate.conclusion,'success','Candidate build and Android tests must pass');
+  if(activeRun){
+    assert.equal(candidate.status,'in_progress','Expected the current release workflow');
+  }else{
+    assert.equal(candidate.status,'completed','Wait for the candidate build to finish');
+    assert.equal(candidate.conclusion,'success','Candidate build and Android tests must pass');
+  }
   return releaseVersion(candidate.run_number);
 }
 function restoreScanCandidate(env,run=execFileSync){

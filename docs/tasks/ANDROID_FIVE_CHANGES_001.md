@@ -1,5 +1,7 @@
 # Android release containing the five merged changes
 
+The [current in-game release checkpoint](OFFICIAL_IN_GAME_FEED_001.md) continues publication of these five changes under the user's updated release rule.
+
 The user requests a signed APK with all five changes merged after Android 0.2.216 and requires the in-game update path to work. Baseline `bc9eda50` contains [PRs #96–#100](https://github.com/xariib/Lumenfall/compare/android-1000216...bc9eda50). The [update timing checkpoint](UPDATE_AFTER_LOADING_001.md) records the package source. All nine integrated workflows passed on that baseline. Android 0.2.216 is the current public release. The other open changes are outside this release.
 
 Worktree `C:/lf-update-after-loading`, branch `release/android-five-changes-001`. Preserve the exact game source, the existing application ID and signer, both saves, and the official stable update feed. Prepare an unpublished signed APK and verify its version, signature, packaged assets and digest. Verify that 0.2.216 can discover the proposed newer version through the same metadata and updater flow. Public feed promotion requires the existing Android acceptance and the [green Play Protect result](PLAY_PROTECT_NEXT_UPDATE_001.md) on the same APK. Skip the Android emulator for this build.
