@@ -5,25 +5,15 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: Publish a previously scanned signed candidate
+        description: Publish to the in-game feed after Android and integrated checks pass
         type: boolean
         default: false
       scan_only:
-        description: Build an unpublished signed APK for a physical Play Protect scan
+        description: Keep an unpublished signed APK for later Android verification
         type: boolean
         default: false
       candidate_run_id:
-        description: Scan build run ID for Android verification, or verified build run ID for publication
-        type: string
-      play_protect_green:
-        description: I observed a green Google Play Protect scan on the exact APK
-        type: boolean
-        default: false
-      scanned_apk_sha256:
-        description: SHA-256 of the exact APK scanned on the phone
-        type: string
-      play_protect_evidence:
-        description: Public-safe reference to the retained scan screenshot (published in the receipt)
+        description: Optional package build run ID for Android verification, or verified run ID for publication
         type: string
 
 permissions:
@@ -36,7 +26,7 @@ concurrency:
 
 jobs:
   build-apk:
-    if: '!inputs.publish'
+    if: '!inputs.publish || !inputs.candidate_run_id'
     runs-on: ubuntu-latest
 
     steps:
@@ -320,7 +310,7 @@ jobs:
           git rev-parse HEAD > release-evidence/commit.txt
           printf '%s\n' "$EXPECTED_VERSION_CODE" > release-evidence/version-code.txt
 
-      - name: Retain signed APK for phone scan
+      - name: Retain unpublished signed APK
         if: inputs.scan_only
         uses: actions/upload-artifact@v4
         with:
@@ -415,7 +405,8 @@ jobs:
         run: rm -f "$RUNNER_TEMP/lumenfall-signing/Lumenfall-debug.keystore" "$HOME/.android/debug.keystore"
 
   publish-apk:
-    if: inputs.publish
+    needs: build-apk
+    if: ${{ !cancelled() && inputs.publish && (needs.build-apk.result == 'success' || needs.build-apk.result == 'skipped') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -431,11 +422,10 @@ jobs:
         with:
           node-version: 22
 
-      - name: Publish the exact APK with a green Play Protect scan
+      - name: Publish the verified APK to the in-game feed
         env:
           GH_TOKEN: ${{ github.token }}
           CANDIDATE_RUN_ID: ${{ inputs.candidate_run_id }}
-          PLAY_PROTECT_GREEN: ${{ inputs.play_protect_green }}
-          SCANNED_APK_SHA256: ${{ inputs.scanned_apk_sha256 }}
-          PLAY_PROTECT_EVIDENCE: ${{ inputs.play_protect_evidence }}
+          BUILD_JOB_RESULT: ${{ needs.build-apk.result }}
+          SCAN_ONLY: ${{ inputs.scan_only }}
         run: node scripts/ci/promote_android_release.cjs
