@@ -6,10 +6,9 @@ const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { releaseVersion, assertNewerThanPublished } = require('./android-release-version.cjs');
+const { officialBuildVersion, assertNewerThanPublished } = require('./android-release-version.cjs');
 
 const repo = 'xariib/Lumenfall';
-const workflow = '.github/workflows/build-android.yml';
 const releaseFiles = [
   'assets.json', 'apk-sha256.txt', 'emulator-upgrade.json', 'in-app-updater.json',
   'identity.txt', 'commit.txt', 'security.json', 'dependency-audit.json'
@@ -31,15 +30,7 @@ function promote(env, run = execFileSync) {
 
   assert.equal(run('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), sha, 'Checkout does not match the publication commit');
   const api = (...args) => JSON.parse(run('gh', ['api', ...args], { encoding: 'utf8' }));
-  const candidate = api('repos/' + repo + '/actions/runs/' + candidateRunId);
-  assert.equal(String(candidate.id), candidateRunId, 'Candidate ID mismatch');
-  assert.equal(candidate.path, workflow, 'Candidate must come from Build Android APK');
-  assert.equal(candidate.head_branch, 'main', 'Candidate must be built from main');
-  assert.equal(candidate.head_sha, sha, 'Candidate commit must match the publication commit');
-  assert.equal(candidate.event, 'workflow_dispatch', 'Candidate must be a dispatched build');
-  assert.equal(candidate.status, 'completed', 'Wait for the candidate build to finish');
-  assert.equal(candidate.conclusion, 'success', 'Candidate build and Android tests must pass');
-  const { versionCode, versionName } = releaseVersion(candidate.run_number);
+  const verifiedVersion = officialBuildVersion(candidateRunId, sha, api);
 
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'lumenfall-android-promotion-'));
   run('gh', [
@@ -50,6 +41,9 @@ function promote(env, run = execFileSync) {
   const apk = path.join(directory, 'Lumenfall.apk');
   const receipts = path.join(directory, 'release-evidence');
   const read = name => fs.readFileSync(path.join(receipts, name), 'utf8').trim();
+  const scanRunFile = 'scan-candidate-run-id.txt';
+  const scanCandidateRunId = fs.existsSync(path.join(receipts, scanRunFile)) ? read(scanRunFile) : null;
+  const { versionCode, versionName } = scanCandidateRunId === null ? verifiedVersion : officialBuildVersion(scanCandidateRunId, sha, api);
   const actualSha = createHash('sha256').update(fs.readFileSync(apk)).digest('hex');
   assert.equal(actualSha, scannedSha, 'Play Protect scan SHA-256 does not match the candidate APK');
   assert.equal(read('apk-sha256.txt').replace(/\s+/g, ' '), actualSha + ' Lumenfall.apk', 'Candidate checksum does not match APK');
@@ -72,6 +66,7 @@ function promote(env, run = execFileSync) {
     basis: 'Human confirmation of the Play Protect install-time scan',
     apkSha256: actualSha,
     candidateRunId,
+    ...(scanCandidateRunId === null ? {} : { scanCandidateRunId }),
     commit: sha,
     versionCode,
     versionName,
