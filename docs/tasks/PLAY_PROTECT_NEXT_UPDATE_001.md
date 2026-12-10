@@ -1,5 +1,7 @@
 # PLAY_PROTECT_NEXT_UPDATE_001 — verify the next Android update
 
+The user replaced this publication requirement on 10 December 2026. See the [current in-game release procedure](OFFICIAL_IN_GAME_FEED_001.md). This checkpoint records the prior rule and test history.
+
 Original request, 7 December 2026: "Check everything for my game so next time i do an update, when it scans the Google play protection should be green for this game, it should not say it's a harmful app do you want to install anyway"
 
 The public APK audit passed. Google Play Protect blocked the 0.2.210 in-game update and the 0.2.213 candidate opened from its ZIP on the reported phone. The 0.2.213 candidate failed phone acceptance and was later published under a one-time exception authorized by the owner. A green Play Protect result remains unconfirmed. The audit started from main `f5e548df` in worktree `C:/lf-play-protect-next-update`. This follow-up covers the existing GitHub APK and in-game update channel. [PR #63](https://github.com/xariib/Lumenfall/pull/63) still tracks the separate Google Play bundle and requires reconciliation with current main. [PR #90](https://github.com/xariib/Lumenfall/pull/90) owns the pending Ascension change.

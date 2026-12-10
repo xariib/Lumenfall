@@ -16,9 +16,6 @@ const env = {
   GITHUB_REF: 'refs/heads/main',
   GITHUB_SHA: sha,
   GITHUB_ACTOR: 'release-operator',
-  PLAY_PROTECT_GREEN: 'true',
-  PLAY_PROTECT_EVIDENCE: 'Retained screenshot of the green result',
-  SCANNED_APK_SHA256: digest.toUpperCase(),
   CANDIDATE_RUN_ID: '12345'
 };
 const candidate = {
@@ -97,8 +94,10 @@ function exercise(options = {}, expectedError) {
     assert.deepEqual(args.slice(0, 3), ['release', 'create', 'android-1000211']);
     assert(testedIntegratedCommit, 'Integrated CI must pass before publishing');
     assert.deepEqual(fs.readFileSync(args[3]), apk, 'Publish the candidate bytes');
+    assert(args.includes('--latest'), 'Publish into the stable in-game feed');
+    assert(args.some(arg => arg.endsWith('apk-sha256.txt')), 'Publish the updater checksum with the APK');
     assert.deepEqual(args.slice(args.indexOf('--target'), args.indexOf('--target') + 2), ['--target', sha]);
-    const receiptPath = args.find(arg => arg.endsWith('play-protect.json'));
+    const receiptPath = args.find(arg => arg.endsWith('release-verification.json'));
     publication = JSON.parse(fs.readFileSync(receiptPath, 'utf8'));
   }
 
@@ -110,12 +109,11 @@ function exercise(options = {}, expectedError) {
       return;
     }
     invoke();
-    assert.equal(publication.result, 'GREEN');
+    assert.equal(publication.status, 'PASS');
     assert.equal(publication.apkSha256, digest);
     assert.equal(publication.candidateRunId, env.CANDIDATE_RUN_ID);
-    assert.equal(publication.scanCandidateRunId, options.files?.['scan-candidate-run-id.txt']?.trim());
+    assert.equal(publication.originalBuildRunId, options.files?.['scan-candidate-run-id.txt']?.trim());
     assert.equal(publication.versionName, '0.2.211', 'The promotion run must use the original build version');
-    assert.equal(publication.evidence, env.PLAY_PROTECT_EVIDENCE);
   } finally {
     if (directory) {
       assert.equal(path.dirname(directory), fs.realpathSync(os.tmpdir()));
@@ -127,11 +125,13 @@ function exercise(options = {}, expectedError) {
 
 exercise();
 exercise({ run: { run_number: 212 }, files: { 'scan-candidate-run-id.txt': '12344\n' } });
+const sameRunEnv = { CANDIDATE_RUN_ID: '', GITHUB_RUN_ID: '12345', BUILD_JOB_RESULT: 'success' };
+exercise({ env: sameRunEnv, run: { status: 'in_progress', conclusion: null } });
 const negatives = [
-  [{ env: { PLAY_PROTECT_GREEN: undefined } }, /explicit green/],
-  [{ env: { PLAY_PROTECT_GREEN: 'false' } }, /explicit green/],
-  [{ env: { SCANNED_APK_SHA256: '' } }, /Enter the SHA-256/],
-  [{ env: { PLAY_PROTECT_EVIDENCE: ' ' } }, /scan evidence/],
+  [{ env: { SCAN_ONLY: 'true' } }, /Package-only builds stay unpublished/],
+  [{ env: { ...sameRunEnv, BUILD_JOB_RESULT: 'failure' } }, /build run ID/],
+  [{ env: { ...sameRunEnv, BUILD_JOB_RESULT: 'skipped' } }, /build run ID/],
+  [{ env: sameRunEnv }, /Expected the current release workflow/],
   [{ env: { CANDIDATE_RUN_ID: '--help' } }, /build run ID/],
   [{ env: { GITHUB_REF: 'refs/heads/test' } }, /integrated main/],
   [{ checkout: '2'.repeat(40) }, /Checkout does not match/],
@@ -142,7 +142,7 @@ const negatives = [
   [{ run: { head_sha: '2'.repeat(40) } }, /publication commit/],
   [{ scanOnly: true }, /Verified signed APK artifact was not found/],
   [{ files: { 'scan-candidate-run-id.txt': '12344\n' }, scanRun: { head_sha: '2'.repeat(40) } }, /publication commit/],
-  [{ apk: Buffer.from('different APK') }, /does not match the candidate APK/],
+  [{ apk: Buffer.from('different APK') }, /checksum does not match/],
   [{ files: { 'apk-sha256.txt': '2'.repeat(64) + '  Lumenfall.apk' } }, /checksum does not match/],
   [{ files: { 'commit.txt': '2'.repeat(40) } }, /receipt commit mismatch/],
   [{ files: { 'version-code.txt': '1000212' } }, /receipt version mismatch/],
@@ -184,11 +184,12 @@ try {
 }
 
 const workflowText = fs.readFileSync('.github/workflows/build-android.yml', 'utf8');
-assert.match(workflowText, /build-apk:\s*if: '!inputs\.publish'/);
-assert.match(workflowText, /publish-apk:\s*if: inputs\.publish/);
-assert.match(workflowText, /name: Retain signed APK for phone scan\s+if: inputs\.scan_only/);
+assert.match(workflowText, /build-apk:\s*if: '!inputs\.publish \|\| !inputs\.candidate_run_id'/);
+assert.match(workflowText, /publish-apk:\s*needs: build-apk\s+if: \$\{\{ !cancelled\(\) && inputs\.publish/);
+assert.match(workflowText, /name: Retain unpublished signed APK\s+if: inputs\.scan_only/);
 assert.match(workflowText, /name: Preserve verified build\s+if: '!inputs\.scan_only'/);
-assert.match(workflowText, /PLAY_PROTECT_GREEN: \$\{\{ inputs\.play_protect_green \}\}/);
+assert.match(workflowText, /BUILD_JOB_RESULT: \$\{\{ needs\.build-apk\.result \}\}/);
+assert.doesNotMatch(workflowText, /play_protect_|scanned_apk_sha256/i);
 assert.match(workflowText, /run: node scripts\/ci\/promote_android_release\.cjs/);
 assert.doesNotMatch(workflowText, /gh release create/);
-console.log('PASS: publish the scanned APK bytes and original version, ' + negatives.length + ' release rejection controls');
+console.log('PASS: publish exact verified APK bytes to the stable feed, ' + negatives.length + ' release rejection controls');
