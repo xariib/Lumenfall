@@ -42,7 +42,7 @@ The focused regression passed 56 checks including five negative controls. The 69
 
 ### Same-upgrade passive DPS per Wisp
 
-Each cell shows Android 0.2.216 → playable candidate, rounded to one decimal. Each Wisp is active alone, Common, with no paid damage upgrades, buffs or Bonds.
+Each cell shows Android 0.2.216 → integrated update, rounded to one decimal. Each Wisp is active alone, Common, with no paid damage upgrades, buffs or Bonds.
 
 | Level | Ember | Tide | Stone | Gale | Thorn | Void | Aurora | Titan |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -65,6 +65,14 @@ Each cell shows Android 0.2.216 → playable candidate, rounded to one decimal. 
 
 The final product source SHA-256 is 37f5f74762b864fb771ca9996a66f319d197fb2e839ddcdd5ee7117a8101c2f4. Reached-Rift protection now also covers a tap-led early save. Its measured damage per enemy HP at the reached boss survives the conversion. The independent four-window offline oracle was regenerated. The long catch-up suite passed the slow-return processing check, 72-hour absence and clock-correction cases.
 
-The owner-private Site hosts a [fresh four-tap opening](https://lumenfall-gameplay-test.xarib.chatgpt.site/damage-schema/opening/) and a [level-95 purchase save](https://lumenfall-gameplay-test.xarib.chatgpt.site/damage-schema/). The final Site source is 2d50f61acff2abf35b55ffdfc67e32720d90f085, deployment appgdep_6b1a0a2cff24819181e6d7b40c85c8ef. Full GitHub integration and the certified-phone scan remain open. Android remains on 0.2.216.
+The owner-private Site hosts a [fresh four-tap opening](https://lumenfall-gameplay-test.xarib.chatgpt.site/damage-schema/opening/) and a [level-95 purchase save](https://lumenfall-gameplay-test.xarib.chatgpt.site/damage-schema/). The final Site source is 2d50f61acff2abf35b55ffdfc67e32720d90f085, deployment appgdep_6b1a0a2cff24819181e6d7b40c85c8ef.
 
 On the deployed revision, the hosted scripts matched the packaged scripts. The first enemy took four hits and the level-95 Ember purchase survived reload. In the signed-in Site UI, buying Ember level 2 took the displayed 11 Lumen from 37.8 to 26.8 and the card showed 2 DPS. On the final game source, the matched level-100 Stone had 1.69 times Ember’s passive Power. At level 10,000 Ember supplied 1.15% of direct damage in the tested formation. In the two level-10,000 boss matchups Titan led every teammate and supplied 38.8–39.3% of direct damage. The funded Rift 1,500 and 2,500 replays passed in both live and offline play.
+
+## Integration and Android status
+
+[PR #99](https://github.com/xariib/Lumenfall/pull/99) merged by fast-forward at `d9faa3e0b28d721cc0ef22f3862bc915f2c36d4e` on 10 December 2026. All eight applicable PR workflows passed. The browser startup timeout passed on an unchanged rerun. [Pre-merge results](https://github.com/xariib/Lumenfall/actions/runs/48459605242) · [Shared UI results](https://github.com/xariib/Lumenfall/actions/runs/48459605224)
+
+On integrated main with Node 24.22.3, `tap-early-balance.cjs index.html --negative` passed 56 checks and five controls. `early-wisp-curve-current.cjs index.html --negative` passed 173,492 checks and eight curve controls, plus the saved-fight and funded Farm replays. Source validation and the task context check passed. The integrated HTML matched the tested product hash above.
+
+Android remains on 0.2.216. The current signing workflow requires two emulator checks before retaining the candidate APK. The project requests Sites gameplay testing and skips the emulator. No certified-phone scan of an APK containing this update is available. The next Android step is to obtain a signed candidate through a supported build path, then retain a green Play Protect result for its exact SHA-256 on a certified phone before publication. [Release procedure](PLAY_PROTECT_NEXT_UPDATE_001.md)
