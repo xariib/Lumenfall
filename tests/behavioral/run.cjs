@@ -20,6 +20,8 @@ function loadFixtures() {
   const fixtures = json(path.join(ROOT, 'fixtures.json'));
   // Start below the first boss clear threshold so this replay actually retreats.
   fixtures['chronology-boss-retry'].save.spirits.ember = 4;
+  // Leave enough HP for faster casts to advance kills before Farm hits its rate limit.
+  fixtures['chronology-research-mid-window'].save.spirits.ember = 20;
   const seed = json(path.join(ROOT, '../../docs/qa/offline-autoascend-2026-10-07/device_backup.json'));
   seed.lastSeen = '__NOW_MINUS_8H__';
   fixtures['offline-catchup-device'] = { save: seed };

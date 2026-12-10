@@ -53,8 +53,13 @@ window.runCheaperRecruitmentContracts=function(){
       (sp.id==='ember'?[1,2,10,50]:[0,1,2,10,50]).forEach(function(owned){
         var s=cheaperRecruitmentSeed(raw);s.spirits[sp.id]=owned;b.set(s);
         var bases={ember:10,tide:60,stone:360,gale:2361183,thorn:39614081,void:664613998,aurora:6968982875,titan:3138550867693};
-        var expected=Math.round(bases[sp.id]*Math.pow(1.13,owned)*(1-Math.min(.6,raw*.03)));
-        ok(b.recruitCost(sp.id)===expected,'unchanged rounded cost '+sp.id+'/'+owned+'/'+raw);
+        function quote(id,level){return Math.round(bases[id]*Math.pow(1.13,level)*(1-Math.min(.6,raw*.03)));}
+        var expected=quote(sp.id,owned),premium={gale:1.25,thorn:1.25,void:1.5,aurora:1.5,titan:2}[sp.id];
+        if(owned>25 && premium){
+          var stone=quote('stone',owned);
+          expected=Math.round(Math.max(stone*premium,quote(sp.id,25)*Math.pow(stone/quote('stone',25),.2)));
+        }
+        ok(b.recruitCost(sp.id)===expected,'discounted Empower quote '+sp.id+'/'+owned+'/'+raw);
       });
     });
   });
