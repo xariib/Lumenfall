@@ -31,6 +31,15 @@ for (const seconds of [0,60]) {
   q.save();q.load();assert.deepEqual(q.get(),updated);
   results.push({seconds,depth:cap,before:oldRatio,after:q.sustained(cap)/q.enemyHp(cap)});
 }
+// A tap-led early account keeps its hits-to-clear on the reached boss.
+{
+  const save=q.fresh();save.schemaVersion=6;save.depth=save.enemyDepth=save.maxDepthEver=10;
+  save.spirits.ember=25;save.lastSeen=save.offlineClockHighWaterMs=CLOCK;
+  q.set(save);q.restoreEnemy();
+  const oldHit=q.tapAt(10,1,1),oldHp=q.enemyHp(10);
+  q.offline();
+  assert(q.tapAt(10,1,1)/q.enemyHp(10)>=oldHit/oldHp*(1-1e-12));
+}
 // A previously earned boss must still be clearable after a real save return.
 for (const kind of ['live','offline']) {
   const save=clone(owner);

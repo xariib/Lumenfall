@@ -12,14 +12,14 @@ if(autosaveMutant){const save='function(){autosaveDue=true;}';assert.equal(sourc
 const bridge=String.raw`
 window.powerQa={
  evaluate:function(code){return eval(code);},
- seed:function(tab){
+ seed:function(tab,level){
   if(startupIntroFinish)startupIntroFinish();
   document.querySelectorAll('.overlay,#startup-intro').forEach(function(el){el.style.display='none';});
   overlayFocus=null;setOverlayInert(null);isNewGame=false;pendingDailyReward=null;pendingDailyRewardQueue=[];
   state=freshState();state.questDay=todayStr();state.tutorialDone=true;
   state.depth=21;state.farmDepth=21;state.maxDepthEver=250;state.riftMode='farm';state.farmReturnDepth=251;state.farmAutoResume=false;
   state.activeParty=['ember','void','tide'];state.lumen=0;
-  SPIRITS.forEach(function(sp){state.spirits[sp.id]=25;state.empowerQueue[sp.id]=false;});
+  SPIRITS.forEach(function(sp){state.spirits[sp.id]=level || 25;state.empowerQueue[sp.id]=false;});
   synchronizeRecruitmentEntitlements(state);
   state.activeStudies=[{id:'guardmastery',slot:0,remainingSec:1000,totalDurationSec:1000,speedMult:1}];
   state.lastSeen=Date.now();spawnEnemy(false);renderAll();activateTab(tab);resetLiveClock();
@@ -174,7 +174,7 @@ async function main(){
   await ev('powerQa.seed("battle");powerQa.watch()');
   if(!baseline)ok(await ev('powerQa.evaluate('+JSON.stringify(`(function(){var values=[0,-0,1,1234,1.23456,-123456.789,Number.MAX_SAFE_INTEGER,1e300,Infinity,NaN,'1e400','1234'];return values.every(function(n){return formatGroupedNumber(n)===n.toLocaleString('en-US');});})()`)+')'),'cached number formatting preserves numbers and large Amount strings exactly');
   for(const tabName of (process.argv.includes('--quick')?[]:['battle','spirits','research','deeds'])){
-   await ev('powerQa.seed('+JSON.stringify(tabName)+')');await pause(500);await ev('powerQa.reset()');const before=await metrics();
+   await ev('powerQa.seed('+JSON.stringify(tabName)+',100)');await pause(500);await ev('powerQa.reset()');const before=await metrics();
    await pause(5000);const after=await metrics(),sample=await ev('powerQa.sample()');
    records.push({tab:tabName,...sample,taskMs:(after.TaskDuration-before.TaskDuration)*1000,scriptMs:(after.ScriptDuration-before.ScriptDuration)*1000,layoutCount:after.LayoutCount-before.LayoutCount,layoutMs:(after.LayoutDuration-before.LayoutDuration)*1000,measuredMs:(after.Timestamp-before.Timestamp)*1000});
    ok(sample.errors.length===0,'no runtime errors '+tabName);ok(sample.remaining<995,'real timed study advances '+tabName);ok(!sample.overlay,'benchmark is unobstructed gameplay '+tabName);

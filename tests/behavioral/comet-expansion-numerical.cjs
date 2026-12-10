@@ -191,7 +191,7 @@ function runNumerical(source,options={}) {
   if(options.progress)options.progress(report);
   const equal=(a,b,label)=>{assert.deepEqual(a,b,label);report.checks++;};
   const check=(value,label)=>{assert(value,label);report.checks++;};
-  equal(q.schema(),source.includes('var ASTRAL_UPGRADES=')?6:5,'current protected save schema');
+  equal(q.schema(),source.includes('function finishDamageMigration()')?7:source.includes('var ASTRAL_UPGRADES=')?6:5,'current protected save schema');
   equal(CLAIMS.length,30,'fixed bounded identity count');
   equal(CLAIMS.reduce((sum,row)=>sum+row[1],0),1083,'fixed old+new+retirement credit family');
   equal(q.achievementDefs().map(a=>[a.id,a.reward]),OLD_DEEDS.concat(NEW_DEEDS,ENDLESS_DEEDS),'original and long-term Deed reward table/order');

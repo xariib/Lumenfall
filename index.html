@@ -7863,8 +7863,11 @@ function finishDamageMigration(){
     var level=state.spirits[sp.id];
     if(level>0)scale=Math.min(scale,schemaSpiritPower(sp,level)/legacySpiritPower(sp,level));
   });
-  state.reachedRiftProtection={depth:state.maxDepthEver,scale:scale};
+  // A tap-led save can lose more damage from the fading bonus than from its Wisps.
+  var oldTap=guardianTapBaseDamage();
   state.legacyDamagePending=false;
+  scale=Math.min(scale,Amount.ratio(guardianTapBaseDamage(),oldTap));
+  state.reachedRiftProtection={depth:state.maxDepthEver,scale:scale};
   restoreEnemyOrSpawn();
 }
 function enemyHpFor(depth){

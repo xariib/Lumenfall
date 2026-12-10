@@ -63,4 +63,6 @@ Each cell shows Android 0.2.216 → playable candidate, rounded to one decimal. 
 | 79 | 28,652.6 → 109.8 | 23,512.7 → 128.3 | 35,019.3 → 175.8 | 29,316.9 → 144.1 | 29,316.9 → 144.1 | 36,444.9 → 184.6 | 29,316.9 → 144.1 | 39,296.1 → 200.4 |
 | 80 | 35,343.2 → 111.6 | 28,876 → 130.7 | 42,443.2 → 179 | 35,403.2 → 146.8 | 35,403.2 → 146.8 | 44,203.2 → 188 | 35,403.2 → 146.8 | 47,723.2 → 204.1 |
 
-Full integration, private Site gameplay and signed-device acceptance are still open. Android remains on 0.2.216.
+The final product source SHA-256 is 37f5f74762b864fb771ca9996a66f319d197fb2e839ddcdd5ee7117a8101c2f4. Reached-Rift protection now also covers a tap-led early save. Its measured damage per enemy HP at the reached boss survives the conversion. The independent four-window offline oracle was regenerated. The long catch-up suite passed the slow-return processing check, 72-hour absence and clock-correction cases.
+
+The owner-private Site hosts a [fresh four-tap opening](https://lumenfall-gameplay-test.xarib.chatgpt.site/damage-schema/opening/) and a [level-95 purchase save](https://lumenfall-gameplay-test.xarib.chatgpt.site/damage-schema/). The final Site source is 2d50f61acff2abf35b55ffdfc67e32720d90f085, deployment appgdep_6b1a0a2cff24819181e6d7b40c85c8ef. Full GitHub integration and the certified-phone scan remain open. Android remains on 0.2.216.

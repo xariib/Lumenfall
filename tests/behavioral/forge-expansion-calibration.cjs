@@ -158,10 +158,10 @@ function supportClockLowerBound(source, checks) {
   // the old proposed lower bound exceed actual DPS by more than its slack.
   const a = app(source), q = a.q;
   const s = fixedState(q, {party: ['aurora'], auto: false, endurance:8, phase: [17.0001], forge: {amplifiertrim: 5}});
-  // Independent shared-growth Aurora132 Power × ideal Support average,
+  // Independent schema Aurora11000 Power × ideal Support average,
   // divided by .006 regen, with the original half-HP-unit offset below it.
-  s.spirits.aurora=132;
-  const own=26*132*(1+.01*131)+352*Math.pow(132-70,2)*.9;
+  s.spirits.aurora=11000;
+  const own=.82*11000*(11000+99)/80;
   s.enemyMaxHp = own*(1+.30*5.4/6)/.006-.5;
   s.enemyHp = 100000000;
   q.set(s);
@@ -290,7 +290,7 @@ function supportFallbackRates(source,checks){
     const a=app(source),q=a.q;
     q.set(fixedState(q,{party:['tide'],depth:101,auto:false,endurance:row.rank,swift:row.swift,forge:{resonantedge:5,amplifiertrim:5}}));
     checks.eq(q.profile(101),null,'no charge-grant estimator in independent Support fallback');
-    const power=5*50*(1+.01*49);
+    const power=.73*50*149/80;
     const expected=power*(1+.30*Math.min(1,row.duration/row.cycle))+power*.5/row.cycle;
     checks.near(q.dps(101),expected,2e-15,'Support fallback independently uses its own recast interval');
     observe(a,row.cycle*1024,CLOCK,checks);

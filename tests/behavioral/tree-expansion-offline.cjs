@@ -107,7 +107,7 @@ function longSeed(source,a) {
   initial.heroResource.ember=55;initial.heroResource.tide=20;initial.heroResource.aurora=45;
   initial.nodes.swift=6;initial.lastSeen=CLOCK;
   for(const id of IDS)initial.empowerQueue[id]=initial.activeParty.includes(id);
-  q.set(initial);a.eq(q.get().activeParty.length,5,'8h seed respects five Active slots and retains all paid Wisps');
+  q.set(initial);q.offline();a.eq(q.get().activeParty.length,5,'8h seed respects five Active slots and retains all paid Wisps');
   a.eq(q.get().longStudyLevels.riftattune,7,'8h fixture retains all seven paid historical offline-efficiency levels');
   a.near(q.offlineRate(),1.7,2e-15,'8h actual historical offline rate1.7 remains intact');
   return {state:clone(q.get()),paid};

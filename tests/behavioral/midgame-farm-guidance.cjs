@@ -92,8 +92,8 @@ equal(JSON.stringify([...x.storage]),bossSlots,'reading boss advice leaves both 
 
 state=atBoss();state.spirits.ember=1;state.lumen=11;state.shards=0;goal=bossAdvice(state);
 equal(goal.selector,'[data-empower="ember"]','an affordable powered active Wisp is available while Forge is unfunded');
-equal(goal.detail,'Wisp Power 1 → 2.02 for 11 Lumen.','Wisp option shows before/after power and the actual price');
-okay(q.empower('ember')&&q.power('ember')===2.02&&q.get().lumen===0,'the recommended Wisp purchase realizes its quoted effect');
+equal(goal.detail,'Wisp Power 1 → 2.012 for 11 Lumen.','Wisp option shows before/after power and the actual price');
+okay(q.empower('ember')&&Math.abs(q.power('ember')-2.02*Math.pow(200/201,.75))<1e-12&&q.get().lumen===0,'the recommended Wisp purchase realizes its quoted effect');
 
 state=atBoss();state.spirits.ember=140;state.lumen=35999;state.shards=2499;goal=bossAdvice(state);
 equal(goal.detail,'Farm a cleared Rift. You still need 1 Lumen and 1 Shard.','saving option shows just the two actual deficits');
@@ -104,7 +104,7 @@ state.lumen=36000;goal=bossAdvice(state);
 equal(goal.selector,'[data-research="cauterize"]','funding the remaining deficit changes the recommendation');
 state.riftMode='farm';state.depth=state.farmDepth=189;state.farmReturnDepth=190;
 equal(bossAdvice(state).kind,'BOSS POWER','Farm evaluates the saved Push boss');
-state.spirits.ember=10000;goal=bossAdvice(state);
+state.spirits.ember=100000;goal=bossAdvice(state);
 equal([goal.kind,goal.selector,q.get().riftMode],['BOSS RETRY','#rift-push-btn','farm'],'beatable saved boss links to Rift without changing mode');
 state.riftMode='push';state.depth=190;equal(bossAdvice(state),null,'beatable Push does not claim a boss wall');
 state=atBoss();state.depth=189;equal(bossAdvice(state),null,'rebuilding below record does not trigger advice');
