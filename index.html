@@ -542,7 +542,7 @@
   }
   .save-backup-actions{display:flex;gap:8px;margin-top:10px;}
   #app-update-dialog{box-sizing:border-box;width:calc(100% - 32px);max-width:26rem;max-height:85vh;overflow:auto;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--bg-elev);color:var(--ink);}
-  #app-update-dialog::backdrop{background:#0d0a16;}
+  #app-update-dialog::backdrop{background:rgba(13,10,22,.8);}
   #app-update-dialog h2{margin:0 0 12px;}
   #app-update-dialog .settings-section-title{display:none;}
   #app-update-dialog .save-backup-actions{flex-wrap:wrap;}
@@ -3368,7 +3368,7 @@
 </div>
 
 <dialog id="app-update-dialog" closedby="none" aria-labelledby="app-update-title">
-  <h2 id="app-update-title" tabindex="-1">Checking for updates…</h2>
+  <h2 id="app-update-title" tabindex="-1">Update required</h2>
 </dialog>
 <div class="overlay settings-overlay" id="settings-overlay" style="display:none;">
   <div class="settings-modal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="settings-title">
@@ -11854,27 +11854,22 @@ function openSettings(){
 
 // Native updater owns release URLs, verification, storage and Android permissions.
 // Keep this controller ES2017-compatible for WebView60; saves stay in the game.
-var appUpdate = {plugin:null, info:null, busy:false, downloading:false, cancelRequested:false, startup:false};
+var appUpdate = {plugin:null, info:null, busy:false, downloading:false, cancelRequested:false};
 function syncAppUpdateDialog(){
   var dialog=document.getElementById('app-update-dialog'),section=document.getElementById('app-update-section');
-  var required=appUpdate.info && appUpdate.info.available;
-  if(required || (appUpdate.startup && (appUpdate.busy || !appUpdate.info))){
-    var title=document.getElementById('app-update-title');
-    title.textContent=required ? 'Update required' : (appUpdate.busy ? 'Checking for updates…' : 'Update check unavailable');
-    if(!dialog.open){
+  if(appUpdate.info && appUpdate.info.available){
+    if(!dialog.open && !appUpdate.busy && !document.hidden && !document.documentElement.classList.contains('startup-pending')){
       dialog.appendChild(section);
+      // The Study editor can mark other overlays inert while a check runs.
+      dialog.inert=false;
       dialog.showModal();
-      title.focus();
+      document.getElementById('app-update-title').focus();
     }
     return;
   }
   if(dialog.open){
     dialog.close();
     document.getElementById('app-update-home').appendChild(section);
-  }
-  if(appUpdate.startup){
-    appUpdate.startup=false;
-    init();
   }
 }
 function renderAppUpdate(message){
@@ -11890,15 +11885,15 @@ function renderAppUpdate(message){
   document.getElementById('app-update-status').textContent=text;
   document.getElementById('settings-btn').setAttribute('aria-label',info.available ? 'Open settings — update available' : 'Open settings');
 }
-function checkAppUpdate(force){
-  if(!appUpdate.plugin || appUpdate.busy || (document.hidden && !appUpdate.startup))return;
+function checkAppUpdate(){
+  if(!appUpdate.plugin || appUpdate.busy)return;
   appUpdate.busy=true;
-  renderAppUpdate(force ? 'Checking for updates…' : 'Checking installed version…');
-  return appUpdate.plugin.check({force:!!force}).then(function(info){
+  renderAppUpdate('Checking for updates…');
+  return appUpdate.plugin.check({force:true}).then(function(info){
     appUpdate.info=info;
   }).catch(function(error){
     appUpdate.busy=false;
-    renderAppUpdate(force ? (error.message || 'Could not check for updates. Try again.') : 'Automatic check unavailable. You can check again here.');
+    renderAppUpdate(error.message || 'Could not check for updates. Try again.');
     return false;
   }).then(function(result){
     appUpdate.busy=false;
@@ -11908,11 +11903,8 @@ function checkAppUpdate(force){
 }
 function installAppUpdate(){
   // Flush real elapsed play time before Android can stop the application.
-  // A cold launch reaches the updater before loading either save slot.
-  if(!appUpdate.startup){
-    if(resetInProgress || reloadInProgress || !flushLiveProgress())throw Error('Finish loading your save before updating.');
-    if(saveState()!==true)throw Error('Your progress could not be saved. Retry before installing.');
-  }
+  if(resetInProgress || reloadInProgress || !flushLiveProgress())throw Error('Finish loading your save before updating.');
+  if(saveState()!==true)throw Error('Your progress could not be saved. Retry before installing.');
   renderAppUpdate('Approve the update in Android. If asked, allow Lumenfall to install this update.');
   return appUpdate.plugin.install().then(function(result){
     if(result.status==='installed'){
@@ -11924,7 +11916,7 @@ function installAppUpdate(){
 }
 function startAppUpdate(){
   if(!appUpdate.plugin || appUpdate.busy)return;
-  if(!appUpdate.info || !appUpdate.info.available){checkAppUpdate(true);return;}
+  if(!appUpdate.info || !appUpdate.info.available){checkAppUpdate();return;}
   appUpdate.cancelRequested=false;
   appUpdate.busy=true;
   var operation;
@@ -11953,10 +11945,11 @@ function startAppUpdate(){
   });
 }
 function initAppUpdater(){
+  // Later returns can reveal a pending prompt without requesting the feed again.
+  if(appUpdate.plugin){syncAppUpdateDialog();return;}
   var cap=window.Capacitor;
   if(!cap || !cap.isNativePlatform || !cap.isNativePlatform() || !cap.isPluginAvailable('AppUpdater'))return;
   appUpdate.plugin=(cap.Plugins && cap.Plugins.AppUpdater) || cap.registerPlugin('AppUpdater');
-  appUpdate.startup=true;
   appUpdate.busy=true;
   var dialog=document.getElementById('app-update-dialog');
   dialog.addEventListener('cancel',function(e){e.preventDefault();});
@@ -11964,14 +11957,11 @@ function initAppUpdater(){
     if(e.key==='Escape')e.preventDefault();
     e.stopPropagation();
   });
-  dialog.addEventListener('close',function(){
-    if(!dialog.open && (appUpdate.startup || (appUpdate.info && appUpdate.info.available)))syncAppUpdateDialog();
-  });
+  dialog.addEventListener('close',syncAppUpdateDialog);
   document.getElementById('app-update-section').style.display='block';
   renderAppUpdate('Checking for updates…');
-  syncAppUpdateDialog();
   document.getElementById('app-update-action').addEventListener('click',startAppUpdate);
-  document.getElementById('app-update-check').addEventListener('click',function(){checkAppUpdate(true);});
+  document.getElementById('app-update-check').addEventListener('click',checkAppUpdate);
   document.getElementById('app-update-cancel').addEventListener('click',function(){
     if(appUpdate.downloading){
       appUpdate.cancelRequested=true;
@@ -11987,10 +11977,9 @@ function initAppUpdater(){
   })).catch(function(){});
   appUpdate.plugin.getState().then(function(info){appUpdate.info=info;},function(){}).then(function(){
     appUpdate.busy=false;
-    checkAppUpdate(true);
+    checkAppUpdate();
   });
-  document.addEventListener('visibilitychange',function(){if(!document.hidden)checkAppUpdate(false);});
-  return true;
+  document.addEventListener('visibilitychange',syncAppUpdateDialog);
 }
 function closeSettings(){
   cancelSaveRestore();
@@ -15184,6 +15173,7 @@ function init(){
     var recap=pendingOfflineRecap;
     pendingOfflineRecap=null;
     showReturnFlow(recap,dailyWasRolled);
+    initAppUpdater();
   }
   function beginReturn(dailyWasRolled){
     var generation = ++returnFlowGeneration;
@@ -15267,6 +15257,7 @@ function init(){
       pendingDailyReward = null;
       pendingDailyRewardQueue = [];
       showRiftMilestone('FIRST GOAL','Reach Rift 5 · Defeat 25 enemies','Recruit Tide Sprite in Wisps','#3aa0c9',4500);
+      initAppUpdater();
     });
   } else {
     // The visibility handlers exist before the first cooperative batch.
@@ -15311,13 +15302,10 @@ function init(){
   });
 }
 
-function launchLumenfall(){
-  if(!initAppUpdater())init();
-}
 if(document.readyState==='loading'){
-  document.addEventListener('DOMContentLoaded', launchLumenfall);
+  document.addEventListener('DOMContentLoaded', init);
 } else {
-  launchLumenfall();
+  init();
 }
 })();
 </script>

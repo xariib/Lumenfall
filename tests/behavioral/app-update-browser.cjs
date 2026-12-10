@@ -11,11 +11,16 @@ async function evaluate(expression){const r=await send('Runtime.evaluate',{expre
 function prelude(save){
   const now=Date.now(),today=new Date().toLocaleDateString('en-CA');
   const materialize=v=>v==='__NOW__'?now:v==='__TODAY__'?today:Array.isArray(v)?v.map(materialize):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,materialize(x)])):v;
-  return `localStorage.setItem('lumenfall_save_v2',${JSON.stringify(JSON.stringify(materialize(save)))});localStorage.setItem('lumenfall_startup_intro_last','${now}');
+  return `${save ? `localStorage.setItem('lumenfall_save_v2',${JSON.stringify(JSON.stringify(materialize(save)))});` : ''}
     window.updateTestErrors=[];addEventListener('error',e=>updateTestErrors.push(e.message));addEventListener('unhandledrejection',e=>updateTestErrors.push(String(e.reason)));
     window.setInterval=function(){return 1;};
     window.updateTestInfo={currentVersion:'0.2.69',version:'0.2.70',available:true,ready:false,bytes:7340032};window.updateTestInstallCalls=0;
-    window.updateTestPlugin={getState:()=>Promise.resolve({...updateTestInfo}),check:()=>Promise.resolve({...updateTestInfo}),
+    window.updateTestChecks=[];
+    window.updateTestPlugin={getState:()=>Promise.resolve({...updateTestInfo}),check:({force})=>{
+      updateTestChecks.push({force,cover:getComputedStyle(document.querySelector('.startup-loading')).display!=='none',
+        intro:getComputedStyle(document.getElementById('startup-intro')).display!=='none',dialog:document.getElementById('app-update-dialog').open});
+      if(updateTestChecks.length===1)return new Promise(resolve=>{window.resolveUpdateCheck=()=>resolve({...updateTestInfo});});
+      return Promise.resolve({...updateTestInfo});},
       addListener:(name,fn)=>{window.updateTestProgress=fn;return {remove:()=>{}};},
       download:()=>new Promise(resolve=>{window.updateTestFinish=()=>{updateTestInfo.ready=true;resolve({...updateTestInfo});};}),
       cancel:()=>Promise.resolve(),install:()=>{updateTestInstallCalls++;return Promise.resolve({status:'cancelled'});}};
@@ -34,10 +39,30 @@ async function main(){
     const context=await send('Target.createBrowserContext',{},null),target=await send('Target.createTarget',{url:'about:blank',browserContextId:context.browserContextId},null);
     session=(await send('Target.attachToTarget',{targetId:target.targetId,flatten:true},null)).sessionId;
     await send('Page.enable');await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});
-    await send('Page.addScriptToEvaluateOnNewDocument',{source:prelude(fixtures['mid-game'].save)});
+    const fresh=width===390;
+    await send('Page.addScriptToEvaluateOnNewDocument',{source:prelude(fresh ? null : fixtures['mid-game'].save)});
     await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/index.html'});
+    if(fresh){
+      await until(()=>evaluate("document.getElementById('startup-intro')?.classList.contains('is-visible')"));
+      assert.deepEqual(await evaluate('updateTestChecks'),[],'No update check during the first-run intro');
+      await evaluate("document.getElementById('startup-skip').click()");
+    }
+    await until(()=>evaluate("typeof resolveUpdateCheck==='function'"));
+    const launchChecks=await evaluate('updateTestChecks');
+    assert.deepEqual(launchChecks,[{force:true,cover:false,intro:false,dialog:false}],'The first network request follows both loading screens and runs without a dialog');
+    assert(await evaluate("!document.getElementById('app-update-dialog').open && getComputedStyle(document.querySelector('.shell')).visibility==='visible'"),'The game is visible while the network check is pending');
+    if(fresh){
+      await evaluate('updateTestInfo.available=false;resolveUpdateCheck()');
+      await until(()=>evaluate("document.getElementById('app-update-status').textContent.includes('You are up to date')"));
+      assert(await evaluate("!document.getElementById('app-update-dialog').open"),'Up-to-date startup stays silent');
+      await evaluate("Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'));delete document.hidden;document.dispatchEvent(new Event('visibilitychange'));");
+      assert.deepEqual(await evaluate('updateTestChecks'),launchChecks,'Returning to the app does not check the feed again');
+      await evaluate("updateTestInfo.available=true;document.getElementById('settings-btn').click();document.getElementById('app-update-action').click()");
+    }else{
+      await evaluate("document.getElementById('app-update-dialog').inert=true;resolveUpdateCheck()");
+    }
     await until(()=>evaluate("document.getElementById('app-update-action')?.textContent==='Download & install'&&!document.getElementById('app-update-action').disabled"));
-    assert(await evaluate("document.getElementById('app-update-dialog').open && document.getElementById('app-update-dialog').contains(document.activeElement)"),'Mandatory prompt opens before play');
+    assert(await evaluate("document.getElementById('app-update-dialog').open && document.activeElement.textContent==='Update required'"),'Confirmed update opens the focused mandatory prompt');
     await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
     assert(await evaluate("document.getElementById('app-update-dialog').open && (document.getElementById('settings-btn').focus(),document.activeElement!==document.getElementById('settings-btn'))"),'Escape and keyboard focus cannot bypass the prompt');
     await evaluate(`document.documentElement.style.fontSize='${16*scale}px';document.getElementById('app-update-action').scrollIntoView({block:'center'});`);
@@ -63,7 +88,7 @@ async function main(){
     await evaluate("updateTestInfo.available=false;updateTestInfo.ready=false;document.getElementById('app-update-check').click()");
     await until(()=>evaluate("!document.getElementById('app-update-dialog').open && document.querySelector('[data-wisp-card]')!==null"));
     assert(await evaluate("document.getElementById('app-update-home').contains(document.getElementById('app-update-action'))"),'Current release starts normal gameplay and restores Settings controls');
-    records.push({width,height,scale,layout,progress:true,installerRetry:true,lateCancelPreventsInstaller:true});
+    records.push({width,height,scale,layout,launchChecks,fresh,progress:true,installerRetry:true,lateCancelPreventsInstaller:true});
     await send('Target.disposeBrowserContext',{browserContextId:context.browserContextId},null);session=null;
   }
   fs.writeFileSync(path.join(out,'receipt.json'),JSON.stringify({status:'PASS',sourceSha256:require('node:crypto').createHash('sha256').update(fs.readFileSync('index.html')).digest('hex'),browser:version.Browser,nativeBoundary:'test double',records},null,2)+'\n');
