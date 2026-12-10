@@ -526,6 +526,8 @@ jobs:
         run: |
           node tests/behavioral/support-recast-current.cjs index.html --negative > validation-evidence/support-recast.json
           node tests/behavioral/early-wisp-curve-current.cjs index.html --negative > validation-evidence/early-wisp-curve.json
+          node tests/behavioral/whole-game-damage-schema.cjs index.html > validation-evidence/damage-schema-saves.json
+          node tests/behavioral/progression-balance.cjs index.html > validation-evidence/damage-schema-farm.json
           node scripts/codex/check_context.cjs --task docs/tasks/WISP_CONTRIBUTION_001.md
           node tests/behavioral/wisp-contribution-core.cjs index.html --negative --preservation > validation-evidence/wisp-contribution-core.json
           node tests/behavioral/wisp-contribution-mobile.cjs index.html validation-evidence/wisp-contribution-mobile
