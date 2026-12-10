@@ -14,4 +14,12 @@ Node 24.22.3 passed the updater controller, 71 startup checks and source/context
 
 The legacy fixed-date updater replay fails its phase-two kill expectation on untouched `da23da67` (320 versus the official oracle's 839). A paired run on that fixed clock produced identical complete baseline and candidate state across four eight-hour windows. The separate integrated offline UI gates exercise the accepted oracle. Its outcomes and state hashes remain intact and its source binding follows this change.
 
-Next run PR and exact-integration checks. Use private Sites for gameplay acceptance and skip the Android emulator. The existing Android build workflow requires two emulator checks before returning a signed candidate. Production Android publication requires the exact signed APK's [green Play Protect result](PLAY_PROTECT_NEXT_UPDATE_001.md).
+## Candidate checkpoint
+
+[PR #100](https://github.com/xariib/Lumenfall/pull/100) is open at `60eb21844701c346a84dc5fde504841362b293ea`. [Pre-merge checks](https://github.com/xariib/Lumenfall/actions/runs/48511756983) are running. The product SHA-256 is `329e9704ca91360050d22c872ad3c1b0689d04847bd2c7bcabd46150a14fca0c`. Self-review covered the full diff and the existing late-cancel defect control still fails at its intended assertion. [Chromium profiles](../qa/update-after-loading-001/browser.json)
+
+The exact-source `offline-catchup-ui` scenario passed on Chrome 158.0.8127.36. Its accepted four windows awarded 378, 839, 800 and 800 kills, with zero new Ascensions, and retained matching save slots after completion and interruption recovery. The offline engine probe matched the first window across 245 batches. Node 24.22.3 was used locally.
+
+The [owner-private Sites candidate](https://lumenfall-gameplay-test.xarib.chatgpt.site/update-after-loading/) is Site commit `ed980b8e2710437ff79acfe520a01031b4b38244`, deployment `appgdep_6b1a6c6f72208191adaaeed0d59f0b35`. An authenticated fetch matched the packaged game exactly after accounting for a platform-injected script. The three updater browser profiles passed again on the served HTML with a native test double. [Hosted browser receipt](../qa/update-after-loading-001/sites-browser.json)
+
+Next finish pre-merge validation, check for overlap and integrate, then run all exact-commit acceptance workflows. The Android emulator was skipped. The existing Android build workflow requires two emulator checks before returning a signed candidate. Production Android publication requires the exact signed APK's [green Play Protect result](PLAY_PROTECT_NEXT_UPDATE_001.md).
