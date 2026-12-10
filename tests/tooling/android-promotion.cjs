@@ -6,6 +6,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { promote } = require('../../scripts/ci/promote_android_release.cjs');
+const { restoreScanCandidate } = require('../../scripts/ci/android-release-version.cjs');
 
 const sha = '1'.repeat(40);
 const apk = Buffer.from('exact signed candidate fixture');
@@ -52,6 +53,8 @@ function exercise(options = {}, expectedError) {
       switch (args.at(-1)) {
         case 'repos/xariib/Lumenfall/actions/runs/12345':
           return JSON.stringify({ ...candidate, ...options.run });
+        case 'repos/xariib/Lumenfall/actions/runs/12344':
+          return JSON.stringify({ ...candidate, id: 12344, ...options.scanRun });
         case 'repos/xariib/Lumenfall/git/ref/heads/main':
           return JSON.stringify({ object: { sha: options.main || sha } });
         case 'repos/xariib/Lumenfall/releases?per_page=100':
@@ -67,6 +70,7 @@ function exercise(options = {}, expectedError) {
         'run', 'download', '12345', '--repo', env.GITHUB_REPOSITORY,
         '--name', 'signed-apk-12345', '--dir'
       ]);
+      if (options.scanOnly) throw Error('Verified signed APK artifact was not found');
       directory = args.at(-1);
       const receipts = path.join(directory, 'release-evidence');
       fs.mkdirSync(receipts);
@@ -109,6 +113,7 @@ function exercise(options = {}, expectedError) {
     assert.equal(publication.result, 'GREEN');
     assert.equal(publication.apkSha256, digest);
     assert.equal(publication.candidateRunId, env.CANDIDATE_RUN_ID);
+    assert.equal(publication.scanCandidateRunId, options.files?.['scan-candidate-run-id.txt']?.trim());
     assert.equal(publication.versionName, '0.2.211', 'The promotion run must use the original build version');
     assert.equal(publication.evidence, env.PLAY_PROTECT_EVIDENCE);
   } finally {
@@ -121,6 +126,7 @@ function exercise(options = {}, expectedError) {
 }
 
 exercise();
+exercise({ run: { run_number: 212 }, files: { 'scan-candidate-run-id.txt': '12344\n' } });
 const negatives = [
   [{ env: { PLAY_PROTECT_GREEN: undefined } }, /explicit green/],
   [{ env: { PLAY_PROTECT_GREEN: 'false' } }, /explicit green/],
@@ -134,6 +140,8 @@ const negatives = [
   [{ run: { path: 'other.yml' } }, /Build Android APK/],
   [{ run: { head_branch: 'test' } }, /built from main/],
   [{ run: { head_sha: '2'.repeat(40) } }, /publication commit/],
+  [{ scanOnly: true }, /Verified signed APK artifact was not found/],
+  [{ files: { 'scan-candidate-run-id.txt': '12344\n' }, scanRun: { head_sha: '2'.repeat(40) } }, /publication commit/],
   [{ apk: Buffer.from('different APK') }, /does not match the candidate APK/],
   [{ files: { 'apk-sha256.txt': '2'.repeat(64) + '  Lumenfall.apk' } }, /checksum does not match/],
   [{ files: { 'commit.txt': '2'.repeat(40) } }, /receipt commit mismatch/],
@@ -146,9 +154,40 @@ const negatives = [
 ];
 for (const [options, expectedError] of negatives) exercise(options, expectedError);
 
+const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'lumenfall-scan-test-'));
+try {
+  function restore(options = {}) {
+    return restoreScanCandidate({ ...env, SCAN_CANDIDATE_RUN_ID: '12345', RUNNER_TEMP: scratch }, (command, args) => {
+      assert.equal(command, 'gh');
+      if (args[0] === 'api') return JSON.stringify({ ...candidate, ...options.run });
+      assert.deepEqual(args.slice(0, -1), [
+        'run', 'download', '12345', '--repo', env.GITHUB_REPOSITORY, '--name', 'scan-apk-12345', '--dir'
+      ]);
+      const directory = args.at(-1), receipts = path.join(directory, 'release-evidence');
+      fs.mkdirSync(receipts);
+      fs.writeFileSync(path.join(directory, 'Lumenfall.apk'), options.apk || apk);
+      fs.writeFileSync(path.join(receipts, 'apk-sha256.txt'), digest + '  Lumenfall.apk\n');
+      fs.writeFileSync(path.join(receipts, 'version-code.txt'), options.version || '1000211\n');
+      fs.writeFileSync(path.join(receipts, 'commit.txt'), sha + '\n');
+    });
+  }
+  const restored = restore();
+  assert.equal(restored.version.versionName, '0.2.211');
+  assert.deepEqual(fs.readFileSync(restored.apk), apk);
+  assert.throws(() => restore({ apk: Buffer.from('different APK') }), /checksum does not match/);
+  assert.throws(() => restore({ version: '1000212' }), /version mismatch/);
+  assert.throws(() => restore({ run: { head_sha: '2'.repeat(40) } }), /publication commit/);
+} finally {
+  assert.equal(path.dirname(scratch), fs.realpathSync(os.tmpdir()));
+  assert.match(path.basename(scratch), /^lumenfall-scan-test-/);
+  fs.rmSync(scratch, { recursive: true, force: true });
+}
+
 const workflowText = fs.readFileSync('.github/workflows/build-android.yml', 'utf8');
 assert.match(workflowText, /build-apk:\s*if: '!inputs\.publish'/);
 assert.match(workflowText, /publish-apk:\s*if: inputs\.publish/);
+assert.match(workflowText, /name: Retain signed APK for phone scan\s+if: inputs\.scan_only/);
+assert.match(workflowText, /name: Preserve verified build\s+if: '!inputs\.scan_only'/);
 assert.match(workflowText, /PLAY_PROTECT_GREEN: \$\{\{ inputs\.play_protect_green \}\}/);
 assert.match(workflowText, /run: node scripts\/ci\/promote_android_release\.cjs/);
 assert.doesNotMatch(workflowText, /gh release create/);
