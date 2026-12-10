@@ -8,8 +8,12 @@ on:
         description: Publish a previously scanned signed candidate
         type: boolean
         default: false
+      scan_only:
+        description: Build an unpublished signed APK for a physical Play Protect scan
+        type: boolean
+        default: false
       candidate_run_id:
-        description: Successful signed candidate build run ID
+        description: Scan build run ID for Android verification, or verified build run ID for publication
         type: string
       play_protect_green:
         description: I observed a green Google Play Protect scan on the exact APK
@@ -193,6 +197,8 @@ jobs:
       - name: Compute continuing Android version
         env:
           GH_TOKEN: ${{ github.token }}
+          SCAN_ONLY: ${{ inputs.scan_only }}
+          SCAN_CANDIDATE_RUN_ID: ${{ inputs.candidate_run_id }}
         run: node scripts/ci/android-release-version.cjs
 
       - name: Set Android app version
@@ -262,7 +268,11 @@ jobs:
 
       - name: Prepare APK
         run: |
-          cp mobile/android/app/build/outputs/apk/release/app-release.apk Lumenfall.apk
+          if [ -n "${SCAN_CANDIDATE_APK:-}" ]; then
+            cp "$SCAN_CANDIDATE_APK" Lumenfall.apk
+          else
+            cp mobile/android/app/build/outputs/apk/release/app-release.apk Lumenfall.apk
+          fi
           cp mobile/android/app/build/outputs/apk/androidTest/release/app-release-androidTest.apk release-probe.apk
           test -s Lumenfall.apk
           ls -lh Lumenfall.apk
@@ -310,22 +320,36 @@ jobs:
           git rev-parse HEAD > release-evidence/commit.txt
           printf '%s\n' "$EXPECTED_VERSION_CODE" > release-evidence/version-code.txt
 
+      - name: Retain signed APK for phone scan
+        if: inputs.scan_only
+        uses: actions/upload-artifact@v4
+        with:
+          name: scan-apk-${{ github.run_id }}
+          if-no-files-found: error
+          path: |
+            Lumenfall.apk
+            release-evidence/
+
       - name: Enable emulator hardware acceleration
+        if: '!inputs.scan_only'
         run: |
           echo KERNEL==\"kvm\",GROUP=\"kvm\",MODE=\"0666\",OPTIONS+=\"static_node=kvm\" | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
       - name: Build disposable older-version updater fixture
+        if: '!inputs.scan_only'
         run: node scripts/ci/build_updater_probe.cjs
 
       - name: Free native build memory before emulator acceptance
+        if: '!inputs.scan_only'
         working-directory: mobile/android
         run: |
           ./gradlew --stop
           free -m
 
       - name: In-place signed APK and save upgrade on emulator
+        if: '!inputs.scan_only'
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 31
@@ -342,9 +366,11 @@ jobs:
             node scripts/ci/android-updater.cjs
 
       - name: Require completed upgrade receipt for this exact APK
+        if: '!inputs.scan_only'
         run: node scripts/ci/verify_upgrade_receipt.cjs
 
       - name: Verify normal production launch on a retail Android image
+        if: '!inputs.scan_only'
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 31
@@ -375,6 +401,7 @@ jobs:
           path: release-evidence/
 
       - name: Preserve verified build
+        if: '!inputs.scan_only'
         uses: actions/upload-artifact@v4
         with:
           name: signed-apk-${{ github.run_id }}
