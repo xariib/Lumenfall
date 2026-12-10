@@ -143,7 +143,7 @@ async function run(){
  await openBossGuide('[data-research="battletempering"]:enabled');
  boss.spirits.ember=1;boss.lumen=11;boss.shards=0;await ev('endlessUi.set('+JSON.stringify(boss)+')');
  await openBossGuide('[data-empower="ember"]:enabled');
- boss.spirits.ember=10000;boss.riftMode='farm';boss.farmReturnDepth=190;boss.farmDepth=boss.depth=189;
+ boss.spirits.ember=100000;boss.riftMode='farm';boss.farmReturnDepth=190;boss.farmDepth=boss.depth=189;
  await ev('endlessUi.set('+JSON.stringify(boss)+')');
  await openBossGuide('#rift-push-btn');
  check(await ev('endlessUi.get().riftMode==="farm"&&!document.querySelector("#rift-objective,#rift-guidance-slot,#rift-hints-toggle")'),'beatable boss navigation leaves Farm in place and keeps the Rift hint strip removed');
