@@ -12,7 +12,7 @@ if(mutant==='cap')mutate("effectPerLevel:0.08, levelCap:10, name:'Swift Recovery
 if(mutant==='floor')mutate('Math.max(ABILITY_MIN_CYCLE_SEC,ABILITY_BASE_CYCLE_SEC / researchFactor(\'charge\',level))','ABILITY_BASE_CYCLE_SEC / (1+0.08*(level===undefined?researchLevel(\'charge\'):level))');
 if(mutant==='refund')mutate('    normalizeSwiftRecoveryRefund(source,out,initializeSwiftRefund);','');
 if(mutant==='current-missing-proofs')mutate('  if(!initialize) invalid();','');
-if(mutant==='schema-downgrade'){mutate('var SAVE_SCHEMA_VERSION = 6;','var SAVE_SCHEMA_VERSION = 3;');mutate('  if(!initialize) invalid();','');}
+if(mutant==='schema-downgrade'){mutate('var SAVE_SCHEMA_VERSION = 7;','var SAVE_SCHEMA_VERSION = 3;');mutate('  if(!initialize) invalid();','');}
 if(mutant==='deeds')mutate('return RESEARCH.reduce(function(sum,node){return sum+(s.research[node.id]||0);},0);','return LEGACY_RESEARCH_IDS.reduce(function(sum,id){return sum+(s.research[id]||0);},0);');
 if(mutant==='price')mutate('shardIntegerHex(Math.ceil(swiftOriginalValues[index]))','shardIntegerHex(Math.floor(swiftOriginalValues[index]))');
 if(mutant==='free-debit')mutate('var remaining=shardHexSubtract(shardBudgetHex(state),shardIntegerHex(cost));','var remaining=shardBudgetHex(state);');
