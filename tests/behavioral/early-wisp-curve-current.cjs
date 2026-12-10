@@ -112,4 +112,11 @@ if(process.argv.includes('--negative'))for(const id of ['missing','boundary','ti
  controls.push(id);
 }
 const teamProgression=run(html,process.argv.includes('--negative'));
-console.log(JSON.stringify({status:'PASS',checks,controls,prices,transition,teamProgression,sourceSha256:crypto.createHash('sha256').update(html).digest('hex')}));
+// Exercise actual saved fights and earned Farm purchases alongside the formula checks.
+const replayReports={};
+for(const name of ['whole-game-damage-schema','progression-balance']){
+ const script=require('node:path').join(__dirname,name+'.cjs');
+ const output=require('node:child_process').execFileSync(process.execPath,[script,process.argv[2]||'index.html'],{encoding:'utf8'});
+ replayReports[name]=JSON.parse(output);
+}
+console.log(JSON.stringify({status:'PASS',checks,controls,prices,transition,teamProgression,replayReports,sourceSha256:crypto.createHash('sha256').update(html).digest('hex')}));
