@@ -41,7 +41,7 @@ window.runP206FeedbackQa = function(bridge,ctx,assert){
   bridge.advanceTime(2000);first.remove();seed(3);bridge.feedbackTick(true);
   assert(!banner(),'discarded milestones do not replay after cooldown');
   bridge.resetFeedback();seed(1);
-  var rapid=bridge.getState();rapid.spirits.ember=150;bridge.setState(rapid);
+  var rapid=bridge.getState();rapid.spirits.ember=100000;bridge.setState(rapid);
   var rapidInput=bridge.getState(),rapidWithout=bridge.feedbackTick(false);
   bridge.setState(rapidInput);var rapidWith=bridge.feedbackTick(true);
   assert(JSON.stringify(rapidWithout)===JSON.stringify(rapidWith),'multi-kill tick state remains exact');

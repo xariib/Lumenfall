@@ -52,7 +52,7 @@ This makes a freshly unlocked Titan an investment. By the middle example it has 
 
 | Situation | What matters | Concrete balance reference |
 | --- | --- | --- |
-| Opening | Guardian Tap has a flat 20 plus 2% of general party passive power before tap modifiers. Early Ember supplies the first idle damage. | A fresh 69-HP enemy takes four unupgraded taps. Taps stay useful while Wisps take over sustained damage as the team grows. |
+| Opening | Guardian Tap adds 2% of general party passive power to an opening bonus. The bonus is 20 at level 1 and 10 at level 14. It falls continuously with the highest owned Wisp level, including the bench. Early Ember supplies the first idle damage. | A fresh 69-HP enemy takes four unupgraded taps. Taps stay useful while Wisps take over sustained damage as the team grows. |
 | Regular Push | Sum the active Wisps' passive DPS and their actual hits at their charge cadence. Apply applicable Bonds and Support, then add Guardian damage. | Gale and Thorn grant +20% passive and ability damage on regular enemies. Tap Conduit makes first-slot order meaningful. |
 | Regrowth boss | Compare team DPS against healing equal to 0.9% of max HP per second before reductions. | Ember with Stone lowers healing by 20%. At a wall that can be worth more than replacing Ember with a higher-DPS Wisp. |
 | Fractured Core boss | Base ability hits gain 75%. Regeneration starts at 0.5% of max HP per second. | Void and Titan gain from faster casts. An equal-charge Titan still hits harder. Stone with Titan activates the boss-damage Bond. |

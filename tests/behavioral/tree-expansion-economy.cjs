@@ -193,6 +193,8 @@ function gentleCase(source,a,mutation) {
 }
 function gentlePrices(source,a) {
   const x=app(source),q=x.q;let exactRows=0,legacyRows=0,fallbackRows=0;
+  const empower=require('./wisp-gameplay-reference.cjs').empower;
+  function quote(id,level,rank,bonds){return empower(id,level,Math.min(rank,5),bonds);}
   const records=[],levels=[0,1,24,25,26,27,30,50,75,100,125,150,175,200];
   for(const id of IDS)for(const rank of [0,1,2,3,4,5,6])for(const bonds of [0,1,5,19,20,21]) {
     const s=seed(q);s.nodes.gentlegrowth=rank;s.nodes.bonds=bonds;
@@ -200,9 +202,9 @@ function gentlePrices(source,a) {
     s.spirits.tide=1;s.activeParty=['tide'];q.set(s);
     a.eq(q.sp(id).baseCost,HISTORICAL_BASE_COST[id],'historical Wisp identity base stays unchanged '+id);
     for(const level of levels) {
-      const actual=q.spiritCost(id,level),expected=gentleExpected(BASE_COST[id],level,rank,bonds);
+      const actual=q.spiritCost(id,level),expected=quote(id,level,rank,bonds);
       const label=id+'/'+level+'/G'+rank+'/B'+bonds;
-      if(expected===null) {
+      if(expected>Number.MAX_SAFE_INTEGER) {
         fallbackRows++;a.ok(Number.isFinite(actual) && actual>Number.MAX_SAFE_INTEGER,'explicit oversized Number branch '+label);
       } else {
         a.eq(actual,expected,'independent Empower quote '+label);
@@ -214,22 +216,22 @@ function gentlePrices(source,a) {
   // sides. This catches decimal-limb carry/rounding defects near2^53.
   for(const id of IDS)for(const rank of [1,2,3,4,5])for(const bonds of [0,5,20]) {
     let level=26;
-    while(gentleExact(BASE_COST[id],level,rank,bonds)<=BigInt(Number.MAX_SAFE_INTEGER))level++;
+    while(quote(id,level,rank,bonds)<=Number.MAX_SAFE_INTEGER)level++;
     const s=seed(q);s.nodes.gentlegrowth=rank;s.nodes.bonds=bonds;q.set(s);
     for(let at=level-2;at<=level+2;at++) {
-      const expected=gentleExpected(BASE_COST[id],at,rank,bonds),actual=q.spiritCost(id,at);
-      if(expected!==null){a.eq(actual,expected,'exact safe-integer edge '+id+'/'+at+'/'+rank+'/'+bonds);exactRows++;}
+      const expected=quote(id,at,rank,bonds),actual=q.spiritCost(id,at);
+      if(expected<=Number.MAX_SAFE_INTEGER){a.eq(actual,expected,'exact safe-integer edge '+id+'/'+at+'/'+rank+'/'+bonds);exactRows++;}
       else {a.ok(actual>Number.MAX_SAFE_INTEGER,'oversized edge remains explicitly outside exact quote claim');fallbackRows++;}
     }
-    if(id==='titan' && bonds===0)records.push({id,rank,bonds,firstOversizedLevel:level,lastSafeQuote:gentleExpected(BASE_COST[id],level-1,rank,bonds)});
+    if(id==='titan' && bonds===0)records.push({id,rank,bonds,firstOversizedLevel:level,lastSafeQuote:quote(id,level-1,rank,bonds)});
   }
   const old=seed(q);old.spirits.titan=26;old.nodes.gentlegrowth=0;q.set(old);
-  a.eq(q.spiritCost('titan'),75295444661999,'independent repriced Titan26 ordinary growth');
+  a.eq(q.spiritCost('titan'),68282603380056,'independent repriced Titan26 ordinary growth');
   const paid=clone(q.get());paid.nodes.gentlegrowth=5;q.set(paid);
-  a.eq(q.spiritCost('titan'),71963787818548,'repriced Titan26/G5 exact rational price');
+  a.eq(q.spiritCost('titan'),67665980600201,'repriced Titan26/G5 exact rational price');
   gentleCase(source,a);
   return {exactRows,legacyRows,fallbackRows,edgeRecords:records,
-    supersededHistoricalTitan100:446958323302,currentTitan26:75295444661999,currentTitan26Rank5:71963787818548};
+    supersededHistoricalTitan100:446958323302,currentTitan26:68282603380056,currentTitan26Rank5:67665980600201};
 }
 
 function rewardCase(source,a,mutation) {

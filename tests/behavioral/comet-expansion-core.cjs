@@ -71,7 +71,7 @@ function runCore(source,options={}){
   }
   group('fresh schema, fixed catalog and historical reward policy',()=>{
     const e=app(source),q=e.q,s=q.get();
-    eq(q.schema(),source.includes('var ASTRAL_UPGRADES=')?6:5,'actual protected schema');eq(s.schemaVersion,q.schema(),'fresh protected schema');
+    eq(q.schema(),source.includes('function finishDamageMigration()')?7:source.includes('var ASTRAL_UPGRADES=')?6:5,'actual protected schema');eq(s.schemaVersion,q.schema(),'fresh protected schema');
     eq(s.cometUpgrades,{cometreservoir:0,cometcycle:0,meteorcore:0},'three separate raw level fields');
     eq(commandOnlyFields(s),{charges:0,work:0,used:false,called:false,events:emptyEvents()},'no gifts/events on fresh load');
     eq(s.cometClaims,{policy:POLICY,retired:{comettrials:'absent',rifttrail:'absent',starfallcrest:'absent'},deeds:{}},'closed fresh ledger');

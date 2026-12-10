@@ -46,8 +46,9 @@ window.runFarmConservationQa=function(b,ctx,assert){
     ok(r.summary.kills===o.kills,'one reward per actually defeated enemy');ok(r.summary.luminousKills===o.luminous,'spawn-by-spawn luminous kills');
     near(r.state.enemyHp/r.state.enemyMaxHp,o.hp,'remaining HP fraction');near(r.state.luminousAccum,o.accum,'spawn accumulator');
     var depth=f.s.depth<=100?f.s.depth:100+(f.s.depth-100)*0.648744172973063;
-    near(r.summary.lumenGained,Math.round(5*Math.pow(1.11,depth))*o.kills*scale,'Lumen ledger');
-    near(r.summary.shardGained,Math.round(Math.pow(1.09,depth))*o.kills*scale,'Shard ledger');
+    var farmBonus=1+.1*Math.min(1,Math.max(0,(f.s.depth-10)/90));
+    near(r.summary.lumenGained,Math.round(5*Math.pow(1.11,depth)*farmBonus)*o.kills*scale,'Lumen ledger');
+    near(r.summary.shardGained,Math.round(Math.pow(1.09,depth)*farmBonus)*o.kills*scale,'Shard ledger');
     ok(r.summary.studySpeedPurchases===0&&r.summary.studyMotesSpent===0,'no automatic spending');
     near(r.state.motes,f.s.motes+o.payouts*f.reward-(use?f.cost:0),'eligible-payout and prepaid debit ledger');
     near(r.state.activeStudies[0].remainingSec,300-seconds*(use?f.target:1),'only prepaid elapsed work');

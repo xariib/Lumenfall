@@ -3,15 +3,15 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const F=require('./forge-expansion-harness.cjs');
 const file=process.argv[2]||'index.html',original=fs.readFileSync(file,'utf8');
-const marker='return Amount.physicalAdd(20,Amount.mul(effectivePartyPower(),0.02));';
+const marker='return Amount.physicalAdd(guardianTapFlatBonus(),Amount.mul(effectivePartyPower(),0.02));';
 let html=original,checks=0;
 const eq=(a,b,m)=>{checks++;assert.deepEqual(a,b,m);};
 const ok=(v,m)=>{checks++;assert(v,m);};
 const near=(a,b,m)=>ok(Math.abs(a-b)<=Math.max(1,Math.abs(b))*1e-10,m);
 eq(html.split(marker).length,2,'single authoritative opening formula');
-const prior=html.replace(marker,'return Amount.physicalAdd(5,Amount.mul(effectivePartyPower(),0.02));');
+const prior=html.replace(marker,'return Amount.physicalAdd(guardianTapFlatBonus()/4,Amount.mul(effectivePartyPower(),0.02));');
 const studyGap='canonicalAutomationAnchors={}; // Study-only gaps do not advance combat timers.';
-const ledgerBase='baseTap=Amount.mul(20,tapFactor)';
+const ledgerBase='baseTap=Amount.mul(guardianTapFlatBonus(),tapFactor)';
 const mutants={weak:'return Amount.physicalAdd(5,Amount.mul(effectivePartyPower(),0.02));',dominant:'return Amount.physicalAdd(20,Amount.mul(effectivePartyPower(),0.50));',clock:'if(clock&&clock.binary?clock.binary.compareMs(state.moteNextAtMs)>0:nowMs<state.moteNextAtMs)return 0;',pause:'void 0; // Study-only gaps do not advance combat timers.',ledger:'baseTap=Amount.mul(5,tapFactor)'};
 if(process.env.TAP_BALANCE_MUTANT){const id=process.env.TAP_BALANCE_MUTANT;assert(mutants[id]);html=html.replace(id==='clock'?'if(nowMs<state.moteNextAtMs)return 0;':id==='pause'?studyGap:id==='ledger'?ledgerBase:marker,mutants[id]);}
 function game(source=html,saved){return F.app(source,saved,{clockDate:true,retainWrites:false});}
@@ -28,6 +28,11 @@ const {q}=game();encounter(q);near(q.tap(),20.02,'fresh uninvested tap');eq(q.en
  const ledger=r.endless.roles(1,F.CLOCK).steady;
  eq(ledger.guardianBaseDps,20,'damage readout uses the stronger flat Guardian base');
  near(ledger.totalDps,r.dps(1),'displayed total agrees with authoritative combat estimate');
+ s.spirits.stone=14;r.set(s);
+ near(r.endless.roles(1,F.CLOCK).steady.guardianBaseDps,10,'benched Stone halves the opening bonus at level 14');
+ near(r.tap(),10.02,'combat and readout use the same tapered bonus');
+ s.legacyDamagePending=true;r.set(s);
+ near(r.tap(),20.02,'old absence uses the published flat bonus');
 }
 
 // An exact internal clock can be slightly behind its rounded epoch timestamp.
@@ -86,7 +91,7 @@ for(const route of ['manual','live','offline']){
  undo();near(hp-r.get().enemyHp,expected,'actual purchased hit '+route);eq(r.get().totalTaps,5,'shared lifetime ordinal '+route);
  if(route!=='manual')near(observed[0],expected,'authoritative Auto-Tap amount '+route);
 }
-// No progression-dependent taper or reset; two storage slots and backups retain
+// Two storage slots and backups retain
 // paid work, wallet, upgrades and current encounter exactly.
 {
  const x=game(),r=x.q,s=F.seed(r);s.nodes.steady=7;s.research.resolve=9;

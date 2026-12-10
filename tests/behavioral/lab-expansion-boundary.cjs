@@ -94,7 +94,7 @@ function verify(html) {
   // Re-loading a serialized intermediate state would normalize that phase and
   // hide this live-runtime regression, so every oracle attempt replays the kills.
   const nearWrap = farm(39, 6, 0, 1, false, .01);
-  nearWrap.lumen = 10469.35; nearWrap.shards = 500;
+  nearWrap.lumen = 10362.35; nearWrap.shards = 500;
   function replayEleven(r) {for(let n=0;n<11;n++) r.kill('live');}
   eq(check(nearWrap, 1, 'ordinary first enemy at a real near-wrap Luminous phase', 3, replayEleven, 'live'), 2,
     'a single-kill batch rewards the current enemy before any future spawn');

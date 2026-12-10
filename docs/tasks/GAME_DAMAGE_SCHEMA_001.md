@@ -33,3 +33,34 @@ Product candidate c558fd0a has HTML SHA-256 4b764df74483c837f6af95b74a68cf78a068
 A conflicting early-game target surfaced in the [opening Tap contract](TAP_EARLY_BALANCE_001.md). With Ember 25, Tide 10, Stone 5, and the original flat 20 plus 2% party-power Tap formula and Kindling, three taps per second yield 78.37 DPS and the formation produces 44.92 passive DPS. Taps supply 63.6% of passive-plus-tap damage and 50.9% including sustained abilities, against the established less-than-one-third passive-plus-tap criterion. Enemy HP and Farm income cannot change this fixed-investment ratio. At Ember 100, Tide 50 and Stone 25, taps supply 27.0% of passive-plus-tap damage against the previous less-than-8% criterion. Keep this PR out of main until the opening damage choice is resolved, the remaining CI checks pass and the build is accepted. Options include making the opening tap bonus fade as Wisps develop or accepting a longer tap-led opening. Changing the flat Tap formula extends the approved Wisp, enemy and Farm scope.
 
 The initial CI run identified failures in prior formula assertions, schema migration expectations and offline replay alongside the genuine tap balance regression. Updated current-version assertions and recorded-Rift fixtures are on the feature branch. After the opening choice, verify the independent offline windows, rerun the complete integration suite and the private Site, then follow the signed-device release procedure. Android remains on 0.2.216.
+
+## Four-tap opening and Wisp takeover
+
+The owner chose to taper the opening bonus as the Wisps level. The highest owned Wisp level in the current run sets the flat bonus to `20 / (1 + ((level - 1) / 13)²)`. The 2% active-party term and paid tap modifiers still apply to manual and automatic hits. A benched Wisp still counts. Old absences use the published formula until the return timestamp. Time spent processing the return uses the new formula.
+
+The focused regression passed 56 checks including five negative controls. The 69 HP opening enemy takes four manual hits. At three manual taps per second the Wisp passive shares for Ember/Tide/Stone at 25/10/5, 50/25/10 and 100/50/25 were 68.79%, 89.13% and 92.59%. Casts are excluded from these shares. The supplied save again cleared the previously reached Rift 280 in the ten-minute live and offline replays.
+
+### Same-upgrade passive DPS per Wisp
+
+Each cell shows Android 0.2.216 → playable candidate, rounded to one decimal. Each Wisp is active alone, Common, with no paid damage upgrades, buffs or Bonds.
+
+| Level | Ember | Tide | Stone | Gale | Thorn | Void | Aurora | Titan |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 65 | 1,260.2 → 86.6 | 1,034.1 → 97.3 | 2,771.6 → 133.3 | 2,771.6 → 109.3 | 2,771.6 → 109.3 | 2,771.6 → 139.9 | 2,771.6 → 109.3 | 2,771.6 → 151.9 |
+| 66 | 1,575.2 → 88.2 | 1,292.6 → 99.4 | 2,831.4 → 136.1 | 2,831.4 → 111.6 | 2,831.4 → 111.6 | 2,831.4 → 142.9 | 2,831.4 → 111.6 | 2,831.4 → 155.2 |
+| 67 | 1,969 → 89.8 | 1,615.8 → 101.5 | 2,891.7 → 139 | 2,891.7 → 114 | 2,891.7 → 114 | 2,891.7 → 146 | 2,891.7 → 114 | 2,891.7 → 158.5 |
+| 68 | 2,461.2 → 91.4 | 2,019.7 → 103.6 | 3,046.2 → 142 | 2,952.6 → 116.4 | 2,952.6 → 116.4 | 3,167.2 → 149 | 2,952.6 → 116.4 | 3,409.1 → 161.8 |
+| 69 | 3,076.6 → 93.1 | 2,524.7 → 105.8 | 3,807.8 → 144.9 | 3,203.1 → 118.8 | 3,203.1 → 118.8 | 3,959 → 152.1 | 3,203.1 → 118.8 | 4,261.4 → 165.2 |
+| 70 | 3,845.7 → 94.7 | 3,155.8 → 107.9 | 4,759.8 → 147.9 | 4,003.8 → 121.3 | 4,003.8 → 121.3 | 4,948.7 → 155.3 | 4,003.8 → 121.3 | 5,326.7 → 168.6 |
+| 71 | 4,807.1 → 96.4 | 3,944.8 → 110.1 | 5,949.7 → 150.9 | 5,004.8 → 123.7 | 5,004.8 → 123.7 | 6,185.9 → 158.4 | 5,004.8 → 123.7 | 6,658.4 → 172 |
+| 72 | 6,008.9 → 98 | 4,931 → 112.3 | 7,437.1 → 153.9 | 6,256 → 126.2 | 6,256 → 126.2 | 7,732.4 → 161.6 | 6,256 → 126.2 | 8,323 → 175.4 |
+| 73 | 7,511.1 → 99.7 | 6,163.7 → 114.6 | 9,296.4 → 157 | 7,820 → 128.7 | 7,820 → 128.7 | 9,665.5 → 164.8 | 7,820 → 128.7 | 10,403.7 → 178.9 |
+| 74 | 9,388.9 → 101.4 | 7,704.6 → 116.8 | 11,620.5 → 160 | 9,775 → 131.2 | 9,775 → 131.2 | 12,081.9 → 168 | 9,775 → 131.2 | 13,004.6 → 182.4 |
+| 75 | 11,736.1 → 103.1 | 9,630.8 → 119.1 | 14,525.6 → 163.1 | 12,218.8 → 133.8 | 12,218.8 → 133.8 | 15,102.3 → 171.3 | 12,218.8 → 133.8 | 16,255.8 → 186 |
+| 76 | 14,670.1 → 104.7 | 12,038.5 → 121.4 | 18,157 → 166.3 | 15,273.4 → 136.3 | 15,273.4 → 136.3 | 18,877.9 → 174.6 | 15,273.4 → 136.3 | 20,319.7 → 189.5 |
+| 77 | 18,337.7 → 106.4 | 15,048.1 → 123.7 | 22,696.3 → 169.4 | 19,091.8 → 138.9 | 19,091.8 → 138.9 | 23,597.4 → 177.9 | 19,091.8 → 138.9 | 25,399.6 → 193.1 |
+| 78 | 22,922.1 → 108.1 | 18,810.2 → 126 | 28,370.4 → 172.6 | 23,864.8 → 141.5 | 23,864.8 → 141.5 | 29,496.8 → 181.2 | 23,864.8 → 141.5 | 31,749.6 → 196.7 |
+| 79 | 28,652.6 → 109.8 | 23,512.7 → 128.3 | 35,019.3 → 175.8 | 29,316.9 → 144.1 | 29,316.9 → 144.1 | 36,444.9 → 184.6 | 29,316.9 → 144.1 | 39,296.1 → 200.4 |
+| 80 | 35,343.2 → 111.6 | 28,876 → 130.7 | 42,443.2 → 179 | 35,403.2 → 146.8 | 35,403.2 → 146.8 | 44,203.2 → 188 | 35,403.2 → 146.8 | 47,723.2 → 204.1 |
+
+Full integration, private Site gameplay and signed-device acceptance are still open. Android remains on 0.2.216.
