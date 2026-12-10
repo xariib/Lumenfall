@@ -12,6 +12,8 @@ function app(throwOffline,hidden=false){
  ctx.Amount={add:(a,b)=>a+b};
  ctx.feedbackClears=0;ctx.clearAscendFeedback=()=>ctx.feedbackClears++;
  ctx.resetLiveClock=()=>events.push('clock-reset');ctx.flushLiveProgress=allowHidden=>{ctx.allowHidden=allowHidden;events.push('live-flush');return true;};
+ ctx.updateStarts=[];
+ ctx.initAppUpdater=()=>ctx.updateStarts.push({cover:classes.has('startup-pending'),intro:!!ctx.startupIntroFinish});
  Object.assign(ctx,{playStartupIntro:()=>{events.push('intro');ctx.startupIntroFinish=()=>{events.push('intro-closed');ctx.startupIntroFinish=null;};},applyOfflineProgress:done=>{events.push('offline');ctx.offlineDone=done;if(throwOffline)throw Error('offline failed');},saveState:()=>events.push('save'),renderAll:()=>events.push('render'),showReturnFlow:(result,daily)=>events.push(['return',result,daily]),announcePersistenceStatus:()=>events.push('persistence'),showToast:()=>events.push('error')});
  vm.createContext(ctx);vm.runInContext(code,ctx);return ctx;
 }
@@ -19,9 +21,11 @@ for(const skipped of [false,true]){
  const a=app();a.beginReturn(true);eq(a.events,['intro','offline'],'intro starts before offline');
  if(skipped)a.startupIntroFinish();
  eq(a.classes.has('startup-pending'),true,'cover remains while catch-up is busy');eq(a.resumeFlowBusy,true,'return remains busy');
+ eq(a.updateStarts,[],'catch-up keeps the updater idle even when the intro is skipped');
  a.offlineDone({earned:42},null);
  eq(a.startupIntroFinish,null,'settled catch-up closes any active intro immediately');
  eq(a.classes.has('startup-pending'),false,'cover removed as soon as catch-up settles');eq(a.events.filter(e=>Array.isArray(e)),[['return',{earned:42},true]],'exactly one unchanged reward object');eq(a.resumeFlowBusy,false,'return complete');
+ eq(a.updateStarts,[{cover:false,intro:false}],'update setup follows cover and intro dismissal');
  eq(a.events.filter(e=>e==='intro-closed').length,1,'intro only closes once');
  eq(a.events.filter(e=>e==='clock-reset').length,1,'new live clock starts after successful return exactly once');
 }

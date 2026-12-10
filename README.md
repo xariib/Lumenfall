@@ -7,9 +7,10 @@ Android idle RPG. Build your Wisp party, conquer the Rift and Ascend.
 Install as an update. **Do not uninstall** — keep your progress.
 Backup: Settings → Save Backup.
 
-Lumenfall checks for updates each time you open the Android app. When a newer
-release is available, tap **Download & install** and approve it in Android
-to continue playing. You can retry from the update screen if interrupted.
+Lumenfall checks once in the background after the Android loading screen
+finishes. When a newer release is available, the **Update required** popup
+offers **Download & install**. Approve the installation in Android to
+continue playing. You can retry from the popup if interrupted.
 Offline play is available when the app has no record of a newer release.
 You can also check from **Settings → App updates**.
 If Android asks, allow Lumenfall to install the update. Your saves stay in place.

@@ -72,7 +72,7 @@ async function main(){
   releaseProbe.launchForInspection();await connect();
   await until(()=>evaluate("document.getElementById('app-update-action')&&document.getElementById('app-update-action').textContent==='Download & install'&&!document.getElementById('app-update-action').disabled"),'automatic official release discovery');
   mark('cancel download, including queued successful completion');
-  assert(await evaluate("document.getElementById('app-update-dialog').open && document.getElementById('app-update-dialog').contains(document.getElementById('app-update-action'))"),'Older installed build offers the required update before play');
+  assert(await evaluate("!document.documentElement.classList.contains('startup-pending') && document.getElementById('app-update-dialog').open && document.getElementById('app-update-dialog').contains(document.getElementById('app-update-action'))"),'Older installed build offers the required update after loading');
   await evaluate("localStorage.setItem('native-updater-sentinel','retain-both-saves')");
   // Issue both actions in one WebView turn. A second DevTools round trip can
   // arrive after a fast download has already opened Android's installer.
