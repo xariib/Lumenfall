@@ -31,4 +31,10 @@ The established early-curve gate runs the new combat suite. The real-browser con
 
 Four consecutive eight-hour windows were also replayed one second at a time on both the base and candidate. The same saved party earned 378 kills in its pending legacy absence on both versions. The next three windows produced 657, 616 and 626 kills with lights, compared with 839, 800 and 800 on the base. That save earned about 22% fewer kills after lights activated. It earned zero Ascensions and Prisms on both versions.
 
-The reviewed gameplay is at `3e9d5483`, with HTML SHA-256 `23c4c81cf48f634921e414875676fd64c729b7b98d139921e3884dd10edffc2c`. All 18 offline catch-up cases passed on that source. The [first branch validation](https://github.com/xariib/Lumenfall/actions/runs/48737634650) exposed historical assertions about the Rift attack description and neutral Wisp damage. The revised tests verify the new accessible description, the actual matchup on the Rift and the original half-second recruitment boundary. Integration, APK and official feed publication are deferred until the other game updates have landed and the user resumes this feature.
+The [first branch validation](https://github.com/xariib/Lumenfall/actions/runs/48737634650) exposed historical assertions about the Rift attack description and neutral Wisp damage. The revised tests verify the new accessible description, the actual matchup on the Rift and the original half-second recruitment boundary. All 18 offline catch-up cases passed.
+
+## Branch delivery
+
+The gameplay, save handling and tests are verified at [`e7a04ca7`](https://github.com/xariib/Lumenfall/commit/e7a04ca76c3de1b851c6271eaadda46fe99b8a57), with HTML SHA-256 `23c4c81cf48f634921e414875676fd64c729b7b98d139921e3884dd10edffc2c`. All 11 jobs passed in [GitHub pre-merge validation](https://github.com/xariib/Lumenfall/actions/runs/48739031822). This was an owner self-review with automated checks and a private browser playtest.
+
+The requested branch implementation is ready. Integration and release remain deferred by request. When the user resumes after the other updates, compare the branch with the new main, reconcile shared combat and save code, and repeat the branch acceptance tests on that version.
