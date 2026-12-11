@@ -63,6 +63,7 @@ window.runAutoTargetPersistence=function(b,ctx,assert,phase,nextPhase,finish){
       s.depth=43;s.enemyDepth=43;s.enemyHp=1;s.enemyMaxHp=b.enemyHpFor(43);s.spirits.ember=100;s.heroResource.ember=100;s.activeStudies=[{id:'guardmastery',totalDurationSec:150,remainingSec:.5,speedMult:2}];
     }
     b.setState(s);if(ctx.scenario.endsWith('manual-reload'))b.autoTarget.manual();b.feedbackSave();var saved=b.getState();
+    localStorage.setItem(key+'-before',JSON.stringify(saved));
     if(ctx.scenario==='auto-ascend-target-cold-resume'){
       var oracle=b.previewOffline(saved,6,b.clockNow());oracle.state.lastSeen=b.clockNow()+6000;oracle.state.offlineClockHighWaterMs=Math.max(saved.offlineClockHighWaterMs,oracle.state.lastSeen);oracle.state.totalOfflineSeconds=saved.totalOfflineSeconds+6;
       localStorage.setItem(key,JSON.stringify(oracle.state));b.advanceTime(6000);
@@ -78,6 +79,18 @@ window.runAutoTargetPersistence=function(b,ctx,assert,phase,nextPhase,finish){
   }
   var expected=JSON.parse(localStorage.getItem(key)),actual=b.getState();
   if(ctx.scenario.endsWith('reset')){assert(actual.autoAscendTargetDepth===16&&!actual.owned.autoascend&&!actual.autoAscendEnabled,'full Reset fresh target/ownership/OFF');finish('pass',{state:actual});return;}
+  // These legacy fixtures predate the optional history ledger. Validate the
+  // new field against the fixture clock and balances, then compare every field.
+  var before=JSON.parse(localStorage.getItem(key+'-before')),h=actual.saveHistory;
+  var away=ctx.scenario==='auto-ascend-target-cold-resume'?6000:0;
+  assert(h.legacy && h.since===before.lastSeen && h.activeMs===0 && h.priorAwayMs===before.totalOfflineSeconds*1000 &&
+    h.awayMs===away && h.awayThrough===before.lastSeen+away,'legacy history credits the exact fixture interval once');
+  var first=h.points[0],last=h.points[h.points.length-1];
+  assert(first.at===before.lastSeen && last.at===expected.lastSeen && h.points.length===(away?2:1),'migration creates the expected dated readings');
+  ['lumen','shards','motes','comets','prisms','sigils'].forEach(function(k){assert(first[k]===before[k] && last[k]===expected[k],'history agrees with both endpoint wallets '+k);});
+  assert(first.rift===before.maxDepthEver && last.rift===expected.maxDepthEver && last.kills===expected.totalKills,'history follows the actual Rift and kill endpoints');
+  assert(away?h.events.some(function(e){return e.source==='Away' && e.title.indexOf('Away for ')===0;}):h.events.length===0,'only elapsed offline work adds events');
+  expected.saveHistory=h;
   assert(autoTargetStableJson(actual)===autoTargetStableJson(expected),'actual zero-time loader keeps entire state/legacy target '+JSON.stringify(Object.keys(actual).filter(function(k){return autoTargetStableJson(actual[k])!==autoTargetStableJson(expected[k]);}).map(function(k){return {field:k,actual:actual[k],expected:expected[k]};})));
   b.autoTarget.render();var el=document.querySelector('[data-autoascend-target]');
   assert(!el&&!document.querySelector('[data-shop=autoascend],[data-autoascend-toggle]'),'legacy reload never recreates retired controls');

@@ -8,7 +8,7 @@ assert.equal(source.split(marker).length, 2);
 const instrumented = source.replace(marker, `window.endlessQa={
   begin:beginSaveHistory, point:addHistoryPoint, event:historyEvent, live:advanceLiveTick, resetClock:resetLiveClock,
   gate:function(id){return forgeGateText(getResearchBuyPlan(RESEARCH.find(function(n){return n.id===id;})));},
-  clearSlot:clearStudySlot, start:function(id){return startStudy(LONG_STUDIES.find(function(n){return n.id===id;}),0);}
+  clearSlot:clearStudySlot, queue:toggleStudyQueue, boost:setStudyBoostPreference, start:function(id){return startStudy(LONG_STUDIES.find(function(n){return n.id===id;}),0);}
 };` + marker);
 let mono = 100;
 const game = app(instrumented, undefined, { clockDate:true, performanceNow:() => mono });
@@ -35,6 +35,14 @@ assert(purchase && purchase.detail.includes('Wisp Power') && purchase.detail.inc
 assert(q.buy('arcanecal', 1));
 assert(q.get().saveHistory.events.some(e => e.title.includes('Forge') && e.detail.includes('→')));
 assert(q.endless.start('guardmastery'));
+assert(q.endless.queue('guardmastery'));
+assert(q.get().saveHistory.events.some(e => e.title.includes('Lab queue') && e.detail==='OFF'));
+assert(q.endless.boost('guardmastery',2,12,true));
+assert(q.get().saveHistory.events.some(e => e.title.includes('boost settings') && e.detail.includes('2× for 12h')));
+assert(q.endless.clearSlot(0));
+assert(q.get().saveHistory.events.some(e => e.title==='Research paused' && e.detail.includes('paid work')));
+assert(q.endless.start('guardmastery'));
+assert(q.get().saveHistory.events.some(e => e.title==='Lab 1 resumed'));
 const saved = clone(q.get().saveHistory);
 const afterPurchase = q.get().spirits.ember;
 game.fail(true, false);

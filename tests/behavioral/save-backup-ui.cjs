@@ -164,7 +164,7 @@ async function runProfile(base, width, height, scale, motion) {
   await tap('settings-btn');
   const name = width + 'x' + height + '-' + scale + 'x-' + motion;
   const placement = await evaluate(`(()=>{const b=document.getElementById('save-backup-btn'),sections=Array.from(document.querySelectorAll('#settings-home .settings-section-title'));return {
-    outsideTopMenu:!b.closest('.settings-menu'),inSave:sections.find(e=>e.textContent==='Save').nextElementSibling===b,
+    outsideTopMenu:!b.closest('.settings-menu'),inSave:sections.filter(e=>!!(e.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING)).pop().textContent==='Save' && b.previousElementSibling.id==='save-history-btn',
     nextIsReset:b.nextElementSibling.id==='reset-row'};})()`);
   assert(placement.outsideTopMenu && placement.inSave && placement.nextIsReset, 'Backup is under Save immediately before separate Reset');
   await focus('save-backup-btn');

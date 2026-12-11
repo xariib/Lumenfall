@@ -42,15 +42,17 @@ module.exports = async function({ev, check, send, records}) {
       el('[data-empower=ember]').click();window.lumenfallHandleBack();
       const roster=el('[data-wisp-details=ember]');
       el('#settings-btn').click();const times=el('.save-times').innerText;
+      const settingsScroll=el('.settings-scroll');settingsScroll.scrollTop=settingsScroll.scrollHeight;
       el('#save-history-btn').click();el('#history-metric').value='dps';el('#history-metric').dispatchEvent(new Event('change'));
+      const graphFirst=settingsScroll.scrollTop===0 && el('#history-chart').getBoundingClientRect().top>=settingsScroll.getBoundingClientRect().top;
       const plot=el('#history-line').getAttribute('points'),entry=el('#history-events').textContent;
       const historyFits=el('#settings-history').scrollWidth<=el('#settings-history').clientWidth+1;
       const backToSettings=window.lumenfallHandleBack() && visible(el('#save-history-btn'));
       window.lumenfallHandleBack();
       return {forgeCloses,retained,labCloses,gaps,gate,canCancel,modalBack,pickerBack,speedBack,marked,
-        arrowDelta:Math.abs(labBack-wispBack),roster:roster.textContent,times,plot,entry,historyFits,backToSettings};
+        arrowDelta:Math.abs(labBack-wispBack),roster:roster.textContent,times,plot,entry,historyFits,graphFirst,backToSettings};
     }.toString() + ')()');
-    for (const key of ['forgeCloses','retained','labCloses','canCancel','modalBack','pickerBack','speedBack','marked','historyFits','backToSettings'])
+    for (const key of ['forgeCloses','retained','labCloses','canCancel','modalBack','pickerBack','speedBack','marked','historyFits','graphFirst','backToSettings'])
       check(observed[key], key+' at '+width+'px '+JSON.stringify(observed));
     check(observed.gaps.length>1 && observed.gaps.every(x=>x===10),'even research spacing '+JSON.stringify(observed.gaps));
     check(observed.gate==='Continues at Rift 350','single accurate rank requirement');

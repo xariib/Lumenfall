@@ -2641,7 +2641,8 @@
   #tab-spirits .hero-card .hero-stats .mono{text-align:center;justify-content:center;}
   #tab-spirits .hero-card .hero-stats .mono,#tab-spirits .hero-card .active-toggle{font-size:.82rem;}
   #tab-spirits .hero-card .wisp-empower-action,#tab-spirits .wisp-card-actions .wisp-empower-action,#tab-spirits .wisp-manage{align-items:center;justify-content:center;text-align:center;font-size:.88rem;line-height:1.3;}
-  #tab-spirits .hero-card .wisp-empower-action strong{text-align:center;}
+  #tab-spirits .hero-card .wisp-empower-action{flex-wrap:wrap;}
+  #tab-spirits .hero-card .wisp-empower-action strong{flex:0 0 auto;max-width:100%;overflow-wrap:break-word;text-align:center;}
   #tab-spirits .hero-card .hero-id,#tab-spirits .hero-card .hero-ability,#tab-spirits .hero-card .ultimate-badge{text-align:center;}
   #tab-spirits .hero-card .wisp-effect-pair,#tab-spirits .hero-card .wisp-ability-title{align-items:center;justify-content:center;}
   #wisp-sections button,.workshop-btn{font-size:.9rem;align-items:center;justify-content:center;text-align:center;}
@@ -2654,6 +2655,7 @@
   #study-list .study-menu-heading button{display:flex;align-items:center;justify-content:center;width:48px;height:48px;flex-basis:48px;font-size:1.8rem;line-height:1;padding:0;}
   #study-list .study-preset,#study-list .study-boost-queue,#study-list .study-speed-actions button{font-size:.92rem;}
   #study-list .study-preset small{font-size:.75rem;}
+  #study-list .study-speed-actions{grid-template-columns:repeat(auto-fit,minmax(7rem,1fr));}
   #study-list .study-speed-actions .study-boost-active{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;text-align:center;font-size:.92rem;}
   .study-confirm-overlay .modal{text-align:center;}
   .study-confirm-overlay h2{font-size:1.15rem;line-height:1.35;}
@@ -4595,11 +4597,15 @@ function setStudyBoostPreference(id,mult,hours,enabled){
   var active=findActiveStudy(id);
   if(!active || LAB_SPEED_TIERS.indexOf(mult)<0 || LAB_BOOST_HOURS.indexOf(hours)<0 ||
       (enabled!==undefined && typeof enabled!=='boolean') || offlineCatchup || offlinePending || reloadInProgress || resetInProgress)return false;
-  var on=enabled===undefined?getStudyBoostPreference(active).enabled:enabled;
+  var old=getStudyBoostPreference(active);
+  var on=enabled===undefined?old.enabled:enabled;
   var saved=forgeCommitPaidMutation(function(){
     if(!state.studyBoostQueue)state.studyBoostQueue={};
     state.studyBoostQueue['slot'+active.slot]={enabled:on,mult:mult,hours:hours};
     state.studySpeedTargets[id]=mult;state.studyBoostHours[id]=hours;
+    if(old.enabled!==on || old.mult!==mult || old.hours!==hours){
+      historyEvent('Player','Lab '+(active.slot+1)+' boost settings',mult+'× for '+hours+'h · Queue '+(on?'ON':'OFF'),gameplayNowMs());
+    }
   });
   renderLongStudies();return saved;
 }
@@ -4608,7 +4614,10 @@ function stopStudyBoostQueue(slot){
   var preference=state.studyBoostQueue && state.studyBoostQueue['slot'+slot];
   if(!Number.isInteger(slot) || slot<0 || slot>6 || !preference || !preference.enabled ||
       offlineCatchup || offlinePending || reloadInProgress || resetInProgress)return false;
-  var saved=forgeCommitPaidMutation(function(){state.studyBoostQueue['slot'+slot].enabled=false;});
+  var saved=forgeCommitPaidMutation(function(){
+    state.studyBoostQueue['slot'+slot].enabled=false;
+    historyEvent('Player','Lab '+(slot+1)+' boost queue','OFF',gameplayNowMs());
+  });
   renderLongStudies();return saved;
 }
 function getStudyBoostPlan(id,mult,hours,nowMs,clock){
@@ -5964,11 +5973,12 @@ function historyBefore(live){
   if(!state.saveHistory)return null;
   // Live automation only mutates these three rank maps. Other purchases run in their own transaction.
   var b={spirits:Object.assign({},state.spirits),research:Object.assign({},state.research),longStudyLevels:Object.assign({},state.longStudyLevels),
-    rift:state.maxDepthEver,depth:progressionDepth(),ascends:state.ascendCount,party:state.activeParty.join(',')};
+    mode:state.riftMode,farm:state.farmDepth,depth:progressionDepth(),ascends:state.ascendCount,party:state.activeParty.join(',')};
   b.studies=state.activeStudies.map(function(a){return a.id;});
   b.boosts=Object.assign({},state.studyBoosts);
   if(!live){
     ['nodes','heroRarity','wispModules','wispMastery','wispUltimate','astralUpgrades','achieved','questClaimed'].forEach(function(k){b[k]=Object.assign({},state[k]);});
+    b.paused=state.pausedStudies.map(function(a){return a.id;});
     b.stats=historySnapshot(0);
   }
   return b;
@@ -6002,7 +6012,17 @@ function recordProgressChanges(b,source,at,sim){
   ranks('wispUltimate',SPIRITS,' · Ultimate',function(n){return ultimateEffectText(n);});
   ranks('astralUpgrades',ASTRAL_UPGRADES,' · Comets',function(n,a,z){return cometShopEffect(n.id,a)+' → '+cometShopEffect(n.id,z);});
   if(b.party!==state.activeParty.join(','))change('Formation',state.activeParty.map(function(id){return SPIRITS.find(function(sp){return sp.id===id;}).name;}).join(' · '));
-  if(b.studies)state.activeStudies.forEach(function(a){if(b.studies.indexOf(a.id)<0)change('Lab '+(a.slot+1)+' started',LONG_STUDIES.find(function(n){return n.id===a.id;}).name);});
+  if(b.mode!==state.riftMode || state.riftMode==='farm' && b.farm!==state.farmDepth){
+    change(state.riftMode==='farm'?'Farm mode':'Push mode','Rift '+formatRiftNumber(state.depth));
+  }
+  if(b.paused)state.pausedStudies.forEach(function(a){
+    if(b.paused.indexOf(a.id)<0)change('Research paused',LONG_STUDIES.find(function(n){return n.id===a.id;}).name+' · '+fmtStudyDuration(a.remainingSec)+' of paid work remains');
+  });
+  state.activeStudies.forEach(function(a){
+    if(b.studies.indexOf(a.id)>=0)return;
+    var resumed=b.paused && b.paused.indexOf(a.id)>=0;
+    change('Lab '+(a.slot+1)+(resumed?' resumed':' started'),LONG_STUDIES.find(function(n){return n.id===a.id;}).name);
+  });
   if(b.boosts)Object.keys(state.studyBoosts).forEach(function(k){
     var z=state.studyBoosts[k],a=b.boosts[k];if(!a || a.expiresAtMs!==z.expiresAtMs)change('Lab boost',z.mult+'× research speed'+(/^slot\d+$/.test(k)?' in Lab '+(Number(k.slice(4))+1):''));
   });
@@ -8676,6 +8696,7 @@ function setAutoEmpowerAll(enabled){
   if(!flushLiveProgress())return false;
   var summary=autoEmpowerAllState();
   summary.ids.forEach(function(id){state.empowerQueue[id]=!!enabled;});
+  if(summary.enabled!==(enabled?summary.ids.length:0))historyEvent('Player','Auto-Empower All',enabled?'ON':'OFF',gameplayNowMs());
   saveState();
   renderSpirits();
   showToast('Auto-Empower All '+(enabled?'ON':'OFF')+'.');
@@ -9256,6 +9277,7 @@ function toggleStudyQueue(id){
   if(!node || node.retiredTo || offlineCatchup || offlinePending || reloadInProgress || resetInProgress)return false;
   if(!forgeCommitPaidMutation(function(){
     state.studyQueue[id]=!state.studyQueue[id];
+    historyEvent('Player',node.name+' · Lab queue',state.studyQueue[id]?'ON':'OFF',gameplayNowMs());
     if(!state.studyQueue[id] && !findActiveStudy(id))state.studySlotProjects.forEach(function(project,slot){if(project===id)state.studySlotProjects[slot]=null;});
   }))return false;
   renderLongStudies();return true;
@@ -11020,6 +11042,7 @@ function renderSpirits(keepScroll){
       var id = btn.getAttribute('data-empower-queue');
       if(!flushLiveProgress())return;
       state.empowerQueue[id] = state.empowerQueue[id]===false ? true : false;
+      historyEvent('Player',SPIRITS.find(function(sp){return sp.id===id;}).name+' · Auto-Empower',state.empowerQueue[id]?'ON':'OFF',gameplayNowMs());
       saveState();
       renderSpirits();
     });
@@ -11105,6 +11128,7 @@ function renderResearch(){
       var id = btn.getAttribute('data-queue');
       if(!flushLiveProgress())return;
       state.researchQueue[id] = !state.researchQueue[id];
+      historyEvent('Player',FORGE_BY_ID[id].name+' · Forge queue',state.researchQueue[id]?'ON':'OFF',gameplayNowMs());
       saveState();
       renderResearch();
     });
@@ -12179,6 +12203,7 @@ function showSettingsView(view){
   if(document.getElementById('settings-overlay').style.display!=='none'){
     (isHome ? document.getElementById(previousView==='backup' ? 'save-backup-btn' : previousView==='history'?'save-history-btn':'encyclopedia-btn') : back).focus();
   }
+  if(view==='history')home.parentNode.scrollTop=0;
 }
 function openSettings(){
   showSettingsView('home');

@@ -33,7 +33,7 @@ driver=driver.slice(0,start)+String.raw`
     if(tab==='forge'){
       const depth=id==='arcanecal'?450:550;
       s.maxDepthEver=depth-1;await install(s,tab);
-      const locked=await ev('(()=>{const card=document.querySelector("[data-forge-card='+id+']"),buy=card.querySelector("[data-research]");return buy.disabled&&buy.textContent.includes("Unlocks at Rift '+depth+'")&&!card.querySelector("[data-price-currency]");})()');
+      const locked=await ev('(()=>{const card=document.querySelector("[data-forge-card='+id+']"),buy=card.querySelector("[data-research]");return buy.disabled&&buy.textContent.includes("Continues at Rift '+depth+'")&&!card.querySelector("[data-price-currency]");})()');
       ok(locked,'funded last rank shows the Rift requirement without a price');
       s.maxDepthEver=depth;
     }
