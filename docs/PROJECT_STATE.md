@@ -12,6 +12,8 @@ The [mandatory Android update](tasks/MANDATORY_UPDATE_001.md) checks the officia
 
 The [combined Wisp damage display](tasks/WISP_TOTAL_DAMAGE_001.md) shows the active party’s current passive DPS above the roster. Browser acceptance passed and the display shipped in Android 0.2.216.
 
+On the saved party that stalled at Rift 310, Rift 174 earned 2.50× the Lumen and 3.90× the Shards of the best farm within fifteen Rifts of the boss. Rift 168 led for Shards and Rifts 292–293 tied for Motes in one-hour trials on Android 0.2.218 combat code. [Farming rates by Rift](tasks/RIFT_FARM_INCOME_001.md)
+
 [Anytime manual Ascension](tasks/GAME_REVIEW_ASCENSION_001.md) merged through [PR #90](https://github.com/xariib/Lumenfall/pull/90) at `84a423d8`. First and new-record payouts retain their existing curve. From clear 15, every tie or lower clear pays 10% of the actual record payout, rounded down. Integrated checks and signed Android acceptance are in progress.
 
 [Wisp Empower damage smoothing](tasks/WISP_EMPOWER_DAMAGE_SMOOTHING_001.md) shipped in [Android 0.2.210](https://github.com/xariib/Lumenfall/releases/tag/android-1000210) through [PR #89](https://github.com/xariib/Lumenfall/pull/89) at `908d139e`. The transition around level 70 gives all eight Wisps damage gains of at most 25% per Empower. It brings some of the bonus forward and retains the original curve at level 80 and above. All nine integrated workflows passed. Signed emulator upgrade and in-app update preserved both saves and paid progression. [Public APK and update feed verification](qa/wisp-empower-damage-smoothing-001/android-public.json)
