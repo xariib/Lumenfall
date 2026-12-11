@@ -22,4 +22,8 @@ The initial [PR checks](https://github.com/xariib/Lumenfall/actions/runs/4868449
 
 The [second PR run](https://github.com/xariib/Lumenfall/actions/runs/48687193794) exposed a missing queue receipt lookup for original Forge rows and a layout regression at large text. The queue now resolves the entire catalogue. The Empower label and price stay on the same row as the surrounding controls reflow. Private Sites and the focused regressions exercised both Forge toggle states and the corrected display.
 
-Status in progress on [PR #103](https://github.com/xariib/Lumenfall/pull/103). Current public release is Android 0.2.218. Next verify the corrected PR, integrate, run the nine exact-main workflows, then publish and check the signed Android release.
+## Integration and Android delivery
+
+[PR #103](https://github.com/xariib/Lumenfall/pull/103) merged at `33cfe1594302e801fa9dbd91e259b4d0af205a8a`. The integrated tree is identical to tested PR head `7ca7d8c1`. All eight applicable PR workflows passed. One Windows browser startup timed out before the first assertion. Its retry passed on the same commit. The full visual audit passed 2,307 checks, and the upgrade-state browser passed 15,342. On integrated main, the model and all 36 focused browser checks passed with the same game digest as Sites version 16.
+
+Acceptance is in progress. All nine integrated workflows were dispatched, along with a build-only signed Android candidate for the native checks. The feed still serves 0.2.218. Next verify the exact-main workflow results and Android receipts, promote the verified candidate, and verify the anonymous feed download. [Integrated checks](https://github.com/xariib/Lumenfall/actions/runs/48690718058) · [Android candidate](https://github.com/xariib/Lumenfall/actions/runs/48690823592)
