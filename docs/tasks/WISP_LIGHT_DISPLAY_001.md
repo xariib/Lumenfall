@@ -18,4 +18,10 @@ On Node 24.22.3, `tests/behavioral/rift-enemy-light-types.cjs` passed 7,702 asse
 
 The production offline replay (`node tests/behavioral/offline-catchup.cjs --generate-swift-golden`) reproduced all four released eight-hour endpoints, including exact saved-state hashes and 378, 657, 616 and 626 kills. Only the source binding in `tests/behavioral/offline-swift-current-golden.json` changed. The candidate HTML SHA-256 is `0cdee6851601f8507c2fe90202bb1d3b671222778398a7cafccc3cef85c9d295`.
 
-The [private gameplay Site](https://lumenfall-gameplay-test.xarib.chatgpt.site/light-colors/) has deployed the candidate. Next verify the hosted interactions and signed delivery on the integrated version.
+## Sites and compatibility
+
+[PR #110](https://github.com/xariib/Lumenfall/pull/110) carries the implementation at `d12f2007`. The [private gameplay Site](https://lumenfall-gameplay-test.xarib.chatgpt.site/light-colors/) served the reviewed HTML in version `appgver_7dad02e5ed608191adf350261d1d89ff`. On 390 × 844 and 320 × 616 screens, Stoneheart Golem offered an orange diamond for Amber and a white circle for Pearl. Tapping Pearl selected it and a reload restored the choice. Against the Rift 14 Umbral Leech, level-2 Tide went from 1.5 DPS on resisted Frost to 2.6 DPS on effective Pearl. The Rift 20 boss showed effective Frost and resisted Amber. Both readouts fit above the portrait. [Hosted measurements](../qa/wisp-light-display-001/sites.json) · [Stoneheart choices](../qa/wisp-light-display-001/stone.png) · [Rift readout](../qa/wisp-light-display-001/rift.png)
+
+The original Chromium 60 and 91 desktop engines kept the readout above the portrait on short screens. Across 24 combinations of engine, screen height, enemy and boss form, the smallest initial clearance inside the ring was 3.06 CSS pixels. [First and settled frames](../qa/wisp-light-display-001/compat.json)
+
+Status is in progress. Next finish PR and integrated checks, then verify the signed update and public feed. Hosted gameplay used isolated browser saves. The Android workflow provides technical release acceptance.
