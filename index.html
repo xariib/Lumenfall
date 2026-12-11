@@ -2641,7 +2641,6 @@
   #tab-spirits .hero-card .hero-stats .mono{text-align:center;justify-content:center;}
   #tab-spirits .hero-card .hero-stats .mono,#tab-spirits .hero-card .active-toggle{font-size:.82rem;}
   #tab-spirits .hero-card .wisp-empower-action,#tab-spirits .wisp-card-actions .wisp-empower-action,#tab-spirits .wisp-manage{align-items:center;justify-content:center;text-align:center;font-size:.88rem;line-height:1.3;}
-  #tab-spirits .hero-card .wisp-empower-action{flex-wrap:wrap;}
   #tab-spirits .hero-card .wisp-empower-action strong{flex:0 0 auto;max-width:100%;overflow-wrap:break-word;text-align:center;}
   #tab-spirits .hero-card .hero-id,#tab-spirits .hero-card .hero-ability,#tab-spirits .hero-card .ultimate-badge{text-align:center;}
   #tab-spirits .hero-card .wisp-effect-pair,#tab-spirits .hero-card .wisp-ability-title{align-items:center;justify-content:center;}
@@ -11128,7 +11127,8 @@ function renderResearch(){
       var id = btn.getAttribute('data-queue');
       if(!flushLiveProgress())return;
       state.researchQueue[id] = !state.researchQueue[id];
-      historyEvent('Player',FORGE_BY_ID[id].name+' · Forge queue',state.researchQueue[id]?'ON':'OFF',gameplayNowMs());
+      var node=RESEARCH.find(function(n){return n.id===id;});
+      historyEvent('Player',node.name+' · Forge queue',state.researchQueue[id]?'ON':'OFF',gameplayNowMs());
       saveState();
       renderResearch();
     });

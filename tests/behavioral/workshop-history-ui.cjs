@@ -19,6 +19,8 @@ module.exports = async function({ev, check, send, records}) {
       const retained=!refreshed.open && !visible(refreshed.querySelector('[data-forge-card]'));
       refreshed.querySelector('summary').click();
       const gate=el('[data-research=resonancereclaim]').textContent.trim();
+      el('[data-queue=luminoustracking]').click();el('[data-queue=luminoustracking]').click();
+      const forgeQueue=uiRegression.get().saveHistory.events.filter(e=>e.title==='Luminous Tracking · Forge queue').map(e=>e.detail).join(',')==='ON,OFF';
       el('[data-tab=research]').click();el('[data-study-slot="0"]').click();
       const labGroup=el('.study-catalogue .workshop-group');
       labGroup.querySelector('summary').click();
@@ -49,10 +51,10 @@ module.exports = async function({ev, check, send, records}) {
       const historyFits=el('#settings-history').scrollWidth<=el('#settings-history').clientWidth+1;
       const backToSettings=window.lumenfallHandleBack() && visible(el('#save-history-btn'));
       window.lumenfallHandleBack();
-      return {forgeCloses,retained,labCloses,gaps,gate,canCancel,modalBack,pickerBack,speedBack,marked,
+      return {forgeCloses,retained,forgeQueue,labCloses,gaps,gate,canCancel,modalBack,pickerBack,speedBack,marked,
         arrowDelta:Math.abs(labBack-wispBack),roster:roster.textContent,times,plot,entry,historyFits,graphFirst,backToSettings};
     }.toString() + ')()');
-    for (const key of ['forgeCloses','retained','labCloses','canCancel','modalBack','pickerBack','speedBack','marked','historyFits','graphFirst','backToSettings'])
+    for (const key of ['forgeCloses','retained','forgeQueue','labCloses','canCancel','modalBack','pickerBack','speedBack','marked','historyFits','graphFirst','backToSettings'])
       check(observed[key], key+' at '+width+'px '+JSON.stringify(observed));
     check(observed.gaps.length>1 && observed.gaps.every(x=>x===10),'even research spacing '+JSON.stringify(observed.gaps));
     check(observed.gate==='Continues at Rift 350','single accurate rank requirement');
