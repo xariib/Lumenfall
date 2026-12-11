@@ -1,0 +1,527 @@
+{
+  "url": "https://lumenfall-gameplay-test.xarib.chatgpt.site/party-lights/",
+  "browser": "158.0.8127.36",
+  "sourceSha256": "304daa73e358610aef14dc6de5447485d9a2585f0bc24d0447b7d283dfa44dff",
+  "profiles": [
+    {
+      "width": 390,
+      "height": 844,
+      "depth": 14,
+      "scenarios": [
+        {
+          "scenario": "Rift 14",
+          "enemy": "Umbral Leech",
+          "enemyLights": "Weak to ● Pearl 1.4× Resists ✦ Frost 0.8×",
+          "cards": [
+            {
+              "id": "ember",
+              "visible": "▲ Neutral",
+              "light": "Cinder light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 136, 128)",
+              "fits": true
+            },
+            {
+              "id": "void",
+              "visible": "● Strong",
+              "light": "Pearl light, strong against this enemy, 1.4× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            },
+            {
+              "id": "tide",
+              "visible": "✦ Weak",
+              "light": "Frost light, weak against this enemy, 0.8× damage",
+              "color": "rgb(163, 216, 255)",
+              "fits": true
+            },
+            {
+              "id": "aurora",
+              "visible": "● Strong",
+              "light": "Pearl light, strong against this enemy, 1.4× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            },
+            {
+              "id": "stone",
+              "visible": "◆ Neutral",
+              "light": "Amber light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 182, 104)",
+              "fits": true
+            }
+          ]
+        },
+        {
+          "scenario": "Rift 20 boss",
+          "enemy": "The Hollow Stalker",
+          "enemyLights": "Weak to ✦ Frost 1.4× Resists ◆ Amber 0.8×",
+          "cards": [
+            {
+              "id": "ember",
+              "visible": "▲ Neutral",
+              "light": "Cinder light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 136, 128)",
+              "fits": true
+            },
+            {
+              "id": "void",
+              "visible": "● Neutral",
+              "light": "Pearl light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            },
+            {
+              "id": "tide",
+              "visible": "✦ Strong",
+              "light": "Frost light, strong against this enemy, 1.4× damage",
+              "color": "rgb(163, 216, 255)",
+              "fits": true
+            },
+            {
+              "id": "aurora",
+              "visible": "● Neutral",
+              "light": "Pearl light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            },
+            {
+              "id": "stone",
+              "visible": "◆ Weak",
+              "light": "Amber light, weak against this enemy, 0.8× damage",
+              "color": "rgb(255, 182, 104)",
+              "fits": true
+            }
+          ]
+        },
+        {
+          "scenario": "Stone switches to Pearl",
+          "enemy": "The Hollow Stalker",
+          "enemyLights": "Weak to ✦ Frost 1.4× Resists ◆ Amber 0.8×",
+          "cards": [
+            {
+              "id": "ember",
+              "visible": "▲ Neutral",
+              "light": "Cinder light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 136, 128)",
+              "fits": true
+            },
+            {
+              "id": "void",
+              "visible": "● Neutral",
+              "light": "Pearl light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            },
+            {
+              "id": "tide",
+              "visible": "✦ Strong",
+              "light": "Frost light, strong against this enemy, 1.4× damage",
+              "color": "rgb(163, 216, 255)",
+              "fits": true
+            },
+            {
+              "id": "aurora",
+              "visible": "● Neutral",
+              "light": "Pearl light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            },
+            {
+              "id": "stone",
+              "visible": "● Neutral",
+              "light": "Pearl light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            }
+          ]
+        },
+        {
+          "scenario": "Selected light survives reload",
+          "enemy": "The Hollow Stalker",
+          "enemyLights": "Weak to ✦ Frost 1.4× Resists ◆ Amber 0.8×",
+          "cards": [
+            {
+              "id": "ember",
+              "visible": "▲ Neutral",
+              "light": "Cinder light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 136, 128)",
+              "fits": true
+            },
+            {
+              "id": "void",
+              "visible": "● Neutral",
+              "light": "Pearl light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            },
+            {
+              "id": "tide",
+              "visible": "✦ Strong",
+              "light": "Frost light, strong against this enemy, 1.4× damage",
+              "color": "rgb(163, 216, 255)",
+              "fits": true
+            },
+            {
+              "id": "aurora",
+              "visible": "● Neutral",
+              "light": "Pearl light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            },
+            {
+              "id": "stone",
+              "visible": "● Neutral",
+              "light": "Pearl light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            }
+          ]
+        },
+        {
+          "scenario": "Farm formation on the boss",
+          "enemy": "The Hollow Stalker",
+          "enemyLights": "Weak to ✦ Frost 1.4× Resists ◆ Amber 0.8×",
+          "cards": [
+            {
+              "id": "ember",
+              "visible": "▲ Neutral",
+              "light": "Cinder light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 136, 128)",
+              "fits": true
+            },
+            {
+              "id": "void",
+              "visible": "● Neutral",
+              "light": "Pearl light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            },
+            {
+              "id": "tide",
+              "visible": "● Neutral",
+              "light": "Pearl light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            },
+            {
+              "id": "aurora",
+              "visible": "● Neutral",
+              "light": "Pearl light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            },
+            {
+              "id": "stone",
+              "visible": "◆ Weak",
+              "light": "Amber light, weak against this enemy, 0.8× damage",
+              "color": "rgb(255, 182, 104)",
+              "fits": true
+            }
+          ]
+        },
+        {
+          "scenario": "Return to boss with the Farm formation",
+          "enemy": "The Hollow Stalker",
+          "enemyLights": "Weak to ✦ Frost 1.4× Resists ◆ Amber 0.8×",
+          "cards": [
+            {
+              "id": "ember",
+              "visible": "▲ Neutral",
+              "light": "Cinder light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 136, 128)",
+              "fits": true
+            },
+            {
+              "id": "void",
+              "visible": "● Neutral",
+              "light": "Pearl light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            },
+            {
+              "id": "tide",
+              "visible": "● Neutral",
+              "light": "Pearl light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            },
+            {
+              "id": "aurora",
+              "visible": "● Neutral",
+              "light": "Pearl light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            },
+            {
+              "id": "stone",
+              "visible": "◆ Weak",
+              "light": "Amber light, weak against this enemy, 0.8× damage",
+              "color": "rgb(255, 182, 104)",
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "height": 616,
+      "depth": 14,
+      "scenarios": [
+        {
+          "scenario": "Rift 14",
+          "enemy": "Umbral Leech",
+          "enemyLights": "Weak to ● Pearl 1.4× Resists ✦ Frost 0.8×",
+          "cards": [
+            {
+              "id": "ember",
+              "visible": "▲ Neutral",
+              "light": "Cinder light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 136, 128)",
+              "fits": true
+            },
+            {
+              "id": "void",
+              "visible": "● Strong",
+              "light": "Pearl light, strong against this enemy, 1.4× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            },
+            {
+              "id": "tide",
+              "visible": "✦ Weak",
+              "light": "Frost light, weak against this enemy, 0.8× damage",
+              "color": "rgb(163, 216, 255)",
+              "fits": true
+            },
+            {
+              "id": "aurora",
+              "visible": "● Strong",
+              "light": "Pearl light, strong against this enemy, 1.4× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            },
+            {
+              "id": "stone",
+              "visible": "◆ Neutral",
+              "light": "Amber light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 182, 104)",
+              "fits": true
+            }
+          ]
+        },
+        {
+          "scenario": "Rift 20 boss",
+          "enemy": "The Hollow Stalker",
+          "enemyLights": "Weak to ✦ Frost 1.4× Resists ◆ Amber 0.8×",
+          "cards": [
+            {
+              "id": "ember",
+              "visible": "▲ Neutral",
+              "light": "Cinder light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 136, 128)",
+              "fits": true
+            },
+            {
+              "id": "void",
+              "visible": "● Neutral",
+              "light": "Pearl light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            },
+            {
+              "id": "tide",
+              "visible": "✦ Strong",
+              "light": "Frost light, strong against this enemy, 1.4× damage",
+              "color": "rgb(163, 216, 255)",
+              "fits": true
+            },
+            {
+              "id": "aurora",
+              "visible": "● Neutral",
+              "light": "Pearl light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            },
+            {
+              "id": "stone",
+              "visible": "◆ Weak",
+              "light": "Amber light, weak against this enemy, 0.8× damage",
+              "color": "rgb(255, 182, 104)",
+              "fits": true
+            }
+          ]
+        },
+        {
+          "scenario": "Stone switches to Pearl",
+          "enemy": "The Hollow Stalker",
+          "enemyLights": "Weak to ✦ Frost 1.4× Resists ◆ Amber 0.8×",
+          "cards": [
+            {
+              "id": "ember",
+              "visible": "▲ Neutral",
+              "light": "Cinder light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 136, 128)",
+              "fits": true
+            },
+            {
+              "id": "void",
+              "visible": "● Neutral",
+              "light": "Pearl light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            },
+            {
+              "id": "tide",
+              "visible": "✦ Strong",
+              "light": "Frost light, strong against this enemy, 1.4× damage",
+              "color": "rgb(163, 216, 255)",
+              "fits": true
+            },
+            {
+              "id": "aurora",
+              "visible": "● Neutral",
+              "light": "Pearl light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            },
+            {
+              "id": "stone",
+              "visible": "● Neutral",
+              "light": "Pearl light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            }
+          ]
+        },
+        {
+          "scenario": "Selected light survives reload",
+          "enemy": "The Hollow Stalker",
+          "enemyLights": "Weak to ✦ Frost 1.4× Resists ◆ Amber 0.8×",
+          "cards": [
+            {
+              "id": "ember",
+              "visible": "▲ Neutral",
+              "light": "Cinder light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 136, 128)",
+              "fits": true
+            },
+            {
+              "id": "void",
+              "visible": "● Neutral",
+              "light": "Pearl light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            },
+            {
+              "id": "tide",
+              "visible": "✦ Strong",
+              "light": "Frost light, strong against this enemy, 1.4× damage",
+              "color": "rgb(163, 216, 255)",
+              "fits": true
+            },
+            {
+              "id": "aurora",
+              "visible": "● Neutral",
+              "light": "Pearl light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            },
+            {
+              "id": "stone",
+              "visible": "● Neutral",
+              "light": "Pearl light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            }
+          ]
+        },
+        {
+          "scenario": "Farm formation on the boss",
+          "enemy": "The Hollow Stalker",
+          "enemyLights": "Weak to ✦ Frost 1.4× Resists ◆ Amber 0.8×",
+          "cards": [
+            {
+              "id": "ember",
+              "visible": "▲ Neutral",
+              "light": "Cinder light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 136, 128)",
+              "fits": true
+            },
+            {
+              "id": "void",
+              "visible": "● Neutral",
+              "light": "Pearl light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            },
+            {
+              "id": "tide",
+              "visible": "● Neutral",
+              "light": "Pearl light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            },
+            {
+              "id": "aurora",
+              "visible": "● Neutral",
+              "light": "Pearl light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            },
+            {
+              "id": "stone",
+              "visible": "◆ Weak",
+              "light": "Amber light, weak against this enemy, 0.8× damage",
+              "color": "rgb(255, 182, 104)",
+              "fits": true
+            }
+          ]
+        },
+        {
+          "scenario": "Return to boss with the Farm formation",
+          "enemy": "The Hollow Stalker",
+          "enemyLights": "Weak to ✦ Frost 1.4× Resists ◆ Amber 0.8×",
+          "cards": [
+            {
+              "id": "ember",
+              "visible": "▲ Neutral",
+              "light": "Cinder light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 136, 128)",
+              "fits": true
+            },
+            {
+              "id": "void",
+              "visible": "● Neutral",
+              "light": "Pearl light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            },
+            {
+              "id": "tide",
+              "visible": "● Neutral",
+              "light": "Pearl light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            },
+            {
+              "id": "aurora",
+              "visible": "● Neutral",
+              "light": "Pearl light, neutral against this enemy, 1× damage",
+              "color": "rgb(255, 250, 243)",
+              "fits": true
+            },
+            {
+              "id": "stone",
+              "visible": "◆ Weak",
+              "light": "Amber light, weak against this enemy, 0.8× damage",
+              "color": "rgb(255, 182, 104)",
+              "fits": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "status": "PASS"
+}
