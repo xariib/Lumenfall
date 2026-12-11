@@ -48,3 +48,5 @@ The [release PR](https://github.com/xariib/Lumenfall/pull/108) carries HTML SHA-
 PR validation identified an outdated Forge expectation for Resonant Edge. The independent Rift 101 Hydra fixture now checks both Tide's 0.8× and Aurora's 1.4× pulse alongside the existing Forge factors. The complete Forge suite passed 9,661 assertions and 26 defect controls.
 
 The separate Forge DPS calibration also models the Hydra's resistance for Tide's passive damage and pulse. Its two recast fixtures measured 60.241846 and 75.957717 DPS, and the control using the wrong recast interval still failed. The Windows archive tooling test cannot reproduce Unix permission bits; Linux CI supplies that acceptance.
+
+The full calibration passed 3,424 checks and 10 defect controls. The original V8 6.0 Forge harness had a separate raw-pulse expectation. Its corrected Hydra assertion passed on Node 8.3.0 with all 2,530 Forge checks and all 173 Swift compatibility checks. The gameplay and private Sites HTML hash are unchanged.
