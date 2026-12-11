@@ -39,7 +39,7 @@ const body=String.raw`
    ok(targets.length>0&&targets.every(r=>r.width>=44&&r.height>=44),'Wisp controls stay44px through entrance animation '+JSON.stringify(targets.filter(r=>r.width<44||r.height<44)));
   }
   ok(await ev('document.querySelectorAll("#tab-spirits details,#tab-spirits summary").length')===0,'no expanding menus in Wisp tab');
-  ok(await ev('document.querySelector("[data-wisp-details=ember]").getAttribute("aria-label")')==='Manage Ember Wisp','Manage names its Wisp for accessibility');
+  ok(await ev('document.querySelector("[data-wisp-details=ember]").getAttribute("aria-label")')==='Upgrades for Ember Wisp','Upgrades names its Wisp for accessibility');
   for(const c of roster.cards){ok(c.managementHidden&&c.details===0,'no card accordions or exposed upgrade wall '+c.id);ok(c.portrait>=60,'character portrait leads '+c.id);if(scale===1)ok(c.height<=210,'materially shorter default card '+c.id+' '+c.height);}
   await point('[data-wisp-details="ember"]');if(motion==='no-preference')await shot('roster-'+width+'-'+scale);
   for(const id of (QUICK?['ember']:await ev('prismQa.wispIds'))){

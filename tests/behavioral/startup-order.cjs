@@ -9,6 +9,7 @@ function app(throwOffline,hidden=false){
  const events=[],classes=new Set(['startup-pending']),ctx={events,classes,returnFlowGeneration:0,resumeFlowBusy:false,offlinePending:false,persistenceBlocked:false};
  ctx.document={hidden,documentElement:{classList:{add:n=>classes.add(n),remove:n=>classes.delete(n),contains:n=>classes.has(n)}},body:{classList:{toggle(){}}},getElementById:()=>null,querySelectorAll:()=>[],querySelector:()=>({classList:{remove(){}}}),addEventListener:(type,fn)=>{ctx.visibility=fn;}};
  ctx.clock=10000;ctx.Date={now:()=>ctx.clock};ctx.isNewGame=false;ctx.cancelOfflineCatchup=()=>{};ctx.ensureDaily=()=>false;
+ ctx.away=[];ctx.creditHistoryAway=(start,end)=>ctx.away.push([start,end]);
  ctx.Amount={add:(a,b)=>a+b};
  ctx.feedbackClears=0;ctx.clearAscendFeedback=()=>ctx.feedbackClears++;
  ctx.resetLiveClock=()=>events.push('clock-reset');ctx.flushLiveProgress=allowHidden=>{ctx.allowHidden=allowHidden;events.push('live-flush');return true;};
@@ -74,6 +75,7 @@ for(const thrown of [false,true]){
 }
 {
  const a=app();a.classes.delete('startup-pending');a.document.hidden=true;a.visibility();a.clock+=500;a.document.hidden=false;a.visibility();
+ eq(a.away,[[10000,10500]],'short background interval is credited once to AFK time');
  eq(a.events.filter(e=>e==='clock-reset').length,1,'settled short resume restarts foreground clock');eq(a.events.includes('offline'),false,'sub-second return retains original no-offline path');
 }
 const pumpStart=source.indexOf('function cancelOfflineCatchup(){');

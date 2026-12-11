@@ -115,7 +115,7 @@ const cases=String.raw`
   for(const depth of [70,119]){
    band.maxDepthEver=depth;await install(band);
    const seen=await ev('(()=>{const c=document.querySelector("[data-forge-card=masterwork]");return {text:c.textContent,disabled:c.querySelector("[data-research]").disabled,prices:c.querySelectorAll("[data-price-currency]").length,queueHidden:c.querySelector("[data-queue]").hidden};})()');
-   ok(seen.text.includes('Own Wisp Power ×1.25')&&seen.text.includes('Unlocks at Rift 120')&&!seen.text.includes('Next:'),'earned additive bonus and next development Rift visible');
+   ok(seen.text.includes('Own Wisp Power ×1.25')&&seen.text.includes('Continues at Rift 120')&&!seen.text.includes('Next:'),'earned additive bonus and next development Rift visible');
    ok(seen.disabled&&seen.prices===0&&!seen.queueHidden,'development lock hides price but keeps Queue operable');
    await prepare('[data-queue=masterwork]',true);await touchHere('[data-queue=masterwork]');ok(await ev('prismQa.get().researchQueue.masterwork')===true,'native Queue can toggle at development boundary');
    await fit('locked Masterwork band');
@@ -160,7 +160,7 @@ const cases=String.raw`
     const nextRift={resonancecells:500,resonancereclaim:350}[id];
     if(nextRift){
      const next=await ev('(()=>{const c=document.querySelector('+JSON.stringify(card)+'),b=c.querySelector("[data-research]");return {disabled:b.disabled,label:b.textContent,prices:c.querySelectorAll("[data-price-currency]").length};})()');
-     ok(shown.indexOf('\n')===-1&&next.disabled&&next.label.includes('Unlocks at Rift '+nextRift)&&next.prices===0,'next rank is gated while the paid effect remains visible '+id);
+     ok(shown.indexOf('\n')===-1&&next.disabled&&next.label.includes('Continues at Rift '+nextRift)&&next.prices===0,'next rank is gated while the paid effect remains visible '+id);
     }else ok(shown.includes('\nNext: '),'eligible next effect remains visible '+id);
    }
    const fallback=await measure(queue);visible(fallback,'exhausted-wallet fallback '+id);ok(fallback.focus.queue===id,'same-row fallback focus '+id);

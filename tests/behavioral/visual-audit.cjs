@@ -82,10 +82,9 @@ driver=driver.slice(0,start)+String.raw`
    const measured=await ev('('+function(screen){
     const root=document.getElementById('tab-'+screen),bad=[];
     if(screen==='comets'){
-     const notice=root.querySelector('[data-offline-policy]'),style=getComputedStyle(notice);
-     const artHeight=parseFloat(style.getPropertyValue('--notice-art-height'));
-     const textTop=notice.querySelector('.info').getBoundingClientRect().top-notice.getBoundingClientRect().top;
-     if(!style.backgroundImage.includes('comets.webp')||!(artHeight>0&&textTop>=artHeight))bad.push({id:'offline-policy',artHeight,textTop});
+     if(root.querySelector('[data-offline-policy],[data-offline-refund]'))bad.push({id:'unexpected offline notice on a save without a refund'});
+     const first=root.querySelector('#shop-list>.card');
+     if(!first || !first.hasAttribute('data-comet-card') || !getComputedStyle(first).backgroundImage.includes('comets.webp'))bad.push({id:'missing first illustrated Comet upgrade'});
     }
     if(screen==='spirits'){
      root.querySelectorAll('[data-wisp-card]').forEach(card=>{

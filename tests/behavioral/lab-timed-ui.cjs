@@ -34,7 +34,19 @@ module.exports=async function({send,ev,pause,check,records,args}){
   }
   await install(seed());
   check(await ev(range+'.getClientRects().length>0 && '+hours+'.getClientRects().length>0 && !document.querySelector("[data-study-use-motes],[data-study-details]")'),'direct controls, no old panel/recurring toggle');
-  check(await ev('(()=>{var r=document.querySelector("[data-running-study=guardmastery]"),bad=[];r.querySelectorAll("button,input,select,.effect-note").forEach(e=>{var b=e.getBoundingClientRect();if(b.left<0||b.right>innerWidth+1||e.scrollWidth>e.clientWidth+1)bad.push(e.outerHTML);if(e.matches("button,input,select")&&(b.width<44||b.height<44))bad.push(e.outerHTML)});return !bad.length&&document.documentElement.scrollWidth<=innerWidth+1;})()'),'fit and44px targets '+JSON.stringify({width,scale,motion}));
+  const badTargets=await ev(`(()=>{
+    const card=document.querySelector('[data-running-study=guardmastery]'), bad=[];
+    card.querySelectorAll('button,input,select,.effect-note').forEach(e=>{
+      const r=e.getBoundingClientRect();
+      if(r.left<0 || r.right>innerWidth+1 || e.scrollWidth>e.clientWidth+1 ||
+         (e.matches('button,input,select') && (r.width<44 || r.height<44))){
+        bad.push([e.className,e.textContent.trim().slice(0,40),r.left,r.right,r.height,e.clientWidth,e.scrollWidth]);
+      }
+    });
+    if(document.documentElement.scrollWidth>innerWidth+1)bad.push(['page',document.documentElement.scrollWidth,innerWidth]);
+    return bad;
+  })()`);
+  check(badTargets.length===0,'Fit and 44px targets '+JSON.stringify({width,scale,motion,badTargets}));
   check(await ev(range+'.type==="range"&&'+range+'.min==="0"&&'+range+'.max==="7"&&'+range+'.step==="1"'),'exact eight speed steps');
   check(await ev('(()=>{var c=document.querySelector("[data-running-study=guardmastery]"),t=c.querySelector(".study-title")||c.querySelector(".study-select strong"),b=c.querySelector(".study-level");return t.textContent==="Guardian\'s Mastery"&&b.textContent==="Lv. 0 / 500"&&!/Next completion|Paid speed|Buy now|per level|Speed queue/i.test(c.textContent)&&c.textContent.includes("Current: +0%")&&!c.textContent.includes("Next: +20%");})()'),'name, current badge and concise effects; obsolete copy absent');
   await ev(range+'.focus();window.originalRange='+range+';window.beforePreview=JSON.stringify(uiRegression.get());window.beforeSaves=JSON.stringify(uiRegression.saves())');

@@ -28,7 +28,7 @@ window.runR3DestinationsQa = function(b,ctx,assert){
   ok(!q('#tab-spirits .chapter-head,#tab-forge .chapter-head,#tab-research .chapter-head'),'marked banners removed');
   ok(!q('#roster-journey') && !!q('#spirit-list [data-wisp-card]'),'roster strip removed and Wisp cards retained');
   ok(!q('.formation-best-now,[id^=formation-best-now]'),'marked recommendation block removed');
-  ok(q('#tab-ascend .chapter-head') && q('#tab-deeds .chapter-head'),'Ascend and Deeds banners retained');
+  ok(!q('#tab-ascend .chapter-head,#tab-deeds .chapter-head') && q('#tab-ascend h2') && q('#tab-deeds h2'),'Ascend and Deeds retain accessible headings without decorative banners');
   ok(q('#tab-research .section-sub').textContent==='Select a Lab to choose research.','visible content explains direct Lab selection');
   ok(q('#node-list').closest('.tab-panel').id==='tab-ascend','Ascension Tree remains under Ascend');
   nav.forEach(function(btn){

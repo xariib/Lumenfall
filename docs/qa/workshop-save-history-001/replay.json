@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "baseline": "40138ae777278d428a87680718d0478772d3ba04",
+  "baselineSource": "329e9704ca91360050d22c872ad3c1b0689d04847bd2c7bcabd46150a14fca0c",
+  "source": "653f3d1e78851591425d7fce09f1b558e6f3b99f8ba76749d7fd79e63fcc88f0",
+  "node": "v24.22.3",
+  "command": "node tests/behavioral/offline-catchup.cjs --generate-swift-golden",
+  "secondsPerWindow": 28800,
+  "baselineAndCandidateMatchReleasedEndpoints": true,
+  "phases": [
+    {
+      "kills": 378,
+      "ascends": 0,
+      "prisms": 0,
+      "stateSha256": "0471cec093a716b9f78d6040ada1e5d05938f8246b78c72e650da705f4e91cb7"
+    },
+    {
+      "kills": 839,
+      "ascends": 0,
+      "prisms": 0,
+      "stateSha256": "7f48879dc8262c55abd64905f5a0e434e2eb3da00527afb1b547d0ec6011319d"
+    },
+    {
+      "kills": 800,
+      "ascends": 0,
+      "prisms": 0,
+      "stateSha256": "57229b4705ef268c01fb5520cd98d0f14bb64f59386edc81b7b7012f3a525c54"
+    },
+    {
+      "kills": 800,
+      "ascends": 0,
+      "prisms": 0,
+      "stateSha256": "dedc486357c6c1da3fb30017623466d000f0726d499b85b39a068510a07ba181"
+    }
+  ]
+}

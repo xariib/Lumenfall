@@ -28,12 +28,12 @@ async function run(){
   // gameplay frozen but let entrance transforms settle before target geometry.
   await evaluate("document.querySelector('#qa-result').style.display='none';document.body.classList.remove('app-paused');window.__offline12hRenderHud();document.querySelector('#toast').classList.remove('show')");
   const observation=await evaluate(`(async()=>{
-   const b=window.__lumenfallQaBridge;let card=document.querySelector('[data-offline-policy]');card.scrollIntoView({block:'center'});
+   const b=window.__lumenfallQaBridge;let card=document.querySelector('[data-offline-refund]');card.scrollIntoView({block:'center'});
    const measure=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return {text:e.textContent,w:r.width,h:r.height,left:r.left,right:r.right,font:s.fontSize,color:s.color,bg:s.backgroundColor};};
    const before=JSON.stringify(b.getState());document.querySelector('[data-comet-card=astralcore]').focus({preventScroll:true});const focused=document.activeElement;
    if(focused.dataset.cometCard!=='astralcore')throw Error('Actual remaining investment card receives keyboard focus');
    b.upgradeClarity.render();const focusKept=document.activeElement.isConnected&&document.activeElement.dataset.cometCard==='astralcore';
-   await new Promise(resolve=>setTimeout(resolve,450));card=document.querySelector('[data-offline-policy]');card.scrollIntoView({block:'center'});
+   await new Promise(resolve=>setTimeout(resolve,450));card=document.querySelector('[data-offline-refund]');card.scrollIntoView({block:'center'});
    return {width:innerWidth,card:measure(card),lines:Array.from(card.querySelectorAll('.name,.desc')).map(measure),overflow:card.scrollWidth-card.clientWidth,
     controls:Array.from(document.querySelectorAll('#shop-list button')).map(measure),retiredAbsent:!document.querySelector('[data-shop=offline24],[data-shop=offline48],[data-node=reserves]'),
     state:b.getState(),renderPure:before===JSON.stringify(b.getState()),focusKept,outline:getComputedStyle(document.activeElement).outlineStyle,
@@ -43,7 +43,7 @@ async function run(){
   })()`);
   records.push({width,scale,...observation});
   assert(observation.retiredAbsent&&observation.retiredUnlockAbsent&&observation.renderPure&&observation.focusKept);assert.notEqual(observation.outline,'none');assert.equal(observation.errors.length,0);
-  assert.equal(observation.state.prisms,132);assert.equal(observation.state.comets,400);assert(observation.card.text.includes('12-hour limit'));assert(observation.card.text.includes('300 Comets and 32 Prisms'));
+  assert.equal(observation.state.prisms,132);assert.equal(observation.state.comets,400);assert(observation.card.text.includes('Offline upgrade refund'));assert(observation.card.text.includes('300 Comets and 32 Prisms'));
   assert(observation.card.w>0&&observation.card.h>0&&observation.card.left>=0&&observation.card.right<=width+1);assert(observation.overflow<=1,'notice text wraps');assert(observation.controls.every(r=>r.w>=44&&r.h>=44),'remaining shop controls meet 44px');
   function rgb(value){return value.match(/[\d.]+/g).slice(0,3).map(Number);}
   function luminance(rgb){const c=rgb.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;});return .2126*c[0]+.7152*c[1]+.0722*c[2];}
