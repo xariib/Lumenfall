@@ -16,4 +16,8 @@ Both phone profiles on the private ChatGPT Site passed six gameplay scenarios. F
 
 The full Rift layout suite passed 715 checks across 18 profiles and rejected five deliberate regressions. Real Chromium 60 and 91 at 320 × 520 and 320 × 616 displayed all five colored party indicators inside their cards. Enemy labels and creature art retained clearance on all 24 regular and boss samples. [Browser compatibility receipt](../qa/rift-party-light-001/compat.json)
 
-Status is in progress. [PR #111](https://github.com/xariib/Lumenfall/pull/111) is under validation at `55070aa9`. Next integrate the passing PR, verify the signed Android upgrade and publish through the in-game feed.
+## Integration
+
+All eight PR workflows passed. In the first shared UI run, Chrome timed out reporting its version before the phone-menu test reached its first assertion. That test passed all 89 assertions locally and the retry passed on GitHub. [Shared UI validation](https://github.com/xariib/Lumenfall/actions/runs/48870124710)
+
+[PR #111](https://github.com/xariib/Lumenfall/pull/111) merged at [`95c8c912`](https://github.com/xariib/Lumenfall/commit/95c8c91238381d6ac4995c78b09a1e4727225211). A full tree comparison against the validated PR head `55070aa9` matched. Owner self-review covered the UI diff, lookup against combat state, existing save and selection behavior, accessible names, compatibility and the new regression. The nine integrated workflows and [signed Android build](https://github.com/xariib/Lumenfall/actions/runs/48874976561) are running. Next verify the signed upgrade and publish through the in-game feed.
