@@ -74,7 +74,7 @@ driver=driver.slice(0,start)+String.raw`
   let reloaded=false;for(let i=0;i<150&&!reloaded;i++){try{reloaded=await ev('!window.__riftReloadToken&&!!window.prismQa&&prismQa.initialized()');}catch(_){}if(!reloaded)await pause(30);}
   ok(reloaded,'reload reaches a newly initialized document');await ready();await ev('prismQa.fixture()');
   ok(await ev("!document.querySelector('#rift-guidance-slot,#rift-guidance-toggle')"),'legacy shown preference cannot restore hints on reload');
-  ok(await run('!!document.getElementById("late-power-guide")&&typeof openPowerAdvice==="function"'),'Workshop power advice retained');
+  ok(await run('!document.getElementById("late-power-guide")'),'Wisp roster omits Next power');
   if(width===390 && scale===1 && motion==='no-preference'){
    await run("state.depth=300;state.maxDepthEver=301;state.activeParty=['ember','tide','stone','gale','void'];state.cometTrial={id:'quiet',target:300,phase:'active',failed:false};spawnEnemy(false);renderAll()");
    const compactWallets=[[480,320,1e300],[568,320,1e300],[740,360,1e300],[320,480,1e300],
@@ -141,7 +141,7 @@ driver=driver.slice(0,start)+String.raw`
    ok(await run('state.totalTaps===1'),'the endgame touch registers exactly one Guardian attack');
    ok(await ev("document.getElementById('rift-push-btn').disabled && document.getElementById('rift-push-btn').textContent==='Push complete' && document.getElementById('rift-forward-one').disabled"),'completed Push and final forward control are disabled');
    await run("activateTab('spirits')");
-   ok(await ev("document.getElementById('late-power-action').textContent==='Cleared Rift 9007199254740992'"),'Wisp guidance displays the last cleared Rift');
+   ok(await run("latePowerAdvice().title==='Cleared Rift 9007199254740992' && !document.getElementById('late-power-guide')"),'final cleared Rift is retained without a roster callout');
    await run("activateTab('ascend')");
    await tap('#ascend-btn');
    ok(await run('state.ascendCount===101 && state.ascendRewardedDepth===9007199254740992 && !state.riftLimitCleared'),'real Ascend action retains the final clear and starts a new Push');
