@@ -36,10 +36,12 @@ function requireCenteredPointer(events, point, target) {
 async function settleMenuLayout(page) {
   await page.evaluate(`(async () => {
     const panel = document.querySelector('.tab-panel.active');
-    if (panel && typeof panel.getAnimations === 'function') {
-      const entrance = panel.getAnimations().filter(a => Number.isFinite(a.effect.getTiming().iterations));
-      await Promise.all(entrance.map(a => a.finished.catch(() => {})));
-    }
+    const tab = document.querySelector('nav.tabbar .active');
+    const animations = [];
+    if (panel && panel.getAnimations) animations.push(...panel.getAnimations());
+    if (tab && tab.getAnimations) animations.push(...tab.getAnimations({subtree:true}));
+    const finite = animations.filter(a => Number.isFinite(a.effect.getTiming().iterations));
+    await Promise.all(finite.map(a => a.finished.catch(() => {})));
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   })()`);
 }
@@ -76,6 +78,7 @@ async function tapInstalledControl(page, transform, selector, sendTap) {
     'Installed control receives touch ' + selector + ' ' + JSON.stringify(point));
   await sendTap(nativePoint(transform, point));
   requireCenteredPointer(await page.evaluate('window.installedControlInput'), point, selector);
+  await settleMenuLayout(page);
   return point;
 }
 

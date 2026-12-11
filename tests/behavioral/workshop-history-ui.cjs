@@ -121,4 +121,7 @@ module.exports = async function({ev, check, send, records}) {
   await assert.rejects(tapInstalledControl(page,transform,workshop,()=>touch(wrongPoint)),/Trusted native pointer/);
   check(await ev("document.querySelector('#tab-deeds').classList.contains('active')"),
     'a trusted tap on a different menu fails the intended Workshop check');
+  await tapInstalledControl(page,transform,'nav.tabbar [data-tab="battle"]',touch);
+  check(await ev(`getComputedStyle(document.querySelector('nav [data-tab="battle"]'),'::after').height==='4px'`),
+    'appearance checks see the settled Rift indicator after native navigation');
 };
