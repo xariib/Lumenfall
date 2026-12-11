@@ -2428,6 +2428,14 @@
   .stage .enemy-readout .hp-bar-track{flex:1;min-width:0;}
   .stage .enemy-readout .hp-bar-fill{display:block;}
   .stage .enemy-readout .hp-text{flex:none;margin:0;line-height:16px;}
+  .stage .enemy-stage.has-light-matchup{flex-direction:column;}
+  .stage .has-light-matchup .enemy-readout{position:relative;top:auto;left:auto;transform:none;flex:none;}
+  .stage .has-light-matchup .enemy-visuals{position:relative;top:auto;flex:1;min-height:0;width:100%;}
+  .enemy-matchup{display:block;color:#ede4cf;font-size:.75rem;line-height:1.3;text-align:center;}
+  .enemy-matchup[hidden],.enemy-matchup span[hidden]{display:none;}
+  .enemy-matchup span{display:block;}
+  .wisp-light-choice{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:6px 0 12px;color:var(--ink);}
+  .wisp-light-choice select{max-width:100%;min-height:44px;font:inherit;color:var(--ink);background:var(--bg-elev);border:1px solid var(--line);border-radius:8px;padding:4px 8px;}
   /* Keep floating creature art inside the ring even when an enlarged wallet shortens the arena. */
   .enemy-visuals{position:absolute;top:42px;right:0;bottom:0;left:0;z-index:1;isolation:isolate;display:flex;align-items:center;justify-content:center;padding:6px;pointer-events:none;}
   #tab-battle .stage .enemy-glyph{margin-top:0;max-height:calc(100% - 8px);}
@@ -3312,13 +3320,14 @@
 
         <div class="battle-row">
           <div class="enemy-stage-wrap">
-            <button type="button" class="enemy-stage" id="enemy-stage" aria-label="Tap enemy to attack" aria-describedby="enemy-name hp-text"><span class="guardian-label">Tap enemy to attack</span>
+            <button type="button" class="enemy-stage" id="enemy-stage" aria-label="Tap enemy to attack" aria-describedby="enemy-name hp-text enemy-matchup"><span class="guardian-label">Tap enemy to attack</span>
             <span class="enemy-readout">
               <span class="enemy-name" id="enemy-name">Hollow Wisp</span>
               <span class="hp-wrap">
                 <span class="hp-bar-track"><span class="hp-bar-fill" id="hp-fill"></span></span>
                 <span class="hp-text mono" id="hp-text">10 / 10</span>
               </span>
+              <span class="enemy-matchup" id="enemy-matchup" hidden><span id="enemy-light"></span><span id="enemy-skill" hidden></span></span>
             </span>
               <span class="enemy-visuals"><span class="comet-trail" aria-hidden="true"></span><span class="comet-crest" aria-hidden="true">✦</span>
               <svg class="rift-arena-field" viewBox="0 0 320 320" aria-hidden="true" focusable="false"><circle class="rift-enemy-field" cx="160" cy="160" r="132" fill="#0a1225"/></svg>
@@ -5395,6 +5404,105 @@ var DAILY_LOGIN_REWARDS = [
 var ENEMY_ADJ = ['Hollow','Dusk','Rift-Touched','Withering','Umbral','Ashen','Fractured','Silent','Creeping','Starved'];
 var ENEMY_NOUN = ['Wisp','Serpent','Stalker','Husk','Warden','Shade','Leech','Prowler','Effigy','Wraith','Arachnid','Scorpion','Mantis','Wyvern','Gargoyle','Behemoth','Revenant','Hydra','Watcher','Carapace','Basilisk','Crawler','Harrier'];
 
+var WISP_LIGHTS = {
+  ember:['Cinder','Amber'], tide:['Frost','Pearl'], stone:['Amber','Pearl'], gale:['Frost','Cinder'],
+  thorn:['Cinder','Frost'], void:['Pearl','Cinder'], aurora:['Pearl','Amber'], titan:['Amber','Frost']
+};
+var LIGHT_TYPES = {
+  Cinder:{mark:'▲', kelvin:'3,000 K', tone:'red', resist:'Pearl', species:['Carapace','Warden','Effigy','Scorpion','Gargoyle','Behemoth']},
+  Amber:{mark:'◆', kelvin:'4,000 K', tone:'orange', resist:'Cinder', species:['Shade','Wisp','Wraith','Revenant','Watcher']},
+  Pearl:{mark:'●', kelvin:'10,000 K', tone:'white', resist:'Frost', species:['Leech','Serpent','Husk','Hydra','Basilisk','Crawler']},
+  Frost:{mark:'✦', kelvin:'20,000 K', tone:'blue-white', resist:'Amber', species:['Stalker','Prowler','Arachnid','Mantis','Wyvern','Harrier']}
+};
+var SPECIES_WEAKNESS = Object.create(null);
+Object.keys(LIGHT_TYPES).forEach(function(light){
+  LIGHT_TYPES[light].species.forEach(function(species){SPECIES_WEAKNESS[species]=light;});
+});
+// Each phase describes the interval BEFORE the named transition. A healing
+// event is instantaneous. A living enemy changes phase before a coincident cast.
+var ENEMY_MOVES = {
+  Leech:[{seconds:12, event:'Mend', heal:0.10, next:0}],
+  Shade:[{seconds:12, event:'Dim', next:1}, {seconds:4, event:'Dim ends', damage:0.7, next:2},
+    {seconds:8, event:'Dim', next:1}],
+  Carapace:[{seconds:16, event:'Shell Rest', next:1}, {seconds:1, event:'Shielded heal', immune:true, heal:0.06, next:2},
+    {seconds:1, event:'Shell opens', immune:true, next:3}, {seconds:14, event:'Shell Rest', next:1}]
+};
+function enemySpecies(depth){
+  // Reduce before multiplying, including at the representable Rift limit.
+  return ENEMY_NOUN[(depth % ENEMY_NOUN.length)*7 % ENEMY_NOUN.length];
+}
+function lightSystemOpen(snapshot){
+  return !!snapshot.lightPresets && !snapshot.legacyDamagePending && snapshot.maxDepthEver>=11;
+}
+function lightWeakness(depth){
+  return depth>=11 && lightSystemOpen(state) ? SPECIES_WEAKNESS[enemySpecies(depth)] : '';
+}
+function normalizeLightPresets(source){
+  var presets={push:{},farm:{},boss:{},custom:{}};
+  Object.keys(presets).forEach(function(name){
+    var saved=source && source[name];
+    if(!isPlainObject(saved))return;
+    SPIRITS.forEach(function(sp){
+      if(saved[sp.id]===WISP_LIGHTS[sp.id][1])presets[name][sp.id]=saved[sp.id];
+    });
+  });
+  return presets;
+}
+function selectedWispLight(id){
+  var choices=state.lightPresets && state.lightPresets[state.activeFormationPreset || 'custom'];
+  return choices && choices[id] || WISP_LIGHTS[id][0];
+}
+function setWispLight(id,light){
+  if(!flushLiveProgress() || !lightSystemOpen(state) || !state.spirits[id] ||
+     !WISP_LIGHTS[id] || WISP_LIGHTS[id].indexOf(light)<0)return false;
+  if(light===selectedWispLight(id))return true;
+  if(!cometCommitMutation(function(){
+    var choices=state.lightPresets[state.activeFormationPreset || 'custom'];
+    if(light===WISP_LIGHTS[id][0])delete choices[id];
+    else choices[id]=light;
+  }))return false;
+  renderWispDamage();
+  updateBattleFast();
+  return true;
+}
+function wispMatchup(id,weak){
+  if(!weak)return 1;
+  var light=selectedWispLight(id);
+  return light===weak ? 1.4 : light===LIGHT_TYPES[weak].resist ? 0.8 : 1;
+}
+function enemyMoveFor(depth,snapshot){
+  return depth>=11 && !isBoss(depth) && lightSystemOpen(snapshot) ? ENEMY_MOVES[enemySpecies(depth)] : null;
+}
+function makeEnemyMove(depth,snapshot,saved){
+  var phases=enemyMoveFor(depth,snapshot);
+  if(!phases)return null;
+  if(saved && saved.depth===depth && Number.isInteger(saved.phase) && phases[saved.phase] &&
+     Number.isFinite(saved.left) && saved.left>=0 && saved.left<=phases[saved.phase].seconds){
+    return {depth:depth,phase:saved.phase,left:saved.left,fullHeals:Math.min(2,nonNegativeInt(saved.fullHeals,0))};
+  }
+  return {depth:depth,phase:0,left:phases[0].seconds,fullHeals:0};
+}
+function currentEnemyPhase(){
+  var move=state.enemyMove;
+  return move && move.depth===state.depth ? ENEMY_MOVES[enemySpecies(move.depth)][move.phase] : null;
+}
+function currentWispDamageFactor(depth){
+  var phase=depth===state.depth && currentEnemyPhase();
+  return phase && phase.immune ? 0 : phase && phase.damage || 1;
+}
+function resolveEnemyMove(){
+  var move=state.enemyMove;
+  if(!move || move.left>0)return false;
+  var phases=ENEMY_MOVES[enemySpecies(move.depth)],phase=phases[move.phase];
+  if(phase.heal){
+    state.enemyHp=Amount.min(state.enemyMaxHp,Amount.physicalAdd(state.enemyHp,Amount.mul(state.enemyMaxHp,phase.heal)));
+    move.fullHeals=Amount.ge(state.enemyHp,state.enemyMaxHp) ? Math.min(2,move.fullHeals+1) : 0;
+  }
+  move.phase=phase.next;
+  move.left=phases[move.phase].seconds;
+  return true;
+}
+
 var RIFT_ZONE_SPAN = 25;
 var RIFT_ZONES = [
   {name:'Starlit Verge', accent:'#d6b657'},
@@ -5443,7 +5551,7 @@ function freshState(){
     enemyDepth:0, enemyHp:0, enemyMaxHp:0, enemyIsLuminous:false,
     spirits:spirits, heroRarity:heroRarity, heroResource:heroResource, wispModules:wispModules, wispUltimate:wispUltimate, wispMastery:wispMastery, canonicalAutomationClock:{}, recruitmentEntitlements:recruitmentEntitlements, empowerQueue:empowerQueue, activeParty:['ember'],
     formationPresets:{push:['ember'],farm:['ember'],boss:['ember']}, activeFormationPreset:'push',
-    formationRebuild:null,
+    formationRebuild:null,lightPresets:{push:{},farm:{},boss:{},custom:{}},enemyMove:null,
     nodes:nodes, treeTrainingProgress:0, research:research, researchQueue:researchQueue,
     longStudyLevels:longStudyLevels, activeStudies:[], studySlotProjects:[null,null,null,null,null], pausedStudies:[], studyQueue:studyQueue, studyUseMotes:studyUseMotes, studySpeedTargets:studySpeedTargets,
     achieved:achieved, owned:owned, riftTheme:'default',
@@ -6061,6 +6169,10 @@ function normalizeCurrentSave(input,retainRecruitmentRefund,initializeSwiftRefun
   var history=normalizeSaveHistory(source.saveHistory);
   if(history)out.saveHistory=history;
   out.legacyDamagePending=source.legacyDamagePending===true;
+  // An absence saved by an earlier release settles under its original combat
+  // rules. The return transaction enables lights after crediting that absence.
+  if(source.lightPresets==null)delete out.lightPresets;
+  else out.lightPresets=normalizeLightPresets(source.lightPresets);
   var protection=source.reachedRiftProtection;
   if(protection!=null){
     if(!isPlainObject(protection) || !(Number.isFinite(protection.scale) && protection.scale>0 && protection.scale<=1) ||
@@ -6340,6 +6452,8 @@ function normalizeCurrentSave(input,retainRecruitmentRefund,initializeSwiftRefun
   else out.enemyHp = 0;
   out.enemyIsLuminous = strictBool(source.enemyIsLuminous,fresh.enemyIsLuminous);
   if(isBoss(out.enemyDepth)) out.enemyIsLuminous = false;
+  if(out.lightPresets)out.enemyMove=out.enemyDepth===out.depth ? makeEnemyMove(out.depth,out,source.enemyMove) : null;
+  else delete out.enemyMove;
 
   out.loginStreak = nonNegativeInt(source.loginStreak,fresh.loginStreak);
   out.questDay = typeof source.questDay==='string' && (source.questDay==='' || /^\d{4}-\d{2}-\d{2}$/.test(source.questDay)) ? source.questDay : '';
@@ -7588,12 +7702,13 @@ function wispResourcePower(sp,level){
   value=Amount.mul(value,astralFactor('astralcore'));
   wispResourcePowerCache[sp.id]={key:key,value:value};return value;
 }
-function totalActivePartyPower(){
+function totalActivePartyPower(weakness){
   var sum = 0;
   state.activeParty.forEach(function(id){
     var sp = SPIRITS.find(function(s){ return s.id===id; });
     if(!sp) return;
-    sum=Amount.physicalAdd(sum,wispPower(sp,state.spirits[id]||0));
+    var power=wispPower(sp,state.spirits[id]||0);
+    sum=Amount.physicalAdd(sum,weakness ? Amount.mul(power,wispMatchup(id,weakness)) : power);
   });
   return sum;
 }
@@ -7709,11 +7824,13 @@ function chipEffectivePower(id,buffFactor){
   if(state.activeParty.indexOf(id)===-1) return 0;
   var shareMult = Amount.mul(passiveGlobalPowerMult(),formationContextDamageMult(state.depth));
   if(buffFactor===undefined)buffFactor=simulationBuffMult(gameplayNowMs());
-  return Amount.mul(Amount.mul(wispPower(sp,state.spirits[id]||0),shareMult),buffFactor);
+  return Amount.mul(Amount.mul(Amount.mul(wispPower(sp,state.spirits[id]||0),shareMult),buffFactor),
+    wispMatchup(id,lightWeakness(state.depth))*currentWispDamageFactor(state.depth));
 }
 function wispBaseDps(sp){
   if(!sp || state.activeParty.indexOf(sp.id)===-1) return 0;
-  return Amount.mul(Amount.mul(wispPower(sp,state.spirits[sp.id]||0),passiveGlobalPowerMult()),formationContextDamageMult(state.depth));
+  return Amount.mul(Amount.mul(Amount.mul(wispPower(sp,state.spirits[sp.id]||0),passiveGlobalPowerMult()),
+    formationContextDamageMult(state.depth)),wispMatchup(sp.id,lightWeakness(state.depth)));
 }
 function guardianTapFlatBonus(){
   if(state.legacyDamagePending)return 20;
@@ -7733,15 +7850,19 @@ function guardianTapDamageAt(depth,partyBuffMult,ordinal){
   return damage;
 }
 function tapDamage(){
+  var phase=currentEnemyPhase();
+  if(phase && phase.immune)return 0;
   return guardianTapDamageAt(state.depth, simulationBuffMult(gameplayNowMs()));
 }
 function passiveWispDpsAt(depth){
+  var weak=lightWeakness(depth);
+  if(weak)return Amount.mul(Amount.mul(totalActivePartyPower(weak),passiveGlobalPowerMult()),formationContextDamageMult(depth));
   var contextual = Amount.div(formationContextDamageMult(depth),formationGeneralDamageMult());
   return Amount.mul(effectivePartyPower(),contextual);
 }
 function idleDps(buffFactor){
   if(buffFactor===undefined)buffFactor=simulationBuffMult(gameplayNowMs());
-  return Amount.mul(passiveWispDpsAt(state.depth),buffFactor);
+  return Amount.mul(Amount.mul(passiveWispDpsAt(state.depth),buffFactor),currentWispDamageFactor(state.depth));
 }
 function supportAbilityProfile(sp){
   var ultimate = !!(sp && ultimateUnlocked(sp.id));
@@ -7923,10 +8044,11 @@ function abilityUltimateMult(sp){
 function abilityRawBurst(sp,level){
   return Amount.mul(Amount.mul(Amount.mul(Amount.mul(wispPower(sp,level),abilityDamageCoefficient(sp)),abilityDamageModuleMult(sp)),abilityUltimateMult(sp)),researchFactor('arcanecal')*astralFactor('astralecho')*wispStudyDamageMult()*researchFactor('arcanetempering'));
 }
-function abilityBurstDamage(sp, depth){
-  var level = state.spirits[sp.id]||0;
+function abilityBurstDamage(sp, depth, level){
+  if(level===undefined)level=state.spirits[sp.id]||0;
   if(Amount.le(level,0)) return 0;
-  return Amount.mul(Amount.mul(abilityRawBurst(sp,level),formationContextDamageMult(depth)),bossAbilityDamageMult(depth));
+  var hit=Amount.mul(Amount.mul(abilityRawBurst(sp,level),formationContextDamageMult(depth)),bossAbilityDamageMult(depth));
+  return Amount.mul(hit,wispMatchup(sp.id,lightWeakness(depth)));
 }
 function abilityRewardRaw(sp,level,conductionLevel,ids){
   if(!sp || Amount.le(level,0)) return {lumen:0,shards:0};
@@ -8032,6 +8154,9 @@ function wispRoleSnapshot(depth,nowMs,ids,sustained){
     var rate=estimate ? (estimate.rates[sp.id]||0) : Amount.div(1,sp.abilityType==='support' ? supportCycleSeconds() : cycle);
     var ability=active ? Amount.mul(Amount.mul(abilityRawBurst(sp,level),bossAbilityDamageMult(depth)),rate) : 0;
     var tap=Amount.mul(Amount.mul(passive,0.02),tapFactor),rewards=active ? abilityRewardPerCast(sp,level,undefined,ids) : {lumen:0,shards:0};
+    var match=wispMatchup(sp.id,lightWeakness(depth))*(sustained ? 1 : currentWispDamageFactor(depth));
+    passive=Amount.mul(passive,match);
+    ability=Amount.mul(ability,match);
     rawPassive=Amount.physicalAdd(rawPassive,passive);rawAbility=Amount.physicalAdd(rawAbility,ability);rawTap=Amount.physicalAdd(rawTap,tap);
     return {id:sp.id,active:active,rawDps:Amount.physicalAdd(Amount.physicalAdd(passive,ability),tap),passiveDps:passive,abilityDps:ability,autoTapDps:tap,
       lumenPerCast:rewards.lumen,shardsPerCast:rewards.shards,supportDps:0,supportUptime:0,
@@ -8108,7 +8233,7 @@ function riftHealthScale(depth){
   }
   return scale;
 }
-function finishDamageMigration(){
+function finishWispPowerMigration(){
   if(!state.legacyDamagePending)return;
   var scale=1;
   SPIRITS.forEach(function(sp){
@@ -8121,6 +8246,12 @@ function finishDamageMigration(){
   scale=Math.min(scale,Amount.ratio(guardianTapBaseDamage(),oldTap));
   state.reachedRiftProtection={depth:state.maxDepthEver,scale:scale};
   restoreEnemyOrSpawn();
+}
+function finishDamageMigration(){
+  finishWispPowerMigration();
+  if(state.lightPresets)return;
+  state.lightPresets=normalizeLightPresets();
+  state.enemyMove=makeEnemyMove(state.depth,state);
 }
 function enemyHpFor(depth){
   var encounterMultiplier=isMilestoneBoss(depth)?9:isBoss(depth)?6:1;
@@ -8139,11 +8270,12 @@ function shardRewardFor(depth,luminous){
 }
 function enemyNameFor(depth){
   var adj = ENEMY_ADJ[depth % ENEMY_ADJ.length];
-  var noun = ENEMY_NOUN[(depth*7) % ENEMY_NOUN.length];
+  var noun = enemySpecies(depth);
   return isBoss(depth) ? ('The '+adj+' '+noun) : (adj+' '+noun);
 }
 
 function spawnEnemy(rollLuminous){
+  if(state.lightPresets)state.enemyMove=makeEnemyMove(state.depth,state);
   state.cometMeteorUsed=false;state.cometCalled=false;
   state.enemyDepth = state.depth;
   state.enemyMaxHp = enemyHpFor(state.depth);
@@ -8165,6 +8297,7 @@ function spawnEnemy(rollLuminous){
 }
 
 function restoreEnemyOrSpawn(){
+  if(state.lightPresets)state.enemyMove=makeEnemyMove(state.depth,state,state.enemyMove);
   var expectedMax = enemyHpFor(state.depth);
   if(Amount.wide(expectedMax)||Amount.wide(state.enemyMaxHp)||Amount.wide(state.enemyHp)){
     if(state.enemyDepth===state.depth&&Amount.valid(state.enemyMaxHp)&&Amount.gt(state.enemyMaxHp,0)&&Amount.valid(state.enemyHp)&&Amount.gt(state.enemyHp,0)){
@@ -8287,6 +8420,8 @@ function announceDepthMilestone(depth,previousMax){
 }
 
 function dealDamage(amount,allowSpill){
+  var phase=currentEnemyPhase();
+  if(phase && phase.immune)return false;
   var spill=allowSpill===false ? 0 : forgeSpillDamage(amount,state.enemyHp),run=ascendRunToken,mode=state.riftMode;
   state.enemyHp=Amount.physicalSub(state.enemyHp,amount);
   if(Amount.le(state.enemyHp,0)){
@@ -8534,7 +8669,7 @@ function doTap(stageEl){
   state.totalTaps=Amount.add(state.totalTaps,1);
   trackDaily('taps');
   forgeTapCharge();
-  spawnFloatNum(formatNum(dmg), stageEl,'damage');
+  spawnFloatNum(dmg ? formatNum(dmg) : 'Immune', stageEl,'damage');
   emitCombatVfx('tap',riftZoneFor(state.depth).accent);
   stageEl.classList.add('hit');
   setTimeout(function(){ stageEl.classList.remove('hit'); }, 90);
@@ -9713,7 +9848,7 @@ function triggerAbility(sp,level){
   var now=gameplayNowMs();
   if(Amount.gt(supportRecastSeconds(sp,now),SIM_EPS)) return false;
   var depth=state.depth,run=ascendRunToken;
-  var hit=Amount.mul(Amount.mul(abilityRawBurst(sp,level),formationContextDamageMult(depth)),bossAbilityDamageMult(depth));
+  var hit=Amount.mul(abilityBurstDamage(sp,depth,level),currentWispDamageFactor(depth));
   var rewards=forgeAbilityRewards(sp,level,hit,state.enemyHp);
   if(Amount.gt(rewards.shards,0)) state.shards=creditAmount(state.shards,rewards.shards);
   if(Amount.gt(rewards.lumen,0)) gainLumen(rewards.lumen);
@@ -10034,7 +10169,7 @@ function setupOverlayFocus(){
 
 function cacheEls(){
   ['hud-lumen','hud-shard','hud-mote','hud-prism','hud-comet','hud-sigil','wisp-action-cue','depth-label','rift-back-one','rift-forward-one','rift-push-btn','rift-farm-btn','lab-capacity-badge','enemy-name','buff-indicator','enemy-stage','enemy-glyph',
-   'hp-fill','hp-text','stat-tap','stat-idle','spirit-list','wisp-party-dps','formation-presets','bond-card','bond-summary','rift-party','boss-combat','research-list','study-list',
+   'hp-fill','hp-text','enemy-matchup','enemy-light','enemy-skill','stat-tap','stat-idle','spirit-list','wisp-party-dps','formation-presets','bond-card','bond-summary','rift-party','boss-combat','research-list','study-list',
    'prism-preview','ascend-btn','ascend-note','auto-ascend-controls','node-list','ach-list','shop-list','comet-commands','comet-journal','legacy-comet-trials','comet-claim-history','theme-list','manifesto','toast',
    'daily-streak-badge','daily-quest-list','settings-overlay','settings-home','settings-encyclopedia','settings-title','settings-back','encyclopedia-content'
   ].forEach(function(id){ els[id]=document.getElementById(id); });
@@ -10375,6 +10510,23 @@ function nextRiftObjective(){
   goal.progress = Math.max(0,Math.min(100,Math.round((p-previousBoss)/10*100)));
   return goal;
 }
+function renderEnemyMatchup(){
+  var weak=lightWeakness(state.depth),root=els['enemy-matchup'];
+  root.hidden=!weak;
+  els['enemy-stage'].classList.toggle('has-light-matchup',!!weak);
+  if(!weak)return;
+  var resist=LIGHT_TYPES[weak].resist;
+  setLiveText(els['enemy-light'],'Weak to '+LIGHT_TYPES[weak].mark+' '+weak+' · Resists '+LIGHT_TYPES[resist].mark+' '+resist);
+  var phase=currentEnemyPhase(),skill=els['enemy-skill'];
+  skill.hidden=!phase;
+  if(!phase)return;
+  var description=phase.event;
+  if(phase.immune)description='Immune · '+description;
+  if(phase.heal)description+=' +'+Math.round(100*phase.heal)+'% HP';
+  if(description==='Dim')description+=' (−30% Wisp damage)';
+  if(phase.damage)description='Wisps dimmed −30% · ends';
+  setLiveText(skill,description+' in '+Math.ceil(state.enemyMove.left)+'s');
+}
 var lastBattleDetailsAt=-Infinity;
 function updateBattleFast(live){
   // HP and charge keep the combat cadence. Advice and static encounter details
@@ -10385,6 +10537,7 @@ function updateBattleFast(live){
   var hpPercent=Amount.gt(state.enemyMaxHp,0)?Math.max(0,100*Amount.ratio(state.enemyHp,state.enemyMaxHp)):0;
   els['hp-fill'].style.transform='scaleX('+(hpPercent/100)+')';
   setLiveText(els['hp-text'],formatRiftNumber(Amount.max(0,state.enemyHp))+' / '+formatRiftNumber(state.enemyMaxHp));
+  renderEnemyMatchup();
   renderHud();
   var detailsKey=state.depth+'|'+!!state.enemyIsLuminous;
   var detailTime=simulationWorkNow();
@@ -10404,7 +10557,7 @@ function updateBattleFast(live){
   if(els['depth-label']._liveMarkup!==depthMarkup){els['depth-label'].innerHTML=depthMarkup;els['depth-label']._liveMarkup=depthMarkup;}
   setLiveAttribute(els['depth-label'],'aria-label','Rift '+state.depth+(isBoss(state.depth)?' Boss':'')+' · '+zone.name);
   var enemyTitle=enemyNameFor(state.depth);
-  var creatureKind = ENEMY_NOUN[Amount.mod(Amount.mul(state.depth,7),ENEMY_NOUN.length)].toLowerCase();
+  var creatureKind = enemySpecies(state.depth).toLowerCase();
   setLiveText(els['enemy-name'],Amount.add(state.enemyIsLuminous ? 'Luminous ' : '',enemyTitle));
   var creatureEl = els['enemy-glyph'];
   if(creatureEl.getAttribute('data-creature')!==creatureKind){
@@ -10664,8 +10817,9 @@ function wispDamageMarkup(sp){
     '<section class="wisp-damage-details"><h3 class="wisp-section-title">Damage breakdown</h3><div class="wisp-damage-overview" data-damage-base><span data-damage-base-value></span><span data-damage-buff-value></span></div><dl>'+
     '<dt>Wisp Power</dt><dd data-damage-power></dd><dt>Passive upgrades</dt><dd data-damage-passive></dd>'+
     '<dt>Rift damage Bonds</dt><dd data-damage-bonds></dd><dt>Current Support</dt><dd data-damage-support></dd>'+
+    (lightSystemOpen(state)?'<dt>Light and enemy move</dt><dd data-damage-light></dd>':'')+
     '<dt>Ability per cast</dt><dd data-damage-ability></dd><dt>Empower gain</dt><dd data-damage-next></dd></dl>'+
-    '<p>Passive DPS = Wisp Power × passive upgrades × Rift damage Bonds × current Support. Ability damage is a separate hit. From Lv. 95 onward, each Empower adds up to 4% Power.'+
+    '<p>Passive DPS = Wisp Power × passive upgrades × Rift damage Bonds × current Support'+(lightSystemOpen(state)?' × light and enemy move':'')+'. Ability damage is a separate hit. From Lv. 95 onward, each Empower adds up to 4% Power.'+
     (sp.id==='ember'?' Ember’s direct damage grows more slowly after Lv. 75. Its Formation Bonds benefit the team.':'')+'</p>'+
     '</section></div>';
 }
@@ -10686,7 +10840,8 @@ function renderWispDamage(){
     value('[data-damage-passive]','×'+Number(passiveGlobalPowerMult().toFixed(3)));
     value('[data-damage-bonds]',active ? '×'+Number(formationContextDamageMult(state.depth).toFixed(3)) : 'Inactive');
     value('[data-damage-support]',active ? '×'+Number(buffFactor.toFixed(3)) : 'Inactive');
-    value('[data-damage-ability]',active && level>0 ? formatRiftNumber(abilityBurstDamage(sp,state.depth))+' damage' : 'Inactive');
+    value('[data-damage-light]','×'+Number((wispMatchup(sp.id,lightWeakness(state.depth))*currentWispDamageFactor(state.depth)).toFixed(2)));
+    value('[data-damage-ability]',active && level>0 ? formatRiftNumber(Amount.mul(abilityBurstDamage(sp,state.depth),currentWispDamageFactor(state.depth)))+' damage' : 'Inactive');
     value('[data-damage-next]',level>0 && level<10000 ? '+'+Number((100*(Amount.ratio(wispPower(sp,level+1),power)-1)).toFixed(2))+'% Power' : level>=10000 ? 'Level maxed' : 'Recruit first');
   });
 }
@@ -10713,7 +10868,7 @@ function renderWispRoles(){
 }
 // Purchases can disable their own control. Keep the same Wisp and exact scroll
 // instead of moving focus and the viewport to another enabled action.
-var WISP_ACTION_KEYS=['empower','rarity','module','ultimate','mastery','sigil-resonate','empower-queue','toggle','wisp-details','damage-details','ability-details','wisp-back'];
+var WISP_ACTION_KEYS=['empower','rarity','module','ultimate','mastery','sigil-resonate','empower-queue','toggle','wisp-details','damage-details','ability-details','wisp-back','wisp-light'];
 function wispActionLayoutTop(el){
   // Layout offsets exclude the temporary transforms used by reward pulses.
   var top=0;
@@ -10859,6 +11014,19 @@ function arrangeWispCards(){
     card.hidden=!!managedWispId&&!managing;
     if(card.classList.contains('locked'))return;
     var management=document.createElement('div');management.className='wisp-management';management.id='wisp-management-'+id;management.hidden=!managing;
+    if(lightSystemOpen(state) && state.spirits[id]>0){
+      var label=document.createElement('label');
+      label.className='wisp-light-choice';
+      label.innerHTML='<span>Damage light</span><select data-wisp-light="'+id+'" aria-label="Damage light for '+sp.name+'">'+
+        WISP_LIGHTS[id].map(function(light){
+          var type=LIGHT_TYPES[light];
+          return '<option value="'+light+'">'+type.mark+' '+light+' · '+type.tone+' · '+type.kelvin+'</option>';
+        }).join('')+'</select>';
+      var select=label.querySelector('select');
+      select.value=selectedWispLight(id);
+      select.addEventListener('change',function(){if(!setWispLight(id,select.value))select.value=selectedWispLight(id);});
+      management.appendChild(label);
+    }
     // Keep each existing quote, purchase and explanation in one DOM owner.
     var rarity=card.querySelector('.wisp-rarity-info');
     if(rarity){var title=document.createElement('h3');title.className='wisp-section-title';title.textContent='Rarity';rarity.insertBefore(title,rarity.firstChild);}
@@ -10899,7 +11067,7 @@ function renderSpirits(keepScroll){
   var focusedFinalUpgrade=document.activeElement && (document.activeElement.dataset.module || document.activeElement.dataset.ultimate);
   renderFormationBonds();
   lockedRosterWisps=[];
-  nextRosterUpgradeRift=Infinity;
+  nextRosterUpgradeRift=state.maxDepthEver<11 ? 11 : Infinity;
   var chosenMembers = chosenFormationMembers();
   var html = '';
   // Sort a presentation-only copy; simulation and saved party order are unchanged.
@@ -12673,7 +12841,7 @@ function simulationBuffMult(nowMs,clock){
   return Math.max(legacy,known);
 }
 function simulationPassiveDps(nowMs,clock){
-  var dps=Amount.mul(passiveWispDpsAt(state.depth),simulationBuffMult(nowMs,clock));
+  var dps=idleDps(simulationBuffMult(nowMs,clock));
   return state.riftMode==='farm' ? Amount.min(dps,Amount.mul(state.enemyMaxHp||enemyHpFor(state.depth),ENDLESS_PROGRESSION.farmPassiveKillsPerSecond)) : dps;
 }
 function simulationNextBuffSeconds(nowMs,clock){
@@ -13128,7 +13296,9 @@ function simulationWholeHpUnits(damage,maxHp){
   return quotient;
 }
 function simulationPassiveKillSeconds(dps){
-  if(state.riftMode==='farm') return Infinity;
+  // Ordinary Farm can batch equivalent kills. A timed enemy owns its clock
+  // and a kill must start the next encounter at its actual timestamp.
+  if(state.riftMode==='farm' && !state.enemyMove) return Infinity;
   if(isBoss(state.depth)){
     var net = Amount.physicalSub(dps,Amount.mul(state.enemyMaxHp,bossRegenRate(state.depth)));
     return Amount.gt(net,0) ? Amount.max(0,Amount.ratio(state.enemyHp,net)) : Infinity;
@@ -13146,7 +13316,8 @@ function simulationApplyPushPassive(elapsedSec,dps,policy,summary){
   if(Amount.le(state.enemyHp,SIM_EPS)) simulationDefeatEnemy(policy,summary);
 }
 function simulationDealDiscreteDamage(amount,policy,summary,allowSpill){
-  if(Amount.le(amount,0)) return false;
+  var phase=currentEnemyPhase();
+  if(Amount.le(amount,0) || phase && phase.immune) return false;
   var spill=allowSpill===false ? 0 : forgeSpillDamage(amount,state.enemyHp),run=ascendRunToken,mode=state.riftMode;
   state.enemyHp=Amount.physicalSub(state.enemyHp,amount);
   if(Amount.le(state.enemyHp,SIM_EPS)){
@@ -13159,7 +13330,7 @@ function simulationDealDiscreteDamage(amount,policy,summary,allowSpill){
 function simulationTriggerAbility(sp,level,nowMs,policy,summary,clock){
   if(Amount.gt(supportRecastSeconds(sp,nowMs,clock),SIM_EPS)) return false;
   var depth=state.depth,run=ascendRunToken;
-  var hit=Amount.mul(Amount.mul(abilityRawBurst(sp,level),formationContextDamageMult(depth)),bossAbilityDamageMult(depth));
+  var hit=Amount.mul(abilityBurstDamage(sp,depth,level),currentWispDamageFactor(depth));
   var rewards=forgeAbilityRewards(sp,level,hit,state.enemyHp);
   var rewardScale=simulationRewardScale(policy);
   if(summary._cycle)summary._cycle.gain(Amount.mul(rewards.lumen,rewardScale),Amount.mul(rewards.shards,rewardScale),sp.id);
@@ -13210,7 +13381,10 @@ function simulationProcessAutoTap(nowMs,policy,summary,clock){
     trackDaily('taps');
     var damage=guardianTapDamageAt(state.depth,simulationBuffMult(nowMs,clock),state.totalTaps);
     forgeTapCharge();
-    if(policy.visual) spawnFloatNum(Amount.add('+',formatNum(damage)),els['enemy-stage']);
+    if(policy.visual){
+      var phase=currentEnemyPhase();
+      spawnFloatNum(phase && phase.immune ? 'Immune' : Amount.add('+',formatNum(damage)),els['enemy-stage']);
+    }
     simulationDealDiscreteDamage(damage,policy,summary);
     processed++;
     if(Amount.gt(processed,10)) throw new Error('Authoritative simulation Auto-Tap guard exceeded');
@@ -13234,23 +13408,42 @@ function simulationProcessAutoEmpower(summary){
   }
   return processed;
 }
+function healingWallVerdict(depth){
+  var moves=enemyMoveFor(depth,state);
+  if(!moves || !moves.some(function(phase){return phase.heal;}))return 'uncertain';
+  var shell=enemySpecies(depth)==='Carapace',period=moves[0].seconds,open=period-(shell ? 2 : 0);
+  var maxHp=state.enemyDepth===depth ? state.enemyMaxHp : enemyHpFor(depth);
+  var heal=Amount.mul(maxHp,shell ? 0.06 : 0.10);
+  var damage=Amount.mul(sustainedCombatDps(depth),open);
+  var burst=poweredActiveIds().reduce(function(total,id){
+    var sp=SPIRITS.find(function(item){return item.id===id;});
+    return Amount.physicalAdd(total,abilityBurstDamage(sp,depth));
+  },0);
+  if(Amount.gt(damage,heal) || Amount.ge(burst,maxHp))return 'sustained';
+  // A full charge bar can break through a heal even below the mean rate.
+  return Amount.lt(Amount.physicalAdd(burst,damage),maxHp) ? 'wall' : 'uncertain';
+}
+function automatedWallAt(depth){
+  if(isBoss(depth))return forgeBossPolicyActive() ? forgeBossAssessment(depth).verdict==='wall' : !isFinite(estimatedBossKillSeconds(depth));
+  return !!state.enemyMove && state.enemyMove.fullHeals>=2 && healingWallVerdict(depth)==='wall';
+}
 function simulationNextBossRetreatSeconds(nowMs,policy){
-  if(!policy.allowBossRetreat || state.riftMode==='farm' || !isBoss(state.depth)) return Infinity;
-  if(forgeBossPolicyActive()){if(forgeBossAssessment(state.depth).verdict!=='wall') return Infinity;}
-  else if(isFinite(estimatedBossKillSeconds(state.depth))) return Infinity;
+  if(!policy.allowBossRetreat || state.riftMode==='farm' || !automatedWallAt(state.depth)) return Infinity;
   return Math.max(0,(policy.bossRetreatNotBeforeMs-nowMs)/1000);
 }
 function simulationMaybeRetreatFromBoss(policy,summary,nowMs){
-  if(!policy.allowBossRetreat || state.riftMode==='farm' || !isBoss(state.depth)) return false;
+  if(!policy.allowBossRetreat || state.riftMode==='farm') return false;
   // Background intent contract: a brief screen lock keeps the selected Push
   // Boss. Only an impossible sustained-DPS wall that survives the uninterrupted
   // offline grace may switch to Farm (5 minutes, or the purchased Tree floor).
   if(nowMs+SIM_EPS*1000 < policy.bossRetreatNotBeforeMs) return false;
-  if(forgeBossPolicyActive()){if(forgeBossAssessment(state.depth).verdict!=='wall') return false;}
-  else if(isFinite(estimatedBossKillSeconds(state.depth))) return false;
+  if(!automatedWallAt(state.depth))return false;
   if(state.depth<=1) return false;
   state.farmReturnDepth = state.depth;
   state.farmDepth = highestFarmableDepth(state.farmReturnDepth);
+  if(!isBoss(state.depth) || healingWallVerdict(state.farmDepth)==='wall'){
+    while(enemyMoveFor(state.farmDepth,state))state.farmDepth=highestFarmableDepth(state.farmDepth);
+  }
   state.farmAutoResume = true;
   state.riftMode = 'farm';
   state.depth = state.farmDepth;
@@ -13260,9 +13453,10 @@ function simulationMaybeRetreatFromBoss(policy,summary,nowMs){
   return true;
 }
 function simulationMaybeRetryBoss(policy,summary){
-  if(!policy.allowBossRetreat || state.riftMode!=='farm' || !state.farmAutoResume || !state.farmReturnDepth || !isBoss(state.farmReturnDepth)) return false;
+  if(!policy.allowBossRetreat || state.riftMode!=='farm' || !state.farmAutoResume || !state.farmReturnDepth) return false;
   var retryDepth = state.farmReturnDepth;
-  if(forgeBossPolicyActive()){if(forgeBossAssessment(retryDepth).verdict!=='sustained') return false;}
+  if(!isBoss(retryDepth)){if(healingWallVerdict(retryDepth)!=='sustained')return false;}
+  else if(forgeBossPolicyActive()){if(forgeBossAssessment(retryDepth).verdict!=='sustained') return false;}
   else if(!isFinite(estimatedBossKillSeconds(retryDepth))) return false;
   state.depth = retryDepth;
   state.riftMode = 'push';
@@ -13275,7 +13469,7 @@ function simulationMaybeRetryBoss(policy,summary){
 }
 function simulationResolveTimestamp(nowMs,elapsedSec,policy,summary,clock){
   policy.nowMs=nowMs;
-  var actions = 0;
+  var actions = resolveEnemyMove() ? 1 : 0;
   var ascendsBefore;
 
   if(simulationExpireBuff(nowMs,clock)){
@@ -14547,6 +14741,8 @@ function advanceAuthoritativeTime(elapsedSec,options){
     var studyStep = simulationNextStudySeconds(nowMs,simulationClockPosition());
     var buffStep = simulationNextBuffSeconds(nowMs,simulationClockPosition());
     var bossRetreatStep = simulationNextBossRetreatSeconds(nowMs,policy);
+    var move=state.enemyMove,moveStep=move ? move.left : Infinity;
+    var killStep=simulationPassiveKillSeconds(dps);
 
     next = Amount.min(next,abilityStep);
     next = Amount.min(next,autoTapStep);
@@ -14554,6 +14750,7 @@ function advanceAuthoritativeTime(elapsedSec,options){
     next = Amount.min(next,studyStep);
     next = Amount.min(next,buffStep);
     next = Amount.min(next,bossRetreatStep);
+    next = Amount.min(next,moveStep,killStep);
 
     var farmGridStep = Infinity;
     var economyStep = Infinity;
@@ -14562,12 +14759,10 @@ function advanceAuthoritativeTime(elapsedSec,options){
       economyStep = simulationFarmEconomyBoundarySeconds(dps,rewardScale,nowMs,simulationClockPosition());
       next = Amount.min(next,farmGridStep);
       next = Amount.min(next,economyStep);
-    } else {
-      next = Amount.min(next,simulationPassiveKillSeconds(dps));
     }
 
     if(!Amount.valid(next)) next = remaining;
-    next=binaryClock?binaryClock.minimumRemaining([abilityStep,autoTapStep,autoEmpowerStep,studyStep,buffStep,bossRetreatStep,farmGridStep,economyStep,state.riftMode==='push'?simulationPassiveKillSeconds(dps):Infinity]):Amount.max(0,Amount.min(remaining,next));
+    next=binaryClock?binaryClock.minimumRemaining([abilityStep,autoTapStep,autoEmpowerStep,studyStep,buffStep,bossRetreatStep,moveStep,farmGridStep,economyStep,killStep]):Amount.max(0,Amount.min(remaining,next));
     var hitsFarmGrid = state.riftMode==='farm' && next===farmGridStep;
     var hitsWindowEnd = next===remaining;
     var diagnosticEventKinds = [];
@@ -14602,7 +14797,7 @@ function advanceAuthoritativeTime(elapsedSec,options){
     // subtraction literally cannot advance the remaining clock and no state
     // event fires.
     if(Amount.gt(next,0)){
-      if(summary._cycle)summary._cycle.interval(next,summary._cycle.capturesResources()&&physicalDurationOrder(next,abilityStep)===0&&[remaining,autoTapStep,autoEmpowerStep,studyStep,buffStep,bossRetreatStep,farmGridStep,economyStep,simulationPassiveKillSeconds(dps)].every(function(v){return physicalDurationOrder(next,v)<0;}));
+      if(summary._cycle)summary._cycle.interval(next,summary._cycle.capturesResources()&&physicalDurationOrder(next,abilityStep)===0&&[remaining,autoTapStep,autoEmpowerStep,studyStep,buffStep,bossRetreatStep,moveStep,farmGridStep,economyStep,killStep].every(function(v){return physicalDurationOrder(next,v)<0;}));
       captureStudyProgressAnchors();
       captureAutomationProgressAnchors();
       if(policy.visual && policy.kind==='live' && Amount.gt(dps,0))presentPassiveWispAttack();
@@ -14616,8 +14811,12 @@ function advanceAuthoritativeTime(elapsedSec,options){
       policy.clock=binaryClock?{binary:binaryClock.project(next)}:null;
       policy.nowMs=binaryClock?policy.clock.binary.nowMs():nowMs+next*1000;
       policy.moteFarmClock={startMs:nowMs,firstSec:Amount.ratio(state.enemyHp,dps),gapSec:Amount.ratio(state.enemyMaxHp,dps)};
-      if(state.riftMode==='farm') simulationApplyFarmPassive(next,dps,policy,summary);
+      if(state.riftMode==='farm' && !move) simulationApplyFarmPassive(next,dps,policy,summary);
       else simulationApplyPushPassive(next,dps,policy,summary);
+      if(move && move===state.enemyMove){
+        move.left=Math.max(0,move.left-next);
+        if(move.left<1e-12)move.left=0;
+      }
       delete policy.moteFarmClock;
       // A kill can Ascend at this endpoint. The preceding interval belongs to
       // the old run; do not credit its time to reset resources/purchase timers.
@@ -15384,7 +15583,8 @@ function offlineReturnMessage(offline){
     if(offline.ascends>0) html += '<li>Auto Ascend: ' + (Amount.wide(offline.ascends)?formatNum(offline.ascends):offline.ascends) + ' time' + (offline.ascends===1?'':'s') + '</li>';
     if(offline.retreated){
       var retreatMinutes=offlineBossRetreatGraceSeconds()/60;
-      html += '<li>Switched to Farm at Rift ' + formatNum(offline.endDepth) + ' after the boss stopped your party. Push saved at Rift ' + formatNum(offline.pushDepth) + '. Your offline retreat delay is ' + retreatMinutes + (retreatMinutes===1?' minute.':' minutes.') + '</li>';
+      var obstacle=isBoss(offline.pushDepth) ? 'the boss' : 'a healing enemy';
+      html += '<li>Switched to Farm at Rift ' + formatNum(offline.endDepth) + ' after '+obstacle+' stopped your party. Push saved at Rift ' + formatNum(offline.pushDepth) + '. Your offline retreat delay is ' + retreatMinutes + (retreatMinutes===1?' minute.':' minutes.') + '</li>';
     }
     html += '</ul>';
   }

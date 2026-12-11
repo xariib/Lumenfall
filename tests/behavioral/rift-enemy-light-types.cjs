@@ -1,0 +1,169 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const { app, clone, CLOCK, P } = require('./forge-expansion-harness.cjs');
+const html = fs.readFileSync(process.argv[2] || 'index.html', 'utf8');
+const marker = "if(document.readyState==='loading'){";
+assert.equal(html.split(marker).length, 2);
+const source = html.replace(marker, `window.endlessQa={
+  setLight:setWispLight,selected:selectedWispLight,match:wispMatchup,weak:lightWeakness,species:enemySpecies,
+  preset:applyFormationPreset,phase:currentEnemyPhase,idle:idleDps,settle:finishDamageMigration
+};` + marker);
+const rosters = {
+  ember:['Cinder','Amber'], tide:['Frost','Pearl'], stone:['Amber','Pearl'], gale:['Frost','Cinder'],
+  thorn:['Cinder','Frost'], void:['Pearl','Cinder'], aurora:['Pearl','Amber'], titan:['Amber','Frost']
+};
+const families = {
+  Cinder:['Pearl','Carapace Warden Effigy Scorpion Gargoyle Behemoth'],
+  Amber:['Cinder','Shade Wisp Wraith Revenant Watcher'],
+  Pearl:['Frost','Leech Serpent Husk Hydra Basilisk Crawler'],
+  Frost:['Amber','Stalker Prowler Arachnid Mantis Wyvern Harrier']
+};
+let checks = 0;
+const eq = (a,b,msg) => { checks++; assert.deepEqual(a,b,msg); };
+const near = (a,b,msg) => { checks++; assert(Math.abs(a-b) <= Math.max(1,Math.abs(b))*1e-9, msg+' '+a+' / '+b); };
+function game(depth,id='tide',level=2,mode='push') {
+  const world = app(source,null,{clockDate:true,retainWrites:false}), q=world.q;
+  const s=q.fresh();
+  s.depth=s.maxDepthEver=depth;
+  s.spirits[id]=level;
+  s.formationPresets.push=s.activeParty=[id];
+  s.formationPresets.farm=s.formationPresets.boss=[id];
+  s.lastSeen=CLOCK; s.questDay=q.day();
+  if(mode==='farm'){
+    s.riftMode=mode; s.farmDepth=depth; s.farmReturnDepth=s.maxDepthEver=depth+1;
+  }
+  q.set(s); q.spawn(false);
+  return world;
+}
+function advance(q,seconds,kind='live',offset=0) {
+  return q.advance(seconds,{kind,clockStartMs:CLOCK+offset*1000,offlineWindowStartMs:CLOCK});
+}
+function cold(world) {
+  eq(world.q.save(),true,'primary and recovery save');
+  return app(source,world.storage,{clockDate:true,retainWrites:false});
+}
+// Each species recurs across both ordinary and boss encounters. Exercise both
+// legal choices of every Wisp against the independently specified table.
+{
+  const {q}=game(241); const l=q.endless;
+  const seen=new Set(), bosses=new Set();
+  for(let d=11;d<=240;d++){
+    const species=l.species(d), weak=Object.keys(families).find(k=>families[k][1].split(' ').includes(species));
+    seen.add(species);
+    if(d%10===0)bosses.add(species);
+    eq(l.weak(d),weak,'species weakness '+d);
+    for(const [id,pair] of Object.entries(rosters)){
+      for(const light of pair){
+        q.get().spirits[id]=1;
+        if(l.selected(id)!==light)eq(l.setLight(id,light),true,'legal selection '+id);
+        eq(l.match(id,weak),light===weak ? 1.4 : light===families[weak][0] ? .8 : 1,'match '+d+'/'+id+'/'+light);
+      }
+    }
+  }
+  eq(seen.size,23,'all ordinary species'); eq(bosses.size,23,'all boss species');
+  eq(l.weak(10),'','neutral tutorial boss');
+  eq(l.species(Number.MAX_SAFE_INTEGER),l.species(Number.MAX_SAFE_INTEGER%23),'endless species rotation');
+}
+{
+  const {q}=game(10); eq(q.endless.setLight('tide','Pearl'),false,'locked before clearing first boss');
+  q.kill('live'); eq(q.endless.setLight('tide','Pearl'),true,'unlocks on first boss victory');
+  eq(q.endless.setLight('tide','Cinder'),false,'reject incompatible light');
+  eq(q.endless.setLight('titan','Frost'),false,'recruit before equipping');
+  q.endless.preset('farm'); eq(q.endless.selected('tide'),'Frost','Farm starts independently');
+  q.endless.preset('boss'); q.endless.setLight('tide','Pearl');
+  q.endless.preset('push'); eq(q.endless.selected('tide'),'Pearl','Push retained');
+  const presets=clone(q.get().lightPresets); q.ascend();
+  eq(q.get().lightPresets,presets,'Ascension retains all preset choices'); eq(q.endless.weak(1),'','early Rifts neutral on later runs');
+}
+const matchup=[];
+for(const kind of ['live','offline']){
+  const frost=game(14), pearl=game(14);
+  const q=frost.q, p=pearl.q;
+  const before=clone(p.get()),tap=p.tap(),support=clone(p.supportProfile('tide'));
+  eq(p.endless.setLight('tide','Pearl'),true,'retune');
+  eq([p.get().enemyHp,p.get().enemyMove,p.get().heroResource,p.get().lumen],[before.enemyHp,before.enemyMove,before.heroResource,before.lumen],'retune preserves encounter, resources and wallet');
+  near(p.passive(14)/q.passive(14),1.4/.8,'same Tide with alternate');
+  near(p.tap(),tap,'Guardian neutral'); eq(p.supportProfile('tide'),support,'Support strength and duration independent');
+  const bad=advance(q,299,kind),good=advance(p,700,kind);
+  eq(bad.kills,0,'Frost healer wall before retreat'); eq(q.get().depth,14,'holds through grace');
+  eq(q.get().enemyMove.fullHeals,2,'repeated actual heals observed');
+  eq(good.kills,1,'same level on Pearl clears'); eq(p.get().depth,15,'Pearl reaches Rift 15');
+  if(kind==='offline'){
+    eq(advance(q,2,kind,299).retreats,1,'retreat at grace boundary');
+    eq([q.get().riftMode,q.get().depth,q.get().farmReturnDepth],['farm',13,14],'safe Farm and Push target');
+    const z=cold(frost).q;eq(z.get().farmAutoResume,true,'retry intent persisted');
+    z.endless.setLight('tide','Pearl');
+    const retry=advance(z,700,kind,301);eq(retry.retries,1,'retry uses saved formation');eq(z.get().depth,15,'retry wins');
+  }
+  matchup.push({kind,level:2,frostKills:bad.kills,pearlKills:good.kills,pearlDepth:p.get().depth});
+}
+{
+  const {q}=game(20,'titan');const sp=q.sp('titan'),raw=q.burst('titan');
+  q.endless.setLight('titan','Frost');near(q.abilityDamage('titan'),raw*1.75*1.4,'Fractured Core multiplies Frost');
+  const hp=q.get().enemyHp;q.cast(sp.id);near(hp-q.get().enemyHp,raw*2.45,'real boss cast');
+  eq(q.get().enemyMove,null,'boss retains existing trait');
+}
+for(const mode of ['push','farm']){
+  const w=game(29,'tide',1,mode),q=w.q;
+  q.get().enemyHp=q.get().enemyMaxHp/2;
+  advance(q,16);
+  eq(q.endless.phase().immune,true,'shell closes on time in '+mode);
+  const hp=q.get().enemyHp, maximum=q.get().enemyMaxHp;
+  near(q.endless.idle(1),0,'passive shielded'); q.manualTap(); near(q.get().enemyHp,hp,'manual tap shielded');
+  q.get().spirits.stone=1; q.manualCast('stone'); q.cast('stone'); near(q.get().enemyHp,hp,'manual and scheduled hits shielded');
+  advance(q,.5,'live',16);
+  const z=cold(w).q;eq(z.get().enemyMove,q.get().enemyMove,'exact reload during shield');
+  z.endless.setLight('tide','Pearl');near(z.get().enemyMove.left,.5,'retuning never restarts shell');
+  z.get().achieved.autotap=true; z.get()._autoTapAccum=750;
+  advance(z,.5,'offline',16.5); near(z.get().enemyHp,hp+maximum*.06,'midpoint heal once with Auto-Tap blocked');
+  const after=z.get().enemyHp;advance(z,1,'offline',17);
+  eq(!!z.endless.phase().immune,false,'shell opens at second 18');
+  assert(z.get().enemyHp<=after);
+  const opened=z.get().enemyHp;z.manualTap();assert(z.get().enemyHp<opened,'Guardian can hit again');
+}
+{
+  const {q}=game(27,'ember',1),tap=q.tap(),unbuffed=q.endless.idle(1);
+  advance(q,12);near(q.endless.idle(1),unbuffed*.7,'Shade dims passive');near(q.tap(),tap,'Dim leaves taps neutral');
+  const hp=q.get().enemyHp; q.cast('ember');near(hp-q.get().enemyHp,q.abilityDamage('ember')*.7,'Dim affects real cast');
+  advance(q,4,'live',12);near(q.endless.idle(1),unbuffed,'Dim expires');
+  advance(q,8,'live',16);near(q.endless.idle(1),unbuffed*.7,'second Dim starts 12 seconds after first');
+}
+{
+  const w=game(14),q=w.q;
+  const old=clone(q.get());delete old.lightPresets;delete old.enemyMove;
+  old.enemyHp=old.enemyMaxHp*.37;q.set(old);
+  eq(q.endless.weak(14),'','old absence retains old combat');q.offline();
+  eq(q.endless.weak(14),'Pearl','return activates lights');near(q.get().enemyHp,old.enemyHp,'old in-progress HP');
+  eq(q.get().enemyMove.left,12,'first skill starts at return');
+  q.endless.setLight('tide','Pearl');advance(q,3.75);
+  const backed=q.accept(q.decode(q.export()));eq(backed.enemyMove,q.get().enemyMove,'backup phase');eq(backed.lightPresets,q.get().lightPresets,'backup lights');
+  const recovered=cold(w);recovered.storage.set(P,'broken');recovered.q.load();
+  eq(recovered.q.get().enemyMove,q.get().enemyMove,'recovery slot phase');eq(recovered.q.endless.selected('tide'),'Pearl','recovery slot light');
+}
+{
+  const w=game(14);w.q.save();
+  w.fail(true,true);
+  eq(w.q.endless.setLight('tide','Pearl'),false,'failed save rejects light edit');
+  eq(w.q.endless.selected('tide'),'Frost','failed edit restores the preceding light');
+}
+for(const kind of ['live','offline']){
+  const q=game(14,'stone',25,'farm').q;
+  const payout=q.motes(14);
+  for(const [offset,expected] of [[0,payout],[30,payout],[60,2*payout]]){
+    const s=q.get();s.enemyIsLuminous=true;s.enemyHp=.1;
+    const before=[s.lumen,s.shards];advance(q,.01,kind,offset);
+    eq(s.motes,expected,'Luminous kill observes shared minute deadline '+kind+'/'+offset);
+    assert(s.lumen>before[0] && s.shards>before[1],'all Luminous kills pay ordinary rewards');
+  }
+}
+for(const depth of [14,27,29]){
+  for(const mode of ['push','farm']){
+    const a=game(depth,'tide',1,mode).q,b=game(depth,'tide',1,mode).q;
+    advance(a,67,'offline');for(let i=0;i<268;i++)advance(b,.25,'live',i*.25);
+    eq([a.get().depth,a.get().totalKills],[b.get().depth,b.get().totalKills],'chunked live and bulk offline decisions');
+    near(a.get().enemyHp,b.get().enemyHp,'chunked HP '+depth);eq(a.get().enemyMove.phase,b.get().enemyMove.phase,'same phase');
+    near(a.get().enemyMove.left,b.get().enemyMove.left,'same timer');near(a.get().heroResource.tide,b.get().heroResource.tide,'same charge');
+  }
+}
+console.log(JSON.stringify({status:'PASS',checks,matchup}));

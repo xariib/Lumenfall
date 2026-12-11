@@ -71,11 +71,17 @@ function firstMastery() {
   return {before, ultimate, available, firstRank: q.get().wispMastery.ember};
 }
 
-function farmAndPush(depth, level, masterwork, lab, hours, kind = 'live') {
+function farmAndPush(depth, level, masterwork, lab, hours, kind = 'live', voidLight = 'Cinder') {
   const {q, clock} = openGame();
   // Give the developed party Stone's damage and keep Ember's boss Bonds.
   const party = historical ? undefined : ['ember', 'stone', 'gale', 'thorn', 'void'];
   const save = roster(q, depth, level, masterwork, lab, party);
+  if(depth===2500 && save.lightPresets){
+    // Keep the paid Farm benchmark at a neutral boss matchup for Void.
+    // A separate replay exercises the Basilisk's Pearl weakness.
+    save.formationPresets.push=save.activeParty.slice();
+    save.lightPresets.push.void=voidLight;
+  }
   for (const id of save.activeParty) {
     save.wispUltimate[id] = true;
     save.wispMastery[id] = Math.min(90, Math.floor((depth - 200) / 25));
@@ -121,6 +127,11 @@ function compareBosses() {
     const offline = farmAndPush(depth, level, masterwork, lab, clearHours, 'offline');
     assert.equal(offline.record, longer.record, `offline and live clear the same Rift range at ${depth}`);
     assert.equal(offline.pushKills, longer.pushKills);
+    if(depth===2500 && openGame().q.fresh().lightPresets){
+      const pearl=farmAndPush(depth,level,masterwork,lab,1,'live','Pearl');
+      assert(pearl.record>depth,'a matched Pearl formation clears the Basilisk on the one-hour budget');
+      return {depth,oneHour,longer,offline,pearl};
+    }
     return {depth, oneHour, longer, offline};
   });
 }

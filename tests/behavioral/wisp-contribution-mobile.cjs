@@ -55,6 +55,7 @@ async function run(){
   records.push({width,fontPercent,motion,contrast,elapsedMs:observed.elapsedMs,fit:true,realTouch:true,realKeyboard:true});
   if(width===390&&motion==='reduce'){await ev('document.getElementById("nav-formation").click();document.querySelector(".formation-help").scrollIntoView({block:"center"})');const shot=await send('Page.captureScreenshot',{format:'png'});fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'roles-390-'+fontPercent+'.png'),Buffer.from(shot.data,'base64'));}
  }
+ await require('./rift-enemy-light-types-ui.cjs')({send,ev,ok});
  const teamProgression=await require('./team-progression-ui.cjs')({send,ev,ok,pause,out,suppressTouch:process.argv.includes('--suppress-team-touch')});
  const supportProfiles=[],supportStartChecks=checks;
  await require('./support-duration-ui.cjs')({send,ev,pause,check:ok,records:supportProfiles,args:['--evidence',path.join(out,'support-duration')]});

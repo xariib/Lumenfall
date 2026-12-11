@@ -80,6 +80,19 @@ function verify(html){
  // Independent shared-growth oracle and useful marginal Empower for all roles.
  const weights={ember:1,tide:.8,stone:1.1,gale:.9,thorn:.9,void:1.15,aurora:.9,titan:1.25};
  const rarity=[1,1.5,2.25,3.5,5.5,9],shares=[],legalPartyShares=[];
+ // Compare the paid Wisp roles at equal elemental effectiveness. These are
+ // the independently specified signature matchups in these fixture Rifts.
+ const signature={ember:'Cinder',tide:'Frost',stone:'Amber',gale:'Frost',thorn:'Cinder',void:'Pearl',aurora:'Pearl',titan:'Amber'};
+ const encounters={100:['Frost','Amber'],101:['Pearl','Frost'],51129:['Amber','Cinder'],
+   51130:['Frost','Amber'],51140:['Cinder','Pearl'],51150:['Amber','Cinder']};
+ function lightFactor(id,depth){
+   if(!q.get().lightPresets)return 1;
+   const [weak,resist]=encounters[depth];
+   return signature[id]===weak ? 1.4 : signature[id]===resist ? .8 : 1;
+ }
+ function neutralRole(row,depth){
+   return (row.passiveDps+row.abilityDps)/lightFactor(row.id,depth)+row.autoTapDps;
+ }
  for(const level of [1,25,70,71,100,200,300,1000,9999]){
   const s=q.fresh();s.maxDepthEver=1000;s.depth=s.enemyDepth=101;s.enemyHp=s.enemyMaxHp=1e100;s.nodes.formationseat=1;s.activeParty=Object.keys(weights).slice(0,6);
   for(const id of Object.keys(weights)){s.spirits[id]=level;s.heroRarity[id]=3;}
@@ -94,9 +107,10 @@ function verify(html){
   if(level>=100)for(const ids of [['ember','tide','stone','gale','titan'],['ember','tide','stone','void','titan']]){
    const team=clone(q.get());// Preserve the original paid-node/refund receipt while testing legal five-Wisp teams.
    team.activeParty=ids;q.set(team);eq(q.get().activeParty,ids,'actual legal formation capacity '+ids.length);
-   const sum=ids.reduce((n,id)=>n+q.chip(id),0),titanShare=q.chip('titan')/sum;near(sum,t.idle(),'legal formation DPS equals actual passive combat');
-   ok(titanShare<.31&&q.chip('titan')<q.chip('stone')*1.15,'Titan cannot take over a team with a Bond specialist '+level);
-   for(const id of ids.filter(id=>['tide','gale'].includes(id)))ok(q.chip(id)/sum>.1,'Support/utility remain material in legal party '+id+'/'+ids.length+'/'+level);
+   const sum=ids.reduce((n,id)=>n+q.chip(id),0);near(sum,t.idle(),'legal formation DPS equals actual passive combat');
+   const chip=id=>q.chip(id)/lightFactor(id,101),equalSum=ids.reduce((n,id)=>n+chip(id),0),titanShare=chip('titan')/equalSum;
+   ok(titanShare<.31&&chip('titan')<chip('stone')*1.15,'Titan cannot take over a team with a Bond specialist '+level);
+   for(const id of ids.filter(id=>['tide','gale'].includes(id)))ok(chip(id)/equalSum>.1,'Support/utility remain material in legal party '+id+'/'+ids.length+'/'+level);
    legalPartyShares.push({level,members:ids,titanShare});
   }
  }
@@ -105,7 +119,7 @@ function verify(html){
  q.set(matchup);
  ok(q.chip('ember')>q.chip('stone'),'developed Ember leads a freshly recruited Stone');
  matchup.spirits.stone=100;q.set(matchup);
- const level100Ratio=q.chip('stone')/q.chip('ember');
+ const level100Ratio=(q.chip('stone')/lightFactor('stone',100))/(q.chip('ember')/lightFactor('ember',100));
  ok(level100Ratio>1.6&&level100Ratio<1.7,'equal level 100 gives Stone a substantial passive lead');
  ok(q.abilityDamage('stone')>q.abilityDamage('ember'),'equal level 100 also gives Stone a stronger damaging ability');
 
@@ -117,7 +131,8 @@ function verify(html){
  for(const node of q.defs())if(Number.isInteger(node.levelCap))late.research[node.id]=node.levelCap;
  q.set(late);
  const role=t.roles(late.depth),emberRole=role.rows.find(row=>row.id==='ember');
- const lateShare=q.chip('ember')/q.passive(late.depth),lateDirectShare=emberRole.rawDps/role.rawDps;
+ const lateShare=(q.chip('ember')/lightFactor('ember',late.depth))/late.activeParty.reduce((n,id)=>n+q.chip(id)/lightFactor(id,late.depth),0);
+ const lateDirectShare=neutralRole(emberRole,late.depth)/role.rows.reduce((n,row)=>n+neutralRole(row,late.depth),0);
  ok(lateShare>.009&&lateShare<.012,'late Ember deals roughly one percent of team passive damage');
  ok(lateDirectShare>.009&&lateDirectShare<.015,'late Ember contributes roughly one percent including abilities');
  const regenWithEmber=q.regen(late.depth),stable=clone(q.get());
@@ -144,10 +159,11 @@ function verify(html){
   q.set(equalCharge);
   const team=t.roles(depth),titan=team.rows.find(row=>row.id==='titan');
   const peers=team.rows.filter(row=>row.active&&row.id!=='titan');
-  ok(peers.every(row=>titan.rawDps>row.rawDps),'Titan leads equal-charge damage at '+level+'/'+depth);
-  ok(titan.rawDps<team.rawDps*.42,'the rest of the team supplies most direct DPS at '+level+'/'+depth);
-  ok(q.abilityDamage('titan')>q.abilityDamage('void'),'Titan also leads damage per cast at '+level+'/'+depth);
-  titanMatchups.push({level,depth,share:titan.rawDps/team.rawDps,lead:titan.rawDps/Math.max(...peers.map(row=>row.rawDps))});
+  const titanDps=neutralRole(titan,depth),peerDps=peers.map(row=>neutralRole(row,depth)),equalSum=titanDps+peerDps.reduce((a,b)=>a+b,0);
+  ok(peerDps.every(dps=>titanDps>dps),'Titan leads equal-charge damage at '+level+'/'+depth);
+  ok(titanDps<equalSum*.42,'the rest of the team supplies most direct DPS at '+level+'/'+depth);
+  ok(q.abilityDamage('titan')/lightFactor('titan',depth)>q.abilityDamage('void')/lightFactor('void',depth),'Titan also leads damage per cast at '+level+'/'+depth);
+  titanMatchups.push({level,depth,share:titanDps/equalSum,lead:titanDps/Math.max(...peerDps),fieldedShare:titan.rawDps/team.rawDps});
  }
  equalCharge.depth=equalCharge.enemyDepth=100;
  for(const id of equalCharge.activeParty)equalCharge.spirits[id]=100;
