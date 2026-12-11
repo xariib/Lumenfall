@@ -53,6 +53,8 @@ For ordinary kill income, multiply the reward per kill by kills per minute. Equi
 | Rifts 250–375 | 18.4% | 15.0% |
 | Rifts 1,000–1,000,000,000 | 3.2% | 2.6% |
 
+Across fifteen actual Rifts in those same bands the increases are 28.8% and 23.3% near Rift 300, or 4.8% and 4.0% above Rift 1,000. These percentages apply to ordinary kills at fixed upgrades.
+
 Around Rift 300, moving ten Rifts deeper and going from 1.0 to 1.1 seconds per kill improves both ordinary incomes. Going from 1.0 to 1.3 seconds reduces both. In Farm, passive Wisp damage is capped at two full enemy health bars per second. Auto-Tap, casts and applicable overkill can add more kills. Once passive damage reaches its cap, going shallower gives it no additional kill speed. To compare total income with a different formation, use equal timed periods, the same tapping pace and paused purchase queues. [Farm pacing](PROGRESSION_PACING_001.md) · [Damage and reward update](GAME_DAMAGE_SCHEMA_001.md)
 
 Motes use a different clock. Only the first eligible Luminous kill after the shared 60-second cooldown pays. Its payout grows with depth and purchased bonuses. Farm 292 and 293 each produced 9,776 Motes in the tested hour, ahead of the much faster Rift 174 at 6,840. A different Luminous phase or test duration can shift close Mote rankings. [Mote payment code](../../index.html#L4548-L4567)
@@ -74,4 +76,10 @@ node scripts/codex/check_context.cjs --task docs/tasks/RIFT_FARM_INCOME_001.md
 
 The [private gameplay Site](https://lumenfall-gameplay-test.xarib.chatgpt.site/damage-schema/) reported successful deployment of version 15, source `81d3b11805fd1cd36c694bc2be326f6123a30a10`. Replaying the deployed package's `dist/damage-schema/index.html` produced the same hourly rows and manual-tap results as the release. All 24 inspected farming, reward and combat functions matched. The fresh browser visit reached the Site sign-in screen. The rates above come from production-engine simulations. The current phone save and its exact optimum are unknown.
 
-This analysis started from main `40138ae7`, on branch `analysis/rift-farm-income-001` in `C:/lf-rift-farm-income`. Its three files are this task, its numerical reproducer and [project status](../PROJECT_STATE.md). The four open PRs (#63, #92, #95 and #103) edit the introduction of project status. This task's status entry uses a separate paragraph below it. The original task context check and whole-game damage regression passed. The one-hour results hash to `76b8f504dc6fbe9025fa1b193108f7564b26c7f91c802810ee6169519f25693e` with SHA-256 over `JSON.stringify(report.rows)`.
+This analysis started from main `40138ae7`, on branch `analysis/rift-farm-income-001` in `C:/lf-rift-farm-income`. Its three files are this task, its numerical reproducer and [project status](../PROJECT_STATE.md). At baseline, four PRs (#63, #92, #95 and #103) edited the introduction of project status. This task placed its status entry below their common edit. The hourly rows hash to `76b8f504dc6fbe9025fa1b193108f7564b26c7f91c802810ee6169519f25693e` with SHA-256 over `JSON.stringify(report.rows)`.
+
+## Integration
+
+The [Workshop update](https://github.com/xariib/Lumenfall/pull/103) landed during the study. Integration commit [39040370](https://github.com/xariib/Lumenfall/commit/39040370b5a6fe67e8b39c080d946ab9c1df40f0) combines its main revision `33cfe159` with analysis checkpoint `ee236199`. On that combined tree, the saved-fight regression passed and all 21 manual-tap comparisons matched the release and Site package. A separate check compared the 22 table rows and ratios with the output and recalculated the ten- and fifteen-Rift thresholds from the production reward functions. The three-file change was self-reviewed.
+
+The comparison is complete. All 279 one-hour live trials and the 23 offline checks produced identical reports on the released game, the Site package and the integrated game. The task context and diff checks passed. A future estimate for this player's present-day party would use an updated save and the same comparison.
