@@ -1,4 +1,7 @@
 'use strict';
+const assert = require('node:assert/strict');
+const {tapInstalledControl} = require('../../scripts/lib/android-touch.cjs');
+
 module.exports = async function({ev, check, send, records}) {
   for (const [width, scale] of [[390, 1], [320, 2]]) {
     await send('Emulation.setDeviceMetricsOverride', {width, height:844, deviceScaleFactor:1, mobile:true});
@@ -95,4 +98,30 @@ module.exports = async function({ev, check, send, records}) {
     check(observed.plot && /Party base DPS/.test(observed.entry) && /Empower/.test(observed.entry),'real purchase in graph and log');
     records.push({width,scale,gaps:observed.gaps,arrowDelta:observed.arrowDelta});
   }
+
+  const page={evaluate:ev}, transform={scale:1,x:0,y:0};
+  const workshop='nav.tabbar [data-tab="workshop"]', lab='#workshop-head [data-tab="research"]';
+  await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
+  async function touch({x,y}) {
+    await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+    await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  }
+  // Return from dispatch before the OS delivers its single native tap.
+  let pendingTouch,dispatches=0;
+  await tapInstalledControl(page,transform,workshop,point=>{
+    dispatches++;
+    pendingTouch=new Promise(resolve=>setTimeout(resolve,750)).then(()=>touch(point));
+  });
+  await pendingTouch;
+  await tapInstalledControl(page,transform,lab,touch);
+  check(dispatches===1 && await ev("document.querySelector('#tab-research').classList.contains('active')"),
+    'one delayed trusted Workshop tap still opens Labs');
+  const wrongPoint=await ev(`(()=>{const r=document.querySelector('nav [data-tab="deeds"]').getBoundingClientRect();
+    return {x:r.left+r.width/2,y:r.top+r.height/2};})()`);
+  await assert.rejects(tapInstalledControl(page,transform,workshop,()=>touch(wrongPoint)),/Trusted native pointer/);
+  check(await ev("document.querySelector('#tab-deeds').classList.contains('active')"),
+    'a trusted tap on a different menu fails the intended Workshop check');
+  await tapInstalledControl(page,transform,'nav.tabbar [data-tab="battle"]',touch);
+  check(await ev(`getComputedStyle(document.querySelector('nav [data-tab="battle"]'),'::after').height==='4px'`),
+    'appearance checks see the settled Rift indicator after native navigation');
 };
