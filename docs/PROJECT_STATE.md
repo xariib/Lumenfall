@@ -1,5 +1,7 @@
 # Lumenfall — current delivery status
 
+The [Forge and Lab category artwork](tasks/WORKSHOP_CATEGORY_ART_001.md) is in acceptance. All eleven expandable categories have individual painted backgrounds, and their open contents carry a matching tint.
+
 The [live boss damage fix](tasks/BOSS_LIVE_SUPPORT_NET_001.md) shipped in [Android 0.2.223](https://github.com/xariib/Lumenfall/releases/tag/android-1000223). In the private Rift 50 test, Tide’s cast changed the displayed net from −6.1/s to +3/s, and the number returned to −6.1/s on expiry. A continuous-uptime party kept its boosted net through recasts. The signed in-game update from 0.2.221 preserved both save slots. [Delivery evidence](qa/boss-live-support-net-001/delivery.json)
 
 The [Workshop and save-history update](tasks/WORKSHOP_SAVE_HISTORY_001.md) shipped in [Android 0.2.221](https://github.com/xariib/Lumenfall/releases/tag/android-1000221). Forge and Lab categories fold, and Android Back returns to the selected Lab. Settings → Save shows active time, AFK time, save age and a graph with measured upgrade effects. All nine integrated workflows passed. The signed update from 0.2.218 retained both save slots and paid progression. [Release verification](qa/workshop-save-history-001/delivery.json)

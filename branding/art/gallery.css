@@ -11,6 +11,86 @@
 .daily-card, #daily-overlay .modal { --card-scene: url("daily.webp"); }
 .theme-card { --card-scene: url("collection.webp"); }
 .study-confirm-overlay .modal, .study-speed-menu { --card-scene: url("laboratory.webp"); }
+
+/* Each Workshop category keeps its painting when folded. The open tray carries
+   the same pigment between cards, leaving their own state borders visible. */
+[data-card-details="forge-core"] { --group-paint: url("workshop/forge-core.webp"); --group-pigment: 211,151,87; }
+[data-card-details="forge-boss-craft"] { --group-paint: url("workshop/forge-boss-craft.webp"); --group-pigment: 190,100,103; }
+[data-card-details="forge-rhythm"] { --group-paint: url("workshop/forge-rhythm.webp"); --group-pigment: 109,173,162; }
+[data-card-details="forge-resources"] { --group-paint: url("workshop/forge-resources.webp"); --group-pigment: 106,165,197; }
+[data-card-details="forge-resonance"] { --group-paint: url("workshop/forge-resonance.webp"); --group-pigment: 167,133,207; }
+[data-card-details="forge-enhancements"] { --group-paint: url("workshop/forge-enhancements.webp"); --group-pigment: 214,138,99; }
+[data-card-details="lab-foundations"] { --group-paint: url("workshop/lab-foundations.webp"); --group-pigment: 193,164,108; }
+[data-card-details="lab-wisp-fundamentals"] { --group-paint: url("workshop/lab-wisp-fundamentals.webp"); --group-pigment: 98,192,209; }
+[data-card-details="lab-laboratory"] { --group-paint: url("workshop/lab-laboratory.webp"); --group-pigment: 103,182,155; }
+[data-card-details="lab-expedition"] { --group-paint: url("workshop/lab-expedition.webp"); --group-pigment: 144,160,197; }
+[data-card-details="lab-refinement"] { --group-paint: url("workshop/lab-refinement.webp"); --group-pigment: 200,130,165; }
+
+.workshop-group {
+  border-radius: 12px;
+  background-color: #111a2b;
+  background-image: linear-gradient(160deg,rgba(var(--group-pigment),.20),rgba(var(--group-pigment),.05) 22rem);
+  box-shadow: inset 0 0 0 1px rgba(var(--group-pigment),.38);
+}
+.workshop-group > summary {
+  min-height: 3.75rem;
+  padding: .5rem 11px .5rem 14px;
+  border-color: rgba(var(--group-pigment),.67);
+  border-radius: 12px;
+  background-color: #142031;
+  background-image:
+    linear-gradient(90deg,rgba(18,28,44,.95),rgba(18,28,44,.77) 31%,rgba(18,28,44,.24) 54%,rgba(18,28,44,.06) 76%,rgba(18,28,44,.50)),
+    var(--group-paint);
+  background-position: left center, right center;
+  background-size: 100% 100%, cover;
+  background-repeat: no-repeat;
+}
+.workshop-group[open] > summary { border-radius: 12px 12px 5px 5px; }
+.workshop-group > summary h3, .workshop-group > summary h4 {
+  min-width: 0;
+  overflow-wrap: break-word;
+  color: #fff5e8;
+  background-color: rgba(15,24,39,.84);
+  box-shadow: 0 0 .45em .2em rgba(15,24,39,.80);
+  text-shadow: 0 1px 3px #080f1c;
+}
+.workshop-group > summary::after {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 1.65rem;
+  height: 1.65rem;
+  box-sizing: border-box;
+  color: #fff5e8;
+  border: 1px solid rgba(var(--group-pigment),.85);
+  border-radius: 50%;
+  background: #111a2a;
+}
+.workshop-group[open] > .workshop-group-cards { padding: 10px 3px 4px; }
+
+/* Smaller disclosures illustrate the task at hand without competing with the
+   category headings or the prices and sliders below them. */
+#tab-forge [data-card-details="swift-recharge"] { --detail-paint: url("workshop/forge-rhythm.webp"); }
+#study-list .study-help { --detail-paint: url("journal.webp"); }
+#study-list .study-slider-controls { --detail-paint: url("workshop/lab-laboratory.webp"); }
+#tab-forge [data-card-details="swift-recharge"] > summary,
+#study-list .study-help > summary,
+#study-list .study-slider-controls > summary {
+  padding-left: 10px;
+  padding-right: 10px;
+  border-radius: 8px;
+  color: #f3eddf;
+  background-color: #152034;
+  background-image: linear-gradient(90deg,#152034 0%,rgba(21,32,52,.94) 45%,rgba(21,32,52,.34) 76%,rgba(21,32,52,.85)), var(--detail-paint);
+  background-size: 100% 100%, cover;
+  background-position: left center, right center;
+  background-repeat: no-repeat;
+}
+@media (forced-colors: active) {
+  .workshop-group > summary, #tab-forge [data-card-details="swift-recharge"] > summary,
+  #study-list .study-help > summary, #study-list .study-slider-controls > summary { background-image: none; }
+  .workshop-group > summary::after { border-color: ButtonText; }
+}
 .card[data-state="maxed"], .card[data-state="completed"] { --card-floor: #29261e; }
 [data-wisp-card="ember"], [data-ency-wisp="ember"] { --card-scene: url("ember.webp"); }
 [data-wisp-card="tide"], [data-ency-wisp="tide"] { --card-scene: url("tide.webp"); }

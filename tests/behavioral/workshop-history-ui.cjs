@@ -6,11 +6,34 @@ module.exports = async function({ev, check, send, records}) {
     const observed = await ev('(' + function() {
       const el = s => document.querySelector(s);
       const visible = e => !!e && e.getBoundingClientRect().height>0 && getComputedStyle(e).visibility!=='hidden';
+      function categoryArt(selector) {
+        return Array.from(document.querySelectorAll(selector), group => {
+          const id=group.getAttribute('data-card-details');
+          const summary=group.querySelector('summary'), title=summary.querySelector('h3,h4');
+          const cards=group.querySelector('.workshop-group-cards'), original=group.open;
+          group.open=false;
+          const closedPaint=getComputedStyle(summary).backgroundImage;
+          const closed=closedPaint.includes('/workshop/'+id+'.webp') && !visible(cards) &&
+            getComputedStyle(summary,'::after').content.includes('+');
+          group.open=true;
+          const style=getComputedStyle(summary), mark=getComputedStyle(summary,'::after');
+          const titleBox=title.getBoundingClientRect(), header=summary.getBoundingClientRect();
+          const markLeft=header.right-parseFloat(style.paddingRight)-parseFloat(mark.width);
+          const opened=closedPaint===style.backgroundImage && visible(cards) &&
+            getComputedStyle(group).backgroundImage.includes('gradient') && mark.content.includes('−');
+          const fits=header.height>=44 && title.scrollWidth<=title.clientWidth+1 &&
+            titleBox.right<=markLeft && titleBox.top>=header.top && titleBox.bottom<=header.bottom;
+          group.open=original;
+          return {id,closed,opened,fits};
+        });
+      }
       const s=uiRegression.fresh();
       s.depth=s.maxDepthEver=201;s.lumen=s.shards=1e9;s.spirits.ember=95;
       s.research.resonancereclaim=1;s.activeStudies=[{id:'guardmastery',slot:0,remainingSec:300,totalDurationSec:600,speedMult:1}];
       uiRegression.set(s);window.workshopHistoryStart(false);
       el('[data-tab=forge]').click();
+      const art=categoryArt('#research-list .workshop-group');
+      const rechargePaint=getComputedStyle(el('[data-card-details="swift-recharge"] summary')).backgroundImage;
       const group=el('#research-list .workshop-group');
       group.querySelector('summary').click();
       const forgeCloses=!group.open;
@@ -22,6 +45,7 @@ module.exports = async function({ev, check, send, records}) {
       el('[data-queue=luminoustracking]').click();el('[data-queue=luminoustracking]').click();
       const forgeQueue=uiRegression.get().saveHistory.events.filter(e=>e.title==='Luminous Tracking · Forge queue').map(e=>e.detail).join(',')==='ON,OFF';
       el('[data-tab=research]').click();el('[data-study-slot="0"]').click();
+      art.push(...categoryArt('.study-catalogue .workshop-group'));
       const labGroup=el('.study-catalogue .workshop-group');
       labGroup.querySelector('summary').click();
       const labCloses=!labGroup.open;
@@ -36,9 +60,12 @@ module.exports = async function({ev, check, send, records}) {
       const modalBack=window.lumenfallHandleBack() && !el('#study-start-confirmation') && !el('.study-catalogue').hidden;
       const pickerBack=window.lumenfallHandleBack() && el('.study-catalogue').hidden && document.activeElement===el('[data-study-slot="0"]');
       el('[data-study-speed-open="0"]').click();
+      const speedPaint=getComputedStyle(el('.study-speed-editor .study-slider-controls summary')).backgroundImage;
       const speedBack=window.lumenfallHandleBack() && !visible(el('.study-speed-editor'));
       const help=el('.study-help');if(help.open)help.querySelector('summary').click();help.querySelector('summary').click();
       const marked=help.open && getComputedStyle(help.querySelector('summary'),'::after').content.includes('−');
+      const detailArt=rechargePaint.includes('forge-rhythm.webp') && speedPaint.includes('lab-laboratory.webp') &&
+        getComputedStyle(help.querySelector('summary')).backgroundImage.includes('journal.webp');
       el('[data-tab=spirits]').click();el('[data-wisp-details=ember]').click();
       const wispBack=el('[data-wisp-back]').getBoundingClientRect().right;
       el('[data-empower=ember]').click();window.lumenfallHandleBack();
@@ -51,13 +78,18 @@ module.exports = async function({ev, check, send, records}) {
       const historyFits=el('#settings-history').scrollWidth<=el('#settings-history').clientWidth+1;
       const backToSettings=window.lumenfallHandleBack() && visible(el('#save-history-btn'));
       window.lumenfallHandleBack();
-      return {forgeCloses,retained,forgeQueue,labCloses,gaps,gate,canCancel,modalBack,pickerBack,speedBack,marked,
+      return {forgeCloses,retained,forgeQueue,labCloses,gaps,gate,canCancel,modalBack,pickerBack,speedBack,marked,art,detailArt,
         arrowDelta:Math.abs(labBack-wispBack),roster:roster.textContent,times,plot,entry,historyFits,graphFirst,backToSettings};
     }.toString() + ')()');
     for (const key of ['forgeCloses','retained','forgeQueue','labCloses','canCancel','modalBack','pickerBack','speedBack','marked','historyFits','graphFirst','backToSettings'])
       check(observed[key], key+' at '+width+'px '+JSON.stringify(observed));
     check(observed.gaps.length>1 && observed.gaps.every(x=>x===10),'even research spacing '+JSON.stringify(observed.gaps));
     check(observed.gate==='Continues at Rift 350','single accurate rank requirement');
+    const expected=['forge-core','forge-boss-craft','forge-rhythm','forge-resources','forge-resonance','forge-enhancements',
+      'lab-foundations','lab-wisp-fundamentals','lab-laboratory','lab-expedition','lab-refinement'];
+    check(observed.art.map(a=>a.id).join()===expected.join(),'all Forge and Lab categories have artwork coverage');
+    for (const a of observed.art) check(a.closed && a.opened && a.fits,'category painting and label at '+width+'px '+JSON.stringify(a));
+    check(observed.detailArt,'the smaller Forge and Lab disclosures have task-specific art');
     check(observed.arrowDelta<=1 && observed.roster==='Upgrades','matching right-hand arrows and Upgrades action');
     check(/Active play/.test(observed.times) && /AFK time/.test(observed.times) && /Save age/.test(observed.times),'three time measures');
     check(observed.plot && /Party base DPS/.test(observed.entry) && /Empower/.test(observed.entry),'real purchase in graph and log');
