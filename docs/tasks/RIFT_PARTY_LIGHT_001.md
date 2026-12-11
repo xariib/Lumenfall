@@ -14,4 +14,6 @@ The original mobile suite passed 874 assertions. The new test failed on the rele
 
 Both phone profiles on the private ChatGPT Site passed six gameplay scenarios. Five Wisps displayed their four equipped colors alongside their live matchups. The test changed the enemy, selected a new light, reloaded and switched the formation. The [gameplay receipt](../qa/rift-party-light-001/sites.json) and [Rift screenshot](../qa/rift-party-light-001/rift.png) show the tested page. The tested HTML has SHA-256 `304daa73e358610aef14dc6de5447485d9a2585f0bc24d0447b7d283dfa44dff`.
 
-Status is in progress. Run the required pull request and integrated checks, verify the signed Android upgrade and publish through the in-game feed.
+The full Rift layout suite passed 715 checks across 18 profiles and rejected five deliberate regressions. Real Chromium 60 and 91 at 320 × 520 and 320 × 616 displayed all five colored party indicators inside their cards. Enemy labels and creature art retained clearance on all 24 regular and boss samples. [Browser compatibility receipt](../qa/rift-party-light-001/compat.json)
+
+Status is in progress. [PR #111](https://github.com/xariib/Lumenfall/pull/111) is under validation at `55070aa9`. Next integrate the passing PR, verify the signed Android upgrade and publish through the in-game feed.
