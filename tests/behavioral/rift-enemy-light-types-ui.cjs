@@ -62,4 +62,5 @@ module.exports = async function checkLightControls({send,ev,ok}) {
       const info=document.getElementById('enemy-matchup');
       return info.hidden&&info.textContent===''&&!document.querySelector('[data-wisp-light]');})()`),'no light controls or stale attack description before unlock');
   }
+  await require('./rift-party-light-ui.cjs')({send,ev,ok,colors,marks});
 };
