@@ -24,4 +24,8 @@ All eight PR workflows passed. In the first shared UI run, Chrome timed out repo
 
 The [signed Android build](https://github.com/xariib/Lumenfall/actions/runs/48874976561) produced 0.2.235 (1000235) with SHA-256 `039f58dd6d9b458ab7b8ef47999fa4b946715a5a2d7a59beccc544544ed15d86`. The package and signing certificate verified. All 44 packaged game files matched the repository, including the HTML played on Sites. The installed Rift 117 screenshot shows the five colored indicators below party DPS. The in-game update from 0.2.233 and retail-image launch passed. Both save slots survived the migration check. [Signed artifact and Android evidence](https://github.com/xariib/Lumenfall/actions/runs/48874976561/artifacts/16570715087)
 
-Next complete the integrated checks, publish the verified candidate and confirm the official latest downloads.
+## Delivered
+
+All nine workflows passed on the integrated commit. The [publication workflow](https://github.com/xariib/Lumenfall/actions/runs/48877495927) promoted the verified signed binary to [Android 0.2.235](https://github.com/xariib/Lumenfall/releases/tag/android-1000235). Anonymous latest and versioned downloads returned identical APK and checksum bytes. All ten release assets verified. Players can update through Settings → App updates. [Public feed verification](../qa/rift-party-light-001/delivery.json)
+
+The feature is complete. Gameplay acceptance used two phone layouts in the private ChatGPT Site. Device acceptance used the automated signed upgrade and retail Android images.
