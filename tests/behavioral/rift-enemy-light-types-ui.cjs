@@ -22,5 +22,6 @@ module.exports = async function checkLightControls({send,ev,ok}) {
     ok(await ev("roleQa.get().lightPresets.push.tide==='Pearl'"),'native keyboard selects Pearl');
     ok(await ev(`(()=>{roleQa.load();document.querySelector('[data-tab=spirits]').click();roleQa.open('tide');
       return document.querySelector('[data-wisp-light="tide"]').value==='Pearl';})()`),'saved choice displayed after reload');
+    await ev('roleQa.close()');
   }
 };

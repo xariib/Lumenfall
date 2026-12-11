@@ -7,7 +7,7 @@ const marker = "if(document.readyState==='loading'){";
 assert.equal(html.split(marker).length, 2);
 const source = html.replace(marker, `window.endlessQa={
   setLight:setWispLight,selected:selectedWispLight,match:wispMatchup,weak:lightWeakness,species:enemySpecies,
-  preset:applyFormationPreset,phase:currentEnemyPhase,idle:idleDps,settle:finishDamageMigration
+  preset:applyFormationPreset,phase:currentEnemyPhase,idle:idleDps,recap:offlineReturnMessage,roles:wispRoleSnapshot
 };` + marker);
 const rosters = {
   ember:['Cinder','Amber'], tide:['Frost','Pearl'], stone:['Amber','Pearl'], gale:['Frost','Cinder'],
@@ -95,6 +95,10 @@ for(const kind of ['live','offline']){
     const z=cold(frost).q;eq(z.get().farmAutoResume,true,'retry intent persisted');
     z.endless.setLight('tide','Pearl');
     const retry=advance(z,700,kind,301);eq(retry.retries,1,'retry uses saved formation');eq(z.get().depth,15,'retry wins');
+    const receipt={elapsedSec:1001,retreated:true,endDepth:retry.endDepth,pushDepth:retry.pushDepth,
+      earned:retry.lumenGained,shardEarned:retry.shardGained,motesEarned:retry.motesGained,sigilsEarned:retry.sigilsGained,
+      ascends:retry.ascends,completedStudies:retry.completedStudies,closedStudies:retry.closedStudies};
+    eq(z.endless.recap(receipt).includes('resumed Push and reached Rift 15'),true,'recap of a retreat followed by a clear');
   }
   matchup.push({kind,level:2,frostKills:bad.kills,pearlKills:good.kills,pearlDepth:p.get().depth});
 }
@@ -103,6 +107,17 @@ for(const kind of ['live','offline']){
   q.endless.setLight('titan','Frost');near(q.abilityDamage('titan'),raw*1.75*1.4,'Fractured Core multiplies Frost');
   const hp=q.get().enemyHp;q.cast(sp.id);near(hp-q.get().enemyHp,raw*2.45,'real boss cast');
   eq(q.get().enemyMove,null,'boss retains existing trait');
+}
+for(const kind of ['live','offline']){
+  // Make a single passive hit lethal exactly when the Leech would heal.
+  const q=game(14,'tide',1,'farm').q;
+  const dps=q.endless.idle(1);
+  q.get().enemyHp=dps;
+  q.get().enemyMove.left=1;
+  const killed=advance(q,1,kind);
+  eq(killed.kills,1,'passive lethal resolves before a simultaneous heal');
+  eq(q.get().enemyMove,{depth:14,phase:0,left:12,fullHeals:0},'new Farm Leech owns a fresh full cooldown');
+  near(q.get().enemyHp,q.get().enemyMaxHp,'preceding heal cannot affect the new spawn');
 }
 for(const mode of ['push','farm']){
   const w=game(29,'tide',1,mode),q=w.q;
@@ -116,6 +131,7 @@ for(const mode of ['push','farm']){
   const z=cold(w).q;eq(z.get().enemyMove,q.get().enemyMove,'exact reload during shield');
   z.endless.setLight('tide','Pearl');near(z.get().enemyMove.left,.5,'retuning never restarts shell');
   z.get().achieved.autotap=true; z.get()._autoTapAccum=750;
+  near(z.endless.roles(29,CLOCK+16500).totalDps,0,'live damage breakdown includes shielded Guardian taps');
   advance(z,.5,'offline',16.5); near(z.get().enemyHp,hp+maximum*.06,'midpoint heal once with Auto-Tap blocked');
   const after=z.get().enemyHp;advance(z,1,'offline',17);
   eq(!!z.endless.phase().immune,false,'shell opens at second 18');

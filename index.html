@@ -8140,13 +8140,14 @@ function abilityResourceRates(){
 function wispRoleSnapshot(depth,nowMs,ids,sustained){
   ids=ids || poweredActiveIds();
   var cycle=abilityCycleSeconds(),global=passiveGlobalPowerMult(),estimate=forgeChargeProfile(depth,ids);
+  var weak=lightWeakness(depth),moveFactor=sustained ? 1 : currentWispDamageFactor(depth);
   var cadenceFrequency=Amount.div(1,5);
   if(!Number.isSafeInteger(Amount.add(state.totalTaps,60))){
     var ordinal=state.totalTaps,hits=0;
     for(var n=0;Amount.lt(n,60);n++){ordinal++;if(Amount.gt(ordinal,0) && Amount.mod(ordinal,5)===0) hits++;}
     cadenceFrequency=Amount.div(hits,60);
   }
-  var tapFactor=state.achieved.autotap ? Amount.mul(Amount.mul(tapMult(),bossTapDamageMult(depth)),Amount.add(1,Amount.mul(Amount.mul(0.10,forgeLevel('guardiancadence')),cadenceFrequency))) : 0;
+  var tapFactor=state.achieved.autotap && moveFactor!==0 ? Amount.mul(Amount.mul(tapMult(),bossTapDamageMult(depth)),Amount.add(1,Amount.mul(Amount.mul(0.10,forgeLevel('guardiancadence')),cadenceFrequency))) : 0;
   var rawPassive=0,rawAbility=0,rawTap=0,baseTap=Amount.mul(guardianTapFlatBonus(),tapFactor);
   var rows=SPIRITS.map(function(sp){
     var active=ids.indexOf(sp.id)!==-1 && Amount.gt(state.spirits[sp.id]||0,0);
@@ -8154,7 +8155,7 @@ function wispRoleSnapshot(depth,nowMs,ids,sustained){
     var rate=estimate ? (estimate.rates[sp.id]||0) : Amount.div(1,sp.abilityType==='support' ? supportCycleSeconds() : cycle);
     var ability=active ? Amount.mul(Amount.mul(abilityRawBurst(sp,level),bossAbilityDamageMult(depth)),rate) : 0;
     var tap=Amount.mul(Amount.mul(passive,0.02),tapFactor),rewards=active ? abilityRewardPerCast(sp,level,undefined,ids) : {lumen:0,shards:0};
-    var match=wispMatchup(sp.id,lightWeakness(depth))*(sustained ? 1 : currentWispDamageFactor(depth));
+    var match=wispMatchup(sp.id,weak)*moveFactor;
     passive=Amount.mul(passive,match);
     ability=Amount.mul(ability,match);
     rawPassive=Amount.physicalAdd(rawPassive,passive);rawAbility=Amount.physicalAdd(rawAbility,ability);rawTap=Amount.physicalAdd(rawTap,tap);
@@ -13410,11 +13411,12 @@ function simulationProcessAutoEmpower(summary){
 }
 function healingWallVerdict(depth){
   var moves=enemyMoveFor(depth,state);
-  if(!moves || !moves.some(function(phase){return phase.heal;}))return 'uncertain';
-  var shell=enemySpecies(depth)==='Carapace',period=moves[0].seconds,open=period-(shell ? 2 : 0);
+  var mend=moves && moves.find(function(phase){return phase.heal;});
+  if(!mend)return 'uncertain';
+  var closed=moves.reduce(function(total,phase){return total+(phase.immune ? phase.seconds : 0);},0);
   var maxHp=state.enemyDepth===depth ? state.enemyMaxHp : enemyHpFor(depth);
-  var heal=Amount.mul(maxHp,shell ? 0.06 : 0.10);
-  var damage=Amount.mul(sustainedCombatDps(depth),open);
+  var heal=Amount.mul(maxHp,mend.heal);
+  var damage=Amount.mul(sustainedCombatDps(depth),moves[0].seconds-closed);
   var burst=poweredActiveIds().reduce(function(total,id){
     var sp=SPIRITS.find(function(item){return item.id===id;});
     return Amount.physicalAdd(total,abilityBurstDamage(sp,depth));
@@ -13433,9 +13435,8 @@ function simulationNextBossRetreatSeconds(nowMs,policy){
 }
 function simulationMaybeRetreatFromBoss(policy,summary,nowMs){
   if(!policy.allowBossRetreat || state.riftMode==='farm') return false;
-  // Background intent contract: a brief screen lock keeps the selected Push
-  // Boss. Only an impossible sustained-DPS wall that survives the uninterrupted
-  // offline grace may switch to Farm (5 minutes, or the purchased Tree floor).
+  // Keep the selected Push encounter during a brief screen lock. The same
+  // uninterrupted offline grace applies to a boss and a repeatedly full healer.
   if(nowMs+SIM_EPS*1000 < policy.bossRetreatNotBeforeMs) return false;
   if(!automatedWallAt(state.depth))return false;
   if(state.depth<=1) return false;
@@ -15581,7 +15582,9 @@ function offlineReturnMessage(offline){
   if(offline.ascends>0 || offline.retreated){
     html += '<ul class="welcome-progress">';
     if(offline.ascends>0) html += '<li>Auto Ascend: ' + (Amount.wide(offline.ascends)?formatNum(offline.ascends):offline.ascends) + ' time' + (offline.ascends===1?'':'s') + '</li>';
-    if(offline.retreated){
+    if(offline.retreated && offline.endDepth===offline.pushDepth){
+      html+='<li>Your party switched to Farm, then resumed Push and reached Rift '+formatNum(offline.pushDepth)+'.</li>';
+    }else if(offline.retreated){
       var retreatMinutes=offlineBossRetreatGraceSeconds()/60;
       var obstacle=isBoss(offline.pushDepth) ? 'the boss' : 'a healing enemy';
       html += '<li>Switched to Farm at Rift ' + formatNum(offline.endDepth) + ' after '+obstacle+' stopped your party. Push saved at Rift ' + formatNum(offline.pushDepth) + '. Your offline retreat delay is ' + retreatMinutes + (retreatMinutes===1?' minute.':' minutes.') + '</li>';
