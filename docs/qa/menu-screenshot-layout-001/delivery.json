@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-12-11T10:44:44.512Z",
+  "commit": "fa0eefcbc0834d16eef9148648cdfab85a7761e0",
+  "release": "https://github.com/xariib/Lumenfall/releases/tag/android-1000228",
+  "tag": "android-1000228",
+  "version": "0.2.228",
+  "versionCode": 1000228,
+  "previousVersionCode": 1000226,
+  "packageId": "com.lumenfall.app",
+  "signerSha256": "A9:1C:BF:34:27:D2:CE:B1:CD:BE:07:E5:22:5F:17:D4:71:B1:82:9E:52:F7:AB:66:49:7E:75:49:75:AD:3E:21",
+  "apkSha256": "2681741e98ed3771b6c4d45dd1eade17ef4a213b6f5f0cf176d09f9d67b76522",
+  "bytes": 6304961,
+  "releaseRun": "48764064016",
+  "allPackagedFilesMatched": 44,
+  "androidBack": {
+    "status": "PASS",
+    "slot": 0
+  },
+  "bothSaveSlotsRetained": true,
+  "latestPublicUpgradeTest": "PASS",
+  "privateSitesGameplay": true,
+  "physicalDevice": false,
+  "feed": "https://api.github.com/repos/xariib/Lumenfall/releases/latest",
+  "releaseAssetsVerified": 10,
+  "stableDownloads": [
+    "https://github.com/xariib/Lumenfall/releases/latest/download/Lumenfall.apk",
+    "https://github.com/xariib/Lumenfall/releases/latest/download/apk-sha256.txt"
+  ],
+  "security": "PASS",
+  "checks": [
+    {
+      "workflow": "wisp-scroll-validation.yml",
+      "id": 48764105618,
+      "result": "success"
+    },
+    {
+      "workflow": "permanent-progression-validation.yml",
+      "id": 48764101347,
+      "result": "success"
+    },
+    {
+      "workflow": "migration-focused-validation.yml",
+      "id": 48764091559,
+      "result": "success"
+    },
+    {
+      "workflow": "tree-focused-qa.yml",
+      "id": 48764087202,
+      "result": "success"
+    },
+    {
+      "workflow": "shared-ui-validation.yml",
+      "id": 48764083756,
+      "result": "success"
+    },
+    {
+      "workflow": "lab-expansion-validation.yml",
+      "id": 48764079255,
+      "result": "success"
+    },
+    {
+      "workflow": "forge-expansion-validation.yml",
+      "id": 48764075527,
+      "result": "success"
+    },
+    {
+      "workflow": "comet-expansion-validation.yml",
+      "id": 48764071171,
+      "result": "success"
+    },
+    {
+      "workflow": "pre-merge-validation.yml",
+      "id": 48764063291,
+      "result": "success"
+    }
+  ],
+  "publicationRun": 48766360609,
+  "sitesVersion": 21,
+  "packagedGameSha256": "2f30f22718a04f08e3409cd2d9812c19be2dfb4f45fe5caea0261388197eb40f"
+}
