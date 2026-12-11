@@ -1,0 +1,41 @@
+{
+  "url": "https://lumenfall-gameplay-test.xarib.chatgpt.site/enemy-lights/",
+  "sourceSha256": "7fe3d1967b32fb1b0a92e8f24e2ee4f26e10ffb35ef2cfb7becce2d9f9b81b9e",
+  "browser": "158.0.8127.36",
+  "errors": [],
+  "tide": {
+    "depth": 14,
+    "level": 2,
+    "lightText": "Weak to ● Pearl · Resists ✦ Frost",
+    "abilityText": "Mend +10% HP in 12s",
+    "frostDps": "1.5",
+    "pearlDps": "2.6",
+    "retainedOnReload": true
+  },
+  "offline": {
+    "Frost": {
+      "depth": 13,
+      "mode": "farm",
+      "returnDepth": 14,
+      "kills": 4
+    },
+    "Pearl": {
+      "depth": 15,
+      "mode": "push",
+      "returnDepth": 0,
+      "kills": 1
+    }
+  },
+  "shade": {
+    "normal": 0.8,
+    "dimmed": 0.6,
+    "restored": 0.8
+  },
+  "carapace": {
+    "shieldTap": 0,
+    "hpBefore": "428.3 / 867.8",
+    "hpAfterHeal": "480.3 / 867.8",
+    "openTap": 20
+  },
+  "status": "PASS"
+}

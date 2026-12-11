@@ -590,7 +590,9 @@ async function verifyInstalledEnemyPortraits(page,report){
      const map=(x,y)=>[m.a*x+m.c*y+m.e,m.b*x+m.d*y+m.f];
      const edge=125.65*Math.hypot(ring.a,ring.b);
      const corners=[map(vb.x,vb.y),map(vb.x+vb.width,vb.y),map(vb.x,vb.y+vb.height),map(vb.x+vb.width,vb.y+vb.height)];
+     const arena=stage.querySelector('#enemy-stage').getBoundingClientRect(),matchup=stage.querySelector('#enemy-matchup').getBoundingClientRect(),art=stage.querySelector('.enemy-visuals').getBoundingClientRect();
      return {depth:${depth},region:${region},creature:glyph.dataset.creature,clip:getComputedStyle(glyph).clipPath,
+      matchupFits:matchup.width>0&&matchup.height>0&&matchup.left>=arena.left-1&&matchup.right<=arena.right+1&&matchup.bottom<=art.top+1,
       width:vb.width,height:vb.height,boxMarginPx:edge-Math.max(...corners.map(([x,y])=>Math.hypot(x-center.x,y-center.y)))};})()`);
    } catch(e){if(!/context|navigat/i.test(e.message))throw e;}
    if(painting)break;
@@ -603,6 +605,7 @@ async function verifyInstalledEnemyPortraits(page,report){
   }
   assert.equal(painting.clip,'none','Full installed portrait in region '+region);
   assert(painting.width>0&&painting.height>0&&painting.boxMarginPx>0,'Installed art fits the inner rim '+JSON.stringify(painting));
+  assert(painting.matchupFits,'Installed light matchup fits above the portrait '+JSON.stringify(painting));
   const screenshot='release-evidence/installed-enemy-'+creature+'.png';
   await page.evaluate(`(async()=>{await document.fonts.ready;const panel=document.querySelector('#tab-battle');
    await Promise.all(panel.getAnimations().filter(a=>Number.isFinite(a.effect.getTiming().iterations)).map(a=>a.finished.catch(()=>{})));
