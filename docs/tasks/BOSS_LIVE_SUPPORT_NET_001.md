@@ -1,0 +1,13 @@
+# Boss net damage during Tide’s boost
+
+The player reported that the boss’s negative net damage readout stays fixed when Tide boosts the Wisps. Show the current shortfall or surplus against regeneration, including when a late-game party keeps the boost continuously active.
+
+The feature owner started from main `1aa826c4` (Android 0.2.221) on `fix/boss-live-support-net-001` in `C:/lf-boss-live-support-net`. The current Rift HUD uses average Support uptime in both passive and Auto-Tap damage. Ability casts contribute their average damage per second. The earlier [Rift display task](WISP_RIFT_DISPLAY_001.md) retained the sustained boss estimate. This request changes the active encounter readout. Preserve actual damage, boss regeneration, saves, and the sustained estimates used by Farm and other projections. The enemy-light feature has uncommitted changes in another worktree. Open PRs #95, #92 and #63 are separate.
+
+Acceptance covers the inactive, boosted, refreshed and expired values on the same boss, the sign against regeneration, mobile visibility and accessible communication. Validate in the [private gameplay Site](GAMEPLAY_TEST_SITES_001.md), run regression checks and follow the [signed release procedure](OFFICIAL_IN_GAME_FEED_001.md).
+
+The existing Rift status test passed on the baseline. The new Rift 50 regression failed on the baseline’s inactive value, then passed on the fix. Against 86.28 HP/s of regeneration, Lv. 26 Ember and Lv. 1 Tide with Auto-Tap produce 80.14 DPS before the cast and 89.33 DPS while boosted. The test checks the signed net, boss styling and accessible number through cast and expiry. It also checks a rank-8 Support Endurance recast past the first expiry with Auto-Tap disabled.
+
+Changed `index.html` to use the Rift's live Support factor for passive Wisp damage and eligible Auto-Tap. The shared estimate keeps average ability damage. A boost change refreshes the boss details on the current combat tick. Compact screens show regeneration and net together. Added coverage in `tests/behavioral/rift-status.js` and refreshed the source hash in `tests/behavioral/offline-swift-current-golden.json` after replay. All four eight-hour, one-second offline reward and full-state hashes matched the baseline under Node 24.22.3. The Support Endurance suite passed 11,886 checks. The [private gameplay route](https://lumenfall-gameplay-test.xarib.chatgpt.site/boss-live-support/) serves product SHA-256 `09b06f2db0a4a8da44eb933c566cf6ad04a837a2acaefab2085dd0e2a5aecb32`.
+
+Status is in progress. Next exercise the deployed boss fight, verify PR and integrated checks, and deliver the signed update.

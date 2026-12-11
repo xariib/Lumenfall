@@ -247,8 +247,30 @@ window.runRiftStatusQa=async function(b,ctx,assert){
     s=seed();install(s);partyCheck();ok(q('#boss-combat').hidden,'regen hidden for ordinary enemies');
     s.depth=110;s.enemyDepth=110;s.enemyMaxHp=b.enemyHpFor(110);s.enemyHp=s.enemyMaxHp;install(s);
     var metrics=b.riftStatus.visualMetrics(),boss=q('#boss-combat');
-    ok(!boss.hidden&&Number(boss.dataset.regen)===metrics.regen&&Number(boss.dataset.dps)===metrics.dps&&Number(boss.dataset.net)===metrics.dps-metrics.regen,'boss display uses authoritative regen and sustained DPS');
+    ok(!boss.hidden&&Number(boss.dataset.regen)===metrics.regen&&Number(boss.dataset.dps)===metrics.dps&&Number(boss.dataset.net)===metrics.dps-metrics.regen,'boss without Support uses the existing DPS estimate and regen');
     ok(boss.getAttribute('aria-label').includes('excluding manual taps'),'DPS estimate distinguishes manual taps');
+    s=seed();s.depth=s.enemyDepth=50;s.enemyMaxHp=s.enemyHp=b.enemyHpFor(50);
+    s.activeParty=['ember','tide'];s.spirits.ember=26;s.spirits.tide=1;s.achieved.autotap=true;install(s);
+    var ember=b.wispFormulaSnapshot('ember',50,1),abilityDps=ember.abilityDamage/b.riftStatus.visualMetrics().cycle;
+    var regen=b.riftStatus.visualMetrics().regen;
+    function checkBossBoost(factor,phase){
+      b.riftStatus.update(true);
+      var dps=(ember.passiveDps+(s.achieved.autotap?ember.guardianTap:0))*factor+abilityDps,net=dps-regen;
+      ok(Math.abs(Number(boss.dataset.dps)-dps)<1e-8&&Math.abs(Number(boss.dataset.net)-net)<1e-8,'boss DPS and net use the current Support multiplier on passive damage and Auto-Tap: '+phase);
+      var sign=net>0?'+':'−',readout=boss.querySelector('.boss-net-value');
+      ok(readout.textContent.includes('Net '+sign)&&getComputedStyle(readout).display!=='none'&&q('#enemy-stage').classList.contains(net>0?'boss-ready':'boss-wall'),'visible net and boss state agree: '+phase);
+      ok(boss.getAttribute('aria-label').includes('Net '+boss.dataset.net+' HP per second'),'accessible net matches the current value: '+phase);
+    }
+    checkBossBoost(1,'inactive');
+    b.supportTest.logicalCast('tide',b.clockNow());checkBossBoost(1.25,'Tide active');
+    advanceCombatWindow(2900);checkBossBoost(1.25,'Tide still active');
+    advanceCombatWindow(100);checkBossBoost(1,'Tide expired');
+    s.maxDepthEver=500;s.longStudyLevels.supportduration=8;s.research.charge=10;s.achieved.autotap=false;install(s);
+    abilityDps=ember.abilityDamage/b.riftStatus.visualMetrics().cycle;
+    checkBossBoost(1,'before first cast with continuous uptime unlocked');
+    b.supportTest.logicalCast('tide',b.clockNow());checkBossBoost(1.25,'boost without Auto-Tap');
+    advanceCombatWindow(4800);b.supportTest.logicalCast('tide',b.clockNow());
+    advanceCombatWindow(700);checkBossBoost(1.25,'renewed cast past the original expiry');
     ok(q('.guardian-label').textContent==='Tap enemy to attack'&&q('#stat-tap').previousElementSibling.textContent==='Tap damage'&&q('#stat-idle').previousElementSibling.textContent==='Wisp damage/sec','Rift explains manual taps and Wisp damage per second');
     var motion=matchMedia('(prefers-reduced-motion: reduce)').matches,styles=[];
     ['ember','tide','stone','gale','thorn','void','aurora','titan'].forEach(id=>{
