@@ -1,6 +1,6 @@
 # Lumenfall — current delivery status
 
-The [Forge and Lab category artwork](tasks/WORKSHOP_CATEGORY_ART_001.md) is in acceptance. All eleven expandable categories have individual painted backgrounds, and their open contents carry a matching tint.
+The [Forge and Lab category artwork](tasks/WORKSHOP_CATEGORY_ART_001.md) shipped in [Android 0.2.226](https://github.com/xariib/Lumenfall/releases/tag/android-1000226). Each of the eleven expandable categories has its own painting. Both phone layouts retained their folded choices and the rendered titles measured at least 11.33 to 1 contrast. All nine integrated checks passed and the signed APK contains the artwork verified in private Sites. [Phone preview](qa/workshop-category-art-001/closed.webp) · [Release verification](qa/workshop-category-art-001/delivery.json)
 
 The [live boss damage fix](tasks/BOSS_LIVE_SUPPORT_NET_001.md) shipped in [Android 0.2.223](https://github.com/xariib/Lumenfall/releases/tag/android-1000223). In the private Rift 50 test, Tide’s cast changed the displayed net from −6.1/s to +3/s, and the number returned to −6.1/s on expiry. A continuous-uptime party kept its boosted net through recasts. The signed in-game update from 0.2.221 preserved both save slots. [Delivery evidence](qa/boss-live-support-net-001/delivery.json)
 
