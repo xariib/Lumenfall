@@ -24,4 +24,8 @@ The production offline replay (`node tests/behavioral/offline-catchup.cjs --gene
 
 The original Chromium 60 and 91 desktop engines kept the readout above the portrait on short screens. Across 24 combinations of engine, screen height, enemy and boss form, the smallest initial clearance inside the ring was 3.06 CSS pixels. [First and settled frames](../qa/wisp-light-display-001/compat.json)
 
-Status is in progress. Next finish PR and integrated checks, then verify the signed update and public feed. Hosted gameplay used isolated browser saves. The Android workflow provides technical release acceptance.
+## Integration
+
+All eight PR workflows passed. In the first Linux run, four browser jobs timed out while requesting the Chrome version, before reaching their first game assertion. The scroll reflow controls, permanent progression, stationary purchases and Lab speed checks passed locally and in the GitHub retries. [PR validation](https://github.com/xariib/Lumenfall/actions/runs/48849040071)
+
+PR #110 merged at [`fbd595da`](https://github.com/xariib/Lumenfall/commit/fbd595da3b5aaae667198b69b08602ff74c7ffbe), with a tree identical to the validated PR. The nine integrated workflows and [signed Android build](https://github.com/xariib/Lumenfall/actions/runs/48852710031) were dispatched on that commit. Hosted gameplay used isolated browser saves. Next verify native release acceptance, publish through the in-game feed and compare the public APK with the tested HTML.
