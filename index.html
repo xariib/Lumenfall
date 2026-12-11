@@ -2597,6 +2597,71 @@
     .rift-wisp{width:calc((100% - 12px)/5);}
   }
   body.battle-covered #toast{z-index:41;}
+  .save-times{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.5rem,1fr));margin:0 0 8px;border:1px solid var(--line);border-radius:12px;background:#111b2c;text-align:center;}
+  .save-times>div{min-width:0;padding:10px 4px;}.save-times dt{font-size:.82rem;color:var(--ink-dim);}
+  .save-times dd{margin:4px 0 0;font-weight:700;color:var(--lumen);overflow-wrap:break-word;}
+  #save-history-btn{margin-bottom:8px;}#save-history-btn .settings-row-sub{display:block;}
+  #settings-history label{display:block;margin:10px 0 4px;font-size:.88rem;}
+  #settings-history select{display:block;width:100%;min-height:44px;background:var(--bg-elev);color:var(--ink);border:1px solid #63769a;border-radius:8px;padding:8px;font:inherit;}
+  #history-reading{width:100%;min-height:44px;margin:0;}
+  .history-figure{margin:12px 0 0;padding:12px;border:1px solid #485b72;border-radius:12px;background:#111b2c;}
+  .history-plot{display:flex;align-items:stretch;color:var(--ink-dim);}
+  .history-y{display:flex;flex-direction:column;justify-content:space-between;font-size:.75rem;max-width:35%;overflow-wrap:break-word;padding:4px;}
+  #history-chart{flex:1;min-width:0;height:112px;}
+  .history-x{display:flex;justify-content:space-between;gap:8px;color:var(--ink-dim);font-size:.75rem;margin-top:3px;}
+  #history-value{margin-top:10px;font-size:.92rem;color:var(--lumen);}
+  #history-events{list-style:none;padding:0;margin:0;}
+  #history-events li{padding:10px 0;border-top:1px solid var(--line);overflow-wrap:break-word;}
+  #history-events li>*{display:block;}#history-events small{color:var(--ink-dim);}
+  #history-events strong{margin:4px 0;}#history-events span{font-size:.88rem;line-height:1.45;}
+  .menu-title{margin:0 0 .4rem;font:600 1.25rem 'Cinzel',Georgia,serif;}
+  #settings-btn{font-size:1.55rem;line-height:1;padding:0;}
+  #settings-back[hidden]{display:none;}
+  .settings-subview #settings-close{order:-1;}
+  .settings-subview #settings-back{order:1;}
+  .settings-head:not(.settings-subview)::before{content:'';width:44px;}
+  #tab-spirits .wisp-manager-toolbar,.study-catalogue-heading{min-height:46px;align-items:center;}
+  #tab-spirits .wisp-manager-toolbar .rift-step,.study-catalogue-heading .rift-step{width:46px;height:46px;padding:10px;}
+  .workshop-group{margin:10px 0;}
+  .workshop-group>summary,.study-help>summary{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:8px 12px;box-sizing:border-box;border:1px solid #53627a;border-radius:10px;background:#1a2539;color:var(--ink);cursor:pointer;list-style:none;}
+  .workshop-group>summary::-webkit-details-marker,.study-help>summary::-webkit-details-marker{display:none;}
+  .workshop-group>summary::after,.study-help>summary::after{content:'+';color:var(--chapter);font-size:1.35rem;line-height:1;margin-left:10px;}
+  .workshop-group[open]>summary::after,.study-help[open]>summary::after{content:'−';}
+  .workshop-group>summary h3,.workshop-group>summary h4{margin:0;font:700 .95rem/1.35 'Manrope',sans-serif;}
+  .workshop-group-cards{padding-top:10px;}
+  .workshop-group:not([open])>.workshop-group-cards{display:none;}
+  #research-list .workshop-group-cards>.card,#study-list .workshop-group-cards>.card{margin:0;}
+  #research-list .workshop-group-cards>.card+.card,#study-list .workshop-group-cards>.card+.card{margin-top:10px;}
+  .study-help{font-size:.92rem;}
+  .study-help .section-sub{padding:10px 4px;line-height:1.55;}
+  #tab-spirits .hero-card{ text-align:center; }
+  #tab-spirits .hero-card .hero-id .name{font-size:1.07rem;}
+  #tab-spirits .hero-card .class-tag,#tab-spirits .hero-stat-pill,#tab-spirits .rarity-badge{font-size:.76rem;}
+  #tab-spirits .hero-card .hero-stats{justify-content:center;text-align:center;}
+  #tab-spirits .hero-card .hero-stats .mono{text-align:center;justify-content:center;}
+  #tab-spirits .hero-card .hero-stats .mono,#tab-spirits .hero-card .active-toggle{font-size:.82rem;}
+  #tab-spirits .hero-card .wisp-empower-action,#tab-spirits .wisp-card-actions .wisp-empower-action,#tab-spirits .wisp-manage{align-items:center;justify-content:center;text-align:center;font-size:.88rem;line-height:1.3;}
+  #tab-spirits .hero-card .wisp-empower-action strong{text-align:center;}
+  #tab-spirits .hero-card .hero-id,#tab-spirits .hero-card .hero-ability,#tab-spirits .hero-card .ultimate-badge{text-align:center;}
+  #tab-spirits .hero-card .wisp-effect-pair,#tab-spirits .hero-card .wisp-ability-title{align-items:center;justify-content:center;}
+  #wisp-sections button,.workshop-btn{font-size:.9rem;align-items:center;justify-content:center;text-align:center;}
+  #tab-forge .node-card,#tab-research .study-card,#study-list .study-slot{text-align:center;}
+  #tab-forge .forge-head,#study-list .study-meta,#study-list .study-card .name{align-items:center;justify-content:center;}
+  #study-list .study-title,#study-list .study-meta,#study-list .study-select{text-align:center;}
+  .study-catalogue-heading{flex-wrap:nowrap;}
+  #study-list .study-speed-menu{text-align:center;}
+  #study-list .study-speed-menu p,#study-list .study-boost-next p,#study-list .study-boost-queue-note{font-size:.92rem;line-height:1.45;}
+  #study-list .study-menu-heading button{display:flex;align-items:center;justify-content:center;width:48px;height:48px;flex-basis:48px;font-size:1.8rem;line-height:1;padding:0;}
+  #study-list .study-preset,#study-list .study-boost-queue,#study-list .study-speed-actions button{font-size:.92rem;}
+  #study-list .study-preset small{font-size:.75rem;}
+  #study-list .study-speed-actions .study-boost-active{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;text-align:center;font-size:.92rem;}
+  .study-confirm-overlay .modal{text-align:center;}
+  .study-confirm-overlay h2{font-size:1.15rem;line-height:1.35;}
+  .study-confirm-overlay p{font-size:1rem;margin:10px 0;line-height:1.5;}
+  .study-confirm-overlay .study-confirm-project{font-weight:750;color:var(--ink);}
+  .study-confirm-actions button{position:static;width:auto;display:flex;align-items:center;justify-content:center;border:1px solid #8291ad;border-radius:10px;padding:9px;font-size:.95rem;}
+  .study-confirm-actions [data-study-confirm-cancel]{background:#243148;color:var(--ink);}
+  .study-confirm-actions [data-study-confirm-start]{background:#203c42;color:#d4fcf2;border-color:#76b9ad;}
 </style>
 <link rel="stylesheet" href="branding/art/gallery.css">
 </head>
@@ -3325,7 +3390,7 @@
 
     <section class="tab-panel" id="tab-ascend">
       <div class="card ascend-summary">
-        <header class="chapter-head"><div class="chapter-copy"><span class="chapter-kicker">A stronger beginning</span><h2>Ascend the Rift</h2></div></header>
+        <h2 class="menu-title">Ascend the Rift</h2>
         <div style="font-size:.8rem;color:var(--ink-dim);width:100%;text-align:left;">Restart at any Rift. Clear Rift 15 to start earning Prisms. Beat your best rewarded clear for a new-record payout.</div>
         <div class="ascend-breakdown">
           <div class="ab-col ab-reset"><div class="ab-head">Resets</div><ul><li>Rift depth</li><li>Wisp levels</li><li>Current Lumen</li></ul></div>
@@ -3342,7 +3407,7 @@
     </section>
 
     <section class="tab-panel" id="tab-deeds">
-      <header class="chapter-head"><div class="chapter-copy"><span class="chapter-kicker">Milestones &amp; rewards</span><h2>Deeds &amp; Quests</h2></div></header>
+      <h2 class="menu-title">Deeds &amp; Quests</h2>
       <div class="card daily-card" id="daily-card">
         <div class="daily-head">
           <div class="section-label" style="margin:0;">Daily Quests</div>
@@ -3373,7 +3438,7 @@
 <div class="overlay settings-overlay" id="settings-overlay" style="display:none;">
   <div class="settings-modal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div class="settings-head">
-      <button class="settings-icon-btn" id="settings-back" aria-label="Back" style="visibility:hidden;">←</button>
+      <button class="rift-step" id="settings-back" aria-label="Back to Settings" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14 6-6 6 6 6"/></svg></button>
       <h2 id="settings-title">Settings</h2>
       <button class="settings-icon-btn" id="settings-close" aria-label="Close">×</button>
     </div>
@@ -3412,6 +3477,13 @@
         <div class="manifesto settings-about" id="manifesto"></div>
 
         <div class="settings-section-title">Save</div>
+        <dl class="save-times" aria-label="Save time">
+          <div><dt>Active play</dt><dd id="save-active-time">0s</dd></div>
+          <div><dt>AFK time</dt><dd id="save-away-time">0s</dd></div>
+          <div><dt>Save age</dt><dd id="save-age">0s</dd></div>
+        </dl>
+        <p class="save-backup-note" id="save-time-note"></p>
+        <button type="button" class="settings-row" id="save-history-btn"><span class="settings-row-main"><span class="settings-row-title">Progression history</span><span class="settings-row-sub">Graph and activity log</span></span><span class="settings-chevron" aria-hidden="true">›</span></button>
         <button type="button" class="settings-row" id="save-backup-btn">
           <div class="settings-row-main">
             <div class="settings-row-title">Save Backup</div>
@@ -3436,6 +3508,23 @@
         <div id="encyclopedia-content"></div>
       </div>
 
+      <section id="settings-history" style="display:none;" aria-label="Progression history">
+        <label for="history-metric">Graph</label>
+        <select id="history-metric"><option value="rift">Highest Rift</option><option value="dps">Party base DPS</option><option value="tap">Base tap damage</option><option value="kills">Lifetime kills</option><option value="lumen">Lumen</option><option value="shards">Shards</option><option value="motes">Motes</option><option value="prisms">Prisms</option><option value="comets">Comets</option><option value="sigils">Sigils</option></select>
+        <figure class="history-figure">
+          <div class="history-plot"><div class="history-y" aria-hidden="true"><span id="history-maximum"></span><span id="history-minimum"></span></div>
+            <svg id="history-chart" viewBox="0 0 300 92" preserveAspectRatio="none" role="img" aria-label="Progress over time"><path d="M4 6H296 M4 46H296 M4 86H296" fill="none" stroke="#384764" vector-effect="non-scaling-stroke"/><polyline id="history-line" fill="none" stroke="#8bded3" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle id="history-dot" r="3" fill="#ffe1a0"/></svg>
+          </div>
+          <div class="history-x" aria-hidden="true"><span id="history-from"></span><span id="history-to"></span></div>
+          <figcaption id="history-value"></figcaption>
+        </figure>
+        <label for="history-reading">Inspect a reading</label><input id="history-reading" type="range" min="0" max="0" value="0">
+        <p class="save-backup-note">Damage readings use a regular enemy, with temporary buffs excluded. Wallet readings show the balance after earnings and spending.</p>
+        <h3>Activity log</h3><label for="history-filter">Show activity</label>
+        <select id="history-filter"><option>All</option><option>Player</option><option>Automatic</option><option>Away</option><option>Milestone</option></select>
+        <p class="save-backup-note">The latest 180 entries are kept. Away gains are grouped by absence.</p>
+        <p id="history-empty">New activity will appear here as you play.</p><ol id="history-events"></ol>
+      </section>
       <div id="settings-backup" style="display:none;">
         <div class="save-backup-note" id="save-backup-note">Keep this code somewhere safe. Restoring replaces the current save. The restore starts from now, so an old backup cannot create extra offline time.</div>
         <textarea class="save-backup-textarea" id="save-backup-code" aria-label="Save backup code" aria-describedby="save-backup-note" spellcheck="false"></textarea>
@@ -4866,6 +4955,15 @@ function cardDetails(id,text,title,classes){
   return '<details class="'+(classes||'card-details')+'" data-card-details="'+id+'" '+(openCardDetails[id]?'open':'')+'><summary data-card-details-summary="'+id+'">'+(title||'Details')+'</summary><div>'+text+'</div></details>';
 }
 var openCardDetails={};
+document.addEventListener('toggle',function(event){
+  var el=event.target;
+  if(!el || !el.isConnected || !el.classList || !el.classList.contains('workshop-group'))return;
+  var key='lumenfall_fold_'+el.getAttribute('data-card-details');
+  try{
+    if(el.open){if(localStorage.getItem(key)==='closed')localStorage.removeItem(key);}
+    else if(localStorage.getItem(key)!=='closed')localStorage.setItem(key,'closed');
+  }catch(e){}
+},true);
 document.addEventListener('toggle',function(event){var el=event.target;if(el && el.hasAttribute && el.hasAttribute('data-card-details'))openCardDetails[el.getAttribute('data-card-details')]=el.open;},true);
 function projectEarnedMarkup(id,bonusOnly){
   var level=longStudyLevel(id);
@@ -5090,11 +5188,13 @@ function cometMutationOpen(){
 }
 function cometCommitMutation(apply){
   if(!cometMutationOpen()) return false;
+  var historyStart=historyBefore(false);
   var base=state,oldRun=ascendRunToken,liveWasBase=liveClockMemo && liveClockMemo.state===state;
   state=clonePersistedValue(base);
   if(liveWasBase)liveClockMemo.state=state;
   try{
     if(apply()===false){state=base;ascendRunToken=oldRun;if(liveWasBase)liveClockMemo.state=base;return false;}
+    recordProgressChanges(historyStart,'Player',gameplayNowMs());
     // A canonical defeat/Auto-Ascend may replace the staging object. Capture
     // the actual endpoint now, immediately before the single primary write.
     if(liveWasBase)liveClockMemo.state=state;
@@ -5803,6 +5903,135 @@ function autoEmpowerCandidateIds(){
     return ids.indexOf(id)===index && SPIRITS.some(function(sp){return sp.id===id && wispRecruitmentUnlocked(sp);});
   });
 }
+var HISTORY_POINT_LIMIT=240,HISTORY_EVENT_LIMIT=180;
+var historyMetrics={rift:'Highest Rift',dps:'Party base DPS',tap:'Base tap damage',kills:'Lifetime kills',lumen:'Lumen',shards:'Shards',motes:'Motes',prisms:'Prisms',comets:'Comets',sigils:'Sigils'};
+var historyCurrencies=['lumen','shards','motes','prisms','comets','sigils'];
+function validHistoryTime(t){return Number.isFinite(t) && t>0 && t<=8640000000000000;}
+function normalizeSaveHistory(raw){
+  if(!isPlainObject(raw) || !validHistoryTime(raw.since))return null;
+  var h={since:raw.since,legacy:raw.legacy===true,activeMs:finiteNonNegative(raw.activeMs,0),
+    awayMs:finiteNonNegative(raw.awayMs,0),priorAwayMs:finiteNonNegative(raw.priorAwayMs,0),
+    awayThrough:finiteNonNegative(raw.awayThrough,raw.since),points:[],events:[]};
+  if(Array.isArray(raw.points))raw.points.slice(-HISTORY_POINT_LIMIT).forEach(function(p){
+    if(!isPlainObject(p)||!validHistoryTime(p.at)||p.at<h.since||h.points.length && p.at<h.points[h.points.length-1].at)return;
+    var point={at:p.at};
+    Object.keys(historyMetrics).forEach(function(k){
+      var v=p[k];point[k]=(typeof v==='number'||typeof v==='string' && v.length<=80) && Amount.valid(v) && Amount.ge(v,0)?v:0;
+    });
+    h.points.push(point);
+  });
+  if(Array.isArray(raw.events))raw.events.slice(-HISTORY_EVENT_LIMIT).forEach(function(e){
+    if(!isPlainObject(e)||!validHistoryTime(e.at)||typeof e.title!=='string'||typeof e.detail!=='string')return;
+    h.events.push({at:e.at,source:['Player','Automatic','Away','Milestone'].indexOf(e.source)>=0?e.source:'Player',title:e.title.slice(0,100),detail:e.detail.slice(0,650)});
+  });
+  return h;
+}
+function beginSaveHistory(isFresh){
+  if(state.saveHistory)return;
+  var now=Date.now(),since=isFresh?now:Math.min(now,state.lastSeen||now);
+  state.saveHistory={since:since,legacy:!isFresh,activeMs:0,awayMs:0,priorAwayMs:isFresh?0:finiteNonNegative(Number(state.totalOfflineSeconds)*1000,0),
+    awayThrough:since,points:[],events:[]};
+  addHistoryPoint(since,true);
+}
+function historyValue(n){
+  if(typeof n==='number' && n>0 && n<1000)return String(Number(n.toPrecision(5)));
+  return formatNum(n);
+}
+function historySnapshot(at){
+  var p={at:at,rift:state.maxDepthEver,kills:state.totalKills,dps:passiveWispDpsAt(1),tap:guardianTapDamageAt(1,1,1)};
+  historyCurrencies.forEach(function(k){p[k]=Amount.physical(state[k]);});
+  p.dps=Amount.physical(p.dps);p.tap=Amount.physical(p.tap);p.kills=Amount.physical(p.kills);
+  return p;
+}
+function addHistoryPoint(at,important){
+  var h=state.saveHistory;if(!h)return;
+  var points=h.points,last=points[points.length-1];
+  at=Math.max(h.since,Math.round(at),last?last.at:0);
+  if(last && !important && at-last.at<300000)return;
+  var point=historySnapshot(at);
+  if(last && last.at===at){points[points.length-1]=point;return;}
+  if(last && points.length>1 && at-points[points.length-2].at<60000)points.pop();
+  points.push(point);
+  // Thin the older half when full. Keep the first point and the detailed recent tail.
+  if(points.length>HISTORY_POINT_LIMIT)h.points=points.filter(function(_,i){return i>=HISTORY_POINT_LIMIT/2 || i%2===0;});
+}
+function historyEvent(source,title,detail,at){
+  var h=state.saveHistory;if(!h)return;
+  h.events.push({at:Math.max(h.since,Math.round(at)),source:source,title:title.slice(0,100),detail:detail.slice(0,650)});
+  if(h.events.length>HISTORY_EVENT_LIMIT)h.events.shift();
+}
+function historyBefore(live){
+  if(!state.saveHistory)return null;
+  // Live automation only mutates these three rank maps. Other purchases run in their own transaction.
+  var b={spirits:Object.assign({},state.spirits),research:Object.assign({},state.research),longStudyLevels:Object.assign({},state.longStudyLevels),
+    rift:state.maxDepthEver,depth:progressionDepth(),ascends:state.ascendCount,party:state.activeParty.join(',')};
+  b.studies=state.activeStudies.map(function(a){return a.id;});
+  b.boosts=Object.assign({},state.studyBoosts);
+  if(!live){
+    ['nodes','heroRarity','wispModules','wispMastery','wispUltimate','astralUpgrades','achieved','questClaimed'].forEach(function(k){b[k]=Object.assign({},state[k]);});
+    b.stats=historySnapshot(0);
+  }
+  return b;
+}
+function historyStatChange(label,before,after){
+  var difference=Amount.physicalSub(after,before);
+  var relative=Amount.gt(before,0)?Number(Amount.mul(100,Amount.div(difference,before))):NaN;
+  return label+' '+historyValue(before)+' → '+historyValue(after)+(Number.isFinite(relative)?' ('+(relative>0?'+':'')+Number(relative.toPrecision(4))+'%)':'');
+}
+function recordProgressChanges(b,source,at,sim){
+  if(!b)return;
+  var changes=[];
+  function change(title,detail){changes.push({title:title,detail:detail});}
+  function ranks(field,items,suffix,effect){
+    if(!b[field])return;
+    items.forEach(function(item){
+      var a=Number(b[field][item.id]||0),z=Number(state[field][item.id]||0);
+      if(z<=a)return;
+      var detail='Level '+formatRiftNumber(a)+' → '+formatRiftNumber(z);
+      if(effect)detail+=' · '+effect(item,a,z);
+      change(item.name+suffix,detail);
+    });
+  }
+  ranks('spirits',SPIRITS,' · Empower',function(n,a,z){return historyStatChange('Wisp Power at current bonuses',a?wispPower(n,a):0,wispPower(n,z));});
+  ranks('research',RESEARCH,' · Forge',function(n,a,z){return researchEffectText(n,researchEffectPreview(n,a))+' → '+researchEffectText(n,researchEffectPreview(n,z));});
+  ranks('longStudyLevels',LONG_STUDIES,' · Lab',function(n,a,z){return projectEarnedEffect(n.id,a)+' → '+projectEarnedEffect(n.id,z);});
+  ranks('nodes',NODES,' · Tree',function(n){return nodeEarnedEffect(n.id);});
+  ranks('heroRarity',SPIRITS,' · Rarity',function(n,a,z){return RARITY_NAMES[a]+' → '+RARITY_NAMES[z];});
+  ranks('wispModules',SPIRITS,' · Ability',function(n,a,z){return MODULE_INFO[n.abilityType].effect(a)+' → '+MODULE_INFO[n.abilityType].effect(z);});
+  ranks('wispMastery',SPIRITS,' · Mastery');
+  ranks('wispUltimate',SPIRITS,' · Ultimate',function(n){return ultimateEffectText(n);});
+  ranks('astralUpgrades',ASTRAL_UPGRADES,' · Comets',function(n,a,z){return cometShopEffect(n.id,a)+' → '+cometShopEffect(n.id,z);});
+  if(b.party!==state.activeParty.join(','))change('Formation',state.activeParty.map(function(id){return SPIRITS.find(function(sp){return sp.id===id;}).name;}).join(' · '));
+  if(b.studies)state.activeStudies.forEach(function(a){if(b.studies.indexOf(a.id)<0)change('Lab '+(a.slot+1)+' started',LONG_STUDIES.find(function(n){return n.id===a.id;}).name);});
+  if(b.boosts)Object.keys(state.studyBoosts).forEach(function(k){
+    var z=state.studyBoosts[k],a=b.boosts[k];if(!a || a.expiresAtMs!==z.expiresAtMs)change('Lab boost',z.mult+'× research speed'+(/^slot\d+$/.test(k)?' in Lab '+(Number(k.slice(4))+1):''));
+  });
+  if(b.questClaimed)QUEST_POOL.forEach(function(q){if(!b.questClaimed[q.id]&&state.questClaimed[q.id])change('Quest claimed',q.name);});
+  var stats=b.stats && historySnapshot(at),impact=[];
+  if(stats){
+    ['dps','tap'].forEach(function(k){if(Amount.cmp(stats[k],b.stats[k])!==0)impact.push(historyStatChange(historyMetrics[k],b.stats[k],stats[k]));});
+    if(source==='Player')historyCurrencies.forEach(function(k){
+      var delta=Amount.physicalSub(stats[k],b.stats[k]);if(Amount.cmp(delta,0)!==0)impact.push((Amount.gt(delta,0)?'+':'−')+historyValue(Amount.abs(delta))+' '+historyMetrics[k]);
+    });
+  }
+  if(state.ascendCount>b.ascends || source==='Player' && progressionDepth()<b.depth)change('Ascension','Rift '+formatRiftNumber(b.depth)+' → '+formatRiftNumber(progressionDepth()));
+  if(changes.length===1 && impact.length){changes[0].detail+=' · '+impact.join(' · ');impact=[];}
+  changes.forEach(function(c){historyEvent(source,c.title,c.detail,at);});
+  if(impact.length)historyEvent(source,changes.length?'Combined change':'Resources and power',impact.join(' · '),at);
+  if(sim && sim.achievements)sim.achievements.forEach(function(id){
+    var a=ACHIEVEMENTS.find(function(n){return n.id===id;});if(a)historyEvent('Milestone',a.name,'Deed completed',at);
+  });
+  else if(b.achieved)ACHIEVEMENTS.forEach(function(a){if(!b.achieved[a.id]&&state.achieved[a.id])historyEvent('Milestone',a.name,'Deed completed',at);});
+  var points=state.saveHistory.points,last=points[points.length-1];
+  if(last && state.maxDepthEver>last.rift)historyEvent('Milestone','New Rift record','Rift '+formatRiftNumber(last.rift)+' → '+formatRiftNumber(state.maxDepthEver),at);
+  addHistoryPoint(at,changes.length>0 || impact.length>0 || last && state.maxDepthEver>last.rift);
+}
+function creditHistoryAway(from,to){
+  var h=state.saveHistory;if(!h)return;
+  h.awayMs+=Math.max(0,to-Math.max(from,h.since,h.awayThrough));
+  h.awayThrough=Math.max(h.awayThrough,to);
+}
+
 function normalizeCurrentSave(input,retainRecruitmentRefund,initializeSwiftRefund){
 
   var fresh = freshState();
@@ -5810,6 +6039,8 @@ function normalizeCurrentSave(input,retainRecruitmentRefund,initializeSwiftRefun
   var source = isPlainObject(input) ? input : {};
 
   out.schemaVersion = SAVE_SCHEMA_VERSION;
+  var history=normalizeSaveHistory(source.saveHistory);
+  if(history)out.saveHistory=history;
   out.legacyDamagePending=source.legacyDamagePending===true;
   var protection=source.reachedRiftProtection;
   if(protection!=null){
@@ -6929,6 +7160,7 @@ function creditAmount(wallet,gain){
   return Amount.exactAdd(wallet,gain,true);
 }
 function forgeCommitPaidMutation(apply){
+  var historyStart=historyBefore(false);
   var base=state,oldRun=ascendRunToken,memoWasBase=studyClockMemo && studyClockMemo.state===state,liveWasBase=liveClockMemo && liveClockMemo.state===state;
   function rollback(){
     state=base;ascendRunToken=oldRun;
@@ -6940,6 +7172,7 @@ function forgeCommitPaidMutation(apply){
   if(liveWasBase)liveClockMemo.state=state;
   try{
     if(apply()===false)return rollback();
+    recordProgressChanges(historyStart,'Player',gameplayNowMs());
     if(liveWasBase)liveClockMemo.state=state;
     if(studyClockMemo && studyClockMemo.state===base) studyClockMemo.state=state;
     var working=state,saved=saveState();
@@ -8380,8 +8613,10 @@ function toggleActive(id){
     if(members.length>=treeFormationCapacity()){ showToast('Bench a Wisp first — max '+treeFormationCapacity()+' Active.'); return false; }
     members.push(id);
   }
+  var historyStart=historyBefore(false);
   commitFormationMembers(members);
   validateCometTrialParty(state);
+  recordProgressChanges(historyStart,'Player',gameplayNowMs());
   saveState();
   renderSpirits();
   updateBattleFast();
@@ -8418,8 +8653,10 @@ function applyFormationPreset(name){
   var members = formationPresetMembers(name);
   // Select the destination before projecting its members. Switching never
   // writes the party from the preset being left into either saved preset.
+  var historyStart=historyBefore(false);
   state.activeFormationPreset = name;
   commitFormationMembers(members);
+  recordProgressChanges(historyStart,'Player',gameplayNowMs());
   validateCometTrialParty(state);
   saveState();
   renderSpirits();
@@ -8767,6 +9004,7 @@ function researchPreviewText(node,preview){
   return 'Current: '+researchEffectText(node,preview.current)+'\n'+(p.buyCount>1?'After '+p.buyCount+' levels: ':'Next: ')+researchEffectText(node,p.buyCount?preview.purchase:preview.next);
 
 }
+function forgeGateText(plan){return (plan.level?'Continues at Rift ':'Unlocks at Rift ')+plan.requiredDepth;}
 function updateResearchCard(node,card){
   var model=researchPreview(node),p=model.plan,btn=card.querySelector('[data-research]');
   var preview=card.querySelector('[data-forge-preview]'),text=researchPreviewText(node,model);
@@ -8782,7 +9020,7 @@ function updateResearchCard(node,card){
     setLiveText(detail,timing);
   }
   if(p.maxed){card.dataset.state='maxed';return;}
-  var label=p.reason==='locked'?'Unlocks at Rift '+p.requiredDepth:p.reason==='quantity'?'Choose 1x or Max · '+(p.limit-p.level)+' levels available':p.maxed?'Maxed':p.reason==='unavailable'?'Unavailable':'Upgrade';
+  var label=p.reason==='locked'?forgeGateText(p):p.reason==='quantity'?'Choose 1x or Max · '+(p.limit-p.level)+' levels available':p.maxed?'Maxed':p.reason==='unavailable'?'Unavailable':'Upgrade';
   var displayed=p.buyCount?p.cost:p.needed;
   var hidePrice=p.reason==='locked'||p.reason==='quantity'||p.reason==='unavailable';
   var html=(!hidePrice && node.lumenBase && Amount.valid(displayed.lumen)?purchasePriceMarkup('lumen',displayed.lumen,'cost mono'):'')+
@@ -9562,7 +9800,7 @@ function presentControlStates(root){
       }
       if(btn.hasAttribute('data-research')){var node=RESEARCH.find(function(n){return n.id===btn.getAttribute('data-research');});subject=node.name;var plan=getResearchBuyPlan(node);cost=plan.needed;
         if(plan.maxed){kind='maxed';reason='Maxed';}
-        else if(!plan.unlocked){kind='locked';reason='Reach Rift '+node.unlockDepth;}
+        else if(!plan.unlocked){kind='locked';reason=forgeGateText(plan);}
         else if(plan.reason==='quantity'){kind='unavailable';reason='';}
         else if(plan.reason==='unavailable'){kind='unavailable';reason='Unavailable';}}
       if(btn.hasAttribute('data-node')){
@@ -9599,7 +9837,6 @@ function presentControlStates(root){
       if(btn.hasAttribute('data-ultimate'))riftGate=getWispUltimatePlan(sp).requirements.find(function(r){return r.key==='depth'&&!r.met;});
       if(btn.hasAttribute('data-mastery'))riftGate=getWispMasteryPlan(sp).requirements.find(function(r){return r.key==='depth'&&!r.met;});
       if(riftGate)reason='Unlocks at Rift '+riftGate.target;
-      if(btn.hasAttribute('data-research'))reason='Unlocks at Rift '+node.unlockDepth;
       if(btn.hasAttribute('data-shop')&&cometPlan.item&&cometPlan.item.unlockDepth)reason='Unlocks at Rift '+cometPlan.item.unlockDepth;
     }
     btn.setAttribute('data-state',kind);
@@ -9614,8 +9851,10 @@ function presentControlStates(root){
     if(btn.hasAttribute('data-study-boost-queue'))name='Lab '+(Number(btn.getAttribute('data-study-boost-slot'))+1)+' — Queue Speed Up '+(btn.getAttribute('aria-checked')==='true'?'ON':'OFF')+'. Current paid boost continues.';
     if(btn.hasAttribute('data-study-boost-stop-slot'))name='Lab '+(Number(btn.getAttribute('data-study-boost-stop-slot'))+1)+' — Turn Queue Speed Up OFF. Current paid boost continues.';
     if((btn.hasAttribute('data-empower')||adjacentWispRequirements) && reason && name.toLowerCase().indexOf(reason.toLowerCase())===-1) name+=' — '+reason;
-    if(btn.hasAttribute('data-wisp-details')){var managed=SPIRITS.find(function(item){return item.id===btn.getAttribute('data-wisp-details');});if(managed)name='Manage '+managed.name;}
+    if(btn.hasAttribute('data-wisp-details')){var managed=SPIRITS.find(function(item){return item.id===btn.getAttribute('data-wisp-details');});if(managed)name='Upgrades for '+managed.name;}
     if(btn.hasAttribute('data-wisp-back'))name='Back to Wisps';
+    if(btn.hasAttribute('data-study-close'))name='Back to Labs';
+    if(btn.hasAttribute('data-study') && studyNode)name=(findPausedStudy(studyNode.id)?'Resume ':'Start ')+studyNode.name;
     if(btn.getAttribute('aria-label')!==name) btn.setAttribute('aria-label',name);
   });
 }
@@ -10561,13 +10800,24 @@ function closeWispManagement(){
   main.scrollTop=position?position.top:0;main.scrollLeft=position?position.left:0;
   wispRosterScroll=null;
 }
+var submenuChevron='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14 6-6 6 6 6"/></svg>';
+function closeStudyCatalogue(){
+  var slot=selectedStudySlot;selectedStudySlot=-1;renderLongStudies();
+  var button=els['study-list'].querySelector('[data-study-slot="'+slot+'"]');
+  if(button)button.focus({preventScroll:true});
+  if(studySlotScroll!==null)document.querySelector('main').scrollTop=studySlotScroll;
+  studySlotScroll=null;
+}
 function handleGameBack(){
   if(document.getElementById('app-update-dialog').open)return false;
   if(startupIntroPlaying)return false;
   if(document.getElementById('settings-overlay').style.display!=='none'){
-    closeSettings();
+    if(settingsView==='home')closeSettings();else showSettingsView('home');
     return true;
   }
+  if(pendingStudyStart){closeStudyStartConfirmation();return true;}
+  if(expandedStudySpeedSlot>=0 && liveTabVisible('research')){closeStudySpeedMenu();return true;}
+  if(selectedStudySlot>=0 && liveTabVisible('research')){closeStudyCatalogue();return true;}
   if(!managedWispId || !document.getElementById('tab-spirits').classList.contains('active'))return false;
   closeWispManagement();
   return true;
@@ -10580,7 +10830,7 @@ function arrangeWispCards(){
   if(rosterPanel.classList.contains('active'))document.getElementById('wisp-sections').hidden=!!managedWispId;
   if(managedWispId){
     var toolbar=document.createElement('div');toolbar.className='wisp-manager-toolbar';
-    toolbar.innerHTML='<button type="button" class="mini-btn" data-wisp-back="'+managedWispId+'">&#8592; Wisps</button><h2>Upgrades</h2>';
+    toolbar.innerHTML='<h2>Upgrades</h2><button type="button" class="rift-step" data-wisp-back="'+managedWispId+'" aria-label="Back to Wisps">'+submenuChevron+'</button>';
     list.insertBefore(toolbar,list.firstChild);toolbar.querySelector('button').addEventListener('click',closeWispManagement);
   }
   list.querySelectorAll('[data-wisp-card]').forEach(function(card){
@@ -10596,7 +10846,7 @@ function arrangeWispCards(){
     if(!managing){identity.querySelector('.name').textContent=sp.shortName;identity.querySelector('.class-tag').textContent=sp.role;}
     var actions=document.createElement('div');actions.className='wisp-card-actions';
     var empower=card.querySelector('[data-empower]');if(empower)actions.appendChild(empower);
-    var manage=document.createElement('button');manage.type='button';manage.className='mini-btn wisp-manage';manage.dataset.wispDetails=id;manage.textContent='Manage';manage.hidden=managing;manage.setAttribute('aria-label','Manage '+sp.name);manage.setAttribute('aria-controls',management.id);
+    var manage=document.createElement('button');manage.type='button';manage.className='mini-btn wisp-manage';manage.dataset.wispDetails=id;manage.textContent='Upgrades';manage.hidden=managing;manage.setAttribute('aria-label','Upgrades for '+sp.name);manage.setAttribute('aria-controls',management.id);
     manage.addEventListener('click',function(){openWispManagement(id);});actions.appendChild(manage);
     ['.wisp-progression','.wisp-role-readout','.wisp-damage-summary'].forEach(function(selector){var el=card.querySelector(selector);if(el)management.appendChild(el);});
     var auto=card.querySelector('[data-empower-queue]');if(auto&&!managing)management.insertBefore(auto,management.firstChild);
@@ -10778,6 +11028,16 @@ function renderSpirits(keepScroll){
   else restoreControlViewport(spiritViewport);
 }
 
+function workshopGroupStart(section,group){
+  var id=section+'-'+group.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+  var current=document.querySelector('[data-card-details="'+id+'"]');
+  var open=current?current.open:openCardDetails[id]!==false;
+  if(!current && openCardDetails[id]===undefined){
+    try{open=localStorage.getItem('lumenfall_fold_'+id)!=='closed';}catch(e){}
+  }
+  var heading=section==='forge'?'<h3 data-forge-group>'+group+'</h3>':'<h4 data-study-group="'+group+'">'+group+'</h4>';
+  return '<details class="workshop-group" data-card-details="'+id+'" '+(open?'open':'')+'><summary data-card-details-summary="'+id+'">'+heading+'</summary><div class="workshop-group-cards">';
+}
 function renderResearch(){
   var multHtml = '<div class="section-sub" style="margin:0 2px 10px;">Buy one level at a time. Turn Queue ON to buy the next level whenever you can afford it, up to the upgrade’s limit. Lab research can also improve damage and rewards.</div>';
 
@@ -10788,12 +11048,16 @@ function renderResearch(){
       return;
     }
     var nextGroup=node.forgeGroup || 'Core';
-    if(nextGroup!==group){group=nextGroup;html=(html + '<h3 class="section-sub" data-forge-group style="margin:18px 2px 10px;">' + group + '</h3>');}
+    if(nextGroup!==group){
+      if(group)html+='</div></details>';
+      group=nextGroup;html+=workshopGroupStart('forge',group);
+    }
     var level = state.research[node.id];
     var queueOn = !!state.researchQueue[node.id];
     var maxed=node.levelCap!==undefined && Amount.ge(level,node.levelCap);
     html=(html + '<div class="card node-card" data-forge-card="' + node.id + '"' + (maxed?' data-state="maxed" tabindex="-1"':'') + '>' + '<div class="forge-head"><svg class="upgrade-emblem" viewBox="0 0 32 38" aria-hidden="true" focusable="false"><use href="#upgrade-forge"/></svg>' + '<div class="node-info"><div class="name">' + node.name + '</div>' + '<div class="lvl">Level ' + (node.id==='charge'?researchEffectiveLevel(node,level):level) + (node.levelCap===undefined?'':Amount.add(' / ',node.levelCap)) + (node.id==='charge' && Amount.gt(level,node.levelCap)?Amount.add(Amount.add(' (',level),' historical)'):'') + '</div></div></div>' + (maxed?'':'<p class="desc forge-description">'+forgeDescription(node)+'</p>') + (node.id==='charge' && state.swiftRecoveryRefund && !maxed?Amount.add(Amount.add('<div class="effect-note">Historical levels still count for Forge Deeds. Purchases above level 10 were refunded in Shards',state.swiftRecoveryRefund.unpricedFrom?' where original prices are available':''),'.</div>'):'') + '<div class="desc" data-forge-preview></div>' + (node.id==='charge'?cardDetails('swift-recharge','<span data-charge-detail></span>','Recharge details'):'') + (maxed?'':'<div class="forge-actions"><button class="node-queue-toggle ' + (queueOn?'active':'') + '" data-queue="' + node.id + '">Queue ' + (queueOn?'ON':'OFF') + '</button>' + '<button class="buy-btn" data-research="' + node.id + '"></button></div>') + '</div>');
   });
+  if(group)html+='</div></details>';
   var root=els['research-list'],main=document.querySelector('main');
   var focused=root.contains(document.activeElement) ? document.activeElement : null;
   var focusAttr=focused && ['data-mult','data-research','data-queue'].find(function(attr){return focused.hasAttribute(attr);});
@@ -10955,7 +11219,7 @@ function replaceStudyMarkup(html){
   if(document.activeElement!==focus)focus.focus({preventScroll:true});
   input.studyRendering=false;range.studyRendering=false;
 }
-var selectedStudySlot=-1,expandedStudySpeedSlot=-1,pendingStudyStart=null;
+var selectedStudySlot=-1,expandedStudySpeedSlot=-1,pendingStudyStart=null,studySlotScroll=null;
 function studyChoiceAction(node,plan){
   return '<button type="button" class="study-choice-hit" data-study="'+node.id+'" aria-label="'+(plan.paused?'Resume ':'Start ')+node.name+'" aria-describedby="study-price-'+node.id+'" '+(plan.affordable?'':'disabled')+'></button>';
 }
@@ -10991,13 +11255,20 @@ function refreshStudyStartConfirmation(){
 function chooseStudy(node){
   if(!node || !flushLiveProgress())return;
   var slot=selectedStudySlot>=0?selectedStudySlot:freeStudySlot();
-  if(!getStudyStartPlan(node,slot).affordable)return;
+  var choice=getStudyStartPlan(node,slot);
+  if(!choice.affordable)return;
   var active=state.activeStudies.find(function(a){return a.slot===slot;});
   if(!active){startStudy(node,slot);return;}
   if(pendingStudyStart)return;
   pendingStudyStart={id:node.id,slot:slot,previous:active.id};
   var el=document.createElement('div');el.id='study-start-confirmation';el.className='overlay study-confirm-overlay';
-  el.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-labelledby="study-confirm-title" aria-describedby="study-confirm-note" tabindex="-1"><h2 id="study-confirm-title">Start '+node.name+'?</h2><p id="study-confirm-note">Do you want to start this research in Lab '+(slot+1)+'? The current research’s paid work will be saved so you can resume it later.</p><p data-study-confirm-price></p><div class="study-confirm-actions"><button class="ghost-btn" data-study-confirm-cancel>Cancel</button><button class="buy-btn" data-study-confirm-start>Start research</button></div></div>';
+  var previous=LONG_STUDIES.find(function(n){return n.id===active.id;});
+  var action=choice.paused?'Resume research':'Start research';
+  el.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-labelledby="study-confirm-title" aria-describedby="study-confirm-note" tabindex="-1">'+
+    '<h2 id="study-confirm-title">Switch research in Lab '+(slot+1)+'?</h2>'+
+    '<p id="study-confirm-note"><strong>'+previous.name+'</strong> will pause. You can resume its remaining paid work later.</p>'+
+    '<p class="study-confirm-project">'+node.name+'</p><p data-study-confirm-price></p>'+
+    '<div class="study-confirm-actions"><button type="button" class="mini-btn" data-study-confirm-cancel>Cancel</button><button type="button" class="buy-btn" data-study-confirm-start>'+action+'</button></div></div>';
   document.body.appendChild(el);
   el.querySelector('[data-study-confirm-cancel]').onclick=closeStudyStartConfirmation;
   el.onclick=function(e){if(e.target===el)closeStudyStartConfirmation();};
@@ -11091,7 +11362,7 @@ function renderLongStudies(){
   }
 
   html+='</div><section class="study-catalogue" '+(selectedStudySlot<0?'hidden':'')+' aria-labelledby="study-choices">'+
-    '<div class="study-catalogue-heading"><h3 id="study-choices" tabindex="-1">Research for slot '+(selectedStudySlot+1)+'</h3><button class="mini-btn" data-study-close>Back to Labs</button></div>';
+    '<div class="study-catalogue-heading"><h3 id="study-choices" tabindex="-1">Research for slot '+(selectedStudySlot+1)+'</h3><button type="button" class="rift-step" data-study-close aria-label="Back to Labs">'+submenuChevron+'</button></div>';
   var legacyHtml='',lastStudyGroup='';
   LONG_STUDIES.forEach(function(lnode){
     if(findActiveStudy(lnode.id)) return;
@@ -11100,10 +11371,13 @@ function renderLongStudies(){
       return;
     }
     var group=lnode.labGroup||'Foundations';
-    if(group!==lastStudyGroup){html=(html + '<h4 class="study-choices-title" data-study-group="' + group + '">' + group + '</h4>');lastStudyGroup=group;}
+    if(group!==lastStudyGroup){
+      if(lastStudyGroup)html+='</div></details>';
+      lastStudyGroup=group;html+=workshopGroupStart('lab',group);
+    }
     var plan=getStudyStartPlan(lnode,selectedStudySlot>=0?selectedStudySlot:undefined);
     if(!plan.unlocked){
-      html=(html + '<div class="card study-card locked-node"'+(LAB_ACCESS[lnode.id]?' data-study-card="'+lnode.id+'"':'')+' data-state="locked" aria-disabled="true" style="margin-bottom:10px;">' + '<div class="name">' + (lnode.labGroup||LAB_ACCESS[lnode.id]?lnode.name:'???') + '</div>' + '<div class="desc lock-note">'+studyAccessText(lnode)+'</div>' + '</div>');
+      html=(html + '<div class="card study-card locked-node"'+(LAB_ACCESS[lnode.id]?' data-study-card="'+lnode.id+'"':'')+' data-state="locked" aria-disabled="true">' + '<div class="name">' + (lnode.labGroup||LAB_ACCESS[lnode.id]?lnode.name:'???') + '</div>' + '<div class="desc lock-note">'+studyAccessText(lnode)+'</div>' + '</div>');
       return;
     }
     var level=plan.level,cost=plan.cost,dur=plan.duration;
@@ -11116,10 +11390,11 @@ function renderLongStudies(){
       html += '<div class="card study-card" data-study-card="'+lnode.id+'" data-state="maxed" tabindex="-1"><div class="name"><span class="study-title">'+lnode.name+'</span><span class="study-level">Lv. '+level+' / '+lnode.levelCap+' · Maxed</span></div>'+projectEarnedMarkup(lnode.id,true)+'</div>';
       return;
     }
-    html=(html + '<div class="card study-card" data-study-card="' + lnode.id + '" data-state="' + (plan.maxed?'maxed':plan.affordable?'affordable':'unavailable') + '" style="margin-bottom:10px;">' + '<div class="name"><span class="study-identity"><span class="study-title">' + lnode.name + '</span><span class="study-level" aria-label="Current level ' + level + '">Lv. ' + level + (lnode.levelCap!==undefined?' / '+lnode.levelCap:'') + (plan.maxed?' · Maxed':'') + '</span></span>' + '</div>' + '<p class="desc">'+lnode.desc+'</p>' + projectEarnedMarkup(lnode.id) + labCapacityChallengesMarkup(lnode,plan) + '<div class="effect-note">' + (plan.maxed?Amount.add(Amount.add('Effect cap reached. Queue ',queueOn?'ON':'OFF'),' retained; no new starts.'):
+    html=(html + '<div class="card study-card" data-study-card="' + lnode.id + '" data-state="' + (plan.maxed?'maxed':plan.affordable?'affordable':'unavailable') + '">' + '<div class="name"><span class="study-identity"><span class="study-title">' + lnode.name + '</span><span class="study-level" aria-label="Current level ' + level + '">Lv. ' + level + (lnode.levelCap!==undefined?' / '+lnode.levelCap:'') + (plan.maxed?' · Maxed':'') + '</span></span>' + '</div>' + '<p class="desc">'+lnode.desc+'</p>' + projectEarnedMarkup(lnode.id) + labCapacityChallengesMarkup(lnode,plan) + '<div class="effect-note">' + (plan.maxed?Amount.add(Amount.add('Effect cap reached. Queue ',queueOn?'ON':'OFF'),' retained; no new starts.'):
         Amount.add(Amount.add('Next: ',projectEarnedEffect(lnode.id,Amount.add(level,1))),'.')) + '</div>' + studyPriceElement(lnode,plan) + studyChoiceAction(lnode,plan) + '</div>');
   });
 
+  if(lastStudyGroup)html+='</div></details>';
   html += '</section>'+cardDetails('lab-help','<div class="section-sub" id="study-speed-help">Lab: 24 research tracks across Foundations, Wisp fundamentals, Laboratory, Expedition and Refinement. Lumen and Shards fund starts; Motes buy speed. Up to five slots unlock through Rift progress and Expanded Apparatus challenges. Each expansion needs its Rift, Ascension and completed research goals before its timer begins. Research continues for the full time away, beyond the 12-hour combat limit. Queued levels continue while Lumen and Shards are available; already-paid work finishes even if funds run out. Study Queue begins its next paid level at 1x when a slot and currency are free. Choose a speed and 8, 12 or 24 hours. The boost belongs to its slot across projects and levels; its timer continues while idle and offline. Queue Speed Up is separate: ON starts and repeats the selected boost when research and Motes are available, charging once at each start. Change the next multiplier or duration at any time; the active paid boost finishes unchanged. OFF prevents future boosts without cancelling paid time. Existing speed already paid for a level remains protected. Research Queue OFF finishes the current level, then leaves the slot empty. Selecting different research saves the current paid work; select it again to resume without paying again.</div>','How research works','study-help');
   var studyScroll=document.querySelector('main').scrollTop;
   replaceStudyMarkup(html);
@@ -11168,12 +11443,12 @@ function renderLongStudies(){
     });
   });
   els['study-list'].querySelectorAll('[data-study-slot]').forEach(function(btn){
-    btn.onclick=function(){selectedStudySlot=Number(btn.getAttribute('data-study-slot'));renderLongStudies();var heading=document.getElementById('study-choices');heading.focus({preventScroll:true});heading.parentNode.scrollIntoView({block:'start'});};
+    btn.onclick=function(){studySlotScroll=document.querySelector('main').scrollTop;selectedStudySlot=Number(btn.getAttribute('data-study-slot'));renderLongStudies();var heading=document.getElementById('study-choices');heading.focus({preventScroll:true});heading.parentNode.scrollIntoView({block:'start'});};
   });
   els['study-list'].querySelectorAll('[data-study-speed-open]').forEach(function(btn){if(btn.studyBound)return;btn.studyBound=true;btn.onclick=function(){openStudySpeedMenu(Number(btn.getAttribute('data-study-speed-open')));};});
   els['study-list'].querySelectorAll('[data-study-speed-close],[data-study-speed-cancel]').forEach(function(btn){if(btn.studyBound)return;btn.studyBound=true;btn.onclick=closeStudySpeedMenu;});
   var close=els['study-list'].querySelector('[data-study-close]');
-  if(close)close.onclick=function(){var slot=selectedStudySlot;selectedStudySlot=-1;renderLongStudies();var button=els['study-list'].querySelector('[data-study-slot="'+slot+'"]');if(button)button.focus({preventScroll:true});};
+  if(close)close.onclick=closeStudyCatalogue;
   els['study-list'].querySelectorAll('[data-study-queue]').forEach(function(btn){
     if(btn.studyBound) return;
     btn.studyBound=true;
@@ -11470,16 +11745,13 @@ function renderAchievements(){
       '</div><span class="reward mono" aria-label="Reward: '+a.reward+' Comets'+(pending?', pending':'')+'">+'+a.reward+' '+costIcon('comet')+'</span></div>';
   });
   replaceControlMarkup(els['ach-list'],html);
-  var shopHtml='<div class="card shop-card" data-offline-policy><div class="info">'+
-    '<div class="name">12 hours of offline progress</div>'+
-    '<div class="desc">Combat rewards and combat automation have a 12-hour limit. Lab research continues for the full time away while resources last. Offline earning rate is separate.</div>';
+  var shopHtml='';
   var refund=state.offline12hRefund;
   if(refund && (refund.comets>0 || refund.prismsExact!=='0')){
-    shopHtml+='<div class="desc" data-offline-refund>Previous offline purchases: '+refund.comets+
-      ' Comets and '+refund.prismsExact.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Prisms. '+(offline12hRefundPending(refund)?
-        'Refund value is preserved in the original currencies; remaining credit applies automatically after spending.':'Refund credited once.')+' Purchase history is preserved.</div>';
+    shopHtml='<div class="card shop-card" data-offline-refund><div class="info"><div class="name">Offline upgrade refund</div>'+
+      '<div class="desc">Previous offline purchases: '+refund.comets+' Comets and '+refund.prismsExact.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+
+      ' Prisms. '+(offline12hRefundPending(refund)?'Remaining credit applies automatically after spending.':'Refund credited once.')+'</div></div></div>';
   }
-  shopHtml+='</div></div>';
   SHOP.forEach(function(item){
     var plan=getCometBuyPlan(item);
     var button=item.id==='autoascend' && plan.owned ? '<button type="button" data-autoascend-open>Open Ascend</button>' : plan.maxed?'':
@@ -11800,6 +12072,64 @@ function showDailyOverlay(info,onDone){
 // ---------------------------------------------------------------
 // Tabs
 // ---------------------------------------------------------------
+function historyDuration(ms){
+  var s=Math.floor(Math.max(0,ms)/1000),d=Math.floor(s/86400),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60;
+  return d?d+'d '+h+'h '+m+'m':h?h+'h '+m+'m':m?m+'m '+s%60+'s':s+'s';
+}
+function renderSaveTimes(){
+  var h=state.saveHistory;if(!h)return;
+  var age=Math.max(h.activeMs+h.awayMs,Date.now()-h.since)+h.priorAwayMs;
+  setLiveText(document.getElementById('save-active-time'),historyDuration(h.activeMs));
+  setLiveText(document.getElementById('save-away-time'),(h.legacy?'≥ ':'')+historyDuration(h.awayMs+h.priorAwayMs));
+  setLiveText(document.getElementById('save-age'),(h.legacy?'≥ ':'')+historyDuration(age));
+  var note=document.getElementById('save-time-note');
+  setLiveText(note,h.legacy?'This older save began tracking active time on '+new Date(h.since).toLocaleDateString()+'. AFK time and save age are minimums.':'Active time counts time with the game open on screen. AFK time counts the full time away.');
+}
+var historySelection=null,historyRenderKey='';
+function renderProgressHistory(reset){
+  var h=state.saveHistory,points=h?h.points:[],metric=document.getElementById('history-metric').value;
+  var slider=document.getElementById('history-reading'),filter=document.getElementById('history-filter').value;
+  if(reset){historySelection=null;historyRenderKey='';}
+  var latest=points[points.length-1],lastEvent=h && h.events[h.events.length-1];
+  var key=[metric,filter,historySelection,points.length,latest&&latest.at,latest&&latest[metric],h&&h.events.length,lastEvent&&lastEvent.at,lastEvent&&lastEvent.detail].join('|');
+  if(key===historyRenderKey)return;historyRenderKey=key;
+  var plot=document.getElementById('history-line'),dot=document.getElementById('history-dot');
+  var readout=document.getElementById('history-value');
+  if(points.length){
+    var lo=points[0][metric],hi=lo;
+    points.forEach(function(p){lo=Amount.min(lo,p[metric]);hi=Amount.max(hi,p[metric]);});
+    var span=latest.at-points[0].at,range=Amount.physicalSub(hi,lo);
+    function xy(p){
+      var x=span?(p.at-points[0].at)/span:0.5;
+      var y=Amount.gt(range,0)?Number(Amount.div(Amount.physicalSub(p[metric],lo),range)):0.5;
+      return [(4+x*292).toFixed(2),(86-80*y).toFixed(2)];
+    }
+    plot.setAttribute('points',points.map(function(p){return xy(p).join(',');}).join(' '));
+    var index=historySelection===null?points.length-1:points.findIndex(function(p){return p.at>=historySelection;});
+    if(index<0)index=points.length-1;
+    var selected=points[index],position=xy(selected);
+    dot.setAttribute('cx',position[0]);dot.setAttribute('cy',position[1]);
+    slider.max=points.length-1;slider.value=index;slider.disabled=points.length<2;
+    var reading=new Date(selected.at).toLocaleString()+' · '+historyValue(selected[metric])+' '+historyMetrics[metric];
+    readout.textContent=reading;slider.setAttribute('aria-valuetext',reading);
+    document.getElementById('history-maximum').textContent=historyValue(hi);
+    document.getElementById('history-minimum').textContent=historyValue(lo);
+    function axisDate(t){var d=new Date(t);return span>=86400000?d.toLocaleDateString():d.toLocaleTimeString();}
+    document.getElementById('history-from').textContent=axisDate(points[0].at);
+    document.getElementById('history-to').textContent=axisDate(latest.at);
+    document.getElementById('history-chart').setAttribute('aria-label',historyMetrics[metric]+' over time. '+points.length+' readings. Range '+historyValue(lo)+' to '+historyValue(hi)+'.');
+  }
+  var list=document.getElementById('history-events');list.textContent='';
+  (h?h.events:[]).slice().reverse().forEach(function(e){
+    if(filter!=='All' && e.source!==filter)return;
+    var row=document.createElement('li'),date=document.createElement('small'),title=document.createElement('strong'),detail=document.createElement('span');
+    date.textContent=new Date(e.at).toLocaleString()+' · '+e.source;
+    title.textContent=e.title;detail.textContent=e.detail;
+    row.appendChild(date);row.appendChild(title);row.appendChild(detail);list.appendChild(row);
+  });
+  document.getElementById('history-empty').hidden=!!list.children.length;
+}
+
 var settingsView = 'home';
 var pendingSaveRestoreCode = null;
 function cancelSaveRestore(){
@@ -11837,14 +12167,17 @@ function showSettingsView(view){
   var back = document.getElementById('settings-back');
   var isHome = view==='home';
   home.style.display = isHome ? 'block' : 'none';
+  document.getElementById('settings-history').style.display=view==='history'?'block':'none';
+  if(isHome)renderSaveTimes();
+  if(view==='history')renderProgressHistory(true);
   encyclopedia.style.display = view==='encyclopedia' ? 'block' : 'none';
   backup.style.display = view==='backup' ? 'block' : 'none';
-  title.textContent = view==='encyclopedia' ? 'Encyclopedia' : (view==='backup' ? 'Save Backup' : 'Settings');
-  back.style.visibility = isHome ? 'hidden' : 'visible';
+  title.textContent = view==='encyclopedia' ? 'Encyclopedia' : (view==='backup' ? 'Save Backup' : view==='history'?'Progression history':'Settings');
+  back.hidden=isHome;back.parentNode.classList.toggle('settings-subview',!isHome);
   if(view==='encyclopedia') renderEncyclopedia();
   if(view==='backup') document.getElementById('save-backup-code').value = currentSaveBackup();
   if(document.getElementById('settings-overlay').style.display!=='none'){
-    (isHome ? document.getElementById(previousView==='backup' ? 'save-backup-btn' : 'encyclopedia-btn') : back).focus();
+    (isHome ? document.getElementById(previousView==='backup' ? 'save-backup-btn' : previousView==='history'?'save-history-btn':'encyclopedia-btn') : back).focus();
   }
 }
 function openSettings(){
@@ -14498,8 +14831,17 @@ function advanceLiveTick(visual){
     if(owned)liveClockMemo.state=state;
     if(studyClockMemo && studyClockMemo.state===base)studyClockMemo.state=state;
   }
+  var historyStart=historyBefore(true);
   var dailyRolled=dailyDue && ensureDaily();
   var sim=advanceAuthoritativeTime(elapsedMs/1000,{kind:'live',visual:visual!==false,clockStartMs:clockStartMs,continuousStudyClock:true});
+  if(state.saveHistory){
+    state.saveHistory.activeMs+=elapsedMs;
+    var at=clockStartMs+elapsedMs;
+    var readings=state.saveHistory.points,lastReading=readings[readings.length-1];
+    if(lastReading && state.maxDepthEver>lastReading.rift || sim.empowers || sim.researchBought || sim.ascends || sim.completedStudies.length || sim.achievements.length || sim.studySpeedPurchases || sim.studiesStarted || sim.kills){
+      recordProgressChanges(historyStart,'Automatic',at,sim);
+    }else addHistoryPoint(at,false);
+  }
   liveClockMemo={state:state,monoMs:mono,epochMs:clockStartMs+elapsedMs};
   if(sim.studySpeedPurchases>0 || dailyRolled){
     var working=state,saved=saveState();
@@ -14519,6 +14861,10 @@ function tick(){
   var feedbackBefore = {mode:state.riftMode,maxDepth:state.maxDepthEver};
   var sim = advanceLiveTick();
   if(!sim){renderAll();return false;}
+  if(overlayFocus && overlayFocus.el.id==='settings-overlay'){
+    if(settingsView==='home')renderSaveTimes();
+    if(settingsView==='history')renderProgressHistory();
+  }
   if(sim.dailyRolled){renderDaily(true);renderHud();}
 
   if(sim.ascends>0){
@@ -14784,6 +15130,7 @@ function offlineProcessingClock(){
   return typeof performance!=='undefined' && performance.now ? performance.now() : 0;
 }
 function* offlineProgressSteps(now,lastSeen,elapsedSec,effectiveSec,processingStart){
+  var historyStart=historyBefore(false);
   var sim = yield* advanceAuthoritativeTime(effectiveSec,{
     kind:'offline',visual:false,clockStartMs:lastSeen,
     offlineWindowStartMs:lastSeen,resumable:true
@@ -14795,6 +15142,12 @@ function* offlineProgressSteps(now,lastSeen,elapsedSec,effectiveSec,processingSt
   }
   finishDamageMigration();
   state.totalOfflineSeconds=Amount.add(state.totalOfflineSeconds,effectiveSec);
+  if(state.saveHistory){
+    creditHistoryAway(lastSeen,now);
+    recordProgressChanges(historyStart,'Away',now,sim);
+    historyEvent('Away','Away for '+fmtDuration(elapsedSec),formatNum(sim.kills)+' kills · +'+formatNum(sim.lumenGained)+' Lumen · +'+formatNum(sim.shardGained)+' Shards · +'+formatNum(sim.motesGained)+' Motes · +'+formatNum(sim.sigilsGained)+' Sigils',now);
+    addHistoryPoint(now,true);
+  }
   // Input and live ticks were suspended while the offline transaction ran.
   // Replay that foreground time with the existing live policy before committing.
   // Stop at normal live-tick granularity rather than chasing a moving clock.
@@ -14809,6 +15162,7 @@ function* offlineProgressSteps(now,lastSeen,elapsedSec,effectiveSec,processingSt
     });
     sim.completedStudies = sim.completedStudies.concat(processing.completedStudies);
     sim.closedStudies = sim.closedStudies.concat(processing.closedStudies);
+    if(state.saveHistory)state.saveHistory.activeMs+=completedMs-processedMs;
     processedMs = completedMs;
     completedMs = Math.max(processedMs,offlineProcessingClock()-processingStart);
   }
@@ -14844,6 +15198,7 @@ function applyOfflineProgress(done){
   var lastSeen = Math.max(state.lastSeen||now,state.offlineClockHighWaterMs||0);
   var elapsedSec = Math.max(0,(now-lastSeen)/1000);
   if(elapsedSec < 5){
+    creditHistoryAway(lastSeen,now);
     finishDamageMigration();
     offlinePending = false;
     if(done) done(null,null);
@@ -15064,6 +15419,7 @@ function presentForegroundDailyReward(){
 function init(){
   cacheEls();
   state = loadState();
+  beginSaveHistory(isNewGame);
   resetLiveClock();
   labMultiplier = state.savedLabMultiplier;
   var dailyRolled = ensureDaily();
@@ -15107,6 +15463,14 @@ function init(){
   document.getElementById('settings-close').addEventListener('click', closeSettings);
   document.getElementById('settings-back').addEventListener('click', function(){ showSettingsView('home'); });
   document.getElementById('encyclopedia-btn').addEventListener('click', function(){ showSettingsView('encyclopedia'); });
+  document.getElementById('save-history-btn').onclick=function(){showSettingsView('history');};
+  document.getElementById('history-metric').onchange=function(){renderProgressHistory();};
+  document.getElementById('history-filter').onchange=function(){renderProgressHistory();};
+  document.getElementById('history-reading').oninput=function(){
+    var points=state.saveHistory.points,index=Number(this.value);
+    historySelection=index===points.length-1?null:points[index].at;
+    renderProgressHistory();
+  };
   document.getElementById('save-backup-btn').addEventListener('click', function(){ showSettingsView('backup'); });
   document.getElementById('copy-save-backup').addEventListener('click', copyCurrentSaveBackup);
   document.getElementById('restore-save-backup').addEventListener('click', requestSaveRestore);
@@ -15218,7 +15582,7 @@ function init(){
     appHiddenAt = 0;
     // A short interruption also invalidates the return generation. Restart
     // while the boot cover is present, even if offline work already committed.
-    if(awayMs < 1000 && !offlinePending && !pendingOfflineRecap && !document.documentElement.classList.contains('startup-pending')){resetLiveClock();return;}
+    if(awayMs < 1000 && !offlinePending && !pendingOfflineRecap && !document.documentElement.classList.contains('startup-pending')){creditHistoryAway(Date.now()-awayMs,Date.now());resetLiveClock();return;}
     beginReturn(ensureDaily());
   });
   // Cooperative simulation releases the event loop with a detached working
@@ -15298,7 +15662,7 @@ function init(){
       if(startupIntroFinish) startupIntroFinish();
       return;
     }
-    if(e.key==='Escape')handleGameBack();
+    if(e.key==='Escape' && !e.defaultPrevented && handleGameBack())e.preventDefault();
   });
 }
 

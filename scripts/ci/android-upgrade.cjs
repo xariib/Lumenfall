@@ -329,6 +329,18 @@ async function verifyInstalledMidgameFarmHint(page,report,retainedSave){
  const lab=await point('[data-tab="research"]');assert(lab.hit,'Lab receives native touch');tap(lab);await pause(500);
  const destination=await page.evaluate(`({lab:document.querySelector('#tab-research').classList.contains('active'),slots:document.querySelectorAll('[data-lab-slot]').length,mode:JSON.parse(localStorage.getItem('lumenfall_save_v2')).riftMode})`);
  assert(destination.lab&&destination.slots===5&&destination.mode==='farm','Native Workshop navigation retains Lab access and saved Farm mode');
+ await page.evaluate(`document.querySelector('[data-study-slot="0"]').scrollIntoView({block:'center'})`);
+ const slot=await point('[data-study-slot="0"]');assert(slot.hit,'Lab 1 receives native touch');tap(slot);
+ for(let i=0;i<40 && await page.evaluate("document.querySelector('.study-catalogue').hidden");i++)await pause(50);
+ assert.equal(await page.evaluate("document.querySelector('.study-catalogue').hidden"),false,'Research picker opens on device');
+ adb('shell','input','keyevent','KEYCODE_BACK');
+ let backToLabs=false;
+ for(let i=0;i<40 && !backToLabs;i++){
+   await pause(50);
+   backToLabs=await page.evaluate("document.querySelector('#tab-research').classList.contains('active') && document.querySelector('.study-catalogue').hidden && document.activeElement.getAttribute('data-study-slot')==='0'");
+ }
+ assert(backToLabs,'Android system Back returns to the selected Lab');
+ report.installedLabPickerBack={status:'PASS',slot:0};
  report.installedMidgameFarmHint={status:'PASS',retired:true,rift,workshop,lab,destination,screenshot:'release-evidence/installed-rift-screen.png',syntheticFixture:true};
  console.log('Android Rift screen and retained Lab access: '+JSON.stringify(report.installedMidgameFarmHint));
  return page;

@@ -33,9 +33,9 @@ main .tab-panel:not(#tab-battle) .card,
   background-repeat: no-repeat;
 }
 
-/* The offline policy can include a long refund notice. Its illustrated header
+/* A legacy refund receipt can be long. Its illustrated header
    ends above the opaque surface used for every line of that notice. */
-main #tab-comets .card[data-offline-policy] {
+main #tab-comets .card[data-offline-refund] {
   --notice-art-height: 35px;
   padding-top: calc(var(--notice-art-height) + 5px);
   background-image:
@@ -63,7 +63,7 @@ main #tab-comets .card[data-offline-policy] {
 }
 #tab-spirits .wisp-card-actions { flex-wrap: wrap; }
 #tab-spirits .wisp-card-actions .wisp-empower-action { flex: 8 1 11em; }
-#tab-spirits .wisp-card-actions .wisp-empower-action strong { flex: 1 0 auto; max-width: 100%; }
+#tab-spirits .wisp-card-actions .wisp-empower-action strong { flex: 0 1 auto; max-width: 100%; }
 #tab-spirits .wisp-card-actions .wisp-manage { flex: 1 0 auto; }
 .theme-card .theme-active-tag {
   border-radius: 4px;
@@ -71,12 +71,6 @@ main #tab-comets .card[data-offline-policy] {
   box-shadow: 0 0 0 2px #122835;
 }
 
-#tab-ascend .chapter-head, #tab-deeds .chapter-head {
-  background-color: #192439;
-  background-image: linear-gradient(90deg,#10192a 0%,rgba(16,25,42,.92) 33%,rgba(16,25,42,.45) 68%,rgba(16,25,42,.18) 100%),var(--card-scene);
-  background-size: cover;
-  background-position: center, center 54%;
-}
 #tab-ascend .prism-preview::before {
   content: "";
   width: 1.2em;

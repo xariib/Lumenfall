@@ -327,7 +327,7 @@ async function sharedScenario(){
   geometry(d.brand.glyphs.every(g=>g.rect.left>=-.5&&g.rect.right<=width+.5&&contains(d.context.layout['.hud-title-row'],g.rect)),'brand-glyph-outside-header',d);
  }
  function wisp(d,spec){
-  fontFacts(d);ok(d.name.text===spec[0][0].toUpperCase()+spec[0].slice(1)&&d.classTag.text===spec[2].split(' · ')[1]&&d.manageName==='Manage '+spec[1],'compact Wisp identity and full accessible Manage name '+spec[0]);
+  fontFacts(d);ok(d.name.text===spec[0][0].toUpperCase()+spec[0].slice(1)&&d.classTag.text===spec[2].split(' · ')[1]&&d.manageName==='Upgrades for '+spec[1],'compact Wisp identity and full accessible Manage name '+spec[0]);
   ok(d.name.glyphs.length>0&&d.classTag.glyphs.length>0,'nonempty actual Wisp glyphs '+spec[0]);
   ok(d.button.text===(WISPS.findIndex(x=>x[0]===spec[0])<5?'Bench':'Field'),'original Field/Bench label '+spec[0]);
   ok(d.button.rect.width>=44&&d.button.rect.height>=44,'Wisp native 44px control '+spec[0]);
