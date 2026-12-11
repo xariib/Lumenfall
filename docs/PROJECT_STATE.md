@@ -1,6 +1,6 @@
 # Lumenfall — current delivery status
 
-The [Wisp light and enemy ability update](tasks/RIFT_ENEMY_LIGHT_TYPES_001.md) is in release verification against Android 0.2.228. It adds light choices after Rift 10 and timed abilities for Leeches, Shades and Carapaces.
+The [Wisp light and enemy ability update](tasks/RIFT_ENEMY_LIGHT_TYPES_001.md) shipped in [Android 0.2.231](https://github.com/xariib/Lumenfall/releases/tag/android-1000231). After clearing Rift 10, each Wisp can choose between two lights. Regular enemies and bosses have weaknesses and resistances. Leeches heal, Shades dim Wisps, and Carapaces become immune while healing. All nine integrated checks passed. The signed update from 0.2.228 retained both save slots. [Gameplay test](qa/rift-enemy-light-types-001/sites-android.json) · [Release verification](qa/rift-enemy-light-types-001/delivery.json)
 
 The [phone menu corrections](tasks/MENU_SCREENSHOT_LAYOUT_001.md) shipped in [Android 0.2.228](https://github.com/xariib/Lumenfall/releases/tag/android-1000228). Wisp and Lab information uses its earlier alignment, the Settings close symbol matches the gear size, and the Lab speed bolt is centered in a box matching the countdown. Both Wisp tabs and both Deeds tabs have icons. The roster follows total passive damage directly. Nine integrated workflows passed, and the signed update from 0.2.226 retained both save slots. [Phone measurements](qa/menu-screenshot-layout-001/sites.json) · [Release verification](qa/menu-screenshot-layout-001/delivery.json)
 

@@ -1,0 +1,140 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-12-11T14:14:13.168Z",
+  "commit": "0157795f4cc5dde11403b3eac8de9e7193ddc9e1",
+  "release": "https://github.com/xariib/Lumenfall/releases/tag/android-1000231",
+  "tag": "android-1000231",
+  "version": "0.2.231",
+  "versionCode": 1000231,
+  "previousVersionCode": 1000228,
+  "packageId": "com.lumenfall.app",
+  "signerSha256": "A9:1C:BF:34:27:D2:CE:B1:CD:BE:07:E5:22:5F:17:D4:71:B1:82:9E:52:F7:AB:66:49:7E:75:49:75:AD:3E:21",
+  "apkSha256": "2d88fa12d5b3fecef7b69716f908fc4265f5ce386ca01c20b0a051c8f5152b4e",
+  "bytes": 6308484,
+  "releaseRun": "48795741984",
+  "allPackagedFilesMatched": 44,
+  "androidBack": {
+    "status": "PASS",
+    "slot": 0
+  },
+  "bothSaveSlotsRetained": true,
+  "latestPublicUpgradeTest": "PASS",
+  "privateSitesGameplay": true,
+  "physicalDevice": false,
+  "htmlSha256": "db98b2cf6be5b2069574ab3442bcfaf5a4bc55d124d12e19388991042147f1d1",
+  "feed": "https://api.github.com/repos/xariib/Lumenfall/releases/latest",
+  "releaseAssetsVerified": 10,
+  "installedPortraits": [
+    {
+      "depth": 61,
+      "creature": "wyvern",
+      "boxMarginPx": 5.654225120567503,
+      "paintedRingSectors": 24,
+      "matchupFits": true
+    },
+    {
+      "depth": 117,
+      "creature": "gargoyle",
+      "boxMarginPx": 3.0569988637226118,
+      "paintedRingSectors": 24,
+      "matchupFits": true
+    },
+    {
+      "depth": 128,
+      "creature": "harrier",
+      "boxMarginPx": 4.1874701847359574,
+      "paintedRingSectors": 24,
+      "matchupFits": true
+    }
+  ],
+  "privateSitePortraits": [
+    {
+      "depth": 61,
+      "creature": "wyvern",
+      "minMargin": 4.5705928503402475,
+      "frames": 6
+    },
+    {
+      "depth": 117,
+      "creature": "gargoyle",
+      "minMargin": 2.9624110983760374,
+      "frames": 6
+    },
+    {
+      "depth": 128,
+      "creature": "harrier",
+      "minMargin": 3.6154624255968173,
+      "frames": 6
+    }
+  ],
+  "stableDownloads": [
+    "https://github.com/xariib/Lumenfall/releases/latest/download/Lumenfall.apk",
+    "https://github.com/xariib/Lumenfall/releases/latest/download/apk-sha256.txt"
+  ],
+  "security": "PASS",
+  "checks": [
+    {
+      "workflow": "pre-merge-validation.yml",
+      "id": 48795742811,
+      "result": "success",
+      "commit": "0157795f4cc5dde11403b3eac8de9e7193ddc9e1"
+    },
+    {
+      "workflow": "comet-expansion-validation.yml",
+      "id": 48795743097,
+      "result": "success",
+      "commit": "0157795f4cc5dde11403b3eac8de9e7193ddc9e1"
+    },
+    {
+      "workflow": "forge-expansion-validation.yml",
+      "id": 48795742835,
+      "result": "success",
+      "commit": "0157795f4cc5dde11403b3eac8de9e7193ddc9e1"
+    },
+    {
+      "workflow": "lab-expansion-validation.yml",
+      "id": 48795743116,
+      "result": "success",
+      "commit": "0157795f4cc5dde11403b3eac8de9e7193ddc9e1"
+    },
+    {
+      "workflow": "shared-ui-validation.yml",
+      "id": 48795743062,
+      "result": "success",
+      "commit": "0157795f4cc5dde11403b3eac8de9e7193ddc9e1"
+    },
+    {
+      "workflow": "tree-focused-qa.yml",
+      "id": 48795743073,
+      "result": "success",
+      "commit": "0157795f4cc5dde11403b3eac8de9e7193ddc9e1"
+    },
+    {
+      "workflow": "migration-focused-validation.yml",
+      "id": 48795742898,
+      "result": "success",
+      "commit": "0157795f4cc5dde11403b3eac8de9e7193ddc9e1"
+    },
+    {
+      "workflow": "permanent-progression-validation.yml",
+      "id": 48795743127,
+      "result": "success",
+      "commit": "0157795f4cc5dde11403b3eac8de9e7193ddc9e1"
+    },
+    {
+      "workflow": "wisp-scroll-validation.yml",
+      "id": 48795743314,
+      "result": "success",
+      "commit": "0157795f4cc5dde11403b3eac8de9e7193ddc9e1"
+    }
+  ],
+  "publicationRun": 48799672320,
+  "featurePr": 108,
+  "androidLayoutPr": 109,
+  "sitesVersion": "appgprj_6b175f10b8848191b294a2d7e30295c9~appgver_dc3c949143b0819181ef94bf26a0e09c",
+  "retailRuntime": {
+    "status": "PASS",
+    "apkSha256": "2d88fa12d5b3fecef7b69716f908fc4265f5ce386ca01c20b0a051c8f5152b4e",
+    "physicalDevice": false
+  }
+}
