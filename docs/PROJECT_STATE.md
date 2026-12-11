@@ -1,6 +1,6 @@
 # Lumenfall — current delivery status
 
-The [Workshop and save-history update](tasks/WORKSHOP_SAVE_HISTORY_001.md) is in acceptance. Forge and Lab categories fold, Lab and Wisp submenus share Back navigation, and Settings shows save time, a progression graph and measured upgrade effects. The in-game feed currently serves Android 0.2.218.
+The [Workshop and save-history update](tasks/WORKSHOP_SAVE_HISTORY_001.md) shipped in [Android 0.2.221](https://github.com/xariib/Lumenfall/releases/tag/android-1000221). Forge and Lab categories fold, and Android Back returns to the selected Lab. Settings → Save shows active time, AFK time, save age and a graph with measured upgrade effects. All nine integrated workflows passed. The signed update from 0.2.218 retained both save slots and paid progression. [Release verification](qa/workshop-save-history-001/delivery.json)
 
 The whole-game damage update merged at `d9faa3e0`. The first enemy takes four taps. At three taps per second, Wisps supply 68.8% of passive-plus-tap damage at levels 25/10/5 and 92.6% at 100/50/25. Ember gains 1.32% from level 95 to 96. The saved party cleared its previous Rift 280 in both live and offline replays with the revised enemy HP and Farm rewards. Android remains on 0.2.216 pending signed-device acceptance. [PR #99](https://github.com/xariib/Lumenfall/pull/99) · [Same-upgrade DPS for all eight Wisps](tasks/GAME_DAMAGE_SCHEMA_001.md#same-upgrade-passive-dps-per-wisp) · [Private gameplay test](https://lumenfall-gameplay-test.xarib.chatgpt.site/damage-schema/opening/)
 
