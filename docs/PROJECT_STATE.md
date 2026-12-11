@@ -1,5 +1,7 @@
 # Lumenfall — current delivery status
 
+The [Wisp light and enemy ability update](tasks/RIFT_ENEMY_LIGHT_TYPES_001.md) is in release verification against Android 0.2.228. It adds light choices after Rift 10 and timed abilities for Leeches, Shades and Carapaces.
+
 The [phone menu corrections](tasks/MENU_SCREENSHOT_LAYOUT_001.md) shipped in [Android 0.2.228](https://github.com/xariib/Lumenfall/releases/tag/android-1000228). Wisp and Lab information uses its earlier alignment, the Settings close symbol matches the gear size, and the Lab speed bolt is centered in a box matching the countdown. Both Wisp tabs and both Deeds tabs have icons. The roster follows total passive damage directly. Nine integrated workflows passed, and the signed update from 0.2.226 retained both save slots. [Phone measurements](qa/menu-screenshot-layout-001/sites.json) · [Release verification](qa/menu-screenshot-layout-001/delivery.json)
 
 The [Forge and Lab category artwork](tasks/WORKSHOP_CATEGORY_ART_001.md) shipped in [Android 0.2.226](https://github.com/xariib/Lumenfall/releases/tag/android-1000226). Each of the eleven expandable categories has its own painting. Both phone layouts retained their folded choices and the rendered titles measured at least 11.33 to 1 contrast. All nine integrated checks passed and the signed APK contains the artwork verified in private Sites. [Phone preview](qa/workshop-category-art-001/closed.webp) · [Release verification](qa/workshop-category-art-001/delivery.json)

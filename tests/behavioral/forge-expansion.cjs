@@ -264,7 +264,9 @@ function effectCase(id, x, a) {
   } else if (id === 'resonantedge') {
     for(const enhanced of [false,true])for(const who of ['tide','aurora']){
       const s=battle(q,[who]);s.research[id]=cap;s.wispModules[who]=enhanced?9:0;s.wispUltimate[who]=enhanced;s.heroRarity[who]=enhanced?5:0;s.research.arcanecal=enhanced?4:0;s.longStudyLevels.wispascend=enhanced?9:0;q.set(s);
-      const expected=q.power(who)*.5*(enhanced?2:1)*(enhanced?1.12:1),out=cast(q,who);
+      // The Rift 101 Hydra resists Tide's Frost and is weak to Aurora's Pearl.
+      const matchup=who==='tide'?.8:1.4;
+      const expected=q.power(who)*.5*(enhanced?2:1)*(enhanced?1.12:1)*matchup,out=cast(q,who);
       a.eq(out.damage.length,1,'Support now delivers a real pulse');a.near(out.damage[0],expected,'Support pulse canonical factors, no Module or passive multiplier');a.ok(q.get().supportBuffs.sources[who],'Support still applies its actual buff');
     }
   } else if (id === 'victorycharge') {

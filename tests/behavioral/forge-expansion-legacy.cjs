@@ -123,7 +123,8 @@ function effect(id,raw,cap){
  }else if(id==='relay'){
   s=battle(q,['tide','ember','aurora','stone']);s.research[id]=raw;s.activeParty.forEach(function(who){s.heroResource[who]=100;});s.spirits.void=1;s.heroResource.void=7;q.set(s);eq(q.abilities().count,4,'ordered pass fires four ready Wisps');eq([q.get().heroResource.tide,q.get().heroResource.ember,q.get().heroResource.aurora,q.get().heroResource.stone,q.get().heroResource.void],[0,4*l,0,4*l,7],'two Support grants after pass; no Support/reserve loop');
  }else if(id==='resonantedge'){
-  s=battle(q,['tide']);s.research[id]=raw;q.set(s);before=q.get().enemyHp;base=q.power('tide');cast(q,'tide');near(before-q.get().enemyHp,base*.1*l,'actual Support pulse uses own power');ok(!!q.get().supportBuffs.sources.tide,'pulse retains Support buff');
+  s=battle(q,['tide']);s.research[id]=raw;q.set(s);before=q.get().enemyHp;base=q.power('tide');cast(q,'tide');
+  near(before-q.get().enemyHp,base*.1*l*.8,'Rift 101 Hydra resists Tide’s Frost Support pulse');ok(!!q.get().supportBuffs.sources.tide,'pulse retains Support buff');
  }else if(id==='victorycharge'){
   s=battle(q,['ember','tide'],20);s.research[id]=raw;s.enemyHp=1;s.heroResource.tide=20;q.set(s);var out=cast(q,'ember');eq(out.summary.bossKills,1,'actual boss death');eq([q.get().heroResource.ember,q.get().heroResource.tide],[4*l,20+4*l],'victory fills all powered Active');
  }else if(id==='amplifiertrim'){

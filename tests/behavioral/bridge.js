@@ -938,6 +938,7 @@ window.__lumenfallQaBridge = {
       wispPower:wispPower(sp,level),
       totalActivePartyPower:totalActivePartyPower(),
       passiveGlobalPowerMult:passiveGlobalPowerMult(),
+      lightDamageMult:typeof wispMatchup==='function' ? wispMatchup(id,lightWeakness(targetDepth))*currentWispDamageFactor(targetDepth) : 1,
       effectivePartyPower:effectivePartyPower(),
       passiveDps:passiveWispDpsAt(targetDepth),
       abilityDamage:abilityBurstDamage(sp,targetDepth),

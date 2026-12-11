@@ -101,7 +101,8 @@ window.runP207ChronologyQa = function(b,ctx,assert,parity,summaryParity){
   assert(at.state.enemyHp===unchanged.state.enemyHp,'rebuilt power never applied retrospectively before purchase boundary');
   b.setState(at.state);var later=b.simulate(0.5,'live',0.5,clock+1000);
   b.setState(unchanged.state);var noPurchase=b.simulate(0.5,'live',0.5,clock+1000);
-  assert(Math.abs((later.state.enemyHp-noPurchase.state.enemyHp)-(1-0.9125)*0.5)<1e-8,'level-one Tide replaces Ember only for the subsequent half second');
+  var tideDps=0.9125*(initial.lightPresets ? 0.8 : 1); // The Rift 101 Hydra resists Frost. Cinder is neutral.
+  assert(Math.abs((later.state.enemyHp-noPurchase.state.enemyHp)-(1-tideDps)*0.5)<1e-8,'level-one Tide replaces Ember only for the subsequent half second');
   ['live','offline'].forEach(function(kind){var r=compare(initial,12,kind,'rebuild '+kind);assert(r.summary.empowers===12,'one purchase per second '+kind);assert(r.state.lumen>=0,'never overspend '+kind);});
   // Offline progress resolves first; the player explicitly chooses the reset.
   seed=copy(ctx.fixtures['chronology-auto-ascend-mid-window'].save);

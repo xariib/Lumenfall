@@ -84,7 +84,10 @@ function verify(html){
   ok(b.supportDescription('tide').includes('for '+Number(duration.toFixed(1))+'s'),'Wisp description shows researched duration');
   ok(b.ultimateDescription('aurora').includes('for '+Number(duration.toFixed(1))+'s'),'Ultimate description shows researched duration');
   // The number on Rift is passive power, distinct from own Power and burst.
-  near(b.chip('tide'),b.power('tide')*(1+50*.02)*1.2*2,'Rift chip includes passive research, ten owned Rarity tiers and both current Support buffs');
+  // The Rift 99 Husk resists Tide's signature Frost. Support still doubles
+  // the fielded Wisp's damage at every rank and charge rate.
+  const matchup=s.lightPresets ? .8 : 1;
+  near(b.chip('tide'),b.power('tide')*(1+50*.02)*1.2*2*matchup,'Rift chip includes research, Rarity, both Support buffs and the Husk matchup');
   records.push({rank,charge,kind,duration,cycle,continuous:duration>=cycle});
  }
  // Authoritative simulation parity through overlapping casts and expiries.
