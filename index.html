@@ -2420,15 +2420,15 @@
   .rift-step svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;}
   .rift-step:active:not(:disabled){background:#383449;box-shadow:inset 0 1px 3px #050a1666;}
   .rift-step:disabled{opacity:.4;cursor:not-allowed;}
-  .stage .enemy-readout{position:absolute;top:0;left:50%;transform:translateX(-50%);width:90%;max-width:340px;z-index:3;pointer-events:none;}
+  .stage .enemy-readout{position:absolute;top:0;left:0;right:0;margin:0 auto;width:90%;max-width:340px;z-index:3;pointer-events:none;}
   .stage .enemy-readout .enemy-name{display:block;position:static;line-height:22px;}
   .stage .enemy-readout .hp-wrap{display:flex;align-items:center;gap:8px;width:100%;height:16px;max-width:none;}
   .stage .enemy-readout .hp-bar-track{flex:1;min-width:0;}
   .stage .enemy-readout .hp-bar-fill{display:block;}
   .stage .enemy-readout .hp-text{flex:none;margin:0;line-height:16px;}
-  .stage .enemy-stage.has-light-matchup{flex-direction:column;}
-  .stage .has-light-matchup .enemy-readout{position:relative;top:auto;left:auto;transform:none;flex:none;}
-  .stage .has-light-matchup .enemy-visuals{position:relative;top:auto;flex:1;min-height:0;width:100%;}
+  .stage .has-light-matchup .enemy-layout{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);justify-items:center;align-items:stretch;}
+  .stage .has-light-matchup .enemy-readout{position:static;grid-area:1/1;align-self:start;}
+  .stage .has-light-matchup .enemy-visuals{position:relative;top:auto;grid-area:2/1;min-height:0;width:100%;}
   .enemy-matchup{display:block;color:#ede4cf;font-size:.75rem;line-height:1.3;text-align:center;}
   .enemy-matchup[hidden],.enemy-matchup span[hidden]{display:none;}
   .enemy-matchup span{display:block;}
@@ -2530,6 +2530,7 @@
 
   /* Both SVGs use the same centered square, even on WebView 60 without aspect-ratio. */
   #tab-battle .stage .enemy-glyph,#tab-battle .stage .enemy-glyph.boss{width:62%;height:62%;max-width:none;max-height:none;aspect-ratio:auto;margin:0;animation:none;}
+  @supports not (aspect-ratio:1){#tab-battle .stage .has-light-matchup .enemy-glyph{width:57%;height:57%;}}
   .enemy-glyph .creature-art{overflow:visible;}
   .enemy-glyph .creature-art>use{animation:riftCreatureFloat 4s ease-in-out infinite;}
   @keyframes riftCreatureFloat{0%,100%{transform:translateY(1px);}50%{transform:translateY(-2px);}}
@@ -3315,7 +3316,7 @@
         <div class="battle-row">
           <div class="enemy-stage-wrap">
             <button type="button" class="enemy-stage" id="enemy-stage" aria-label="Tap enemy to attack" aria-describedby="enemy-name hp-text enemy-matchup"><span class="guardian-label">Tap enemy to attack</span>
-            <span class="enemy-readout">
+            <span class="enemy-layout"><span class="enemy-readout">
               <span class="enemy-name" id="enemy-name">Hollow Wisp</span>
               <span class="hp-wrap">
                 <span class="hp-bar-track"><span class="hp-bar-fill" id="hp-fill"></span></span>
@@ -3343,7 +3344,7 @@
                 <g class="boss-crest boss-crest-regrowth"><path d="M18 116Q3 90 11 61 M142 116Q157 90 149 61"/><path d="M10 78Q1 70 8 60Q17 69 10 78Z M11 99Q4 90 17 84Q20 94 11 99Z M150 78Q159 70 152 60Q143 69 150 78Z M149 99Q156 90 143 84Q140 94 149 99Z" fill="var(--creature-rim)" stroke="var(--creature-eye)"/></g>
                 <g class="boss-crest boss-crest-fractured"><path d="M11 52 17 62 11 72 5 62Z M8 83 14 93 8 103 2 93Z M149 52 155 62 149 72 143 62Z M152 83 158 93 152 103 146 93Z" fill="var(--creature-color)"/><path d="M11 58V66 M8 89V97 M149 58V66 M152 89V97" stroke="var(--creature-eye)"/></g>
                 <g class="boss-crest boss-crest-guardian"><path d="M21 55H9V72 M9 91V110L21 118 M139 55H151V72 M151 91V110L139 118"/><path d="M5 77H15V86H5Z M145 77H155V86H145Z" fill="var(--creature-rim)" stroke="var(--creature-eye)"/></g>
-              </svg></div></span>
+              </svg></div></span></span>
             </button>
           </div>
         <div id="rift-party" role="group" aria-label="Current Wisp formation"></div>
