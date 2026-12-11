@@ -2431,9 +2431,15 @@
   .stage .has-light-matchup .enemy-visuals{position:relative;top:auto;grid-area:2/1;min-height:0;width:100%;}
   .enemy-matchup{display:block;color:#ede4cf;font-size:.75rem;line-height:1.3;text-align:center;}
   .enemy-matchup[hidden],.enemy-matchup span[hidden]{display:none;}
-  .enemy-matchup span{display:block;}
-  .wisp-light-choice{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:6px 0 12px;color:var(--ink);}
-  .wisp-light-choice select{max-width:100%;min-height:44px;font:inherit;color:var(--ink);background:var(--bg-elev);border:1px solid var(--line);border-radius:8px;padding:4px 8px;}
+  .enemy-matchup>span{display:block;}
+  .light-relation{display:inline-block;max-width:100%;margin:0 .2em;}
+  .damage-light{white-space:nowrap;}
+  .light-mark,.enemy-matchup .damage-light{color:var(--light-color);}
+  .wisp-light-choice{min-width:0;margin:6px 0 12px;padding:0;border:0;color:var(--ink);}
+  .wisp-light-choice legend{padding:0;}
+  .wisp-light-options{display:flex;flex-wrap:wrap;}
+  .wisp-light-options label{display:inline-flex;align-items:center;min-height:44px;margin:3px 6px 0 0;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg-elev);cursor:pointer;}
+  .wisp-light-options input{margin:0 6px 0 0;accent-color:var(--lumen);}
   /* Keep floating creature art inside the ring even when an enlarged wallet shortens the arena. */
   .enemy-visuals{position:absolute;top:42px;right:0;bottom:0;left:0;z-index:1;isolation:isolate;display:flex;align-items:center;justify-content:center;padding:6px;pointer-events:none;}
   #tab-battle .stage .enemy-glyph{margin-top:0;max-height:calc(100% - 8px);}
@@ -5397,11 +5403,12 @@ var WISP_LIGHTS = {
   ember:['Cinder','Amber'], tide:['Frost','Pearl'], stone:['Amber','Pearl'], gale:['Frost','Cinder'],
   thorn:['Cinder','Frost'], void:['Pearl','Cinder'], aurora:['Pearl','Amber'], titan:['Amber','Frost']
 };
+var LIGHT_WEAK_MULT = 1.4, LIGHT_RESIST_MULT = 0.8;
 var LIGHT_TYPES = {
-  Cinder:{mark:'▲', kelvin:'3,000 K', tone:'red', resist:'Pearl', species:['Carapace','Warden','Effigy','Scorpion','Gargoyle','Behemoth']},
-  Amber:{mark:'◆', kelvin:'4,000 K', tone:'orange', resist:'Cinder', species:['Shade','Wisp','Wraith','Revenant','Watcher']},
-  Pearl:{mark:'●', kelvin:'10,000 K', tone:'white', resist:'Frost', species:['Leech','Serpent','Husk','Hydra','Basilisk','Crawler']},
-  Frost:{mark:'✦', kelvin:'20,000 K', tone:'blue-white', resist:'Amber', species:['Stalker','Prowler','Arachnid','Mantis','Wyvern','Harrier']}
+  Cinder:{mark:'▲', color:'#ff8880', resist:'Pearl', species:['Carapace','Warden','Effigy','Scorpion','Gargoyle','Behemoth']},
+  Amber:{mark:'◆', color:'#ffb668', resist:'Cinder', species:['Shade','Wisp','Wraith','Revenant','Watcher']},
+  Pearl:{mark:'●', color:'#fffaf3', resist:'Frost', species:['Leech','Serpent','Husk','Hydra','Basilisk','Crawler']},
+  Frost:{mark:'✦', color:'#a3d8ff', resist:'Amber', species:['Stalker','Prowler','Arachnid','Mantis','Wyvern','Harrier']}
 };
 var SPECIES_WEAKNESS = Object.create(null);
 Object.keys(LIGHT_TYPES).forEach(function(light){
@@ -5457,7 +5464,7 @@ function setWispLight(id,light){
 function wispMatchup(id,weak){
   if(!weak)return 1;
   var light=selectedWispLight(id);
-  return light===weak ? 1.4 : light===LIGHT_TYPES[weak].resist ? 0.8 : 1;
+  return light===weak ? LIGHT_WEAK_MULT : light===LIGHT_TYPES[weak].resist ? LIGHT_RESIST_MULT : 1;
 }
 function enemyMoveFor(depth,snapshot){
   return depth>=11 && !isBoss(depth) && lightSystemOpen(snapshot) ? ENEMY_MOVES[enemySpecies(depth)] : null;
@@ -10458,16 +10465,23 @@ function nextRiftObjective(){
   goal.progress = Math.max(0,Math.min(100,Math.round((p-previousBoss)/10*100)));
   return goal;
 }
+function lightLabelMarkup(light){
+  var type=LIGHT_TYPES[light];
+  return '<span class="damage-light" style="--light-color:'+type.color+'"><span class="light-mark" aria-hidden="true">'+type.mark+'</span> '+light+'</span>';
+}
 function renderEnemyMatchup(){
   var weak=lightWeakness(state.depth),root=els['enemy-matchup'];
   root.hidden=!weak;
   els['enemy-stage'].classList.toggle('has-light-matchup',!!weak);
-  if(!weak)return;
-  var resist=LIGHT_TYPES[weak].resist;
-  setLiveText(els['enemy-light'],'Weak to '+LIGHT_TYPES[weak].mark+' '+weak+' · Resists '+LIGHT_TYPES[resist].mark+' '+resist);
-  var phase=currentEnemyPhase(),skill=els['enemy-skill'];
+  var lights=els['enemy-light'];
+  if(lights.dataset.weak!==weak){
+    lights.innerHTML=weak ? '<span class="light-relation">Weak to '+lightLabelMarkup(weak)+' '+LIGHT_WEAK_MULT+'×</span> '+
+      '<span class="light-relation">Resists '+lightLabelMarkup(LIGHT_TYPES[weak].resist)+' '+LIGHT_RESIST_MULT+'×</span>' : '';
+    lights.dataset.weak=weak;
+  }
+  var phase=weak && currentEnemyPhase(),skill=els['enemy-skill'];
   skill.hidden=!phase;
-  if(!phase)return;
+  if(!phase){setLiveText(skill,'');return;}
   var description=phase.event;
   if(phase.immune)description='Immune · '+description;
   if(phase.heal)description+=' +'+Math.round(100*phase.heal)+'% HP';
@@ -10834,14 +10848,16 @@ function captureWispActionView(){
   });
   var main=document.querySelector('main');
   if(!id || !action || !main) return null;
-  var button=els['spirit-list'].querySelector('[data-'+action+'="'+id+'"]');
+  var selector='[data-'+action+'="'+id+'"]';
+  if(action==='wisp-light' && active.type==='radio')selector+='[value="'+active.value+'"]';
+  var button=els['spirit-list'].querySelector(selector);
   var anchor=button || active,rect=anchor.getBoundingClientRect();
-  return {id:id,action:action,main:main,top:main.scrollTop,left:main.scrollLeft,
+  return {id:id,action:action,selector:selector,main:main,top:main.scrollTop,left:main.scrollLeft,
     anchorTop:rect.height ? wispActionLayoutTop(anchor) : null,anchorIsButton:!!button};
 }
 function restoreWispActionView(view){
   if(!view) return;
-  var button=els['spirit-list'].querySelector('[data-'+view.action+'="'+view.id+'"]');
+  var button=els['spirit-list'].querySelector(view.selector);
   var target=button && !button.disabled ? button : null;
   // A completed or unaffordable action keeps focus on its card. Repeated
   // Enter must not navigate into Manage or activate another purchase.
@@ -10963,17 +10979,20 @@ function arrangeWispCards(){
     if(card.classList.contains('locked'))return;
     var management=document.createElement('div');management.className='wisp-management';management.id='wisp-management-'+id;management.hidden=!managing;
     if(lightSystemOpen(state) && state.spirits[id]>0){
-      var label=document.createElement('label');
-      label.className='wisp-light-choice';
-      label.innerHTML='<span>Damage light</span><select data-wisp-light="'+id+'" aria-label="Damage light for '+sp.name+'">'+
+      var group=document.createElement('fieldset'),selected=selectedWispLight(id);
+      group.className='wisp-light-choice';
+      group.setAttribute('aria-label','Damage light for '+sp.name);
+      group.innerHTML='<legend>Damage light</legend><div class="wisp-light-options">'+
         WISP_LIGHTS[id].map(function(light){
-          var type=LIGHT_TYPES[light];
-          return '<option value="'+light+'">'+type.mark+' '+light+' · '+type.tone+' · '+type.kelvin+'</option>';
-        }).join('')+'</select>';
-      var select=label.querySelector('select');
-      select.value=selectedWispLight(id);
-      select.addEventListener('change',function(){if(!setWispLight(id,select.value))select.value=selectedWispLight(id);});
-      management.appendChild(label);
+          return '<label><input type="radio" name="wisp-light-'+id+'" data-wisp-light="'+id+'" value="'+light+'"'+
+            (light===selected?' checked':'')+'>'+lightLabelMarkup(light)+'</label>';
+        }).join('')+'</div>';
+      group.addEventListener('change',function(event){
+        if(!setWispLight(id,event.target.value)){
+          group.querySelector('input[value="'+selectedWispLight(id)+'"]').checked=true;
+        }
+      });
+      management.appendChild(group);
     }
     // Keep each existing quote, purchase and explanation in one DOM owner.
     var rarity=card.querySelector('.wisp-rarity-info');

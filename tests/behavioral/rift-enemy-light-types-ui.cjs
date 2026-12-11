@@ -1,27 +1,65 @@
 'use strict';
 module.exports = async function checkLightControls({send,ev,ok}) {
+  const colors={Cinder:'rgb(255, 136, 128)',Amber:'rgb(255, 182, 104)',Pearl:'rgb(255, 250, 243)',Frost:'rgb(163, 216, 255)'};
+  const marks={Cinder:'▲',Amber:'◆',Pearl:'●',Frost:'✦'};
+  const checked='document.querySelector(\'[data-wisp-light="tide"]:checked\').value';
   for(const width of [320,390]) {
     await send('Emulation.setDeviceMetricsOverride',{width,height:700,deviceScaleFactor:1,mobile:true});
-    const result=await ev(`(()=>{
-      const q=roleQa,s=q.fresh();s.depth=s.maxDepthEver=14;s.spirits.tide=2;
-      s.formationPresets.push=s.formationPresets.farm=s.activeParty=['tide'];
-      q.set(s);q.render();document.querySelector('[data-tab=battle]').click();
-      const info=document.getElementById('enemy-matchup'),art=document.querySelector('.enemy-visuals');
-      const fits=info.getBoundingClientRect().bottom<=art.getBoundingClientRect().top+1 &&
-        info.scrollWidth<=info.clientWidth+1;
-      document.querySelector('[data-tab=spirits]').click();q.open('tide');
-      const el=document.querySelector('[data-wisp-light="tide"]');
-      el.focus();return {text:info.textContent,options:[...el.options].map(o=>o.textContent),value:el.value,
-        fits,hit:el.getBoundingClientRect().height,focus:document.activeElement===el};
-    })()`);
-    ok(result.text.includes('Weak to ● Pearl')&&result.text.includes('Resists ✦ Frost')&&result.text.includes('Mend +10% HP in 12s'),'readable matchup and timer');
-    ok(result.fits&&result.hit>=44&&result.focus&&result.value==='Frost','readout and focusable selector fit at '+width);
-    ok(result.options.length===2&&result.options[0].includes('20,000 K')&&result.options[1].includes('10,000 K'),'two named colour temperatures');
-    await send('Input.dispatchKeyEvent',{type:'keyDown',key:'End',code:'End',windowsVirtualKeyCode:35});
-    await send('Input.dispatchKeyEvent',{type:'keyUp',key:'End',code:'End',windowsVirtualKeyCode:35});
+    for(const [depth,weak,resist] of [[11,'Cinder','Pearl'],[19,'Amber','Cinder'],[20,'Frost','Amber'],[14,'Pearl','Frost']]) {
+      const readout=await ev(`(()=>{
+        const q=roleQa,s=q.fresh();s.depth=s.maxDepthEver=${depth};s.spirits.tide=2;s.spirits.stone=s.spirits.ember=1;
+        s.formationPresets.push=s.formationPresets.farm=s.activeParty=['tide'];
+        q.set(s);q.render();document.querySelector('[data-tab=battle]').click();
+        const info=document.getElementById('enemy-matchup'),art=document.querySelector('.enemy-visuals');
+        return {parts:[...info.querySelectorAll('.light-relation')].map(el=>{
+          const light=el.querySelector('.damage-light'),mark=light.querySelector('.light-mark');
+          return [el.textContent,getComputedStyle(light).color,getComputedStyle(mark).color];
+        }),skill:document.getElementById('enemy-skill').innerText,visible:!info.hidden,
+          fits:info.getBoundingClientRect().bottom<=art.getBoundingClientRect().top+1 && info.scrollWidth<=info.clientWidth+1};
+      })()`);
+      ok(readout.visible&&readout.fits,'matchup fits above enemy at Rift '+depth+' on '+width);
+      const expected=['Weak to '+marks[weak]+' '+weak+' 1.4×','Resists '+marks[resist]+' '+resist+' 0.8×'];
+      ok(readout.parts.map(p=>p[0]).join('|')===expected.join('|'),'two damage factors at Rift '+depth);
+      ok(readout.parts.every((p,i)=>p[1]===colors[[weak,resist][i]]&&p[2]===p[1]),'colored Rift names and marks at '+depth);
+      if(depth===14)ok(readout.skill==='Mend +10% HP in 12s','Leech countdown remains visible');
+    }
+
+    await ev("document.querySelector('[data-tab=spirits]').click()");
+    for(const [id,names] of [['ember',['Cinder','Amber']],['stone',['Amber','Pearl']],['tide',['Frost','Pearl']]]) {
+      const result=await ev(`(()=>{
+        roleQa.open('${id}');
+        const inputs=[...document.querySelectorAll('[data-wisp-light="${id}"]')];
+        return inputs.map(radio=>{
+          const label=radio.labels[0],mark=label.querySelector('.light-mark'),rect=label.getBoundingClientRect();
+          return {name:label.textContent,markColor:getComputedStyle(mark).color,decorative:mark.getAttribute('aria-hidden'),
+            checked:radio.checked,fit:rect.height>=44&&rect.left>=0&&rect.right<=innerWidth};
+        });
+      })()`);
+      ok(result.length===2&&result.every((r,i)=>r.name===marks[names[i]]+' '+names[i]),id+' shows just the two symbols and names');
+      ok(result.every((r,i)=>r.markColor===colors[names[i]]&&r.decorative==='true'&&r.fit),id+' colored symbols and touch targets fit');
+      ok(result[0].checked&&!result[1].checked,id+' signature light selected');
+      if(id!=='tide')await ev('roleQa.close()');
+    }
+    await ev("document.querySelector('[data-wisp-light=tide]:checked').focus()");
+    await send('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});
+    await send('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});
     ok(await ev("roleQa.get().lightPresets.push.tide==='Pearl'"),'native keyboard selects Pearl');
-    ok(await ev(`(()=>{roleQa.load();document.querySelector('[data-tab=spirits]').click();roleQa.open('tide');
-      return document.querySelector('[data-wisp-light="tide"]').value==='Pearl';})()`),'saved choice displayed after reload');
+    await ev('roleQa.render()');
+    ok(await ev("document.activeElement.matches('[data-wisp-light=tide][value=Pearl]:checked')"),'exact focused radio survives a redraw');
+    await ev("roleQa.load();document.querySelector('[data-tab=spirits]').click();roleQa.open('tide')");
+    ok(await ev(checked)==='Pearl','saved choice displayed after reload');
+    const point=await ev(`(()=>{const label=document.querySelector('[data-wisp-light=tide][value=Frost]').labels[0];
+      label.scrollIntoView({block:'center'});const r=label.getBoundingClientRect();return {x:r.right-8,y:r.top+r.height/2};})()`);
+    await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});
+    await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    ok(await ev(checked)==='Frost'&&await ev("!roleQa.get().lightPresets.push.tide"),'tapping the label restores the signature light');
+    await ev(`roleQa.evaluate("persistenceBlocked=true");
+      try{document.querySelector('[data-wisp-light=tide][value=Pearl]').click();}
+      finally{roleQa.evaluate("persistenceBlocked=false");}`);
+    ok(await ev(checked)==='Frost','rejected selection restores the saved radio');
     await ev('roleQa.close()');
+    ok(await ev(`(()=>{const s=roleQa.fresh();s.depth=s.maxDepthEver=10;s.spirits.tide=2;roleQa.set(s);roleQa.render();
+      const info=document.getElementById('enemy-matchup');
+      return info.hidden&&info.textContent===''&&!document.querySelector('[data-wisp-light]');})()`),'no light controls or stale attack description before unlock');
   }
 };
