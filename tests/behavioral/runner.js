@@ -1818,7 +1818,8 @@
           var breakerBase=cleanFormulaState(['stone']);
           breakerBase.spirits.stone=10;
           var stoneNormal=formulaSnapshotFor(breakerBase,'stone',19,1);
-          parityApprox(stoneNormal.abilityDamage,stoneNormal.wispPower*4,'Breaker base hit must remain the pre-P2-03A 4x Wisp-Power formula');
+          var watcherWeakness=breakerBase.lightPresets ? 1.4 : 1;
+          parityApprox(stoneNormal.abilityDamage,stoneNormal.wispPower*4*watcherWeakness,'Breaker keeps its 4x coefficient and exploits the Rift 19 Watcher with Amber');
           var breakerModule=cloneJson(breakerBase);
           breakerModule.wispModules.stone=10;
           var stoneModule=formulaSnapshotFor(breakerModule,'stone',19,1);
@@ -1833,7 +1834,8 @@
 
           var burstBase=cleanFormulaState(['ember']);
           var emberBurst=formulaSnapshotFor(burstBase,'ember',19,1);
-          parityApprox(emberBurst.abilityDamage,emberBurst.wispPower*5,'Burst identity must remain the established 5x raw ability hit');
+          var watcherResistance=burstBase.lightPresets ? 0.8 : 1;
+          parityApprox(emberBurst.abilityDamage,emberBurst.wispPower*5*watcherResistance,'Ember keeps its 5x coefficient against the Watcher’s Cinder resistance');
           assert(emberRole.coefficient>stoneRole.coefficient,'Burst and Breaker must remain mechanically distinguishable without inventing defense');
 
           var shardState=cleanFormulaState(['gale']);

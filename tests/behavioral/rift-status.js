@@ -59,7 +59,7 @@ window.runRiftStatusQa=async function(b,ctx,assert){
   function currentPower(id,state){
     // Compose each actual passive contribution with contextual damage Bonds;
     // the UI now labels the same current DPS as the Wisp card.
-    var m=b.wispFormulaSnapshot(id),value=m.wispPower*m.passiveGlobalPowerMult*m.formationDamageMult;
+    var m=b.wispFormulaSnapshot(id),value=m.wispPower*m.passiveGlobalPowerMult*m.formationDamageMult*m.lightDamageMult;
     var now=b.clockNow(),known=1,sources=state.supportBuffs&&state.supportBuffs.version===1?state.supportBuffs.sources:null;
     ['tide','aurora'].forEach(sourceId=>{var source=sources&&sources[sourceId];if(source&&now<source.until)known+=source.mult-1;});
     var legacy=state.buffUntil&&now<state.buffUntil?state.buffMult:1;
@@ -479,7 +479,9 @@ window.riftStatusMobile=(()=>{
    ok(!q('#enemy-stage').contains(q('#rift-party'))&&enemy.bottom<=hp.top&&hp.bottom<=party.top&&party.bottom<=buff.top,'formation follows the attack surface and HP, before boost '+JSON.stringify({enemy:enemy.bottom,hp:[hp.top,hp.bottom],party:[party.top,party.bottom],buff:buff.top}));
   }else{
   var name=rect(q('#enemy-name')),track=rect(q('.hp-bar-track')),healthText=rect(q('#hp-text'));
-  ok(q('#enemy-stage').getAttribute('aria-describedby')==='enemy-name hp-text','attack target exposes current name and HP to assistive technology');
+  var descriptions=q('#enemy-stage').getAttribute('aria-describedby').split(/\s+/);
+  ok(['enemy-name','hp-text'].every(id=>descriptions.includes(id)),'attack target exposes current name and HP to assistive technology');
+  if(q('#enemy-matchup'))ok(descriptions.includes('enemy-matchup'),'attack target exposes its light matchup to assistive technology');
   ok(name.bottom<=hp.top&&hp.bottom<=rect(q('#enemy-glyph')).top,'health directly below enemy name and above enemy artwork');
   ok(legacyReadout===true?rect(q('#rift-cosmetic-name')).bottom<=enemy.top&&!q('#rift-cosmetic-name').hidden:!q('#rift-cosmetic-name').getClientRects().length,'theme text absent on current Rift; historical header stays clear of attacks');
   ok(track.right<=healthText.left&&Math.abs((track.top+track.bottom-healthText.top-healthText.bottom)/2)<=1,'health bar and numbers share one line');
