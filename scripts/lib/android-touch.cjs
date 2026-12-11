@@ -33,4 +33,50 @@ function requireCenteredPointer(events, point, target) {
   assert(events.some(e => e.type === 'click' && e.trusted && e.target === target), 'Trusted native click reaches ' + target);
 }
 
-module.exports = {transformFromProbes, nativePoint, requireCenteredPointer};
+async function settleMenuLayout(page) {
+  await page.evaluate(`(async () => {
+    const panel = document.querySelector('.tab-panel.active');
+    if (panel && typeof panel.getAnimations === 'function') {
+      const entrance = panel.getAnimations().filter(a => Number.isFinite(a.effect.getTiming().iterations));
+      await Promise.all(entrance.map(a => a.finished.catch(() => {})));
+    }
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  })()`);
+}
+
+async function tapInstalledControl(page, transform, selector, sendTap) {
+  await settleMenuLayout(page);
+  const point = await page.evaluate(`(async () => {
+    const selector = ${JSON.stringify(selector)};
+    document.querySelector(selector).scrollIntoView({block:'center'});
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const element = document.querySelector(selector), rect = element.getBoundingClientRect();
+    const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
+    window.installedControlInput = new Promise(resolve => {
+      const events = [];
+      function finish() {
+        clearTimeout(deadline);
+        window.removeEventListener('pointerdown', record, true);
+        window.removeEventListener('click', record, true);
+        resolve(events);
+      }
+      function record(e) {
+        const target = e.target.closest(selector) ? selector : (e.target.id || e.target.tagName);
+        events.push({type:e.type, trusted:e.isTrusted, target, x:e.clientX, y:e.clientY});
+        if (e.type === 'click' && e.isTrusted) finish();
+      }
+      const deadline = setTimeout(finish, 5000);
+      window.addEventListener('pointerdown', record, true);
+      window.addEventListener('click', record, true);
+    });
+    return {x, y, width:rect.width, height:rect.height, disabled:element.disabled,
+      hit:element.contains(document.elementFromPoint(x, y))};
+  })()`);
+  assert(point.width >= 44 && point.height >= 44 && point.hit && !point.disabled,
+    'Installed control receives touch ' + selector + ' ' + JSON.stringify(point));
+  await sendTap(nativePoint(transform, point));
+  requireCenteredPointer(await page.evaluate('window.installedControlInput'), point, selector);
+  return point;
+}
+
+module.exports = {transformFromProbes, nativePoint, requireCenteredPointer, settleMenuLayout, tapInstalledControl};
