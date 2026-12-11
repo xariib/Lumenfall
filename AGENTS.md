@@ -37,6 +37,8 @@ setup, and source guides as needed.
   [Release procedure](docs/tasks/OFFICIAL_IN_GAME_FEED_001.md).
 - Create new chats, rename chats, or use subagents or messaging tools only on
   explicit request. The feature owner needs no separate Lead or writer assignment.
+- Archive a Lumenfall chat only when the user explicitly asks to archive that chat.
+  Leave the chat open after delivery, even if an older task checkpoint says to archive it.
 - Read affected code and original requirements before editing. Verified code
   establishes implemented behavior. Distinguish observations, reports and
   unknowns. Product files are `index.html`, `tests/behavioral/` and `mobile/`.
@@ -102,5 +104,4 @@ Follow the [feature workflow](docs/project/FEATURE_WORKFLOW.md) and relevant
 integration, passing acceptance on the integrated version, saved evidence, and
 any required app build and device acceptance. Keep work open when a required
 check is blocked, fails or cannot be reproduced. Record evidence and next action.
-Report self-review accurately and disclose limitations. Archive only the owner
-chat after verified completion and saved continuation status.
+Report self-review accurately and disclose limitations.

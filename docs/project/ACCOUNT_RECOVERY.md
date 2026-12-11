@@ -39,7 +39,7 @@ Follow docs/project/FEATURE_WORKFLOW.md. Make small changes and preserve existin
 features, save data and test gates. Checkpoint original requirements, versions,
 decisions, checks, blockers and next action in GitHub before context compaction
 or handoff. Resume from that checkpoint; do not guess or repeat completed work.
-Archive only after verified integration, relevant acceptance and saved status.
+Leave chats open after delivery. Archive a chat only when I explicitly ask you to archive it.
 Tell me before applying a new rule. Use JavaScript/Node.js where technically
 possible; preserve archived originals. Do not create/rename other chats or use
 subagents/message tools without my request. Communicate in English.

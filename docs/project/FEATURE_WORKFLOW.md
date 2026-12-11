@@ -54,7 +54,7 @@ completed work. Continue in the same chat when possible. A replacement chat
 requires the user's request. Record limitations and the next action if required
 acceptance is blocked.
 
-## Completion before archiving
+## Task completion
 
 All relevant criteria must be verified:
 
@@ -75,11 +75,9 @@ All relevant criteria must be verified:
   or historical ownership has been released. Give a short delivery with changes,
   location, check results, limitations and new rules.
 
-Then archive only the owner chat using the app's actual chat identity and archive
-tool. The user's workflow authorizes archiving after verified completion. Do not
-rename/archive other chats. If tooling is missing or fails, report that manual
-archiving remains; never claim success without a successful response. Blocked or
-unknown acceptance remains open. GitHub retains the continuation knowledge.
+Leave the chat open after delivery. Archive a Lumenfall chat only when the user explicitly asks to archive that chat.
+For a requested archive, verify the chat identity, use the app's archive tool
+and report whether it succeeded.
 
 ## Compact task checkpoint
 

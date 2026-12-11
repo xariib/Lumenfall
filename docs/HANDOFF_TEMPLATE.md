@@ -48,8 +48,8 @@ verify payload hashes and ZIP CRC. Keep original evidence byte-identical.
   external references alone do not establish future access.
 - Completion satisfies [the feature workflow](project/FEATURE_WORKFLOW.md), with
   integrated checks and required app acceptance. Open or blocked work stays open.
-- Record actual archive success or that archiving remains. Do not archive other
-  chats or claim another feature's work has stopped.
+- Leave the chat open after handoff or delivery. Record an archive result only
+  when the user explicitly asked to archive that chat. Report only this feature's work.
 
 A summary does not replace original requirements or raw evidence. Save critical
 facts continuously; report missing material rather than reconstructing it.

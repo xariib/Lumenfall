@@ -231,6 +231,8 @@ against current main before implementation; this sync does not start those tasks
 
 ## Agent workflow
 
+Lumenfall chats stay open after delivery until the user explicitly asks to archive them. [Chat archive decision](tasks/CHAT_ARCHIVE_001.md)
+
 The [next gameplay test](tasks/GAMEPLAY_TEST_SITES_001.md) will run in ChatGPT Sites.
 
 [Codex startup and continuation](tasks/CODEX_STARTUP_001.md) records the shorter
