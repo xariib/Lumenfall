@@ -9,6 +9,14 @@ module.exports = async function({ev, check, send, records}) {
     const observed = await ev('(' + function() {
       const el = s => document.querySelector(s);
       const visible = e => !!e && e.getBoundingClientRect().height>0 && getComputedStyle(e).visibility!=='hidden';
+      const left = selector => ['left','start'].includes(getComputedStyle(el(selector)).textAlign);
+      function tabIcons(container) {
+        return Array.from(el(container).querySelectorAll('[role=tab]')).every(tab=>{
+          const icon=tab.querySelector('svg[aria-hidden=true]'), label=tab.querySelector('span');
+          return icon && icon.getBoundingClientRect().width===19 && label && label.textContent.trim() &&
+            label.scrollWidth<=label.clientWidth+1 && tab.scrollWidth<=tab.clientWidth+1;
+        });
+      }
       function categoryArt(selector) {
         return Array.from(document.querySelectorAll(selector), group => {
           const id=group.getAttribute('data-card-details');
@@ -47,7 +55,17 @@ module.exports = async function({ev, check, send, records}) {
       const gate=el('[data-research=resonancereclaim]').textContent.trim();
       el('[data-queue=luminoustracking]').click();el('[data-queue=luminoustracking]').click();
       const forgeQueue=uiRegression.get().saveHistory.events.filter(e=>e.title==='Luminous Tracking · Forge queue').map(e=>e.detail).join(',')==='ON,OFF';
-      el('[data-tab=research]').click();el('[data-study-slot="0"]').click();
+      el('[data-tab=research]').click();
+      const slot='[data-running-study=guardmastery] ';
+      const face=el(slot+'.study-speed-face'), bar=el(slot+'.study-bar-track');
+      const f=face.getBoundingClientRect(), b=bar.getBoundingClientRect(), bolt=face.firstElementChild.getBoundingClientRect();
+      const speedShape=Math.abs(f.top-b.top)<1 && Math.abs(f.bottom-b.bottom)<1 &&
+        getComputedStyle(face).borderRadius===getComputedStyle(bar).borderRadius;
+      const speedCentered=Math.abs(bolt.left+bolt.right-f.left-f.right)<1 && Math.abs(bolt.top+bolt.bottom-f.top-f.bottom)<1;
+      const speedTarget=face.parentElement.offsetWidth>=44 && face.parentElement.offsetHeight>=44;
+      const labText=left(slot+'.study-select strong') && left(slot+'.earned-effect') && left('.study-slot.locked-node .lock-note');
+      el('[data-study-slot="0"]').click();
+      const catalogueText=left('.study-catalogue .study-title') && left('.study-catalogue .study-meta');
       art.push(...categoryArt('.study-catalogue .workshop-group'));
       const labGroup=el('.study-catalogue .workshop-group');
       labGroup.querySelector('summary').click();
@@ -69,11 +87,24 @@ module.exports = async function({ev, check, send, records}) {
       const marked=help.open && getComputedStyle(help.querySelector('summary'),'::after').content.includes('−');
       const detailArt=rechargePaint.includes('forge-rhythm.webp') && speedPaint.includes('lab-laboratory.webp') &&
         getComputedStyle(help.querySelector('summary')).backgroundImage.includes('journal.webp');
-      el('[data-tab=spirits]').click();el('[data-wisp-details=ember]').click();
+      el('[data-tab=deeds]').click();
+      const deedsIcons=tabIcons('#deeds-sections');
+      el('[data-tab=spirits]').click();
+      const wispIcons=tabIcons('#wisp-sections'), card='[data-wisp-card=ember] ';
+      const rosterText=left(card+'.hero-id .name') && left(card+'.hero-stats .mono') &&
+        getComputedStyle(el(card+'.hero-stats')).justifyContent!=='center';
+      const rosterOrder=el('.wisp-party-damage').nextElementSibling===el('#spirit-list');
+      el('[data-wisp-details=ember]').click();
+      const upgradeText=left(card+'.hero-id .name') && left(card+'.hero-ability') &&
+        getComputedStyle(el(card+'.wisp-effect-pair')).justifyContent!=='center';
+      const empowerCentered=getComputedStyle(el(card+'[data-empower]')).justifyContent==='center';
       const wispBack=el('[data-wisp-back]').getBoundingClientRect().right;
       el('[data-empower=ember]').click();window.lumenfallHandleBack();
       const roster=el('[data-wisp-details=ember]');
       el('#settings-btn').click();const times=el('.save-times').innerText;
+      const close=el('#settings-close'), gear=el('#settings-btn');
+      const closeSize=close.offsetWidth===gear.offsetWidth && close.offsetHeight===gear.offsetHeight &&
+        close.querySelector('svg').getBoundingClientRect().width>=Math.min(40,parseFloat(getComputedStyle(gear).fontSize))-.5;
       const settingsScroll=el('.settings-scroll');settingsScroll.scrollTop=settingsScroll.scrollHeight;
       el('#save-history-btn').click();el('#history-metric').value='dps';el('#history-metric').dispatchEvent(new Event('change'));
       const graphFirst=settingsScroll.scrollTop===0 && el('#history-chart').getBoundingClientRect().top>=settingsScroll.getBoundingClientRect().top;
@@ -82,10 +113,13 @@ module.exports = async function({ev, check, send, records}) {
       const backToSettings=window.lumenfallHandleBack() && visible(el('#save-history-btn'));
       window.lumenfallHandleBack();
       return {forgeCloses,retained,forgeQueue,labCloses,gaps,gate,canCancel,modalBack,pickerBack,speedBack,marked,art,detailArt,
+        labText,catalogueText,speedShape,speedCentered,speedTarget,deedsIcons,wispIcons,rosterText,rosterOrder,upgradeText,empowerCentered,closeSize,
         arrowDelta:Math.abs(labBack-wispBack),roster:roster.textContent,times,plot,entry,historyFits,graphFirst,backToSettings};
     }.toString() + ')()');
     for (const key of ['forgeCloses','retained','forgeQueue','labCloses','canCancel','modalBack','pickerBack','speedBack','marked','historyFits','graphFirst','backToSettings'])
       check(observed[key], key+' at '+width+'px '+JSON.stringify(observed));
+    for (const key of ['labText','catalogueText','speedShape','speedCentered','speedTarget','deedsIcons','wispIcons','rosterText','rosterOrder','upgradeText','empowerCentered','closeSize'])
+      check(observed[key],key+' at '+width+'px');
     check(observed.gaps.length>1 && observed.gaps.every(x=>x===10),'even research spacing '+JSON.stringify(observed.gaps));
     check(observed.gate==='Continues at Rift 350','single accurate rank requirement');
     const expected=['forge-core','forge-boss-craft','forge-rhythm','forge-resources','forge-resonance','forge-enhancements',
