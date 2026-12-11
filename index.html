@@ -2267,7 +2267,8 @@
   .wisp-section-btn[aria-selected="true"]{color:#e4d8ff;border-color:#7762a1;background:#2c2345;}
   .deeds-section-btn[aria-selected="true"]{color:#ffe4a4;border-color:#89744b;background:#332e25;}
   .workshop-btn svg,.wisp-section-btn svg,.deeds-section-btn svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
-  .wisp-section-btn,.deeds-section-btn{flex-wrap:wrap;}
+  .wisp-section-btn,.deeds-section-btn{flex-wrap:wrap;align-content:center;row-gap:2px;}
+  #wisp-sections{grid-template-columns:minmax(0,1fr) minmax(min-content,1fr);}
   .wisp-section-btn span,.deeds-section-btn span{min-width:0;max-width:100%;overflow-wrap:break-word;}
   .workshop-btn[aria-selected="true"]{color:#ffe0b6;border-color:#8d6b45;background:linear-gradient(145deg,#3d302b,#242437);}
   .workshop-btn[data-tab="research"][aria-selected="true"]{color:#b8f1ed;border-color:#437774;background:linear-gradient(145deg,#234047,#182b39);}
@@ -2452,7 +2453,7 @@
   #study-list .study-running>.study-select,#study-list .study-running>h3{grid-column:1/-1;grid-row:1;}
   #study-list .study-running>.earned-effect{grid-row:2;}
   #study-list .study-running>.effect-note{grid-row:4;}
-  #study-list .study-running>.study-repeat{grid-column:1;grid-row:3;z-index:1;align-self:center;justify-content:center;margin:4px 0;min-width:44px;min-height:44px;padding:3px;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;}
+  #study-list .study-running>.study-repeat{grid-column:1;grid-row:3;z-index:1;align-self:stretch;justify-content:center;margin:4px 0;min-width:44px;min-height:44px;padding:3px;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;}
   .study-repeat>span:first-child{font-size:22px;line-height:1;}.study-queue-state{font-size:9px;line-height:1;}
   #study-list .study-running>.study-bar-track .study-bar-fill{opacity:.22;}
   #study-list .study-running>.study-bar-track{grid-column:2;grid-row:3;align-self:stretch;margin:8px 0;min-width:0;min-height:36px;height:auto;box-sizing:border-box;padding:4px 2px;}
