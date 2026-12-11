@@ -1859,7 +1859,7 @@
     .stage .hp-wrap{height:24px;}
     .stage .hp-text{font-size:11px;line-height:14px;margin-top:2px;}
     #boss-combat{padding:1px 6px;}
-    .boss-net-value{display:none;}
+    .boss-auto-value{display:none;}
     #rift-party,.rift-wisp{height:54px;}
     .rift-wisp{grid-template-rows:24px 3px 13px 10px;gap:0;padding:1px 3px;}
     #rift-party .wisp-portrait{width:24px;height:24px;}
@@ -7968,11 +7968,9 @@ function averageAbilityDps(depth){
   });
   return total;
 }
-function sustainedWispDps(depth){
-  return Amount.physicalAdd(Amount.mul(passiveWispDpsAt(depth),averageSupportBuffMult(depth)),averageAbilityDps(depth));
-}
-function automatedGuardianDps(depth){
+function automatedGuardianDps(depth,buffFactor){
   if(!state.achieved.autotap) return 0;
+  if(buffFactor===undefined) buffFactor=averageSupportBuffMult(depth);
   var cadence=forgeLevel('guardiancadence');
   if(cadence){
     var frequency=Amount.div(1,5);
@@ -7983,12 +7981,16 @@ function automatedGuardianDps(depth){
       for(var i=0;Amount.lt(i,60);i++){ordinal++;if(Amount.gt(ordinal,0) && Amount.mod(ordinal,5)===0) hits++;}
       frequency=Amount.div(hits,60);
     }
-    return Amount.mul(guardianTapDamageAt(depth,averageSupportBuffMult(depth),0),Amount.add(1,Amount.mul(Amount.mul(0.10,cadence),frequency)));
+    return Amount.mul(guardianTapDamageAt(depth,buffFactor,0),Amount.add(1,Amount.mul(Amount.mul(0.10,cadence),frequency)));
   }
-  return guardianTapDamageAt(depth, averageSupportBuffMult(depth));
+  return guardianTapDamageAt(depth,buffFactor);
+}
+function estimatedCombatDps(depth,buffFactor){
+  var passive=Amount.mul(passiveWispDpsAt(depth),buffFactor);
+  return Amount.physicalAdd(Amount.physicalAdd(passive,averageAbilityDps(depth)),automatedGuardianDps(depth,buffFactor));
 }
 function sustainedCombatDps(depth){
-  return Amount.physicalAdd(sustainedWispDps(depth),automatedGuardianDps(depth));
+  return estimatedCombatDps(depth,averageSupportBuffMult(depth));
 }
 function estimatedBossKillSeconds(depth){
   if(!isBoss(depth)) return 0;
@@ -10386,7 +10388,7 @@ function updateBattleFast(live){
   els['hp-fill'].style.transform='scaleX('+(hpPercent/100)+')';
   setLiveText(els['hp-text'],formatRiftNumber(Amount.max(0,state.enemyHp))+' / '+formatRiftNumber(state.enemyMaxHp));
   renderHud();
-  var detailsKey=state.depth+'|'+!!state.enemyIsLuminous;
+  var detailsKey=state.depth+'|'+!!state.enemyIsLuminous+'|'+(isBoss(state.depth)?buffFactor:0);
   var detailTime=simulationWorkNow();
   if(live && detailTime-lastBattleDetailsAt<500 && updateBattleFast.detailsKey===detailsKey) return;
   lastBattleDetailsAt=detailTime;updateBattleFast.detailsKey=detailsKey;
@@ -10427,16 +10429,16 @@ function updateBattleFast(live){
   els['boss-combat'].hidden=!bossNow;
   if(bossNow){
     var regenPerSec = Amount.mul(state.enemyMaxHp,bossRegenRate(state.depth));
-    var yourDps = sustainedCombatDps(state.depth);
+    var yourDps = estimatedCombatDps(state.depth,buffFactor);
     var netDps = Amount.physicalSub(yourDps,regenPerSec);
     var enough = Amount.gt(netDps,0);
     var bossStatus=els['boss-combat'];
     bossStatus.setAttribute('data-regen',String(regenPerSec));
     bossStatus.setAttribute('data-dps',String(yourDps));
     bossStatus.setAttribute('data-net',String(netDps));
-    var bossText=('<strong>Regen +' + formatRiftNumber(regenPerSec) + ' HP/s</strong><span class="boss-net ' + (enough?'positive':'negative') + '">Auto DPS ≈ ' + formatRiftNumber(yourDps) + '<span class="boss-net-value"> · Net ' + (Amount.gt(netDps,0)?'+':Amount.lt(netDps,0)?'−':'') + formatRiftNumber(Amount.abs(netDps)) + '/s</span></span>');
+    var bossText=('<strong>Regen +' + formatRiftNumber(regenPerSec) + ' HP/s</strong><span class="boss-net ' + (enough?'positive':'negative') + '"><span class="boss-auto-value">Auto DPS ≈ ' + formatRiftNumber(yourDps) + ' · </span><span class="boss-net-value">Net ' + (Amount.gt(netDps,0)?'+':Amount.lt(netDps,0)?'−':'') + formatRiftNumber(Amount.abs(netDps)) + '/s</span></span>');
     if(bossStatus.innerHTML!==bossText)bossStatus.innerHTML=bossText;
-    bossStatus.setAttribute('aria-label',('Boss regeneration ' + regenPerSec + ' HP per second. Estimated sustained damage ' + yourDps + ' per second, including abilities and Auto-Tap, excluding manual taps. Net ' + netDps + ' HP per second. Burst timing can change the result.'));
+    bossStatus.setAttribute('aria-label',('Boss regeneration ' + regenPerSec + ' HP per second. Estimated automatic damage with the current boost ' + yourDps + ' per second, including average ability damage and Auto-Tap, excluding manual taps. Net ' + netDps + ' HP per second. Burst timing can change the result.'));
     els['enemy-stage'].classList.add(enough ? 'boss-ready' : 'boss-wall');
     if(battleStage) battleStage.classList.add(enough ? 'boss-ready' : 'boss-wall');
   }
