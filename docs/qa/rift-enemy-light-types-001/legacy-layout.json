@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "sourceSha256": "7fe3d1967b32fb1b0a92e8f24e2ee4f26e10ffb35ef2cfb7becce2d9f9b81b9e",
+  "sourceSha256": "db98b2cf6be5b2069574ab3442bcfaf5a4bc55d124d12e19388991042147f1d1",
   "previousCandidate": "c96c9f4afd7474aa8a005c37f73af18e8030190c",
   "browser": "HeadlessChrome/91.0.4472.0",
   "viewportCssPx": [
@@ -38,10 +38,120 @@
       "published228FirstClearance": 4.1956988756096365,
       "firstCandidateClearance": -164.91720390607261,
       "firstCandidateArtHeight": 0,
-      "correctedFirstClearance": 4.1874701847359574,
-      "correctedFirstArtHeight": 134.5,
+      "correctedFirstClearance": 4.233116287686613,
+      "correctedFirstArtHeight": 124.6,
       "correctedSettledClearance": 4.1874701847359574,
       "firstMatchupFits": true
+    }
+  ],
+  "compatibility": [
+    {
+      "browser": "HeadlessChrome/60.0.3112.0",
+      "viewportCssPx": [
+        320,
+        616
+      ],
+      "rifts": [
+        61,
+        117,
+        128,
+        130,
+        140,
+        220
+      ],
+      "minFirstClearance": 4.058995067452585,
+      "minSettledClearance": 3.3509422308870853,
+      "matchupsFit": true
+    },
+    {
+      "browser": "HeadlessChrome/60.0.3112.0",
+      "viewportCssPx": [
+        390,
+        844
+      ],
+      "rifts": [
+        61,
+        117,
+        128,
+        130,
+        140,
+        220
+      ],
+      "minFirstClearance": 4.069850689208408,
+      "minSettledClearance": 3.186870333603963,
+      "matchupsFit": true
+    },
+    {
+      "browser": "HeadlessChrome/60.0.3112.0",
+      "viewportCssPx": [
+        320,
+        520
+      ],
+      "rifts": [
+        61,
+        117,
+        128,
+        130,
+        140,
+        220
+      ],
+      "minFirstClearance": 4.117248643370857,
+      "minSettledClearance": 3.5423154006279134,
+      "matchupsFit": true
+    },
+    {
+      "browser": "HeadlessChrome/91.0.4472.0",
+      "viewportCssPx": [
+        320,
+        616
+      ],
+      "rifts": [
+        61,
+        117,
+        128,
+        130,
+        140,
+        220
+      ],
+      "minFirstClearance": 3.0569988637226118,
+      "minSettledClearance": 2.9294040289303496,
+      "matchupsFit": true
+    },
+    {
+      "browser": "HeadlessChrome/91.0.4472.0",
+      "viewportCssPx": [
+        390,
+        844
+      ],
+      "rifts": [
+        61,
+        117,
+        128,
+        130,
+        140,
+        220
+      ],
+      "minFirstClearance": 2.2757227597720373,
+      "minSettledClearance": 2.116854808621241,
+      "matchupsFit": true
+    },
+    {
+      "browser": "HeadlessChrome/91.0.4472.0",
+      "viewportCssPx": [
+        320,
+        520
+      ],
+      "rifts": [
+        61,
+        117,
+        128,
+        130,
+        140,
+        220
+      ],
+      "minFirstClearance": 3.577749456497564,
+      "minSettledClearance": 3.408903700874532,
+      "matchupsFit": true
     }
   ]
 }
