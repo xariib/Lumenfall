@@ -9,7 +9,7 @@ const prismPrice=current?29:calibrated?20000:200,sigilPrice=current?37:calibrate
 assert(!dailyCalibration||calibrated,'daily calibration uses the measured investment table');
 const source=fs.readFileSync(file,'utf8'),marker="if(document.readyState==='loading'){";
 const bridge=`window.endlessUi={open:openWispManagement,close:closeWispManagement,
- fresh:freshState,get:function(){return JSON.parse(JSON.stringify(state));},
+ advice:latePowerAdvice,fresh:freshState,get:function(){return JSON.parse(JSON.stringify(state));},
  set:function(s){state=acceptPersistedState(s);restoreEnemyOrSpawn();renderAll();activateTab('spirits');closeWispManagement();},
  ready:function(){return !!state&&!!els['spirit-list'];},
  prepare:function(){if(startupIntroFinish)startupIntroFinish();document.querySelectorAll('.overlay,#startup-intro').forEach(function(el){el.style.display='none';});setOverlayInert(null);overlayFocus=null;isNewGame=false;activateTab('spirits');},
@@ -78,38 +78,16 @@ async function run(){
    if(mode==='guide'||mode==='guide-lab'){
     await ev('endlessUi.close()');
     const before=await ev('JSON.stringify({s:endlessUi.get(),slots:endlessUi.slots()})');
-    const guide=await ev(`(()=>{var root=document.getElementById('late-power-guide');root.scrollIntoView({block:'start'});return {hidden:root.hidden,text:root.textContent,clipped:Array.from(root.querySelectorAll('h3,p,button')).some(e=>e.scrollWidth>e.clientWidth+1),w:root.querySelector('button').getBoundingClientRect().width,h:root.querySelector('button').getBoundingClientRect().height};})()`);
-    check(!guide.hidden&&(mode==='guide'?guide.text.includes('Lab gate met')&&guide.text.includes('×1.10'):guide.text.includes('190 / 191')&&guide.text.includes('8× for 24h')),'next upgrade and correct Lab guidance visible');check(!guide.clipped&&guide.w>=44&&guide.h>=44,'guide wraps and touch target fits');
-    await ev('document.getElementById("late-power-open").focus({preventScroll:true})');await key();
-    check(await ev(mode==='guide'?'document.activeElement.getAttribute("data-mastery")==="ember"':'document.activeElement.getAttribute("data-study-speed-target")==="wispascend"'),'keyboard guide locates actual upgrade control');
-    check(await ev('JSON.stringify({s:endlessUi.get(),slots:endlessUi.slots()})')===before,'guide navigation never buys or changes save');
+    check(await ev('!document.querySelector("#late-power-guide,#late-power-open") && document.querySelector(".wisp-party-damage").nextElementSibling.id==="spirit-list"'),'developed roster follows passive damage directly');
+    const advice=await ev('endlessUi.advice()');
+    check(mode==='guide'?advice.labNote.includes('Lab gate met')&&advice.detail.includes('×1.10'):advice.labNote.includes('190 / 191')&&advice.detail.includes('8× for 24h'),'underlying Mastery and Lab plans are preserved');
+    const route=mode==='guide'?['[data-wisp-details=ember]']:['.tab-btn[data-tab=workshop]','.workshop-btn[data-tab=research]','[data-study-speed-open="0"]'];
+    for(const selector of route){await ev('document.querySelector('+JSON.stringify(selector)+').focus()');await key();}
+    check(await ev(mode==='guide'?'document.querySelector("[data-mastery=ember]").getBoundingClientRect().height>=44':'document.querySelector(".study-speed-editor:not([hidden]) .study-speed-menu").getBoundingClientRect().height>0'),'keyboard reaches the upgrade through its menu');
+    if(mode==='guide-lab'){await ev('document.querySelector("[data-study-speed-close]").focus()');await key();}
     await ev('document.querySelector(".tab-btn[data-tab=battle]").click()');
-    check(await ev('!document.querySelector("#rift-objective,#rift-guidance-slot,#rift-hints-toggle")'),'Rift hints remain removed; Workshop retains recommendation navigation');
-    check(await ev('JSON.stringify({s:endlessUi.get(),slots:endlessUi.slots()})')===before,'Rift navigation preserves wallets and queues');
-    await ev('document.querySelector(".tab-btn[data-tab=workshop]").click();document.querySelector("[data-tab=forge]").click()');
-    if(mode==='guide'){
-     const restore=await ev('endlessUi.get()');await ev('(()=>{var s=endlessUi.get();s.depth=s.enemyDepth=s.maxDepthEver=s.farmReturnDepth=199;s.riftMode="push";s.lumen=s.shards="1e400";endlessUi.set(s);})()');
-     check(await ev('document.getElementById("late-power-action").textContent.includes("Rift 200")'),'wallet cannot bypass Masterwork development; guide recommends Push');
-     const lockedBefore=await ev('JSON.stringify({s:endlessUi.get(),slots:endlessUi.slots()})');await ev('document.getElementById("late-power-open").focus({preventScroll:true})');await key();
-     check(await ev('document.activeElement.getAttribute("data-formation-preset")==="push"'),'locked development guide locates Push formation');
-     check(await ev('JSON.stringify({s:endlessUi.get(),slots:endlessUi.slots()})')===lockedBefore,'locked development guide never spends');
-     await ev('endlessUi.set('+JSON.stringify(restore)+')');
-     await ev('(()=>{var s=endlessUi.get();s.lumen=s.shards="1e400";s.prisms=0;endlessUi.set(s);})()');
-     check(await ev('document.getElementById("late-power-action").textContent.includes("Masterwork")'),'developed record recommends affordable permanent Forge Power');
-     const forgeBefore=await ev('JSON.stringify({s:endlessUi.get(),slots:endlessUi.slots()})');await ev('document.getElementById("late-power-open").focus({preventScroll:true})');await key();
-     check(await ev('document.activeElement.getAttribute("data-research")==="masterwork"'),'guide locates actual Forge control');
-     check(await ev('JSON.stringify({s:endlessUi.get(),slots:endlessUi.slots()})')===forgeBefore,'Forge recommendation never buys');await ev('endlessUi.set('+JSON.stringify(restore)+')');
-     await ev('(()=>{var s=endlessUi.get();s.prisms=s.lumen=s.shards=0;s.owned.autoascend=true;s.autoAscendRefund={policy:"autoascend-retired-v1",total:100,paid:true};s.autoAscendTargetDepth=20000;s.autoAscendEnabled=false;endlessUi.set(s);})()');
-     const farmingBefore=await ev('JSON.stringify({s:endlessUi.get(),slots:endlessUi.slots()})');
-     check(await ev('document.getElementById("late-power-detail").textContent.includes("Ascend manually")'),'Prism guide states the manual record requirement');
-     check(await ev('(()=>{var root=document.getElementById("late-power-guide");root.scrollIntoView({block:"start"});return Array.from(root.querySelectorAll("h3,p,button")).every(e=>e.scrollWidth<=e.clientWidth+1);})()'),'farming recommendation wraps at enlarged text');
-     if(width===320&&motion==='no-preference'){await ev('Promise.all(document.getAnimations().filter(a=>Number.isFinite(a.effect.getTiming().iterations)).map(a=>a.finished.catch(()=>{})))');const shot=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(out,'guide-prisms-'+scale+'.png'),Buffer.from(shot.data,'base64'));}
-     await ev('document.getElementById("late-power-open").focus({preventScroll:true})');await key();
-     check(await ev('document.getElementById("tab-ascend").classList.contains("active")&&document.activeElement.id==="ascend-btn"'),'keyboard guide locates the manual Ascend control');
-     check(await ev('JSON.stringify({s:endlessUi.get(),slots:endlessUi.slots()})')===farmingBefore,'farming guide preserves saved target, toggles, wallets and save slots');
-     await ev('endlessUi.set('+JSON.stringify(restore)+')');
-    }
-    if(width===320&&motion==='no-preference'){await ev('document.querySelector(".tab-btn[data-tab=spirits]").click();document.getElementById("late-power-guide").scrollIntoView({block:"start"})');await ev('Promise.all(document.getAnimations().filter(a=>Number.isFinite(a.effect.getTiming().iterations)).map(a=>a.finished.catch(()=>{})))');const shot=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(out,mode+'-'+scale+'.png'),Buffer.from(shot.data,'base64'));}
+    check(await ev('!document.querySelector("#rift-objective,#rift-guidance-slot,#rift-hints-toggle")'),'Rift hints stay removed');
+    check(await ev('JSON.stringify({s:endlessUi.get(),slots:endlessUi.slots()})')===before,'navigation preserves wallets, queues and saves');
    }
    const purity=await ev('JSON.stringify({s:endlessUi.get(),slots:endlessUi.slots()})');await ev('endlessUi.render();endlessUi.refresh()');check(await ev('JSON.stringify({s:endlessUi.get(),slots:endlessUi.slots()})')===purity,'render/refresh does not mutate save');
    if(width===320&&motion==='no-preference'&&['gates','mastery'].includes(mode)){
@@ -119,34 +97,13 @@ async function run(){
    }
   }
  }
- // Follow the existing Wisps guide on a developing roster at a blocked record boss.
- await send('Emulation.setDeviceMetricsOverride',{width:320,height:844,deviceScaleFactor:1,mobile:true});
- const boss=await ev('endlessUi.fresh()');boss.depth=boss.maxDepthEver=190;boss.enemyDepth=0;boss.ascendCount=4;
+ // A wallet change at the record boss used to show or refresh the removed card.
+ const boss=await ev('endlessUi.fresh()');boss.depth=boss.maxDepthEver=190;boss.ascendCount=4;
  boss.spirits.ember=140;boss.activeParty=['ember'];boss.lumen=35999;boss.shards=2499;
- async function openBossGuide(selector){
-  const before=await ev('JSON.stringify([endlessUi.get(),endlessUi.slots()])');
-  await ev('document.getElementById("late-power-open").focus()');await key();
-  check(await ev('document.activeElement.matches('+JSON.stringify(selector)+')'),'keyboard follows the boss guide to '+selector);
-  check(await ev('JSON.stringify([endlessUi.get(),endlessUi.slots()])')===before,'navigation preserves the midgame save and both wallets');
- }
  await ev('endlessUi.set('+JSON.stringify(boss)+')');
- check(await ev('!document.getElementById("late-power-guide").hidden&&document.getElementById("late-power-detail").textContent.includes("1 Lumen and 1 Shard")&&document.getElementById("late-power-detail").style.color==="var(--danger)"'),'unfunded record boss shows exact red shortfalls in Wisps');
- await openBossGuide('[data-forge-card="cauterize"]');
- await ev('document.querySelector(".tab-btn[data-tab=spirits]").click();endlessUi.wallet(36000,2500)');
- check(await ev('document.getElementById("late-power-action").textContent.includes("Cauterize 1")&&document.getElementById("late-power-detail").textContent.includes("36,000 Lumen")&&!document.getElementById("late-power-detail").style.color'),'visible guide refreshes directly when the wallet funds the upgrade');
- await openBossGuide('[data-research="cauterize"]:enabled');
- boss.research.masterwork=15;boss.research.cauterize=9;boss.lumen=10000000;boss.shards=250000;
- await ev('endlessUi.set('+JSON.stringify(boss)+')');
- check(await ev('(()=>{var root=document.getElementById("late-power-guide");root.scrollIntoView({block:"center"});return root.textContent.includes("Battle Tempering 1")&&root.textContent.includes("Masterwork Tempering 16 opens at Rift 220")&&Array.from(root.querySelectorAll("h3,p,button")).every(e=>e.scrollWidth<=e.clientWidth+1);})()'),'action and the next real depth gate fit at 320 pixels and 200% text');
- const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
- fs.writeFileSync(path.join(out,'guide-rift-190.png'),Buffer.from(shot.data,'base64'));
- await openBossGuide('[data-research="battletempering"]:enabled');
- boss.spirits.ember=1;boss.lumen=11;boss.shards=0;await ev('endlessUi.set('+JSON.stringify(boss)+')');
- await openBossGuide('[data-empower="ember"]:enabled');
- boss.spirits.ember=100000;boss.riftMode='farm';boss.farmReturnDepth=190;boss.farmDepth=boss.depth=189;
- await ev('endlessUi.set('+JSON.stringify(boss)+')');
- await openBossGuide('#rift-push-btn');
- check(await ev('endlessUi.get().riftMode==="farm"&&!document.querySelector("#rift-objective,#rift-guidance-slot,#rift-hints-toggle")'),'beatable boss navigation leaves Farm in place and keeps the Rift hint strip removed');
+ check(await ev('endlessUi.advice().detail.includes("1 Lumen and 1 Shard") && !document.querySelector("#late-power-guide")'),'unfunded quote is retained without a roster callout');
+ await ev('endlessUi.wallet(36000,2500)');
+ check(await ev('endlessUi.advice().title.includes("Cauterize 1") && !document.querySelector("#late-power-guide")'),'funding the Forge upgrade does not reinsert the callout');
  return {status:'PASS',checks,profiles:12,cases:records.length,browser:version,records,sourceSha256:crypto.createHash('sha256').update(source).digest('hex')};
 }
 (async()=>{let result;try{result=await run();}catch(e){result={status:'FAIL',checks,error:e.stack,records};

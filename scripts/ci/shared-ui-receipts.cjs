@@ -49,6 +49,7 @@ write('runtime.json', runtime);
 const commands = [
   {id: 'source', args: ['scripts/ci/validate_source.cjs'], timeout: 60000},
   {id: 'shared-context', args: ['scripts/codex/check_context.cjs', '--task', 'docs/tasks/SHARED_UI_001.md'], timeout: 60000},
+  {id: 'phone-menu-layout', args: ['tests/behavioral/lab-speed-controls.cjs', 'mobile/www/index.html', '--workshop-history'], timeout: 120000},
   {id: 'apk-identity-self-test', args: ['scripts/verify_apk_identity.cjs', '--self-test'], timeout: 120000},
   {id: 'tooling', args: ['tests/tooling/run.cjs'], timeout: 120000},
   {id: 'rift-cosmetics', args: ['tests/behavioral/rift-cosmetics.cjs', '--source', 'mobile/www/index.html', '--negative'], timeout: 480000},

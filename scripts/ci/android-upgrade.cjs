@@ -1,12 +1,13 @@
 'use strict';
 // Synthetic emulator only. Never run against a connected player's installation.
 const fs=require('node:fs'),cp=require('node:child_process'),assert=require('node:assert/strict');
-const {transformFromProbes,nativePoint,requireCenteredPointer}=require('../lib/android-touch.cjs');
+const {transformFromProbes,nativePoint,requireCenteredPointer,settleMenuLayout,tapInstalledControl}=require('../lib/android-touch.cjs');
 const packageId='com.lumenfall.app',primary='lumenfall_save_v2',recovery='lumenfall_save_recovery_v1';
 const sockets=new Set();
 const releaseProbe=require('../lib/android-release-probe.cjs');
 let nativeLogcat;
 const adb=(...args)=>cp.execFileSync('adb',args,{encoding:'utf8',timeout:120000});
+const sendNativeTap=point=>adb('shell','input','tap',String(point.x),String(point.y));
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 async function connect(){
  for(let i=0;i<90;i++){
@@ -281,7 +282,7 @@ async function verifyInstalledMidgameFarmHint(page,report,retainedSave){
  // disposable emulator; production state is private to the app's IIFE.
  const fixture=JSON.parse(JSON.stringify(retainedSave));
  Object.assign(fixture,{ascendCount:1,maxDepthEver:30,depth:26,enemyDepth:26,
-   riftMode:'farm',farmDepth:20,farmReturnDepth:26,lumen:800,shards:80,
+   riftMode:'farm',farmDepth:20,farmReturnDepth:26,farmAutoResume:false,lumen:800,shards:80,
    activeStudies:[],autoAscendEnabled:false,activeParty:['ember','stone'],formationRebuild:null,lastSeen:Date.now()});
  fixture.longStudyLevels.wispascend=0;
  const marker='midgame-farm-installed-accept-001';
@@ -305,7 +306,7 @@ async function verifyInstalledMidgameFarmHint(page,report,retainedSave){
  assert(size&&viewport.width,'Native touch dimensions for Farm guidance');
  assert.deepEqual(viewport,report.androidTouch.viewport,'Native viewport unchanged after Farm reload');
  assert.deepEqual([Number(size[1]),Number(size[2])],report.androidTouch.display,'Native display unchanged');
- const tap=(point)=>{const p=nativePoint(report.androidTouch.transform,point);adb('shell','input','tap',String(p.x),String(p.y));};
+ const tap=selector=>tapInstalledControl(page,report.androidTouch.transform,selector,sendNativeTap);
  const rift=await page.evaluate(`(()=>{
    document.querySelector('[data-tab="battle"]').click();
    const box=s=>document.querySelector(s).getBoundingClientRect().toJSON();
@@ -323,14 +324,11 @@ async function verifyInstalledMidgameFarmHint(page,report,retainedSave){
  assert(rift.fieldZ<rift.trailZ&&rift.trailZ<=rift.auraZ,'Installed legacy Comet Trail stays above the backing field');
  const shot=await page.command('Page.captureScreenshot',{format:'png'});
  fs.writeFileSync('release-evidence/installed-rift-screen.png',Buffer.from(shot.data,'base64'));
- const point=selector=>page.evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)}),r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,hit:e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))};})()`);
- const workshop=await point('[data-tab="workshop"]');assert(workshop.hit,'Workshop receives native touch');tap(workshop);await pause(500);
- await page.evaluate(`document.querySelector('[data-tab="research"]').scrollIntoView({block:'nearest'})`);
- const lab=await point('[data-tab="research"]');assert(lab.hit,'Lab receives native touch');tap(lab);await pause(500);
+ const workshop=await tap('nav.tabbar [data-tab="workshop"]');
+ const lab=await tap('#workshop-head [data-tab="research"]');
  const destination=await page.evaluate(`({lab:document.querySelector('#tab-research').classList.contains('active'),slots:document.querySelectorAll('[data-lab-slot]').length,mode:JSON.parse(localStorage.getItem('lumenfall_save_v2')).riftMode})`);
- assert(destination.lab&&destination.slots===5&&destination.mode==='farm','Native Workshop navigation retains Lab access and saved Farm mode');
- await page.evaluate(`document.querySelector('[data-study-slot="0"]').scrollIntoView({block:'center'})`);
- const slot=await point('[data-study-slot="0"]');assert(slot.hit,'Lab 1 receives native touch');tap(slot);
+ assert(destination.lab&&destination.slots===5&&destination.mode==='farm','Native Workshop navigation retains Lab access and saved Farm mode '+JSON.stringify(destination));
+ await tap('[data-study-slot="0"]');
  for(let i=0;i<40 && await page.evaluate("document.querySelector('.study-catalogue').hidden");i++)await pause(50);
  assert.equal(await page.evaluate("document.querySelector('.study-catalogue').hidden"),false,'Research picker opens on device');
  adb('shell','input','keyevent','KEYCODE_BACK');
@@ -399,12 +397,7 @@ async function verifyInstalledRiftNavigation(page,report){
 async function verifyInstalledRiftLooks(page,report){
  // Reuse the disposable upgraded save's earned Deeds; no production test hooks.
  await page.evaluate(`window.riftLookEvents=[];['pointerdown','click'].forEach(type=>document.addEventListener(type,e=>riftLookEvents.push({type,trusted:e.isTrusted,target:e.target.closest('button')?.getAttribute('data-theme-select')||e.target.id,x:e.clientX,y:e.clientY}),true));`);
- async function tap(selector){
-   await page.evaluate(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({block:'center'})`);await pause(350);
-   const point=await page.evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)}),r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,width:r.width,height:r.height,disabled:e.disabled,hit:e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))};})()`);
-   assert(point.width>=44&&point.height>=44&&point.hit&&!point.disabled,'Installed appearance control receives touch: '+selector+' '+JSON.stringify(point));
-   const p=nativePoint(report.androidTouch.transform,point);adb('shell','input','tap',String(p.x),String(p.y));await pause(350);
- }
+ const tap=selector=>tapInstalledControl(page,report.androidTouch.transform,selector,sendNativeTap);
  await tap('nav.tabbar [data-tab="deeds"]');
  const deedKeys=['rift','strikes','fullparty','ascend','all','mythic','rest','autotap','labmaster','projects','allstudies','forge','firstultimate','modulemax','kills','lab','mastery','roster','abilities','rarities','ultimates'].sort();
  const installedDeeds=await page.evaluate(`(()=>{const cards=Array.from(document.querySelectorAll('#ach-list [data-deed-series]')),bar=document.querySelector('[data-deed-bar="rift"]');return {keys:cards.map(c=>c.dataset.deedSeries).sort(),primaryCounters:document.querySelectorAll('#ach-list .info > [data-deed-progress]').length,bars:document.querySelectorAll('#ach-list [role="progressbar"]').length,riftBar:bar?{current:Number(bar.getAttribute('aria-valuenow')),target:Number(bar.getAttribute('aria-valuemax')),width:bar.firstElementChild.style.width}:null,checkboxes:document.querySelectorAll('#ach-list .dot').length,rift:document.querySelector('[data-deed-series="rift"]').dataset.deed,history:!!document.querySelector('[data-card-details-summary="deed-history-rift"]')};})()`);
@@ -460,16 +453,6 @@ async function verifyInstalledRiftLooks(page,report){
  report.installedRiftLooks={status:'PASS',scene,screenshot:'release-evidence/installed-rift-looks.png',syntheticFixture:true};
  console.log('Android installed Rift appearances acceptance: '+JSON.stringify(report.installedRiftLooks));
  const rememberedMenus=[];
- async function settleMenu(){
-   await page.evaluate(`(async()=>{
-     const panel=document.querySelector('.tab-panel.active');
-     if(panel&&typeof panel.getAnimations==='function'){
-       const entrance=panel.getAnimations().filter(animation=>Number.isFinite(animation.effect.getTiming().iterations));
-       await Promise.all(entrance.map(animation=>animation.finished.catch(()=>{})));
-     }
-     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-   })()`);
- }
  async function revealWorkshopTab(name){
    const gesture=await page.evaluate(`(()=>{
      const main=document.querySelector('main'),r=main.getBoundingClientRect();
@@ -481,7 +464,7 @@ async function verifyInstalledRiftLooks(page,report){
      const from=nativePoint(report.androidTouch.transform,gesture.from);
      const to=nativePoint(report.androidTouch.transform,gesture.to);
      adb('shell','input','swipe',String(from.x),String(from.y),String(to.x),String(to.y),'320');
-     await settleMenu();
+     await settleMenuLayout(page);
    }
    await tap('#workshop-head [data-tab="'+name+'"]');
  }
@@ -492,7 +475,7 @@ async function verifyInstalledRiftLooks(page,report){
    }
    else await tap('nav.tabbar [data-tab="'+name+'"]');
    assert(await page.evaluate(`document.getElementById('tab-'+${JSON.stringify(name)}).classList.contains('active')`),'Installed native navigation activates '+name);
-   await settleMenu();
+   await settleMenuLayout(page);
  }
  for(const name of ['spirits','forge','research','ascend','deeds']){
    await visitMenu(name);
@@ -716,8 +699,10 @@ async function main(){
  page=await prepareOfflineRecap(page,observed.save);
  await verifyInstalledWispCard(page,report);
  page=await verifyInstalledMidgameFarmHint(page,report,observed.save);
+ // Check the known Rift 30 bar while Manual Farm holds the fixture's frontier.
+ await verifyInstalledRiftLooks(page,report);
  await verifyInstalledRiftNavigation(page,report);
- await verifyInstalledRiftLooks(page,report);page=await verifyInstalledFiveWispMigration(page,report);
+ page=await verifyInstalledFiveWispMigration(page,report);
  await verifyInstalledEnemyPortraits(page,report);page.close();
  report.status='PASS';report.uidRetained=true;report.origin=observed.origin;report.bothSaveSlotsRetained=true;report.progressAndPaidStudyRetained=true;report.legacyCometEntitlementsRetained=true;report.legacyPurchaseCredit=350;report.autoAscendRetirementCredit=100;report.physicalDevice=false;
  fs.mkdirSync('release-evidence',{recursive:true});fs.writeFileSync('release-evidence/emulator-upgrade.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));

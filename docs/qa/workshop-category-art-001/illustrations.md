@@ -1,0 +1,19 @@
+# Workshop category illustrations
+
+The built-in ImageGen tool generated one original painting per category. Each exact prompt combines the shared brief below with its subject in the table. The game uses 720 × 240 WebP versions in [branding/art/workshop](../../../branding/art/workshop).
+
+> Use case: stylized-concept. A single original horizontal environmental vignette for an expandable category banner in Lumenfall, a dark-fantasy mobile RPG. Painted gouache and finely brushed oil, readable silhouettes, small touches of gold craftsmanship, atmospheric stone workshop with midnight-navy shadows. Make it panoramic, preferably 3:1. One simple recognizable still life, completely legible when displayed only 64 pixels tall. Compose main subject entirely around 65% across and center vertically, kept compact inside the middle 55% of picture height for safe cropping. Left half quiet dark negative space, keep far right clear as well. Text-free full-bleed painting, no letters, words, numbers, border, UI, people, logos or watermark. Scene:
+
+| Category | Subject prompt |
+| --- | --- |
+| Forge · Core | The Forge Core. A broad blacksmith anvil wearing a small brass star inlay and a single luminous copper ingot. The ingot is the brightest shape. A smoky arched smithy recedes into shadow. Amber and iron. |
+| Forge · Boss craft | Boss craft. An enormous fractured midnight-crimson chitin carapace shard with three ridges, held in a bronze appraisal clamp. A red light grazes its cracks and a compact table lamp outlines its silhouette. Deep oxblood and aged brass. |
+| Forge · Rhythm | Rhythm. A finely crafted brass clockwork metronome with its single slanting pendulum in front of two graduated hanging chimes. A clear triangular clockwork silhouette and staggered heights. Burnished brass and muted turquoise. |
+| Forge · Resources | Resources. A worn assay tray at a workshop sluice contains a low mound of raw, sharply faceted blue Shards beside three honey-gold Lumen fragments. Separate piles, matte minerals with colored reflections. Deep petrol blue, ochre, silver. |
+| Forge · Resonance | Resonance. Two tall brass tuning forks surrounding a single suspended amethyst core. Three fine concentric violet ripples emanate from its center. The forks and pendant form a clear single symbol. Deep indigo and smoky violet. |
+| Forge · Enhancements | Enhancements. Three overlapping curved bronze armor plates on a tempering block, visibly progressing from rough iron through engraved bronze to an ember-orange polished final edge. Three parallel fins, no weapon. Copper, cinnabar and blue-black. |
+| Lab · Foundations | Foundations. An open leather-bound study primer with only simple geometric diagrams, a brass drafting compass resting diagonally across its pages and one clear specimen crystal. The book silhouette should read from across the room. Parchment gold and midnight blue. |
+| Lab · Wisp fundamentals | Wisp fundamentals. A small friendly flame-like cyan Wisp spirit made of light, with two tapering petal-shaped fins and a luminous head, hovering above a slim brass research cradle. A smaller blue trail curls behind, the Wisp clearly recognizable. Teal light and inky blue. |
+| Lab · Laboratory | Laboratory. An elaborate precision alchemical retort with one large round turquoise flask, two curved copper pipes and a small burner on a slate workbench. A distinct retort silhouette. Sea green glass, antique brass and shadow. |
+| Lab · Expedition | Expedition. A brass trail compass on a loosely folded midnight-blue cartographer’s chart with a tiny unlettered gold mountain ridge diagram. Beyond it a distant angular ridgeline under a dusky sky. Weathered indigo and copper gold. |
+| Lab · Refinement | Refinement. A gem lapidary wheel held upright in brass with one sharply cut pink-violet prism at its edge and a rough fragment below on a dark bench. One clean white glint on the polished facet. Dusty plum, garnet and brushed gold. |

@@ -58,7 +58,7 @@ state.riftMode='farm';state.ascendCount=0;q.set(state);
 equal(q.endless.objective().kind,'FARM','first run keeps existing Farm text');
 
 okay(!source.includes('id="rift-guidance-slot"'),'Rift hint strip is removed');
-okay(source.includes('id="late-power-guide"'),'Workshop retains power guidance');
+okay(!source.includes('id="late-power-guide"'),'Wisps omits the Next power card');
 
 function atBoss(){
   const s=q.fresh();
