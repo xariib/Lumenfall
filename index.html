@@ -15802,6 +15802,7 @@ function setupLeaderboard(){
     return syncing;
   }
   function passiveSync(){
+    if(!myId && !state.totalTaps && !state.totalKills && state.maxDepthEver<=1)return;
     if((isAndroid||isTest) && !disabled && !busy && ready() && Date.now()>=nextAttempt)sync().catch(function(){});
   }
   function message(text,retry){el('message').textContent=text;el('retry').hidden=!retry;}
