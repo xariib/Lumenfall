@@ -1,6 +1,6 @@
 # Lumenfall — current delivery status
 
-The [enemy ability effects candidate](tasks/RIFT_ENEMY_ABILITY_FX_001.md) shows Mend, Dim and Shell Rest on the enemy portrait. Local combat and mobile checks passed. The private Sites gameplay check and Android release are pending.
+The [Rift effects and leaderboard candidate](tasks/RIFT_ENEMY_ABILITY_FX_001.md) shows enemy casts and ranks players by highest Rift cleared. Open Deeds → Leaderboard for All Players, Friends and current builds. The hosted gameplay check passed with three test players using the public ranking API. Integration and the signed Android release are pending. [Standings](qa/rift-enemy-ability-fx-001/standings.png) · [Player build](qa/rift-enemy-ability-fx-001/current-build.png)
 
 After reaching Rift 11, each active Wisp shows its equipped light icon and whether it is Strong, Weak or Neutral against the current enemy. The readout follows changes to the enemy, Wisp light and formation. The signed update from 0.2.233 retained both save slots. [Android 0.2.235](https://github.com/xariib/Lumenfall/releases/tag/android-1000235) · [Rift party screenshot](qa/rift-party-light-001/rift.png) · [Task and verification](tasks/RIFT_PARTY_LIGHT_001.md)
 
