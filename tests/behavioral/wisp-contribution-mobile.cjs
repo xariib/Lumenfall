@@ -56,6 +56,7 @@ async function run(){
   if(width===390&&motion==='reduce'){await ev('document.getElementById("nav-formation").click();document.querySelector(".formation-help").scrollIntoView({block:"center"})');const shot=await send('Page.captureScreenshot',{format:'png'});fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'roles-390-'+fontPercent+'.png'),Buffer.from(shot.data,'base64'));}
  }
  await require('./rift-enemy-light-types-ui.cjs')({send,ev,ok});
+ await require('./rift-wisp-shortcut-ui.cjs')({send,ev,ok});
  // The public build readout shares the party, light and upgrade data verified here.
  execFileSync(process.execPath,[path.join(__dirname,'leaderboard.mjs'),file],{stdio:['ignore','ignore','inherit']});
  await ev("document.querySelector('[data-tab=deeds]').click();document.querySelector('#leaderboard > summary').click();");
