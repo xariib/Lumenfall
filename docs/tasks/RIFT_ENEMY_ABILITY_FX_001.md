@@ -1,4 +1,6 @@
-# Enemy ability effects and leaderboard work
+# Enemy ability effects and global leaderboard
+
+**Complete.** [Android 0.2.237](https://github.com/xariib/Lumenfall/releases/tag/android-1000237) is available through the official in-game updater. See [verified release evidence](../qa/rift-enemy-ability-fx-001/delivery.json).
 
 The player asked for visible effects when mobs use their special abilities, including healing and immunity, and welcomed work on a leaderboard. This chat owns the changes in the isolated worktree `C:/lf-enemy-ability-fx`, branch `feature/rift-enemy-ability-fx-001`. Baseline main `b3631834` ships Android 0.2.235. Open PRs #63, #92 and #95 concern separate gameplay, analysis or distribution work.
 
@@ -35,3 +37,5 @@ The final hosted game SHA-256 is ff6b0b66a29a647e1a9bf1248a64dd81fe46bde3953609
 ## Integration and Android delivery
 
 All eight pull-request checks passed on candidate `594b2dde`. [PR #112](https://github.com/xariib/Lumenfall/pull/112) merged at `cd22b561bedbf0afd7de7edbad322eacbf6e1a4b`. The two commits have identical file trees. Nine integrated workflows and [signed Android candidate 48989948689](https://github.com/xariib/Lumenfall/actions/runs/48989948689) started on that main commit. Next verify the integrated results, promote the checked artifact and compare its public downloads and release evidence.
+
+All nine integrated checks passed. Shared UI passed on its second attempt after a browser startup timeout. The [signed Android candidate](https://github.com/xariib/Lumenfall/actions/runs/48989948689) passed on its fourth attempt after two GitHub anonymous quota responses and one emulator feed connection failure. The [publication run](https://github.com/xariib/Lumenfall/actions/runs/48993443517) promoted that exact artifact. The APK and checksum from the anonymous latest and versioned links agreed, all ten release assets matched their digests, and the 44 packaged game files matched the repository. The packaged game HTML matched the private Sites gameplay test. Android 0.2.237 (1000237) reports the established package and signer. The installed update from 0.2.235 retained both save slots. Owner self-review and automated verification covered the release. Gameplay ran on Sites, with Android emulator checks for installation, updating and retail launch. Physical-device and TalkBack testing were outside the recorded evidence. Delivery is complete.
