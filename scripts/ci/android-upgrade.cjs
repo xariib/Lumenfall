@@ -637,6 +637,8 @@ async function main(){
  console.log('Android upgrade QA: old APK installed; connecting to WebView');let page=await connect(),saved;
  for(let i=0;i<90;i++){saved=await page.evaluate(`localStorage.getItem(${JSON.stringify(primary)})`);if(saved)break;await pause(1000);}assert(saved,'Old APK must create a real save');
  console.log('Android upgrade QA: real old save obtained; preparing pre-document fixture');
+ // Keep synthetic upgrade and updater saves off the public player directory.
+ await page.evaluate("localStorage.setItem('lumenfall_leaderboard_live_v1','off')");
  const seed=JSON.parse(saved);Object.assign(seed,{lumen:1e12,shards:1e12,prisms:777,comets:222,motes:88,sigils:345,ascendCount:12,maxDepthEver:1000,lastSeen:Date.now(),autoAscendEnabled:false,autoEmpower:false});
  seed.spirits.ember=33;seed.spirits.stone=22;seed.heroRarity.ember=5;seed.wispModules.ember=10;seed.wispModules.stone=20;seed.wispUltimate.ember=true;seed.nodes.swift=3;seed.research.arcanecal=4;
  // These are all four actual purchases in the archived158 SHOP. Meteor/Call

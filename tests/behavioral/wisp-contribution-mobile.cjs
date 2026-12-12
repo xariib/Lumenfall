@@ -56,6 +56,13 @@ async function run(){
   if(width===390&&motion==='reduce'){await ev('document.getElementById("nav-formation").click();document.querySelector(".formation-help").scrollIntoView({block:"center"})');const shot=await send('Page.captureScreenshot',{format:'png'});fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'roles-390-'+fontPercent+'.png'),Buffer.from(shot.data,'base64'));}
  }
  await require('./rift-enemy-light-types-ui.cjs')({send,ev,ok});
+ // The public build readout shares the party, light and upgrade data verified here.
+ execFileSync(process.execPath,[path.join(__dirname,'leaderboard.mjs'),file],{stdio:['ignore','ignore','inherit']});
+ await ev("document.querySelector('[data-tab=deeds]').click();document.querySelector('#leaderboard > summary').click();");
+ ok(await ev("document.getElementById('leaderboard').open && document.getElementById('board-all').getAttribute('aria-pressed')==='true'"),'Deeds opens global standings first');
+ await ev("document.getElementById('board-friends').click()");
+ ok(await ev("document.getElementById('board-friends').getAttribute('aria-pressed')==='true' && !document.getElementById('board-requests').hidden"),'Friends exposes incoming requests');
+ await ev("document.querySelector('#leaderboard > summary').click()");
  const teamProgression=await require('./team-progression-ui.cjs')({send,ev,ok,pause,out,suppressTouch:process.argv.includes('--suppress-team-touch')});
  const supportProfiles=[],supportStartChecks=checks;
  await require('./support-duration-ui.cjs')({send,ev,pause,check:ok,records:supportProfiles,args:['--evidence',path.join(out,'support-duration')]});
