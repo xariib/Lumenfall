@@ -16,4 +16,6 @@ The [private ChatGPT gameplay Site](https://lumenfall-gameplay-test.xarib.chatgp
 
 The source validator on the first [PR #113](https://github.com/xariib/Lumenfall/pull/113) revision flagged the fallback’s reference to a navigation ID created at runtime. The fallback now selects the Rift tab by its static markup. Source validation, all 1,306 mobile assertions, the four offline replay windows and the hosted test passed again. Desktop Chromium 60 and 91 each opened all five displayed portraits and restored focus after Escape at 320 × 520. [Browser compatibility receipt](../qa/rift-wisp-shortcut-001/compat.json)
 
+The [next pre-merge run](https://github.com/xariib/Lumenfall/actions/runs/49009174733) reached four older Rift keyboard scenarios that expected Tab to jump straight from the enemy to Settings. The revised `tests/behavioral/rift-status.cjs` checks the enemy followed by every displayed Wisp in visual order, forward and backward traversal of each control, and the original wrap to Settings. The hosted product bytes are identical. The Rift layout suite passed 715 checks on 18 profiles and rejected five deliberate regressions.
+
 In progress. Owner self-review and automated checks cover the candidate. Next integrate after PR checks pass, verify the integrated version and publish the signed in-game update.
