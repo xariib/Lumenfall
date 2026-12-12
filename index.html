@@ -2544,6 +2544,16 @@
   #tab-battle .stage .enemy-glyph,#tab-battle .stage .enemy-glyph.boss{width:62%;height:62%;max-width:none;max-height:none;aspect-ratio:auto;margin:0;animation:none;}
   @supports not (aspect-ratio:1){#tab-battle .stage .has-light-matchup .enemy-glyph{width:57%;height:57%;}}
   .enemy-glyph .creature-art{overflow:visible;}
+  .enemy-ability-art{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;}
+  .enemy-ability-art g{display:none;}
+  .enemy-ability-art[data-field="shell"] .ability-shell,
+  .enemy-ability-art[data-field="dim"] .ability-dim,
+  .enemy-ability-art[data-healing="true"] .ability-heal{display:inline;}
+  .ability-shell,.ability-dim{transform-origin:50% 50%;animation:enemyFieldForms .28s ease-out;}
+  .ability-heal{animation:enemyMendRises .8s ease-out both;}
+  @keyframes enemyFieldForms{from{opacity:.35;transform:scale(.88);}to{opacity:1;transform:scale(1);}}
+  @keyframes enemyMendRises{from{transform:translateY(9px);opacity:.5;}to{transform:translateY(-3px);opacity:1;}}
+  @media(prefers-reduced-motion:reduce){.enemy-ability-art g{animation:none;}}
   .enemy-glyph .creature-art>use{animation:riftCreatureFloat 4s ease-in-out infinite;}
   @keyframes riftCreatureFloat{0%,100%{transform:translateY(1px);}50%{transform:translateY(-2px);}}
   #tab-battle .rift-cosmetic-name{border-color:var(--rift-light);color:var(--rift-light);background:#10182b;padding:3px 10px;border-radius:12px;}
@@ -3360,7 +3370,24 @@
                 <g class="boss-crest boss-crest-regrowth"><path d="M18 116Q3 90 11 61 M142 116Q157 90 149 61"/><path d="M10 78Q1 70 8 60Q17 69 10 78Z M11 99Q4 90 17 84Q20 94 11 99Z M150 78Q159 70 152 60Q143 69 150 78Z M149 99Q156 90 143 84Q140 94 149 99Z" fill="var(--creature-rim)" stroke="var(--creature-eye)"/></g>
                 <g class="boss-crest boss-crest-fractured"><path d="M11 52 17 62 11 72 5 62Z M8 83 14 93 8 103 2 93Z M149 52 155 62 149 72 143 62Z M152 83 158 93 152 103 146 93Z" fill="var(--creature-color)"/><path d="M11 58V66 M8 89V97 M149 58V66 M152 89V97" stroke="var(--creature-eye)"/></g>
                 <g class="boss-crest boss-crest-guardian"><path d="M21 55H9V72 M9 91V110L21 118 M139 55H151V72 M151 91V110L139 118"/><path d="M5 77H15V86H5Z M145 77H155V86H145Z" fill="var(--creature-rim)" stroke="var(--creature-eye)"/></g>
-              </svg></div></span></span>
+              </svg>
+                <svg class="enemy-ability-art" id="enemy-ability-art" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+                  <g class="ability-dim" fill="#352146" fill-opacity=".72" stroke="#dcafff" stroke-width="2">
+                    <path d="M12 85Q16 49 53 33Q26 57 29 84Q32 109 52 123Q22 116 12 85Z"/>
+                    <path d="M148 75Q144 111 107 127Q134 103 131 76Q128 51 108 37Q138 44 148 75Z"/>
+                    <path d="m18 44 3 6 6 3-6 3-3 6-3-6-6-3 6-3Zm123 58 3 6 6 3-6 3-3 6-3-6-6-3 6-3Z"/>
+                  </g>
+                  <g class="ability-shell" stroke-linejoin="round">
+                    <path d="M80 9 141 35v46q0 43-61 71-61-28-61-71V35Z" fill="#419db8" fill-opacity=".18" stroke="#153c4f" stroke-width="7"/>
+                    <path d="M80 9 141 35v46q0 43-61 71-61-28-61-71V35Z" fill="none" stroke="#b3f2ff" stroke-width="3"/>
+                    <path d="m25 40 14 7m96-7-14 7m-54 88 13 8 13-8" fill="none" stroke="#b3f2ff" stroke-width="3"/>
+                  </g>
+                  <g class="ability-heal" fill="#b5ffd5" stroke="#15443a" stroke-width="2.5" stroke-linejoin="round">
+                    <path d="M28 42h7v8h8v7h-8v8h-7v-8h-8v-7h8Z"/>
+                    <path d="M119 22h9v10h10v9h-10v10h-9V41h-10v-9h10Z"/>
+                    <path d="M119 94h6v7h7v6h-7v7h-6v-7h-7v-6h7Z"/>
+                  </g>
+                </svg></div></span></span>
             </button>
           </div>
         <div id="rift-party" role="group" aria-label="Current Wisp formation"></div>
@@ -5496,13 +5523,17 @@ function currentWispDamageFactor(depth){
   var phase=depth===state.depth && currentEnemyPhase();
   return phase && phase.immune ? 0 : phase && phase.damage || 1;
 }
-function resolveEnemyMove(){
+var recentEnemyHeal=null;
+function resolveEnemyMove(policy){
   var move=state.enemyMove;
   if(!move || move.left>0)return false;
   var phases=ENEMY_MOVES[enemySpecies(move.depth)],phase=phases[move.phase];
   if(phase.heal){
     state.enemyHp=Amount.min(state.enemyMaxHp,Amount.physicalAdd(state.enemyHp,Amount.mul(state.enemyMaxHp,phase.heal)));
     move.fullHeals=Amount.ge(state.enemyHp,state.enemyMaxHp) ? Math.min(2,move.fullHeals+1) : 0;
+    if(policy.visual && policy.kind==='live' && !document.hidden && !overlayFocus && liveTabVisible('battle')){
+      recentEnemyHeal={depth:move.depth,until:policy.nowMs+1000,name:phase.event};
+    }
   }
   move.phase=phase.next;
   move.left=phases[move.phase].seconds;
@@ -8284,6 +8315,7 @@ function enemyNameFor(depth){
 }
 
 function spawnEnemy(rollLuminous){
+  recentEnemyHeal=null;
   if(state.lightPresets)state.enemyMove=makeEnemyMove(state.depth,state);
   state.cometMeteorUsed=false;state.cometCalled=false;
   state.enemyDepth = state.depth;
@@ -8306,6 +8338,7 @@ function spawnEnemy(rollLuminous){
 }
 
 function restoreEnemyOrSpawn(){
+  recentEnemyHeal=null;
   if(state.lightPresets)state.enemyMove=makeEnemyMove(state.depth,state,state.enemyMove);
   var expectedMax = enemyHpFor(state.depth);
   if(Amount.wide(expectedMax)||Amount.wide(state.enemyMaxHp)||Amount.wide(state.enemyHp)){
@@ -10178,7 +10211,7 @@ function setupOverlayFocus(){
 
 function cacheEls(){
   ['hud-lumen','hud-shard','hud-mote','hud-prism','hud-comet','hud-sigil','wisp-action-cue','depth-label','rift-back-one','rift-forward-one','rift-push-btn','rift-farm-btn','lab-capacity-badge','enemy-name','buff-indicator','enemy-stage','enemy-glyph',
-   'hp-fill','hp-text','enemy-matchup','enemy-light','enemy-skill','stat-tap','stat-idle','spirit-list','wisp-party-dps','formation-presets','bond-card','bond-summary','rift-party','boss-combat','research-list','study-list',
+   'hp-fill','hp-text','enemy-matchup','enemy-light','enemy-skill','enemy-ability-art','stat-tap','stat-idle','spirit-list','wisp-party-dps','formation-presets','bond-card','bond-summary','rift-party','boss-combat','research-list','study-list',
    'prism-preview','ascend-btn','ascend-note','auto-ascend-controls','node-list','ach-list','shop-list','comet-commands','comet-journal','legacy-comet-trials','comet-claim-history','theme-list','manifesto','toast',
    'daily-streak-badge','daily-quest-list','settings-overlay','settings-home','settings-encyclopedia','settings-title','settings-back','encyclopedia-content'
   ].forEach(function(id){ els[id]=document.getElementById(id); });
@@ -10479,7 +10512,7 @@ function lightLabelMarkup(light){
   var type=LIGHT_TYPES[light];
   return '<span class="damage-light" style="--light-color:'+type.color+'"><span class="light-mark" aria-hidden="true">'+type.mark+'</span> '+light+'</span>';
 }
-function renderEnemyMatchup(){
+function renderEnemyMatchup(now){
   var weak=lightWeakness(state.depth),root=els['enemy-matchup'];
   root.hidden=!weak;
   els['enemy-stage'].classList.toggle('has-light-matchup',!!weak);
@@ -10490,8 +10523,13 @@ function renderEnemyMatchup(){
     lights.dataset.weak=weak;
   }
   var phase=weak && currentEnemyPhase(),skill=els['enemy-skill'];
+  var art=els['enemy-ability-art'];
+  var healing=!!(phase && recentEnemyHeal && recentEnemyHeal.depth===state.depth && now<recentEnemyHeal.until);
+  setLiveAttribute(art,'data-field',phase && phase.immune ? 'shell' : phase && phase.damage ? 'dim' : '');
+  setLiveAttribute(art,'data-healing',healing);
   skill.hidden=!phase;
   if(!phase){setLiveText(skill,'');return;}
+  if(healing){setLiveText(skill,(phase.immune?'Immune · ':'')+recentEnemyHeal.name+' cast');return;}
   var description=phase.event;
   if(phase.immune)description='Immune · '+description;
   if(phase.heal)description+=' +'+Math.round(100*phase.heal)+'% HP';
@@ -10509,7 +10547,7 @@ function updateBattleFast(live){
   var hpPercent=Amount.gt(state.enemyMaxHp,0)?Math.max(0,100*Amount.ratio(state.enemyHp,state.enemyMaxHp)):0;
   els['hp-fill'].style.transform='scaleX('+(hpPercent/100)+')';
   setLiveText(els['hp-text'],formatRiftNumber(Amount.max(0,state.enemyHp))+' / '+formatRiftNumber(state.enemyMaxHp));
-  renderEnemyMatchup();
+  renderEnemyMatchup(buffNow);
   renderHud();
   var detailsKey=state.depth+'|'+!!state.enemyIsLuminous+'|'+(isBoss(state.depth)?buffFactor:0);
   var detailTime=simulationWorkNow();
@@ -13460,7 +13498,7 @@ function simulationMaybeRetryBoss(policy,summary){
 }
 function simulationResolveTimestamp(nowMs,elapsedSec,policy,summary,clock){
   policy.nowMs=nowMs;
-  var actions = resolveEnemyMove() ? 1 : 0;
+  var actions = resolveEnemyMove(policy) ? 1 : 0;
   var ascendsBefore;
 
   if(simulationExpireBuff(nowMs,clock)){

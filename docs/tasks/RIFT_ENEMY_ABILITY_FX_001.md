@@ -1,0 +1,15 @@
+# Enemy ability effects and leaderboard work
+
+The player asked for visible effects when mobs use their special abilities, including healing and immunity, and welcomed work on a leaderboard. This chat owns the changes in the isolated worktree `C:/lf-enemy-ability-fx`, branch `feature/rift-enemy-ability-fx-001`. Baseline main `b3631834` ships Android 0.2.235. Open PRs #63, #92 and #95 concern separate gameplay, analysis or distribution work.
+
+The [enemy ability contract](RIFT_ENEMY_LIGHT_TYPES_001.md) implements three timed moves from Rift 11 on ordinary encounters. Show a distinct heal cue on Mend, the active Dim throughout its four seconds, and a shield for both seconds of Shell Rest including its heal. Respect reduced motion, touch input, old saves, interrupted encounters, replay and existing fight pacing. Test on the established private ChatGPT gameplay Site. Baseline Node 24.22.3 passed all 7,702 light and combat checks.
+
+The game stores progression locally. The player has been asked who should compete on the leaderboard and offered highest cleared Rift as the score. The current save distinguishes the Rift reached (`maxDepthEver`), this run's cleared frontier (`clearedProgressionRift`) and rewarded Ascensions (`ascendRewardedDepth`). Using the currently displayed depth would give the wrong score during Farm. Any online board also needs a shared score service and player identity. Audience and ranking are pending.
+
+## Candidate and verification
+
+`index.html` draws a green rising cross motif when either heal is cast, a violet veil during Dim, and a shield around the portrait while the shell is closed. The heal can appear inside the shield. The existing attack description carries equivalent text. The artwork reads the current combat phase, supports reduced motion, and adds no saved fields. Offline healing produces no burst.
+
+Node 24.22.3 passed all 7,702 light/combat checks on the baseline and candidate. Chrome 158.0.8127.36 passed all 1,213 baseline mobile checks and all 1,263 candidate checks across the established 12 profiles. The 50 new assertions run through `tests/behavioral/rift-enemy-ability-fx-ui.cjs` from the existing mobile gate. They exercise pre-cast timing, repeated casts, phase ends, shielded heal, restore, same-depth respawn, offline simulation and both motion settings. Candidate HTML SHA-256 `1bba0a10c42c5bd1e1c25a6ae150687df5c260b2e37ef9c647c452c7799be98c`.
+
+The [private gameplay candidate](https://lumenfall-gameplay-test.xarib.chatgpt.site/enemy-abilities/) deployed successfully from Site commit `722eac085cfb4f6dbd44a70f351ef3781c9a80aa` (deployment `appgdep_6b1d58c10efc8191946d308fc99b7896`). Hosted gameplay acceptance is open. The in-app browser was unavailable. The installed browser showed an expired session, and Windows Computer Use stopped when it could not verify the active URL. No Android emulator was used for gameplay. Next verify the three encounters on the hosted candidate using a signed-in session. Integration and signed release remain pending. Owner self-review and automated checks only.
