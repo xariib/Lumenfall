@@ -18,4 +18,8 @@ The source validator on the first [PR #113](https://github.com/xariib/Lumenfall/
 
 The [next pre-merge run](https://github.com/xariib/Lumenfall/actions/runs/49009174733) reached four older Rift keyboard scenarios that expected Tab to jump straight from the enemy to Settings. The revised `tests/behavioral/rift-status.cjs` checks the enemy followed by every displayed Wisp in visual order, forward and backward traversal of each control, and the original wrap to Settings. The hosted product bytes are identical. The Rift layout suite passed 715 checks on 18 profiles and rejected five deliberate regressions.
 
-In progress. Owner self-review and automated checks cover the candidate. Next integrate after PR checks pass, verify the integrated version and publish the signed in-game update.
+## Integration
+
+All four corrected Rift keyboard scenarios passed locally and in GitHub CI. The Lab cap test passed all 600 local assertions after a GitHub Chrome key-event timeout. The [failed-job retry](https://github.com/xariib/Lumenfall/actions/runs/49010529570) passed. All eight applicable PR workflows passed on `2abc23e6c894b16fbafee14ee59077c0a26558d2`. [PR #113](https://github.com/xariib/Lumenfall/pull/113) merged at [`ff2d26c0`](https://github.com/xariib/Lumenfall/commit/ff2d26c0bf72cbf08ea10d4ad9f419e780c4f542). The validated PR head and integrated commit share Git tree `53cfa4f8b40fd0f707238c2013b4e963b4ceb745`.
+
+Integrated, acceptance pending. Nine exact-commit workflows and the [signed Android build](https://github.com/xariib/Lumenfall/actions/runs/49012569521) are running. Next verify the integrated checks, publish the verified candidate to the in-game feed and compare the public APK with the tested game. Review used owner self-review and automated checks.
