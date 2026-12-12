@@ -11041,7 +11041,7 @@ function closeWispManagement(){
   if(wispManagementFromRift){
     activateTab('battle');
     var shortcut=els['rift-party'].querySelector('[data-rift-wisp="'+id+'"] button');
-    (shortcut || document.getElementById('nav-battle')).focus({preventScroll:true});
+    (shortcut || document.querySelector('.tab-btn[data-tab="battle"]')).focus({preventScroll:true});
     return;
   }
   managedWispId='';renderSpirits(true);
