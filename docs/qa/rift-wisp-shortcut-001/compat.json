@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "sourceSha256": "ac993752a654a560ff792e4f44c99d36988952e5db0fe6078e7807712742edcc",
+  "profiles": [
+    {
+      "browser": "HeadlessChrome/60.0.3112.0",
+      "viewport": "320x520",
+      "portraitClicks": [
+        "ember",
+        "void",
+        "tide",
+        "aurora",
+        "stone"
+      ],
+      "escapeFocusReturns": 5
+    },
+    {
+      "browser": "HeadlessChrome/91.0.4472.0",
+      "viewport": "320x520",
+      "portraitClicks": [
+        "ember",
+        "void",
+        "tide",
+        "aurora",
+        "stone"
+      ],
+      "escapeFocusReturns": 5
+    }
+  ]
+}

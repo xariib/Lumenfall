@@ -145,12 +145,15 @@ async function run(){
    await touch('[data-tab="battle"]');samples[samples.length-1].entry=await evaluate('riftStatusMobile.entry()');await advance();await evaluate('riftStatusMobile.measure()');
    await touch('[data-tab="workshop"]');await evaluate('document.querySelector("[data-tab=forge]").focus({preventScroll:true})');await key('ArrowRight');assert(await evaluate('document.activeElement.dataset.tab')==='research','native keyboard focuses Lab');await key('Home');assert(await evaluate('document.activeElement.dataset.tab')==='forge','Workshop Home returns Forge');await evaluate('document.querySelector("[data-tab=workshop]").focus({preventScroll:true})');await key('ArrowRight');assert(await evaluate('document.activeElement.dataset.tab')==='battle','native main ArrowRight returns Rift');
    assert(await evaluate('!document.querySelector("#rift-details-btn")&&!document.querySelector("#rift-details")'),'Details absent');
-   const order=await evaluate(`[...document.querySelectorAll('#tab-battle button:not(:disabled),#tab-battle [tabindex="0"]')].filter(x=>x.getClientRects().length&&x.getBoundingClientRect().width>0&&x.getBoundingClientRect().height>0&&getComputedStyle(x).visibility!=='hidden').map(x=>x.id)`);
-   assert(order.length>0,'Rift has enabled keyboard controls');
-   await evaluate('document.getElementById('+JSON.stringify(order[0])+').focus({preventScroll:true})');
-   for(const id of order.slice(1)){await key('Tab');assert(await evaluate('document.activeElement.id')===id,'native Tab reaches '+id);}
-   for(const id of order.slice(0,-1).reverse()){await key('Tab',true);assert(await evaluate('document.activeElement.id')===id,'native Shift+Tab reaches '+id);}
-   await evaluate('document.querySelector("#enemy-stage").focus({preventScroll:true})');await key('Tab');if(await evaluate('document.activeElement===document.body'))await key('Tab');assert(await evaluate('document.activeElement.id')==='settings-btn','native Tab returns to Settings after document boundary');
+   const order=await evaluate(`[...document.querySelectorAll('#tab-battle button:not(:disabled),#tab-battle [tabindex="0"]')].filter(x=>x.getClientRects().length&&x.getBoundingClientRect().width>0&&x.getBoundingClientRect().height>0&&getComputedStyle(x).visibility!=='hidden').map(x=>x.id?'#'+x.id:'[data-rift-wisp="'+x.closest('[data-rift-wisp]').dataset.riftWisp+'"] button')`);
+   const party=await evaluate(`Array.from(document.querySelectorAll('#rift-party [data-rift-wisp]'),card=>'[data-rift-wisp="'+card.dataset.riftWisp+'"] button')`);
+   const enemy=order.indexOf('#enemy-stage');
+   assert(enemy>=0 && party.length>0 && JSON.stringify(order.slice(enemy+1))===JSON.stringify(party),'all displayed Wisp shortcuts follow the enemy in focus order');
+   const control=selector=>'document.querySelector('+JSON.stringify(selector)+')';
+   await evaluate(control(order[0])+'.focus({preventScroll:true})');
+   for(const selector of order.slice(1)){await key('Tab');assert(await evaluate('document.activeElement==='+control(selector)),'native Tab reaches '+selector);}
+   for(const selector of order.slice(0,-1).reverse()){await key('Tab',true);assert(await evaluate('document.activeElement==='+control(selector)),'native Shift+Tab reaches '+selector);}
+   await evaluate(control(order[order.length-1])+'.focus({preventScroll:true})');await key('Tab');if(await evaluate('document.activeElement===document.body'))await key('Tab');assert(await evaluate('document.activeElement.id')==='settings-btn','native Tab returns to Settings after document boundary');
    await key('Space');assert(await evaluate('document.querySelector("#settings-overlay").style.display')==='flex','Settings still opens');await key('Escape');assert(await evaluate('document.activeElement.id')==='settings-btn','Settings retains focus return');
    samples[samples.length-1].scroll=scroll;
   }
