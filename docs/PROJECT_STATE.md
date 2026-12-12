@@ -1,6 +1,6 @@
 # Lumenfall — current delivery status
 
-Tapping a Wisp on the Rift opens its individual upgrades. Back returns to the originating Wisp. All eight Wisps passed the private Sites gameplay check. Integration and the signed Android release are pending. [Task and gameplay evidence](tasks/RIFT_WISP_SHORTCUT_001.md)
+Tapping a Wisp on the Rift opens its individual upgrades. Back returns to that Wisp. All eight Wisps passed the private Sites gameplay check, and the signed update from 0.2.237 retained both save slots. [Android 0.2.239](https://github.com/xariib/Lumenfall/releases/tag/android-1000239) · [Task and gameplay evidence](tasks/RIFT_WISP_SHORTCUT_001.md) · [Release verification](qa/rift-wisp-shortcut-001/delivery.json)
 
 The global leaderboard and Rift enemy effects shipped in [Android 0.2.237](https://github.com/xariib/Lumenfall/releases/tag/android-1000237). Deeds → Leaderboard ranks players by highest Rift cleared. Open a name on All Players or Friends to inspect their synced build. Leeches and Carapaces show healing crosses, Shades show a violet veil during Dim, and Carapaces show a shield throughout immunity. All nine integrated checks passed and the signed in-game update retained both save slots. [Task and gameplay](tasks/RIFT_ENEMY_ABILITY_FX_001.md) · [Player build](qa/rift-enemy-ability-fx-001/current-build.png) · [Release verification](qa/rift-enemy-ability-fx-001/delivery.json)
 
