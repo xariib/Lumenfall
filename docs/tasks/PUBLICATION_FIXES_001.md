@@ -27,3 +27,11 @@ Farm now identifies Auto and Stay. A second press opens an explicit choice, pres
 ## Short returns
 
 Repeated short returns to the same blocked encounter now carry the offline retreat delay. A new enemy clears it. The combat clock and reward interval stay unchanged. Caught a normalization dependency on live Tree state and replaced it with a fixed validation limit. 535 checks plus negative controls passed, including repeated cold starts from 5 to 300 seconds, malformed counters and retry after a failed primary write. All [eight schedules](../qa/publication-fixes-001/windows.json) now yield 42 kills and 379.3 Lumen. Full offline suite running. The unsigned candidate workflow for 34719a62 passed in run 49176314525.
+
+## Campaign, inputs and feedback
+
+The corrected driver uses the purchase plan and checks manual finishes against lifetime kills. All six two-hour or half-hour legacy/current runs passed. The current fresh policy made 84 purchases and still stalled at Rift 60 after 1,798 seconds. Kept the balance intact. The two full chronological offline simulations passed, including the final timer variant at 79dc4dd6. The PR's first pre-merge run failed on the old offline reference binding and its dependent scenarios. Regenerate the four independent eight-hour windows after the product edits.
+
+Reproduced the right-click attack before the fix. The short Rift suite passed 96 checks with secondary buttons, Quiet Guardian, keyboard and touch. The Ascend panel lists Shards. Six restart depths, wallets and negative controls passed within 588 pacing checks. Corrected the direct-update privacy wording.
+
+The [opening](../qa/publication-fixes-001/hint320.png) keeps the enemy visible. The new gift and tap cue share a line until the first attack. The live Tide count and [Farm suggestion](../qa/publication-fixes-001/wall60-320.png) passed [three viewport tests](../qa/publication-fixes-001/onboard.json) at both boss depths. The [Empower preview](../qa/publication-fixes-001/emp320.png) compares tap damage and passive party DPS without charging the wallet. 461 tap checks passed with negative controls and 81 actual purchases. [Twelve browser purchases](../qa/publication-fixes-001/emp.json) matched the next displayed values. Human comprehension, device performance and retention remain unknown.

@@ -2694,6 +2694,19 @@
   .study-help{font-size:.92rem;}
   .study-help .section-sub{padding:10px 4px;line-height:1.55;}
   #tab-spirits .hero-card .hero-id .name{font-size:1.07rem;}
+  #tab-spirits .hero-card .hero-top{display:flex;flex-wrap:wrap;}
+  #tab-spirits .hero-card .hero-top .wisp-portrait{flex:none;}
+  #tab-spirits .hero-card .hero-id{flex:1 1 auto;width:0;min-width:min-content;max-width:100%;}
+  #tab-spirits .hero-card .hero-id .name,#tab-spirits .hero-card .hero-id .class-tag{overflow-wrap:normal;word-break:normal;}
+  #tab-spirits .hero-card .active-toggle{margin-left:auto;max-width:100%;}
+  .stage .depth-label .region-label{display:flex;justify-content:center;letter-spacing:0;text-transform:none;text-shadow:0 1px 3px #000;}
+  .region-name{overflow:hidden;text-overflow:ellipsis;}
+  .region-echo{flex:none;color:#fce0a4;margin-left:4px;}
+  .region-short{display:none;}
+  @media(max-width:440px){
+    .region-full{display:none;}
+    .region-short{display:inline;}
+  }
   #tab-spirits .hero-card .class-tag,#tab-spirits .hero-stat-pill,#tab-spirits .rarity-badge{font-size:.76rem;}
   #tab-spirits .hero-card .hero-stats .mono,#tab-spirits .hero-card .active-toggle{font-size:.82rem;}
   #tab-spirits .hero-card .wisp-empower-action,#tab-spirits .wisp-card-actions .wisp-empower-action,#tab-spirits .wisp-manage{align-items:center;justify-content:center;text-align:center;font-size:.88rem;line-height:1.3;}
@@ -10682,7 +10695,11 @@ function updateBattleFast(live){
   renderLabCapacityBadge();
   var zone = riftZoneFor(state.depth);
   applyRiftZoneVisual(state.depth);
-  var depthMarkup=('<span class="rift-number"><span class="rift-prefix">Rift </span>' + formatRiftNumber(state.depth) + '</span>' + (isBoss(state.depth) ? ' <span class="boss-tag">&mdash; BOSS</span>' : '') + '<span class="region-label" style="color:' + zone.accent + '">' + zone.name + '</span>');
+  var region=zone.index%RIFT_ZONES.length,echo=Math.floor(zone.index/RIFT_ZONES.length)+1;
+  var regionColor=['#ffe39a','#ffc1a8','#a6f1ff','#bbd8ff','#d7beff','#ffbfdf'][region];
+  var regionText='<span class="region-name"><span class="region-full">'+RIFT_ZONES[region].name+'</span><span class="region-short">'+['Verge','Canopy','Glass','Drowned','Basilica','Crown'][region]+'</span></span>';
+  if(echo>1)regionText+='<span class="region-echo">Echo '+formatRiftNumber(echo)+'</span>';
+  var depthMarkup=('<span class="rift-number"><span class="rift-prefix">Rift </span>' + formatRiftNumber(state.depth) + '</span>' + (isBoss(state.depth) ? ' <span class="boss-tag">&mdash; BOSS</span>' : '') + '<span class="region-label" title="'+zone.name+'" style="color:' + regionColor + '">' + regionText + '</span>');
   if(els['depth-label']._liveMarkup!==depthMarkup){els['depth-label'].innerHTML=depthMarkup;els['depth-label']._liveMarkup=depthMarkup;}
   setLiveAttribute(els['depth-label'],'aria-label','Rift '+state.depth+(isBoss(state.depth)?' Boss':'')+' · '+zone.name);
   var enemyTitle=enemyNameFor(state.depth);
