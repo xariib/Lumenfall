@@ -95,6 +95,20 @@ for(const step of [5,15,30,60,100,150,300]){
   eq(retry.q.get().riftMode,'farm','retry uses remaining delay');
   eq(retry.q.get().totalOfflineSeconds,360,'no replay after failed write');
 }
+{
+  const kept=source.match(/<div class="ab-col ab-keep">([\s\S]*?)<\/ul>/)[1];
+  for(const key of ['Shards','Motes','Sigils','Comets','Prisms'])ok(kept.includes(key),'Ascend lists '+key);
+  for(const depth of [1,15,16,17,60,101]){
+    const {q}=game(),s=q.fresh();
+    Object.assign(s,{depth,maxDepthEver:depth,enemyDepth:depth,lumen:999,shards:4321,motes:151,sigils:12,prisms:8,comets:111});
+    q.set(s);q.restoreEnemy();
+    const before=F.clone(q.get());ok(q.ascend(),'manual restart');
+    eq(q.get().ascendCount,before.ascendCount+(depth>15?1:0),'milestone credit');
+    eq(q.get().lumen,0,'no Lumen Memory');
+    for(const k of ['shards','motes','sigils'])eq(q.get()[k],before[k],'Ascend keeps '+k);
+    for(const k of ['comets','prisms'])ok(q.get()[k]>=before[k],k+' carry over with any newly earned reward');
+  }
+}
 // Passive-only throughput is bounded even with extreme existing investments.
 // Actual discrete casts/taps are additional, never mislabelled a global spawn cap.
 const income=[];
