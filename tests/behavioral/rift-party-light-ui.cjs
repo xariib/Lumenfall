@@ -15,7 +15,7 @@ module.exports = async function checkRiftPartyLights({send,ev,ok,colors,marks}) 
     ok(cards.map(c=>c.id).sort().join()===Object.keys(expected).sort().join(),scenario+' shows exactly the active Wisps');
     for(const card of cards) {
       const [light,matchup]=expected[card.id];
-      ok(card.text===marks[light]+' '+matchup&&card.color===colors[light],scenario+' visible light and matchup for '+card.id);
+      ok(card.text===marks[light]+' '+factors[matchup]&&card.color===colors[light],scenario+' visible light and matchup for '+card.id);
       ok(card.spoken===light+' light, '+matchup.toLowerCase()+' against this enemy, '+factors[matchup]+' damage',scenario+' accessible light and factor for '+card.id);
       ok(card.fits,scenario+' light fits inside the card below DPS for '+card.id);
     }

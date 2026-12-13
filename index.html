@@ -10849,7 +10849,7 @@ function renderRiftWispLight(slot,id,weak,powered){
   slot.setAttribute('aria-label',description);
   slot.dataset.matchup=powered ? matchup : 'Unpowered';
   slot.style.setProperty('--light-color',type.color);
-  slot.innerHTML='<span class="light-mark" aria-hidden="true">'+type.mark+'</span> '+(powered ? matchup : '—');
+  slot.innerHTML='<span class="light-mark" aria-hidden="true">'+type.mark+'</span> '+(powered ? factor+'×' : '—');
 }
 // Read the same resource and fill rate used by the authoritative simulation.
 // The DOM is retained between ticks; these observers never mutate save state.
