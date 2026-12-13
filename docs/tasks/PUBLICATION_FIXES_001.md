@@ -15,3 +15,7 @@ On baseline the new regression reproduced level 20 replacing 21. Startup now ret
 Joining is explicit. Legacy identities remain available for removal and stay paused until the player chooses. Pending deletion is durable before requests, refuses uploads, retries on reconnect or boot and treats the service's exact absent-player response as successful removal. Reset describes local scope. Scores are labelled unverified, with no competitive rewards. The Settings disclosure explains profile sharing, backup and removal. This is not server-side certification of progress or Play Console submission.
 
 The existing leaderboard suite now runs consent tests against both Android and Site origins. Its SQLite, client and consent cases passed. [Four browser scenarios](../qa/publication-fixes-001/board.json) on the candidate used intercepted traffic only. No live leaderboard records changed.
+
+## Separate Play candidate
+
+Ported the API 36 unsigned candidate and artifact inspection from #63 at a50cc488, keeping historical receipts distinct from current acceptance. Kept the existing direct-update channel and added the current native Back handler without the installer. Both Play and production APK tooling suites passed, including package, signing configuration, permissions, compiled installer and tampered-asset controls. The Play workflow uses a validation-only version, not an upload. No Play submission, account changes or new signing identity.
