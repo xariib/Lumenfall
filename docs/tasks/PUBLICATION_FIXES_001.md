@@ -19,3 +19,7 @@ The existing leaderboard suite now runs consent tests against both Android and S
 ## Separate Play candidate
 
 Ported the API 36 unsigned candidate and artifact inspection from #63 at a50cc488, keeping historical receipts distinct from current acceptance. Kept the existing direct-update channel and added the current native Back handler without the installer. Both Play and production APK tooling suites passed, including package, signing configuration, permissions, compiled installer and tampered-asset controls. The Play workflow uses a validation-only version, not an upload. No Play submission, account changes or new signing identity.
+
+## Farm intent
+
+Farm now identifies Auto and Stay. A second press opens an explicit choice, preserving intent through cancellation, Back and reload. Selecting a depth deliberately pins it. The state-transition and negative tests passed. The full Rift screen test passed 787 checks. [Browser test](../qa/publication-fixes-001/farm.json) repeated switches on three viewports including a short landscape screen. Suppressed overlapping notifications while choosing.

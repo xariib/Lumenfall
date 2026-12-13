@@ -2472,7 +2472,8 @@
     .rift-navigation{grid-column:1;gap:2px;}
     .stage .rift-heading .rift-mode-row{grid-column:2;width:88px;height:44px;padding:0;gap:0;border:0;background:none;}
     .rift-cosmetic-name{grid-column:1/-1;justify-self:center;}
-    .stage .rift-mode-btn .farm-depth{display:none;}
+    .stage .rift-mode-btn .farm-depth{display:block;max-width:100%;margin:0;overflow:hidden;text-overflow:ellipsis;font:600 10px/13px 'IBM Plex Mono',monospace;letter-spacing:0;}
+    .stage .rift-mode-btn .farm-depth .farm-prefix{display:none;}
     .stage .rift-mode-btn .control-state{white-space:normal;font-size:10px;line-height:10px;}
     .stage .rift-navigation .depth-label{font-size:12px;line-height:14px;letter-spacing:0;}
     .rift-number{display:block;white-space:nowrap;}
@@ -2650,6 +2651,7 @@
     .rift-wisp{width:calc((100% - 12px)/5);}
   }
   body.battle-covered #toast{z-index:41;}
+  #farm-options{z-index:42;}
   .save-times{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.5rem,1fr));margin:0 0 8px;border:1px solid var(--line);border-radius:12px;background:#111b2c;text-align:center;}
   .save-times>div{min-width:0;padding:10px 4px;}.save-times dt{font-size:.82rem;color:var(--ink-dim);}
   .save-times dd{margin:4px 0 0;font-weight:700;color:var(--lumen);overflow-wrap:break-word;}
@@ -3660,6 +3662,15 @@
   <button type="button" class="startup-skip" id="startup-skip">Skip intro</button>
 </div>
 
+<div class="overlay" id="farm-options" style="display:none;">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="farm-options-title" tabindex="-1">
+    <h2 id="farm-options-title">Farming</h2>
+    <p id="farm-options-status"></p>
+    <p>Auto Farm retries your saved Push while away when your Wisps are strong enough. Stay here keeps farming this Rift until you choose Push.</p>
+    <button class="primary-btn" id="farm-change" type="button"></button>
+    <button class="ghost-btn" id="farm-cancel" type="button">Cancel</button>
+  </div>
+</div>
 <div class="overlay" id="tutorial-overlay" style="display:none;">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tut-title" tabindex="-1">
     <div class="tut-dots" id="tut-dots"></div>
@@ -7337,17 +7348,33 @@ function nextAscendClearedRift(){
 function canFarmCurrentProgress(){
   return progressionDepth()>1;
 }
-function selectFarmDepth(depth){
+function selectFarmDepth(depth,autoRetry){
   if(!flushLiveProgress())return false;
   var returning=progressionDepth();
   if(!Number.isInteger(depth)||depth<1||depth>=returning||isBoss(depth)||!canFarmCurrentProgress())return false;
   if(state.riftMode==='farm'&&state.farmDepth===depth){
     return !state.farmAutoResume || cometCommitMutation(function(){state.farmAutoResume=false;});
   }
-  if(!cometCommitMutation(function(){state.farmReturnDepth=returning;state.farmDepth=depth;state.farmAutoResume=false;state.riftMode='farm';state.depth=depth;spawnEnemy(false);}))return false;
+  if(!cometCommitMutation(function(){state.farmReturnDepth=returning;state.farmDepth=depth;state.farmAutoResume=autoRetry===true&&!state.riftLimitCleared;state.riftMode='farm';state.depth=depth;spawnEnemy(false);}))return false;
   renderAll();return true;
 }
-function enterFarmMode(){if(state.riftMode==='farm'||!canFarmCurrentProgress())return false;return selectFarmDepth(highestFarmableDepth(progressionDepth()));}
+function enterFarmMode(autoRetry){if(state.riftMode==='farm'||!canFarmCurrentProgress())return false;return selectFarmDepth(highestFarmableDepth(progressionDepth()),autoRetry);}
+function closeFarmOptions(){closeOverlay(document.getElementById('farm-options'));}
+function handleFarmButton(){
+  if(state.riftMode!=='farm'){enterFarmMode(true);return;}
+  if(state.riftLimitCleared)return;
+  var depth=state.farmDepth,enable=!state.farmAutoResume;
+  document.getElementById('farm-options-title').textContent='Farm Rift '+formatRiftNumber(depth);
+  document.getElementById('farm-options-status').textContent=(enable?'Staying here':'Auto Farm on')+' · Push saved at Rift '+formatRiftNumber(state.farmReturnDepth);
+  var change=document.getElementById('farm-change');
+  change.textContent=enable?'Enable Auto Farm':'Stay here';
+  change.onclick=function(){
+    if(!flushLiveProgress() || state.riftMode!=='farm' || state.farmDepth!==depth || state.riftLimitCleared){closeFarmOptions();return;}
+    if(!cometCommitMutation(function(){state.farmAutoResume=enable;})){document.getElementById('farm-options-status').textContent='Could not save your Farm choice. Try again.';return;}
+    renderRiftMode();closeFarmOptions();
+  };
+  openOverlay(document.getElementById('farm-options'),closeFarmOptions,els['rift-farm-btn']);
+}
 function enterPushMode(){
   if(!flushLiveProgress())return false;
   if(state.riftMode!=='farm'||state.riftLimitCleared)return false;
@@ -10343,12 +10370,15 @@ function renderRiftMode(){
   els['rift-farm-btn'].setAttribute('aria-pressed',String(farming));
   els['rift-farm-btn'].classList.toggle('active', farming);
   els['rift-farm-btn'].disabled = !farming && !canFarmCurrentProgress();
-  els['rift-farm-btn'].textContent = farming ? ('Farm Rift '+state.farmDepth) : (canFarmCurrentProgress() ? ('Farm Rift '+highestFarmableDepth(progressionDepth())) : 'Farm');
+  var farmTarget=farming ? state.farmDepth : highestFarmableDepth(progressionDepth());
+  var farmMode=state.farmAutoResume?'Auto':'Stay';
+  var farmLabel=farming ? 'Farm Rift '+state.farmDepth+' · '+(state.farmAutoResume?'Automatic retry while away':'Staying here') : 'Auto Farm Rift '+farmTarget;
+  if(farming&&!state.riftLimitCleared)farmLabel+=' · Change Farm settings';
   els['rift-farm-btn'].setAttribute('data-state',els['rift-farm-btn'].disabled ? 'locked' : 'available');
-  els['rift-farm-btn'].setAttribute('aria-label',els['rift-farm-btn'].disabled ? 'Farm unavailable — clear Rift 1 to unlock' : els['rift-farm-btn'].textContent);
+  els['rift-farm-btn'].setAttribute('aria-label',els['rift-farm-btn'].disabled ? 'Farm unavailable — clear Rift 1 to unlock' : farmLabel);
   els['rift-farm-btn'].title = els['rift-farm-btn'].disabled ? 'Clear Rift 1 to unlock Farm' : '';
   if(els['rift-farm-btn'].disabled) els['rift-farm-btn'].innerHTML='Farm<span class="control-state">Clear Rift 1</span>';
-  else els['rift-farm-btn'].innerHTML='Farm<span class="farm-depth">Rift '+formatRiftNumber(farming ? state.farmDepth : highestFarmableDepth(progressionDepth()))+'</span>';
+  else els['rift-farm-btn'].innerHTML='Farm<span class="farm-depth">'+(farming ? farmMode : '<span class="farm-prefix">Rift </span>'+formatRiftNumber(farmTarget))+'</span>';
   els['rift-back-one'].disabled=state.depth<=1;
   els['rift-forward-one'].disabled=!farming || !!state.riftLimitCleared && state.depth>=highestFarmableDepth(state.farmReturnDepth);
 }
@@ -11078,6 +11108,7 @@ function closeStudyCatalogue(){
   studySlotScroll=null;
 }
 function handleGameBack(){
+  if(overlayFocus && overlayFocus.el.id==='farm-options'){closeFarmOptions();return true;}
   if(document.getElementById('app-update-dialog').open)return false;
   if(startupIntroPlaying)return false;
   if(document.getElementById('settings-overlay').style.display!=='none'){
@@ -16064,7 +16095,8 @@ function init(){
     if(card)openWispManagement(card.dataset.riftWisp,true);
   });
   document.getElementById('rift-push-btn').addEventListener('click', enterPushMode);
-  document.getElementById('rift-farm-btn').addEventListener('click',function(){if(state.riftMode==='farm')selectFarmDepth(state.farmDepth);else enterFarmMode();});
+  document.getElementById('rift-farm-btn').addEventListener('click',handleFarmButton);
+  document.getElementById('farm-cancel').addEventListener('click',closeFarmOptions);
   document.getElementById('rift-back-one').onclick=function(){stepRift(-1);};
   document.getElementById('rift-forward-one').onclick=function(){stepRift(1);};
   document.getElementById('ascend-btn').addEventListener('click', function(){ doAscend(false); });

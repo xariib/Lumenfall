@@ -47,6 +47,13 @@ driver=driver.slice(0,start)+String.raw`
   ok(geometry.main.top-geometry.hud.bottom<=10,'no reserved hint-bar gap');
   ok(!geometry.overflow&&geometry.scroll[0]===0&&geometry.scroll[1]<=geometry.scroll[2]+1&&geometry.enemy.height>=120&&geometry.stage.bottom<=geometry.nav.top,'Rift fits viewport and attack target remains usable');
   await tap('#rift-farm-btn');ok(await run('state.riftMode==="farm"'),'left Farm touch selects farming');
+  ok(await run('state.farmAutoResume && els["rift-farm-btn"].textContent.includes("Auto")'),'Farm shows automatic retry');
+  await tap('#rift-farm-btn');await tap('#farm-cancel');
+  ok(await run('state.farmAutoResume'),'opening Farm options preserves automatic retry');
+  await tap('#rift-farm-btn');await tap('#farm-change');
+  ok(await run('!state.farmAutoResume && els["rift-farm-btn"].textContent.includes("Stay") && [SAVE_KEY,RECOVERY_SAVE_KEY].every(k=>!JSON.parse(localStorage.getItem(k)).farmAutoResume)'),'explicit Stay persists and is visible');
+  await tap('#rift-farm-btn');await tap('#farm-change');
+  ok(await run('state.farmAutoResume && [SAVE_KEY,RECOVERY_SAVE_KEY].every(k=>JSON.parse(localStorage.getItem(k)).farmAutoResume)'),'enable automatic retry in both slots');
   await ev("document.getElementById('rift-farm-btn').focus({preventScroll:true})");await key('Tab','Tab',9);ok(await ev('document.activeElement.id==="rift-push-btn"'),'Tab from Farm reaches Push');
   await key('Enter','Enter',13);ok(await run('state.riftMode==="push"'),'right Push keyboard resumes pushing');
   ok(await run('[SAVE_KEY,RECOVERY_SAVE_KEY].every(k=>JSON.parse(localStorage.getItem(k)).riftMode==="push")'),'mode actions persist in both save slots');
