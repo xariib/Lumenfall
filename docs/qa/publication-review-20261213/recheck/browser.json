@@ -1,0 +1,774 @@
+{
+  "source": "ac993752a654a560ff792e4f44c99d36988952e5db0fe6078e7807712742edcc",
+  "browser": "158.0.8127.36",
+  "privateSite": "https://lumenfall-gameplay-test.xarib.chatgpt.site/wisp-upgrades/",
+  "ranking": "All requests intercepted. Simulated responses only. Synthetic player.",
+  "tests": {
+    "read": [
+      {
+        "stage": "control",
+        "width": 390,
+        "height": 844,
+        "requests": [],
+        "after": {
+          "main": {
+            "level": 21,
+            "max": 10,
+            "depth": 9,
+            "kills": 887,
+            "schema": 7
+          },
+          "recovery": {
+            "level": 21,
+            "max": 10,
+            "depth": 9,
+            "kills": 887,
+            "schema": 7
+          },
+          "failedReads": 0,
+          "toast": "",
+          "screen": "Rift 9\nSTARLIT VERGE\nFarmRift 9\nPush\nTap enemy to attack\nStarved Hydra\n138.3 / 177.5\n✦\nEmber\n23.5/s\n✦\nTide\n5.7/s\nBoost ·"
+        },
+        "reloaded": {
+          "main": {
+            "level": 21,
+            "max": 10,
+            "depth": 9,
+            "kills": 887,
+            "schema": 7
+          },
+          "recovery": {
+            "level": 21,
+            "max": 10,
+            "depth": 9,
+            "kills": 887,
+            "schema": 7
+          },
+          "toast": "",
+          "screen": "Rift 9\nSTARLIT VERGE\nFarmRift 9\nPush\nTap enemy to attack\nStarved Hydra\n62.7 / 177.5\n✦\nEmber\n23.5/s\n✦\nTide\n5.7/s\nBoost · "
+        }
+      },
+      {
+        "stage": "unreadable",
+        "width": 390,
+        "height": 844,
+        "requests": [],
+        "after": {
+          "main": {
+            "level": 1,
+            "max": 1,
+            "depth": 1,
+            "kills": 0,
+            "schema": 7
+          },
+          "recovery": {
+            "level": 1,
+            "max": 1,
+            "depth": 1,
+            "kills": 0,
+            "schema": 7
+          },
+          "failedReads": 2,
+          "toast": "Welcome gift — +5 Comets",
+          "screen": "Rift 1\nSTARLIT VERGE\nFarm\nClear Rift 1\nPush\nTap enemy to attack\nDusk Prowler\n66.5 / 69\nEmber\n1/s\nBoost · passive Wisps +"
+        },
+        "reloaded": {
+          "main": {
+            "level": 1,
+            "max": 1,
+            "depth": 1,
+            "kills": 0,
+            "schema": 7
+          },
+          "recovery": {
+            "level": 1,
+            "max": 1,
+            "depth": 1,
+            "kills": 0,
+            "schema": 7
+          },
+          "toast": "",
+          "screen": "Rift 1\nSTARLIT VERGE\nFarm\nClear Rift 1\nPush\nTap enemy to attack\nDusk Prowler\n63.9 / 69\nEmber\n1/s\nBoost · passive Wisps +"
+        }
+      },
+      {
+        "stage": "oneFailure",
+        "width": 390,
+        "height": 844,
+        "requests": [],
+        "after": {
+          "main": {
+            "level": 20,
+            "max": 10,
+            "depth": 9,
+            "kills": 887,
+            "schema": 7
+          },
+          "recovery": {
+            "level": 20,
+            "max": 10,
+            "depth": 9,
+            "kills": 887,
+            "schema": 7
+          },
+          "failedReads": 1,
+          "toast": "Recovered your last known-good save.",
+          "screen": "Rift 9\nSTARLIT VERGE\nFarmRift 9\nPush\nTap enemy to attack\nStarved Hydra\n136.4 / 177.5\n✦\nEmber\n22.2/s\n✦\nTide\n5.7/s\nBoost ·"
+        },
+        "reloaded": {
+          "main": {
+            "level": 20,
+            "max": 10,
+            "depth": 9,
+            "kills": 887,
+            "schema": 7
+          },
+          "recovery": {
+            "level": 20,
+            "max": 10,
+            "depth": 9,
+            "kills": 887,
+            "schema": 7
+          },
+          "toast": "",
+          "screen": "Rift 9\nSTARLIT VERGE\nFarmRift 9\nPush\nTap enemy to attack\nStarved Hydra\n48.2 / 177.5\n✦\nEmber\n22.2/s\n✦\nTide\n5.7/s\nBoost · "
+        }
+      },
+      {
+        "stage": "invalid",
+        "width": 390,
+        "height": 844,
+        "requests": [],
+        "after": {
+          "main": {
+            "level": 21,
+            "max": 10,
+            "depth": 9,
+            "kills": 887,
+            "schema": 7
+          },
+          "recovery": {
+            "level": 21,
+            "max": 10,
+            "depth": 9,
+            "kills": 887,
+            "schema": 7
+          },
+          "failedReads": 0,
+          "toast": "Recovered your last known-good save.",
+          "screen": "Rift 9\nSTARLIT VERGE\nFarmRift 9\nPush\nTap enemy to attack\nStarved Hydra\n134.5 / 177.5\n✦\nEmber\n23.5/s\n✦\nTide\n5.7/s\nBoost ·"
+        },
+        "reloaded": {
+          "main": {
+            "level": 21,
+            "max": 10,
+            "depth": 9,
+            "kills": 887,
+            "schema": 7
+          },
+          "recovery": {
+            "level": 21,
+            "max": 10,
+            "depth": 9,
+            "kills": 887,
+            "schema": 7
+          },
+          "toast": "",
+          "screen": "Rift 9\nSTARLIT VERGE\nFarmRift 9\nPush\nTap enemy to attack\nStarved Hydra\n54.2 / 177.5\n✦\nEmber\n23.5/s\n✦\nTide\n5.7/s\nBoost · "
+        }
+      },
+      {
+        "stage": "emptyObject",
+        "width": 390,
+        "height": 844,
+        "requests": [],
+        "after": {
+          "main": {
+            "level": 21,
+            "max": 10,
+            "depth": 9,
+            "kills": 887,
+            "schema": 7
+          },
+          "recovery": {
+            "level": 21,
+            "max": 10,
+            "depth": 9,
+            "kills": 887,
+            "schema": 7
+          },
+          "failedReads": 0,
+          "toast": "Recovered your last known-good save.",
+          "screen": "Rift 9\nSTARLIT VERGE\nFarmRift 9\nPush\nTap enemy to attack\nStarved Hydra\n137.6 / 177.5\n✦\nEmber\n23.5/s\n✦\nTide\n5.7/s\nBoost ·"
+        },
+        "reloaded": {
+          "main": {
+            "level": 21,
+            "max": 10,
+            "depth": 9,
+            "kills": 887,
+            "schema": 7
+          },
+          "recovery": {
+            "level": 21,
+            "max": 10,
+            "depth": 9,
+            "kills": 887,
+            "schema": 7
+          },
+          "toast": "",
+          "screen": "Rift 9\nSTARLIT VERGE\nFarmRift 9\nPush\nTap enemy to attack\nStarved Hydra\n43.1 / 177.5\n✦\nEmber\n23.5/s\n✦\nTide\n5.7/s\nBoost · "
+        }
+      },
+      {
+        "stage": "future",
+        "width": 390,
+        "height": 844,
+        "requests": [],
+        "after": {
+          "main": {
+            "level": 21,
+            "max": 10,
+            "depth": 9,
+            "kills": 887,
+            "schema": 999
+          },
+          "recovery": {
+            "level": 21,
+            "max": 10,
+            "depth": 9,
+            "kills": 887,
+            "schema": 7
+          },
+          "failedReads": 0,
+          "toast": "Save data needs recovery — Reset or restore a valid backup before progress can be saved.",
+          "screen": "Rift 9\nSTARLIT VERGE\nFarmRift 9\nPush\nTap enemy to attack\nStarved Hydra\n137.3 / 177.5\n✦\nEmber\n23.5/s\n✦\nTide\n5.7/s\nBoost ·"
+        },
+        "reloaded": {
+          "main": {
+            "level": 21,
+            "max": 10,
+            "depth": 9,
+            "kills": 887,
+            "schema": 999
+          },
+          "recovery": {
+            "level": 21,
+            "max": 10,
+            "depth": 9,
+            "kills": 887,
+            "schema": 7
+          },
+          "toast": "Save data needs recovery — Reset or restore a valid backup before progress can be saved.",
+          "screen": "Rift 9\nSTARLIT VERGE\nFarmRift 9\nPush\nTap enemy to attack\nStarved Hydra\n122.6 / 177.5\n✦\nEmber\n23.5/s\n✦\nTide\n5.7/s\nBoost ·"
+        }
+      },
+      {
+        "stage": "resetMarker",
+        "width": 390,
+        "height": 844,
+        "requests": [],
+        "after": {
+          "main": {
+            "level": 21,
+            "max": 10,
+            "depth": 9,
+            "kills": 887,
+            "schema": 7
+          },
+          "recovery": {
+            "level": 21,
+            "max": 10,
+            "depth": 9,
+            "kills": 887,
+            "schema": 7
+          },
+          "failedReads": 1,
+          "toast": "Welcome gift — +5 Comets",
+          "screen": "Rift 1\nSTARLIT VERGE\nFarm\nClear Rift 1\nPush\nTap enemy to attack\nDusk Prowler\n66.4 / 69\nEmber\n1/s\nBoost · passive Wisps +"
+        },
+        "reloaded": {
+          "main": {
+            "level": 21,
+            "max": 10,
+            "depth": 9,
+            "kills": 887,
+            "schema": 7
+          },
+          "recovery": {
+            "level": 21,
+            "max": 10,
+            "depth": 9,
+            "kills": 887,
+            "schema": 7
+          },
+          "toast": "",
+          "screen": "Rift 9\nSTARLIT VERGE\nFarmRift 9\nPush\nTap enemy to attack\nStarved Hydra\n122.6 / 177.5\n✦\nEmber\n23.5/s\n✦\nTide\n5.7/s\nBoost ·"
+        }
+      }
+    ],
+    "farm-site": [
+      {
+        "stage": "farm",
+        "width": 390,
+        "height": 844,
+        "requests": [],
+        "before": {
+          "main": {
+            "level": 21,
+            "mode": "farm",
+            "depth": 9,
+            "retry": true,
+            "kills": 887,
+            "lumen": 6710.800000000122
+          },
+          "recovery": {
+            "level": 21,
+            "mode": "farm",
+            "depth": 9,
+            "retry": true,
+            "kills": 887,
+            "lumen": 6710.800000000122
+          },
+          "label": "FarmRift 9",
+          "spoken": "Farm Rift 9",
+          "pressed": "true",
+          "notices": []
+        },
+        "after": {
+          "main": {
+            "level": 21,
+            "mode": "farm",
+            "depth": 9,
+            "retry": false,
+            "kills": 887,
+            "lumen": 6710.800000000122
+          },
+          "recovery": {
+            "level": 21,
+            "mode": "farm",
+            "depth": 9,
+            "retry": false,
+            "kills": 887,
+            "lumen": 6710.800000000122
+          },
+          "label": "FarmRift 9",
+          "spoken": "Farm Rift 9",
+          "pressed": "true",
+          "notices": []
+        },
+        "reloaded": {
+          "main": {
+            "level": 21,
+            "mode": "farm",
+            "depth": 9,
+            "retry": false,
+            "kills": 887,
+            "lumen": 6710.800000000122
+          },
+          "recovery": {
+            "level": 21,
+            "mode": "farm",
+            "depth": 9,
+            "retry": false,
+            "kills": 887,
+            "lumen": 6710.800000000122
+          },
+          "label": "FarmRift 9",
+          "spoken": "Farm Rift 9",
+          "pressed": "true",
+          "notices": []
+        }
+      },
+      {
+        "stage": "compact",
+        "width": 320,
+        "height": 520,
+        "requests": [],
+        "before": {
+          "main": {
+            "level": 21,
+            "mode": "farm",
+            "depth": 9,
+            "retry": true,
+            "kills": 887,
+            "lumen": 6710.800000000122
+          },
+          "recovery": {
+            "level": 21,
+            "mode": "farm",
+            "depth": 9,
+            "retry": true,
+            "kills": 887,
+            "lumen": 6710.800000000122
+          },
+          "label": "Farm",
+          "spoken": "Farm Rift 9",
+          "pressed": "true",
+          "notices": []
+        },
+        "after": {
+          "main": {
+            "level": 21,
+            "mode": "farm",
+            "depth": 9,
+            "retry": false,
+            "kills": 887,
+            "lumen": 6710.800000000122
+          },
+          "recovery": {
+            "level": 21,
+            "mode": "farm",
+            "depth": 9,
+            "retry": false,
+            "kills": 887,
+            "lumen": 6710.800000000122
+          },
+          "label": "Farm",
+          "spoken": "Farm Rift 9",
+          "pressed": "true",
+          "notices": []
+        },
+        "reloaded": {
+          "main": {
+            "level": 21,
+            "mode": "farm",
+            "depth": 9,
+            "retry": false,
+            "kills": 887,
+            "lumen": 6710.800000000122
+          },
+          "recovery": {
+            "level": 21,
+            "mode": "farm",
+            "depth": 9,
+            "retry": false,
+            "kills": 887,
+            "lumen": 6710.800000000122
+          },
+          "label": "Farm",
+          "spoken": "Farm Rift 9",
+          "pressed": "true",
+          "notices": []
+        }
+      },
+      {
+        "stage": "primary",
+        "width": 390,
+        "height": 844,
+        "requests": [],
+        "before": {
+          "main": {
+            "level": 21,
+            "mode": "farm",
+            "depth": 9,
+            "retry": true,
+            "kills": 887,
+            "lumen": 6710.800000000122
+          },
+          "recovery": {
+            "level": 21,
+            "mode": "farm",
+            "depth": 9,
+            "retry": true,
+            "kills": 887,
+            "lumen": 6710.800000000122
+          },
+          "label": "FarmRift 9",
+          "spoken": "Farm Rift 9",
+          "pressed": "true",
+          "notices": []
+        },
+        "after": {
+          "main": {
+            "level": 21,
+            "mode": "farm",
+            "depth": 9,
+            "retry": true,
+            "kills": 887,
+            "lumen": 6710.800000000122
+          },
+          "recovery": {
+            "level": 21,
+            "mode": "farm",
+            "depth": 9,
+            "retry": true,
+            "kills": 887,
+            "lumen": 6710.800000000122
+          },
+          "label": "FarmRift 9",
+          "spoken": "Farm Rift 9",
+          "pressed": "true",
+          "notices": []
+        },
+        "reloaded": {
+          "main": {
+            "level": 21,
+            "mode": "farm",
+            "depth": 9,
+            "retry": true,
+            "kills": 887,
+            "lumen": 6710.800000000122
+          },
+          "recovery": {
+            "level": 21,
+            "mode": "farm",
+            "depth": 9,
+            "retry": true,
+            "kills": 887,
+            "lumen": 6710.800000000122
+          },
+          "label": "FarmRift 9",
+          "spoken": "Farm Rift 9",
+          "pressed": "true",
+          "notices": []
+        }
+      },
+      {
+        "stage": "recovery",
+        "width": 390,
+        "height": 844,
+        "requests": [],
+        "before": {
+          "main": {
+            "level": 21,
+            "mode": "farm",
+            "depth": 9,
+            "retry": true,
+            "kills": 887,
+            "lumen": 6710.800000000122
+          },
+          "recovery": {
+            "level": 21,
+            "mode": "farm",
+            "depth": 9,
+            "retry": true,
+            "kills": 887,
+            "lumen": 6710.800000000122
+          },
+          "label": "FarmRift 9",
+          "spoken": "Farm Rift 9",
+          "pressed": "true",
+          "notices": []
+        },
+        "after": {
+          "main": {
+            "level": 22,
+            "mode": "farm",
+            "depth": 9,
+            "retry": true,
+            "kills": 887,
+            "lumen": 6580.800000000122
+          },
+          "recovery": {
+            "level": 21,
+            "mode": "farm",
+            "depth": 9,
+            "retry": true,
+            "kills": 887,
+            "lumen": 6710.800000000122
+          },
+          "label": "FarmRift 9",
+          "spoken": "Farm Rift 9",
+          "pressed": "true",
+          "notices": []
+        },
+        "reloaded": {
+          "main": {
+            "level": 22,
+            "mode": "farm",
+            "depth": 9,
+            "retry": true,
+            "kills": 887,
+            "lumen": 6580.800000000122
+          },
+          "recovery": {
+            "level": 22,
+            "mode": "farm",
+            "depth": 9,
+            "retry": true,
+            "kills": 887,
+            "lumen": 6580.800000000122
+          },
+          "label": "FarmRift 9",
+          "spoken": "Farm Rift 9",
+          "pressed": "true",
+          "notices": []
+        }
+      }
+    ],
+    "board": [
+      {
+        "stage": "leave",
+        "width": 390,
+        "height": 844,
+        "requests": [
+          {
+            "phase": "start",
+            "method": "PUT",
+            "score": 59
+          },
+          {
+            "phase": "start",
+            "method": "GET"
+          },
+          {
+            "phase": "start",
+            "method": "GET"
+          },
+          {
+            "phase": "leave",
+            "method": "DELETE"
+          }
+        ],
+        "original": 59,
+        "message": "Your profile is hidden.",
+        "gone": true,
+        "reappeared": false
+      },
+      {
+        "stage": "drop",
+        "width": 390,
+        "height": 844,
+        "requests": [
+          {
+            "phase": "start",
+            "method": "PUT",
+            "score": 59
+          },
+          {
+            "phase": "start",
+            "method": "GET"
+          },
+          {
+            "phase": "start",
+            "method": "GET"
+          },
+          {
+            "phase": "leave",
+            "method": "DELETE"
+          },
+          {
+            "phase": "reload",
+            "method": "PUT",
+            "score": 59
+          }
+        ],
+        "original": 59,
+        "message": "Could not reach the leaderboard. Your game continues offline.",
+        "gone": true,
+        "reappeared": true,
+        "record": 59,
+        "buildLevel": 30
+      },
+      {
+        "stage": "reset",
+        "width": 320,
+        "height": 520,
+        "requests": [
+          {
+            "phase": "start",
+            "method": "PUT",
+            "score": 59
+          },
+          {
+            "phase": "start",
+            "method": "GET"
+          },
+          {
+            "phase": "start",
+            "method": "GET"
+          },
+          {
+            "phase": "reset",
+            "method": "PUT",
+            "score": 0
+          },
+          {
+            "phase": "reset",
+            "method": "PUT",
+            "score": 0
+          },
+          {
+            "phase": "reset",
+            "method": "GET"
+          },
+          {
+            "phase": "reset",
+            "method": "GET"
+          }
+        ],
+        "original": 59,
+        "reappeared": true,
+        "record": 59,
+        "buildLevel": 1,
+        "localRift": 1
+      }
+    ],
+    "return": [
+      {
+        "stage": "normal",
+        "width": 320,
+        "height": 520,
+        "requests": [],
+        "recap": "Welcome back\n\nAway for 7h 58m\n\nLumen\n+188.63K\nShards\n+18.74K\nSigils\n+6\nMotes\n+482\nSwitched to Farm at Rift 39 after the boss stopped your party. Push saved at Rift 40. Your offline retreat delay is 5 minutes.\n\nUp to 12 hours of combat rewards and automation. Lab research continues while resources last.\n\nContinue",
+        "observed": {
+          "max": 40,
+          "kills": 1796,
+          "depth": 39,
+          "retry": true
+        },
+        "switched": 15,
+        "perf": {
+          "tasks": 1,
+          "maxTask": 80,
+          "frames": 184,
+          "maxFrame": 150,
+          "countAbove100": 3
+        }
+      },
+      {
+        "stage": "pinned",
+        "width": 320,
+        "height": 520,
+        "requests": [],
+        "recap": "Welcome back\n\nAway for 7h 58m\n\nLumen\n+63.59K\nShards\n+9.78K\nMotes\n+420\n\nUp to 12 hours of combat rewards and automation. Lab research continues while resources last.\n\nContinue",
+        "observed": {
+          "max": 10,
+          "kills": 7874,
+          "depth": 9,
+          "retry": false
+        },
+        "switched": 15,
+        "perf": {
+          "tasks": 1,
+          "maxTask": 63,
+          "frames": 200,
+          "maxFrame": 50,
+          "countAbove100": 0
+        }
+      },
+      {
+        "stage": "wideReturn",
+        "width": 360,
+        "height": 640,
+        "requests": [],
+        "recap": "Welcome back\n\nAway for 7h 58m\n\nLumen\n+188.63K\nShards\n+18.74K\nSigils\n+6\nMotes\n+482\nSwitched to Farm at Rift 39 after the boss stopped your party. Push saved at Rift 40. Your offline retreat delay is 5 minutes.\n\nUp to 12 hours of combat rewards and automation. Lab research continues while resources last.\n\nContinue",
+        "observed": {
+          "max": 40,
+          "kills": 1796,
+          "depth": 39,
+          "retry": true
+        },
+        "switched": 15,
+        "perf": {
+          "tasks": 0,
+          "maxTask": 0,
+          "frames": 196,
+          "maxFrame": 33,
+          "countAbove100": 0
+        }
+      }
+    ]
+  }
+}

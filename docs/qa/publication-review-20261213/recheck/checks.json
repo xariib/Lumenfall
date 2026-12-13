@@ -1,0 +1,65 @@
+{
+  "node": "v24.24.0",
+  "results": [
+    {
+      "args": [
+        "tests/behavioral/progression-pacing.cjs",
+        "index.html",
+        "--negative"
+      ],
+      "code": 0,
+      "signal": null,
+      "ms": 2569,
+      "status": "PASS",
+      "checks": 309,
+      "sourceSha256": "ac993752a654a560ff792e4f44c99d36988952e5db0fe6078e7807712742edcc"
+    },
+    {
+      "args": [
+        "tests/behavioral/comet-expansion-offline.cjs",
+        "index.html"
+      ],
+      "code": 0,
+      "signal": null,
+      "ms": 717,
+      "status": "PASS",
+      "checks": 204
+    },
+    {
+      "args": [
+        "tests/behavioral/farm-recap-parity.cjs",
+        "index.html",
+        "--negative"
+      ],
+      "code": 0,
+      "signal": null,
+      "ms": 49137,
+      "status": "PASS",
+      "checks": 14783,
+      "sourceSha256": "ac993752a654a560ff792e4f44c99d36988952e5db0fe6078e7807712742edcc"
+    },
+    {
+      "args": [
+        "tests/behavioral/lab-boost-queue.cjs",
+        "index.html"
+      ],
+      "code": 0,
+      "signal": null,
+      "ms": 87204,
+      "status": "PASS",
+      "checks": 379,
+      "sourceSha256": "ac993752a654a560ff792e4f44c99d36988952e5db0fe6078e7807712742edcc"
+    },
+    {
+      "args": [
+        "tests/behavioral/offline-catchup.cjs",
+        "index.html"
+      ],
+      "code": 0,
+      "signal": null,
+      "ms": 307798,
+      "status": "pass",
+      "sourceSha256": "ac993752a654a560ff792e4f44c99d36988952e5db0fe6078e7807712742edcc"
+    }
+  ]
+}

@@ -1,0 +1,579 @@
+{
+  "source": "ac993752a654a560ff792e4f44c99d36988952e5db0fe6078e7807712742edcc",
+  "campaign": {
+    "original": {
+      "lastKill": 1982,
+      "prior": 75,
+      "rejections": {
+        "stone": 6111
+      },
+      "masked": 6111,
+      "example": {
+        "seconds": 1073,
+        "id": "stone",
+        "reason": "locked",
+        "available": [
+          {
+            "id": "tide",
+            "cost": 375
+          },
+          {
+            "id": "ember",
+            "cost": 391
+          }
+        ],
+        "rift": 41,
+        "lumen": 1342
+      },
+      "final": {
+        "rift": 60,
+        "max": 60,
+        "kills": 75,
+        "lumen": 2621,
+        "shards": 79,
+        "levels": {
+          "ember": 30,
+          "tide": 15,
+          "stone": 0,
+          "gale": 0,
+          "thorn": 0,
+          "void": 0,
+          "aurora": 0,
+          "titan": 0
+        },
+        "lab": 3,
+        "ascends": 1,
+        "mode": "push"
+      }
+    },
+    "eligible": {
+      "lastKill": 1798,
+      "prior": 75,
+      "rejections": {},
+      "masked": 0,
+      "example": null,
+      "final": {
+        "rift": 60,
+        "max": 60,
+        "kills": 75,
+        "lumen": 611,
+        "shards": 1298,
+        "levels": {
+          "ember": 44,
+          "tide": 29,
+          "stone": 0,
+          "gale": 0,
+          "thorn": 0,
+          "void": 0,
+          "aurora": 0,
+          "titan": 0
+        },
+        "lab": 0,
+        "ascends": 1,
+        "mode": "push"
+      }
+    },
+    "eligibleNoAscend": {
+      "lastKill": 1682,
+      "prior": 59,
+      "rejections": {},
+      "masked": 0,
+      "example": null,
+      "final": {
+        "rift": 60,
+        "max": 60,
+        "kills": 59,
+        "lumen": 611,
+        "shards": 1252,
+        "levels": {
+          "ember": 44,
+          "tide": 29,
+          "stone": 0,
+          "gale": 0,
+          "thorn": 0,
+          "void": 0,
+          "aurora": 0,
+          "titan": 0
+        },
+        "lab": 0,
+        "ascends": 0,
+        "mode": "push"
+      }
+    }
+  },
+  "threeDays": {
+    "leave": {
+      "maxRiftAt8HourIntervals": [
+        1,
+        10,
+        40,
+        60,
+        60,
+        70,
+        70,
+        70,
+        90,
+        90
+      ],
+      "final": {
+        "max": 90,
+        "depth": 89,
+        "mode": "farm",
+        "return": 90,
+        "auto": true,
+        "kill": 7014,
+        "lumen": 25141350.8,
+        "ember": 101,
+        "tide": 86,
+        "stone": 0,
+        "lab": 0
+      }
+    },
+    "push": {
+      "maxRiftAt8HourIntervals": [
+        1,
+        10,
+        40,
+        60,
+        60,
+        70,
+        70,
+        70,
+        90,
+        90
+      ],
+      "final": {
+        "max": 90,
+        "depth": 89,
+        "mode": "farm",
+        "return": 90,
+        "auto": true,
+        "kill": 6933,
+        "lumen": 24505717.4,
+        "ember": 101,
+        "tide": 86,
+        "stone": 0,
+        "lab": 0
+      }
+    },
+    "farmWhenStuck": {
+      "maxRiftAt8HourIntervals": [
+        1,
+        10,
+        10,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "final": {
+        "max": 60,
+        "depth": 59,
+        "mode": "farm",
+        "return": 60,
+        "auto": false,
+        "kill": 20542,
+        "lumen": 5492039.1,
+        "ember": 95,
+        "tide": 80,
+        "stone": 0,
+        "lab": 0
+      }
+    }
+  },
+  "oneChange": {
+    "control": {
+      "departed": {
+        "max": 10,
+        "depth": 9,
+        "mode": "farm",
+        "return": 10,
+        "auto": true,
+        "kill": 887,
+        "lumen": 6710.8,
+        "ember": 21,
+        "tide": 6,
+        "stone": 0,
+        "lab": 0
+      },
+      "returned": {
+        "max": 40,
+        "depth": 39,
+        "mode": "farm",
+        "return": 40,
+        "auto": true,
+        "kill": 1796,
+        "lumen": 195338.4,
+        "ember": 21,
+        "tide": 6,
+        "stone": 0,
+        "lab": 0
+      }
+    },
+    "tapFarm": {
+      "departed": {
+        "max": 10,
+        "depth": 9,
+        "mode": "farm",
+        "return": 10,
+        "auto": false,
+        "kill": 887,
+        "lumen": 6710.8,
+        "ember": 21,
+        "tide": 6,
+        "stone": 0,
+        "lab": 0
+      },
+      "returned": {
+        "max": 10,
+        "depth": 9,
+        "mode": "farm",
+        "return": 10,
+        "auto": false,
+        "kill": 7873,
+        "lumen": 70283.4,
+        "ember": 21,
+        "tide": 6,
+        "stone": 0,
+        "lab": 0
+      }
+    },
+    "tapFarmThenPush": {
+      "departed": {
+        "max": 10,
+        "depth": 10,
+        "mode": "push",
+        "return": 0,
+        "auto": false,
+        "kill": 887,
+        "lumen": 6710.8,
+        "ember": 21,
+        "tide": 6,
+        "stone": 0,
+        "lab": 0
+      },
+      "returned": {
+        "max": 40,
+        "depth": 39,
+        "mode": "farm",
+        "return": 40,
+        "auto": true,
+        "kill": 1796,
+        "lumen": 195338.4,
+        "ember": 21,
+        "tide": 6,
+        "stone": 0,
+        "lab": 0
+      }
+    }
+  },
+  "windows": {
+    "1x": {
+      "startKills": 9,
+      "endKills": 42,
+      "endLumen": 379.3,
+      "mode": "farm"
+    },
+    "2x": {
+      "startKills": 9,
+      "endKills": 42,
+      "endLumen": 379.3,
+      "mode": "farm"
+    },
+    "6x": {
+      "startKills": 9,
+      "endKills": 42,
+      "endLumen": 379.3,
+      "mode": "farm"
+    },
+    "10x": {
+      "startKills": 9,
+      "endKills": 42,
+      "endLumen": 379.3,
+      "mode": "farm"
+    },
+    "12x": {
+      "startKills": 9,
+      "endKills": 42,
+      "endLumen": 379.3,
+      "mode": "farm"
+    },
+    "15x": {
+      "startKills": 9,
+      "endKills": 9,
+      "endLumen": 79,
+      "mode": "push"
+    },
+    "30x": {
+      "startKills": 9,
+      "endKills": 9,
+      "endLumen": 79,
+      "mode": "push"
+    },
+    "60x": {
+      "startKills": 9,
+      "endKills": 9,
+      "endLumen": 79,
+      "mode": "push"
+    }
+  },
+  "fiveMinuteTests": {
+    "original": {
+      "advice": null,
+      "wait": {
+        "passed": false,
+        "seconds": 300,
+        "taps": 0,
+        "upgrades": 0,
+        "cash": 2621,
+        "finalHP": 28185
+      },
+      "tap1": {
+        "passed": false,
+        "seconds": 300,
+        "taps": 300,
+        "upgrades": 0,
+        "cash": 2621,
+        "finalHP": 28185
+      },
+      "tap2": {
+        "passed": false,
+        "seconds": 300,
+        "taps": 600,
+        "upgrades": 0,
+        "cash": 2621,
+        "finalHP": 22707
+      },
+      "tap3": {
+        "passed": false,
+        "seconds": 300,
+        "taps": 900,
+        "upgrades": 0,
+        "cash": 2621,
+        "finalHP": 12392
+      },
+      "tap4": {
+        "passed": false,
+        "seconds": 300,
+        "taps": 1200,
+        "upgrades": 0,
+        "cash": 2621,
+        "finalHP": 2077
+      },
+      "tap5": {
+        "passed": true,
+        "seconds": 233,
+        "taps": 1165,
+        "upgrades": 0,
+        "cash": 2621,
+        "finalHP": 4867
+      },
+      "tap10": {
+        "passed": true,
+        "seconds": 97,
+        "taps": 965,
+        "upgrades": 0,
+        "cash": 2621,
+        "finalHP": 4704
+      },
+      "Pearl": {
+        "passed": false,
+        "seconds": 300,
+        "taps": 0,
+        "upgrades": 0,
+        "cash": 2621,
+        "finalHP": 28183
+      },
+      "Pearl1": {
+        "passed": false,
+        "seconds": 300,
+        "taps": 300,
+        "upgrades": 0,
+        "cash": 2621,
+        "finalHP": 28141
+      },
+      "Pearl2": {
+        "passed": false,
+        "seconds": 300,
+        "taps": 600,
+        "upgrades": 0,
+        "cash": 2621,
+        "finalHP": 18396
+      },
+      "empower": {
+        "passed": false,
+        "seconds": 300,
+        "taps": 0,
+        "upgrades": 6,
+        "cash": 11,
+        "finalHP": 28163
+      },
+      "empower1": {
+        "passed": false,
+        "seconds": 300,
+        "taps": 300,
+        "upgrades": 6,
+        "cash": 11,
+        "finalHP": 28125
+      },
+      "empowerPearl1": {
+        "passed": false,
+        "seconds": 300,
+        "taps": 300,
+        "upgrades": 6,
+        "cash": 11,
+        "finalHP": 23553
+      },
+      "farm60": {
+        "passed": false,
+        "seconds": 360,
+        "taps": 0,
+        "upgrades": 10,
+        "cash": 145,
+        "finalHP": 28346
+      },
+      "farm120": {
+        "passed": false,
+        "seconds": 420,
+        "taps": 0,
+        "upgrades": 16,
+        "cash": 313,
+        "finalHP": 28185
+      },
+      "farm300": {
+        "passed": false,
+        "seconds": 600,
+        "taps": 0,
+        "upgrades": 25,
+        "cash": 1250,
+        "finalHP": 22866
+      },
+      "farm120plus1": {
+        "passed": false,
+        "seconds": 420,
+        "taps": 300,
+        "upgrades": 16,
+        "cash": 313,
+        "finalHP": 14196
+      },
+      "offline": {
+        "passed": false,
+        "seconds": 900,
+        "taps": 0,
+        "upgrades": 21,
+        "cash": 1170.3999999999978,
+        "finalHP": 26317
+      }
+    },
+    "early": {
+      "advice": null,
+      "wait": {
+        "passed": false,
+        "seconds": 300,
+        "taps": 0,
+        "upgrades": 0,
+        "cash": 79,
+        "finalHP": 1194
+      },
+      "tap1": {
+        "passed": true,
+        "seconds": 108,
+        "taps": 108,
+        "upgrades": 0,
+        "cash": 79,
+        "finalHP": 209
+      },
+      "tap2": {
+        "passed": true,
+        "seconds": 39,
+        "taps": 77,
+        "upgrades": 0,
+        "cash": 79,
+        "finalHP": 216
+      },
+      "tap3": {
+        "passed": true,
+        "seconds": 24,
+        "taps": 71,
+        "upgrades": 0,
+        "cash": 79,
+        "finalHP": 209
+      },
+      "tap4": {
+        "passed": true,
+        "seconds": 17,
+        "taps": 67,
+        "upgrades": 0,
+        "cash": 79,
+        "finalHP": 216
+      },
+      "tap5": {
+        "passed": true,
+        "seconds": 14,
+        "taps": 66,
+        "upgrades": 0,
+        "cash": 79,
+        "finalHP": 216
+      },
+      "tap10": {
+        "passed": true,
+        "seconds": 7,
+        "taps": 63,
+        "upgrades": 0,
+        "cash": 79,
+        "finalHP": 216
+      },
+      "empower": {
+        "passed": false,
+        "seconds": 300,
+        "taps": 0,
+        "upgrades": 5,
+        "cash": 7,
+        "finalHP": 1007
+      },
+      "empower1": {
+        "passed": true,
+        "seconds": 66,
+        "taps": 66,
+        "upgrades": 5,
+        "cash": 7,
+        "finalHP": 217
+      },
+      "farm60": {
+        "passed": false,
+        "seconds": 360,
+        "taps": 0,
+        "upgrades": 5,
+        "cash": 7,
+        "finalHP": 1007
+      },
+      "farm120": {
+        "passed": false,
+        "seconds": 420,
+        "taps": 0,
+        "upgrades": 5,
+        "cash": 20,
+        "finalHP": 1007
+      },
+      "farm300": {
+        "passed": true,
+        "seconds": 564,
+        "taps": 0,
+        "upgrades": 7,
+        "cash": 1,
+        "finalHP": 217
+      },
+      "offline": {
+        "passed": false,
+        "seconds": 900,
+        "taps": 0,
+        "upgrades": 6,
+        "cash": 13.299999999999983,
+        "finalHP": 423
+      }
+    }
+  }
+}

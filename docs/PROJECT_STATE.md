@@ -1,6 +1,6 @@
 # Lumenfall — current delivery status
 
-The [publication review of Android 0.2.239](tasks/PUBLICATION_REVIEW_20261213.md) recommends a small private playtest after clarifying leaderboard sharing. The current APK needs a separate Play build. The review documents the Rift 10 and 60 stalls, input and visibility issues, and [16 passing checks](qa/publication-review-20261213/checks.json). No game or release changes.
+The [second publication review of Android 0.2.239](qa/publication-review-20261213/recheck/README.md) recommends disposable test saves until the game protects existing progress during read errors. It documents the Farm retry setting, an interrupted leaderboard removal and three days of simulated idle play. The [first review](tasks/PUBLICATION_REVIEW_20261213.md) covers Play distribution and visuals. No game or release changes.
 
 Tapping a Wisp on the Rift opens its individual upgrades. Back returns to that Wisp. All eight Wisps passed the private Sites gameplay check, and the signed update from 0.2.237 retained both save slots. [Android 0.2.239](https://github.com/xariib/Lumenfall/releases/tag/android-1000239) · [Task and gameplay evidence](tasks/RIFT_WISP_SHORTCUT_001.md) · [Release verification](qa/rift-wisp-shortcut-001/delivery.json)
 
