@@ -4275,7 +4275,7 @@ function synchronizeRecruitmentEntitlements(snapshot){
 }
 function wispRecruitmentRequirementText(sp){
   var g=ENDLESS_PROGRESSION.recruit[sp.id];
-  return 'Rift '+treeWispUnlockDepth(sp)+(g.lab?' · Wisp Ascendancy Lv. '+g.lab:'')+(g.kills?' · '+g.kills+' enemies defeated':'');
+  return 'Rift '+treeWispUnlockDepth(sp)+(g.lab?' · Wisp Ascendancy Lv. '+g.lab:'')+(g.kills?' · '+Amount.min(state.totalKills,g.kills)+'/'+g.kills+' enemies defeated':'');
 }
 function treeNodeUnlocked(node,snapshot){
   var s=snapshot || state;
@@ -7595,6 +7595,11 @@ function wispUpgradeButtonMarkup(sp,key,plan){
   return '<span class="wisp-purchase-title">'+label+'</span>'+(key==='rarity'?purchasePriceMarkup('lumen',plan.cost.lumen,'wisp-upgrade-price')+purchasePriceMarkup('shard',plan.cost.shard,'wisp-upgrade-price'):key==='ultimate'?purchasePriceMarkup('sigil',plan.cost,'wisp-upgrade-price'):purchasePriceMarkup('prism',plan.cost.prism,'wisp-upgrade-price')+purchasePriceMarkup('sigil',plan.cost.sigil,'wisp-upgrade-price'));
 }
 function refreshWispUpgradeButtons(){
+  SPIRITS.forEach(function(sp){
+    if(!ENDLESS_PROGRESSION.recruit[sp.id].kills)return;
+    var note=document.getElementById('wisp-recruit-requirement-'+sp.id);
+    if(note)setLiveText(note,'Requires '+wispRecruitmentRequirementText(sp));
+  });
   var plans={empower:getSpiritBuyPlan,rarity:getWispRarityPlan,module:getWispModulePlan,ultimate:getWispUltimatePlan,mastery:getWispMasteryPlan};
   Object.keys(plans).forEach(function(key){
     els['spirit-list'].querySelectorAll('[data-'+key+']').forEach(function(btn){
@@ -10629,6 +10634,7 @@ function renderEnemyMatchup(now){
   setLiveText(skill,description+' in '+Math.ceil(state.enemyMove.left)+'s');
 }
 var lastBattleDetailsAt=-Infinity;
+var openingGift=0;
 function updateBattleFast(live){
   // HP and charge keep the combat cadence. Advice and static encounter details
   // need at most two refreshes a second; explicit actions refresh immediately.
@@ -10702,6 +10708,16 @@ function updateBattleFast(live){
     var secLeft = Amount.max(0,Amount.round(simulationNextBuffSeconds(buffNow),'ceil'));
     var expiryLabel = state.supportBuffs ? 'next expiry ' : '';
     buffText = ('Boost · passive Wisps + Tap · <strong>+' + pct + '% · ' + expiryLabel + secLeft + 's</strong>');
+  }
+  var wall=bossNow && !enough && state.riftMode==='push' && automatedWallAt(state.depth);
+  if(wall){
+    var advice='Boss outheals party · Farm Rift '+formatRiftNumber(highestFarmableDepth(state.depth));
+    buffText=Amount.gt(buffFactor,1) ? buffText.replace('Boost · passive Wisps + Tap', 'Farm '+formatRiftNumber(highestFarmableDepth(state.depth))+' · Boost') : '<strong>'+advice+'</strong>';
+  }else if(!state.ascendCount && !state.spirits.tide && state.maxDepthEver<=10 && !Amount.gt(buffFactor,1)){
+    var goal=ENDLESS_PROGRESSION.recruit.tide,tide=SPIRITS.find(function(sp){return sp.id==='tide';});
+    if(!state.totalTaps && state.depth===1)buffText='<strong>Tap the enemy to attack</strong>'+(openingGift?' · Gift +'+openingGift+' Comets':'');
+    else if(!wispRecruitmentUnlocked(tide))buffText='Tide · Rift '+Math.min(state.maxDepthEver,goal.depth)+'/'+goal.depth+' · '+Amount.min(state.totalKills,goal.kills)+'/'+goal.kills+' foes defeated';
+    else buffText='<strong>Recruit Tide in Wisps · '+formatRiftNumber(spiritCost(tide))+' Lumen</strong>';
   }
   if(els['buff-indicator'].innerHTML!==buffText) els['buff-indicator'].innerHTML=buffText;
   els['buff-indicator'].classList.toggle('is-active',Amount.gt(buffFactor,1));
@@ -16273,11 +16289,10 @@ function init(){
       saveState();
       if(pendingDailyReward && pendingDailyReward.reward){
         var welcomeComets = pendingDailyReward.reward.comets||0;
-        if(welcomeComets>0) showToast('Welcome gift — +'+welcomeComets+' Comets');
+        if(welcomeComets>0){openingGift=welcomeComets;updateBattleFast();}
       }
       pendingDailyReward = null;
       pendingDailyRewardQueue = [];
-      showRiftMilestone('FIRST GOAL','Reach Rift 5 · Defeat 25 enemies','Recruit Tide Sprite in Wisps','#3aa0c9',4500);
       initAppUpdater();
     });
   } else {
