@@ -3471,7 +3471,8 @@
       <details class="card" id="leaderboard">
         <summary>Leaderboard</summary>
         <div class="board-body">
-          <div class="board-controls" role="group" aria-label="Leaderboard views">
+          <p class="board-note">Scores are reported by players’ devices and are unverified. No prizes are awarded.</p>
+          <div class="board-controls" id="board-views" role="group" aria-label="Leaderboard views">
             <button type="button" id="board-all" aria-pressed="true">All Players</button>
             <button type="button" id="board-friends" aria-pressed="false">Friends</button>
             <button type="button" id="board-self">My build</button>
@@ -3487,6 +3488,10 @@
           <section id="board-profile" hidden aria-label="Player build"></section>
           <p class="board-note" role="status" id="board-message"></p>
           <button type="button" id="board-retry" hidden>Retry</button>
+          <details id="board-removal" hidden><summary>Stop sharing</summary>
+            <p class="board-note">Remove this profile and its friendships. This does not reset your game.</p>
+            <button type="button" id="board-leave">Leave leaderboard</button>
+          </details>
         </div>
       </details>
       <div class="card daily-card" id="daily-card">
@@ -3576,12 +3581,17 @@
           <button class="reset-btn" id="reset-btn">Reset Save</button>
         </div>
         <div class="reset-confirm-row" id="reset-confirm-row" style="display:none;">
-          <div class="reset-warning">This permanently deletes every Wisp, Rarity tier, Rift Forge upgrade, Research Project, Prism, Motes, Comet and Deed. This cannot be undone.</div>
+          <div class="reset-warning">This permanently erases your local progress. Your leaderboard record, friendships and sharing choice stay. To remove your profile first, go to Deeds → Leaderboard → Stop sharing.</div>
           <div class="reset-confirm-actions">
             <button class="mini-btn" id="reset-cancel-btn">Cancel</button>
-            <button class="reset-btn" id="reset-confirm-btn">Yes, delete everything</button>
+            <button class="reset-btn" id="reset-confirm-btn">Delete local save</button>
           </div>
         </div>
+        <details class="board-note"><summary>Privacy and leaderboards</summary>
+          <p>Lumenfall stores game progress on this device. A backup code contains your progress. Keep it private. It does not include your leaderboard identity.</p>
+          <p>Joining sends a random installation identity, highest Rift cleared and current build to the leaderboard. All players can see your alias, code, score, formation, Wisps and upgrades. Friend requests and connections are stored to show your friends list. Changes sync while connected.</p>
+          <p>To delete the profile and friendships, choose Deeds → Leaderboard → Stop sharing. Keep this installation until removal is confirmed. Resetting progress or uninstalling does not remove a profile. Android also connects to GitHub for app updates.</p>
+        </details>
         <div class="fine-print">Lumenfall is an original idle RPG by xaribapps. Settings and Encyclopedia do not pause combat — your Wisps keep fighting behind this window.</div>
       </div>
 
@@ -15756,7 +15766,7 @@ function setupLeaderboard(){
   var api='https://lumenfall-leaderboard.xarib.chatgpt.site/v1/'+(isTest?'test':'live');
   var key='lumenfall_leaderboard_'+(isTest?'test':'live')+'_v1';
   var token='',myId='',revision=0,lastSent='',syncing=null,busy=false,nextAttempt=0,delay=30000;
-  var view='all',offset=0,selected='',generation=0,disabled=false;
+  var view='all',offset=0,selected='',generation=0,removing=false;
   function el(id){return document.getElementById('board-'+id);}
   function node(parent,tag,text,cls){
     var child=document.createElement(tag);if(cls)child.className=cls;
@@ -15773,16 +15783,50 @@ function setupLeaderboard(){
   }
   function readIdentity(){
     var saved=localStorage.getItem(key);
-    if(saved==='off'){disabled=true;return;}
-    if(!/^[a-f0-9]{64}$/.test(saved||'')){
-      var bytes=window.crypto.getRandomValues(new Uint8Array(32));
-      saved=Array.prototype.map.call(bytes,function(b){return ('0'+b.toString(16)).slice(-2);}).join('');
-      localStorage.setItem(key,saved);
+    // Bare identities predate explicit consent. Keep them available for removal.
+    var match=/^(?:(joined|removing):)?([a-f0-9]{64})$/.exec(saved||'');
+    var id=match ? match[2] : '';
+    if(token!==id){token=id;myId='';revision=0;lastSent='';}
+    return match ? match[1]||'legacy' : 'off';
+  }
+  function joinBoard(){
+    try{
+      var choice=readIdentity();
+      if(choice==='removing'||removing||busy)return;
+      if(!token){
+        var bytes=window.crypto.getRandomValues(new Uint8Array(32));
+        token=Array.prototype.map.call(bytes,function(b){return ('0'+b.toString(16)).slice(-2);}).join('');
+      }
+      localStorage.setItem(key,'joined:'+token);
+      selectView('all');
+    }catch(e){message('Could not save your sharing choice. Check device storage.',true);}
+  }
+  function sharingAllowed(){
+    return !removing && !!token && localStorage.getItem(key)==='joined:'+token;
+  }
+  function stopUploads(){
+    generation++;
+    selected='';lastSent='';myId='';revision=0;
+    el('views').hidden=el('directory').hidden=el('removal').hidden=true;
+    el('profile').hidden=false;
+    el('profile').textContent='';
+    el('rows').textContent='';
+    el('removal').open=false;
+  }
+  function showChoice(choice){
+    stopUploads();
+    if(choice==='removing'||removing){
+      message('Sharing stopped. Profile removal is pending. Reconnect and retry before uninstalling.',!busy);
+      return;
     }
-    token=saved;
+    el('removal').hidden=choice!=='legacy';
+    node(el('profile'),'p','Joining shares a device identity, your highest Rift and current build. All players can see your alias, code, score, Wisps and upgrades. Changes sync automatically. Leave anytime under Stop sharing.','board-note');
+    action(el('profile'),'Join leaderboard',joinBoard);
+    message(choice==='legacy'?'Sync paused. Your old profile may still be visible. Join to resume or choose Stop sharing to remove it.':'Sharing is off.',false);
   }
   function request(method,path,body){
     return new Promise(function(resolve,reject){
+      if(!(method==='DELETE' && path==='me') && !sharingAllowed())throw Error('Sharing is off.');
       var xhr=new XMLHttpRequest();
       xhr.open(method,api+'/'+path);xhr.timeout=12000;
       xhr.setRequestHeader('Authorization','Bearer '+token);
@@ -15805,8 +15849,7 @@ function setupLeaderboard(){
     syncing=(async function(){
       if(!isAndroid && !isTest)throw Error('Open the Android game or the gameplay Site to see the shared leaderboard.');
       if(!ready())throw Error('Waiting for your save to finish loading.');
-      if(!token)readIdentity();
-      if(disabled)throw Error('Your profile is hidden.');
+      if(!sharingAllowed())throw Error('Sharing is off.');
       var snapshot=leaderboardSnapshot(),signature=JSON.stringify(snapshot);
       if(myId && signature===lastSent)return;
       snapshot.revision=revision;
@@ -15824,8 +15867,13 @@ function setupLeaderboard(){
     return syncing;
   }
   function passiveSync(){
+    if(busy||!ready()||Date.now()<nextAttempt)return;
+    var choice;
+    try{choice=readIdentity();}catch(e){return;}
+    if(choice==='removing'||removing){leaveBoard();return;}
+    if(choice!=='joined')return;
     if(!myId && !state.totalTaps && !state.totalKills && state.maxDepthEver<=1)return;
-    if((isAndroid||isTest) && !disabled && !busy && ready() && Date.now()>=nextAttempt)sync().catch(function(){});
+    sync().catch(function(){});
   }
   function message(text,retry){el('message').textContent=text;el('retry').hidden=!retry;}
   function selectView(next){
@@ -15892,26 +15940,38 @@ function setupLeaderboard(){
     });
     if(focus)heading.focus();
   }
-  function showHidden(){
-    el('directory').hidden=true;el('profile').hidden=false;el('profile').textContent='';
-    message('Your profile is hidden.',false);
-    action(el('profile'),'Join leaderboard',function(){
-      try{localStorage.removeItem(key);disabled=false;token='';selectView('all');}
-      catch(e){message('Device storage is unavailable.',true);}
-    });
-  }
   async function leaveBoard(){
-    if(busy)return;busy=true;
+    if(busy||!token)return;
+    busy=removing=true;
+    showChoice('removing');
+    var pending='removing:'+token,recorded=false;
     try{
-      if(syncing)await syncing;
-      await request('DELETE','me');
-      localStorage.setItem(key,'off');token='';myId='';revision=0;lastSent='';disabled=true;generation++;showHidden();
-    }catch(err){message(err.message,true);}
-    busy=false;
+      localStorage.setItem(key,pending);
+      recorded=true;
+      if(syncing)await syncing.catch(function(){});
+      try{await request('DELETE','me');}
+      catch(err){
+        // A lost response may mean deletion already succeeded.
+        if(err.status!==404||!err.result||err.result.error!=='Player unavailable')throw err;
+      }
+      if(localStorage.getItem(key)===pending)localStorage.setItem(key,'off');
+      token='';removing=false;showChoice('off');
+      message('Leaderboard profile removed. Sharing is off.',false);
+    }catch(err){
+      nextAttempt=Date.now()+30000;
+      message(recorded?'Sharing stopped. Removal pending. Reconnect and retry.':'Could not save your choice. Free device storage and retry before closing the game.',true);
+    }finally{busy=false;}
   }
   async function refresh(focus){
     var stamp=++generation;
     if(!root.open)return;
+    if(isAndroid||isTest){
+      var choice;
+      try{choice=readIdentity();}catch(e){stopUploads();message('Cannot read sharing settings. Retry when storage is available.',true);return;}
+      if(choice==='removing'||removing){if(!busy)leaveBoard();return;}
+      if(choice!=='joined'){showChoice(choice);return;}
+      el('views').hidden=el('removal').hidden=false;
+    }
     el('all').setAttribute('aria-pressed',String(view==='all'));
     el('friends').setAttribute('aria-pressed',String(view!=='all'));
     el('requests').hidden=view==='all';el('requests').textContent=view==='requests'?'Show friends':'Friend requests';
@@ -15931,8 +15991,9 @@ function setupLeaderboard(){
         if(focus)el(view==='all'?'all':'friends').focus();
       }
       message('',false);
-    }catch(err){if(stamp===generation){if(disabled)showHidden();else message(err.message,true);}}
+    }catch(err){if(stamp===generation)message(err.message,true);}
   }
+  el('leave').onclick=leaveBoard;
   root.addEventListener('toggle',function(){if(root.open)refresh();else generation++;});
   el('all').onclick=function(){selectView('all');};el('friends').onclick=function(){selectView('friends');};
   el('self').onclick=function(){openProfile('me');};el('retry').onclick=function(){refresh();};

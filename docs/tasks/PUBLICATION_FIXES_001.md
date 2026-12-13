@@ -9,3 +9,9 @@ First reproduce the read failure on two healthy slots and an older recovery. Req
 On baseline the new regression reproduced level 20 replacing 21. Startup now retries each failed read once. If a necessary key still cannot be read, it stops before the daily grant, game loop or writes. Retry reloads without changing either slot. Only confirmed missing keys count as an empty install. No migration. Source validation, 209 read cases, 72 startup assertions, exploit and economy suites with negative controls and Comet migrations passed. Added the regression to pre-merge validation.
 
 [Private Sites evidence](../qa/publication-fixes-001/save.json) covers six setups including repeated failure through the autosave period, unchanged bytes, [Retry](../qa/publication-fixes-001/blocked.png), recovery-only, older recovery, marker error and new player. Saved HTML 15c99aec, Site source 7e65b95b. Next address leaderboard registration and removal.
+
+## Leaderboard
+
+Joining is explicit. Legacy identities remain available for removal and stay paused until the player chooses. Pending deletion is durable before requests, refuses uploads, retries on reconnect or boot and treats the service's exact absent-player response as successful removal. Reset describes local scope. Scores are labelled unverified, with no competitive rewards. The Settings disclosure explains profile sharing, backup and removal. This is not server-side certification of progress or Play Console submission.
+
+The existing leaderboard suite now runs consent tests against both Android and Site origins. Its SQLite, client and consent cases passed. [Four browser scenarios](../qa/publication-fixes-001/board.json) on the candidate used intercepted traffic only. No live leaderboard records changed.
