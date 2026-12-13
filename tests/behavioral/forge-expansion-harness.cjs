@@ -45,6 +45,7 @@ function app(source, saved, options) {
     queue:autoLabQueueTick,
     power:function(id,l){return wispPower(qaSpirit(id),l===undefined?state.spirits[id]:l);},
     resourcePower:function(id,l){return (typeof wispResourcePower==='function'?wispResourcePower:wispPower)(qaSpirit(id),l===undefined?state.spirits[id]:l);},
+    spiritPlan:function(id){return getSpiritBuyPlan(qaSpirit(id));},
     empowerCost:function(id){return spiritCost(qaSpirit(id));},
     empower:function(id){return buySpirit(qaSpirit(id));},
     startStudy:function(id){return commitStudyStart(LONG_STUDIES.find(function(study){return study.id===id;}));},
