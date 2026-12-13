@@ -72,6 +72,10 @@ driver = driver.slice(0, start) + String.raw`
    for(const [region,depth] of [[0,1],[1,26],[2,51],[3,76],[4,101],[5,126]]){
     await set(depth,'default');await pause(440);
     const art=await ev('(()=>{const e=document.querySelector(".rift-backdrop");return [getComputedStyle(e,"::after").backgroundImage, getComputedStyle(e.querySelector("img")).objectPosition];})()');
+    if(!baseline){
+      const shape=await ev('Array.from(document.querySelectorAll(".region-landmark")).filter(e=>getComputedStyle(e).display!=="none" && Number(getComputedStyle(e).opacity)>.5).map(e=>e.getAttribute("class"))');
+      ok(shape.length===1 && shape[0].includes('region-'+['verge','canopy','glass','observatory','basilica','crown'][region]),'one distinct regional silhouette '+region);
+    }
     composites.push({region,depth,art});
     await shot('region-'+region);
    }

@@ -1875,7 +1875,7 @@
   /* One continuous scenic field extends through HP, Boss status and the Formation. */
   .stage .battle-row{overflow:visible;border-radius:0;}
   .stage .rift-landscape{inset:-30px -4px -14px;border-radius:0;}
-  .stage .region-landmark{opacity:.24;}
+  .stage .region-landmark{opacity:.78;}
   .stage .rift-architecture{opacity:1;}
   .stage .stat-row{position:relative;z-index:1;align-items:stretch;}
   .stage .stat-box{border-color:#35425a88;border-radius:11px;background:linear-gradient(140deg,#26304b77,#131b2c);}
@@ -2363,7 +2363,8 @@
   .theme-info .name,.theme-info .desc,.theme-active-tag{word-wrap:break-word;overflow-wrap:break-word;}
   .theme-active-tag{flex:none;max-width:100%;white-space:normal;line-height:1.4;}
   @media(prefers-reduced-motion:reduce){.cosmetic-aurora,.cosmetic-radiant{animation:none;opacity:1;}}
-  /* One static Rift landscape; theme lighting is independent of regional progression. */
+  /* Keep the shared painting and frame its edges with static regional landmarks. */
+  .rift-backdrop .region-silhouettes{top:0;left:0;opacity:.81;pointer-events:none;}
   #tab-battle .stage{isolation:isolate;--rift-light:#9ebfff;--rift-shade:#6e87d4;}
   #tab-battle .stage .rift-landscape{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;z-index:-1;overflow:hidden;border-radius:inherit;pointer-events:none;}
   .rift-backdrop svg{display:block;width:100%;height:100%;opacity:1;}
@@ -3362,6 +3363,41 @@
       <div class="card stage">
         <div class="rift-landscape rift-backdrop" data-scene="rift" aria-hidden="true">
           <img class="rift-painting" src="branding/art/rift-sanctuary.webp" alt="">
+          <svg class="region-silhouettes" viewBox="0 0 360 540" preserveAspectRatio="none" focusable="false" fill="#09152b" stroke-linejoin="round">
+            <g class="region-landmark region-verge" fill="#ffe4a0">
+              <path d="M22 209l2 7 6 2-6 2-2 7-2-7-6-2 6-2ZM318 304l2 6 5 2-5 2-2 6-2-6-5-2 5-2Z"/>
+              <path d="M22 218 46 258 32 304M318 312 346 270 341 218" stroke="#ffe4a0" stroke-opacity=".46" fill="none"/>
+              <circle cx="46" cy="258" r="2"/><circle cx="32" cy="304" r="2"/><circle cx="346" cy="270" r="2"/>
+            </g>
+            <g class="region-landmark region-canopy" fill="#241425" stroke="#c07e57">
+              <path d="M-5 461Q29 407 14 330T32 195L62 173 35 185 50 131 26 179 8 189 12 142-5 161ZM366 483Q307 396 350 299L337 269 304 237 333 250 318 194 346 248 366 259Z"/>
+              <path fill="#913f32" d="M15 197Q13 156 49 146Q47 179 15 197M32 196Q60 170 81 180Q64 203 32 196M337 249Q305 252 295 215Q324 223 337 249M326 221Q340 200 321 172Q308 195 326 221"/>
+              <path fill="#df874d" d="M42 289q15-9 12-24-14 8-12 24M302 353q-15-9-9-23 13 7 9 23"/>
+            </g>
+            <g class="region-landmark region-glass" stroke="#80efee">
+              <path fill="#12455c" d="M0 464V207L28 265 37 359 65 317 51 438ZM360 450V178L332 241 318 362 291 338 333 444Z"/>
+              <path fill="#238192" d="M0 207 28 265 15 287ZM15 287 37 359 28 265ZM65 317 34 411 37 359ZM360 178 347 284 332 241ZM332 241 318 362 347 284Z"/>
+              <path fill="#9bffff" d="M44 255l5-23 5 15-6 26ZM306 294l7-21 4 14-7 22Z"/>
+            </g>
+            <g class="region-landmark region-observatory" stroke="#95d7ed" fill="none">
+              <g transform="translate(-14 293) rotate(-23)">
+                <circle r="77" stroke="#3b637a" stroke-width="8"/><circle r="72"/><circle r="64" stroke-dasharray="1 6" stroke-width="5"/><ellipse rx="39" ry="78"/><ellipse rx="84" ry="25"/>
+                <circle cx="68" cy="15" r="8" fill="#3ba4c8"/>
+              </g>
+              <path fill="#122945" d="M360 438H297L310 405V296H300Q300 256 342 251V224L347 251H360Z"/>
+              <path d="M310 296H360M319 387V312H329V387M339 387V312H349V387M338 252Q314 265 314 296"/>
+              <path stroke="#6bbedb" stroke-width="4" d="M0 393Q24 382 53 393T109 393M270 407Q300 395 331 407T390 407"/>
+            </g>
+            <g class="region-landmark region-basilica" stroke="#ab8bdb" fill="#160e32">
+              <path d="M0 440V120L27 261 48 187 57 330 76 274 74 436ZM360 440V134L339 234 326 192 306 337 288 307 298 440Z"/>
+              <path fill="#724cb0" d="M11 385V308L18 277 25 308V385ZM32 385V313L42 272 49 313V385ZM317 385V296L325 270 331 296V385ZM339 385V285L347 253 354 285V385Z"/>
+            </g>
+            <g class="region-landmark region-crown" stroke="#fdc084" fill="#32172e">
+              <path d="M-4 393 18 178 38 323 72 268 49 403ZM364 393 342 178 322 323 288 268 311 403Z"/>
+              <path fill="#b14e82" d="M18 219 26 317 18 351 10 317ZM342 219 334 317 342 351 350 317Z"/>
+              <path fill="#ffe1a3" d="M18 143l6 17-6 16-6-16ZM342 143l6 17-6 16-6-16Z"/>
+            </g>
+          </svg>
         </div>
         <div class="rift-heading"><div class="rift-navigation" role="group" aria-label="Rift navigation">
           <button type="button" class="rift-step" id="rift-back-one" aria-label="Previous farming Rift" title="Previous farming Rift; boss Rifts are skipped"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14 6-6 6 6 6"/></svg></button>
@@ -3402,9 +3438,9 @@
                 <g class="cosmetic-pattern cosmetic-radiant"><use href="#rift-ring-radiant"/></g>
               </svg>
               <div class="enemy-glyph" id="enemy-glyph"><svg class="creature-art" viewBox="0 0 160 160" aria-hidden="true"><use href="#creature-prowler"/></svg><svg class="boss-regalia" viewBox="0 0 160 160" aria-hidden="true" fill="var(--creature-color)" stroke="var(--creature-rim)" stroke-width="1.5">
-                <g class="boss-crest boss-crest-regrowth"><path d="M18 116Q3 90 11 61 M142 116Q157 90 149 61"/><path d="M10 78Q1 70 8 60Q17 69 10 78Z M11 99Q4 90 17 84Q20 94 11 99Z M150 78Q159 70 152 60Q143 69 150 78Z M149 99Q156 90 143 84Q140 94 149 99Z" fill="var(--creature-rim)" stroke="var(--creature-eye)"/></g>
-                <g class="boss-crest boss-crest-fractured"><path d="M11 52 17 62 11 72 5 62Z M8 83 14 93 8 103 2 93Z M149 52 155 62 149 72 143 62Z M152 83 158 93 152 103 146 93Z" fill="var(--creature-color)"/><path d="M11 58V66 M8 89V97 M149 58V66 M152 89V97" stroke="var(--creature-eye)"/></g>
-                <g class="boss-crest boss-crest-guardian"><path d="M21 55H9V72 M9 91V110L21 118 M139 55H151V72 M151 91V110L139 118"/><path d="M5 77H15V86H5Z M145 77H155V86H145Z" fill="var(--creature-rim)" stroke="var(--creature-eye)"/></g>
+                <g class="boss-crest boss-crest-regrowth"><path d="M80 29Q54 29 48 14Q67 11 76 23Q68 11 80 4Q92 11 84 23Q93 11 112 14Q106 29 80 29Z" fill="#774525" stroke="#ffda81"/><path d="M80 11 85 18 80 24 75 18Z" fill="#fff1ba" stroke="#cf8737"/><path d="M18 116Q3 90 11 61 M142 116Q157 90 149 61"/><path d="M10 78Q1 70 8 60Q17 69 10 78Z M11 99Q4 90 17 84Q20 94 11 99Z M150 78Q159 70 152 60Q143 69 150 78Z M149 99Q156 90 143 84Q140 94 149 99Z" fill="var(--creature-rim)" stroke="var(--creature-eye)"/></g>
+                <g class="boss-crest boss-crest-fractured"><path d="M80 4 90 17 80 29 70 17ZM56 12 66 16 70 28 59 24ZM104 12 94 16 90 28 101 24Z" fill="#774525" stroke="#ffda81"/><path d="M80 11 85 18 80 24 75 18Z" fill="#fff1ba" stroke="#cf8737"/><path d="M11 52 17 62 11 72 5 62Z M8 83 14 93 8 103 2 93Z M149 52 155 62 149 72 143 62Z M152 83 158 93 152 103 146 93Z" fill="var(--creature-color)"/><path d="M11 58V66 M8 89V97 M149 58V66 M152 89V97" stroke="var(--creature-eye)"/></g>
+                <g class="boss-crest boss-crest-guardian"><path d="M52 11 67 19 80 4 93 19 108 11 98 29 62 29Z" fill="#774525" stroke="#ffda81"/><path d="M80 11 85 18 80 24 75 18Z" fill="#fff1ba" stroke="#cf8737"/><path d="M21 55H9V72 M9 91V110L21 118 M139 55H151V72 M151 91V110L139 118"/><path d="M5 77H15V86H5Z M145 77H155V86H145Z" fill="var(--creature-rim)" stroke="var(--creature-eye)"/></g>
               </svg>
                 <svg class="enemy-ability-art" id="enemy-ability-art" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
                   <g class="ability-dim" fill="#352146" fill-opacity=".72" stroke="#dcafff" stroke-width="2">
