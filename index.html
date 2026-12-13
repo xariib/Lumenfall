@@ -16086,7 +16086,7 @@ function init(){
   var recentTapTimes = [];
   var MAX_TAPS_PER_SEC = 20;
   function guardianInput(e){
-    if(!e.isTrusted) return;
+    if(!e.isTrusted || (e.pointerType!=='touch' && e.button!==undefined && e.button!==0)) return;
     var now = liveMonotonicNow();
     if(now===null)now=Date.now();
     while(recentTapTimes.length && now-recentTapTimes[0]>=1000) recentTapTimes.shift();

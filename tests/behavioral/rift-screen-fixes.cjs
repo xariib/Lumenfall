@@ -132,6 +132,16 @@ driver=driver.slice(0,start)+String.raw`
    await send('Emulation.setDeviceMetricsOverride',{width,height:width===320?640:844,deviceScaleFactor:1,mobile:true});
    await ev("document.documentElement.style.fontSize='16px';prismQa.fixture()");
    const initialTaps=await run('state.totalTaps');
+   const targetPoint=await point('#enemy-stage');
+   for(const trial of [false,true]){
+    if(trial)await run("state.cometTrial={id:'quiet',phase:'active',failed:false,target:15}");
+    for(const button of ['right','middle']){
+     for(const type of ['mousePressed','mouseReleased'])await send('Input.dispatchMouseEvent',{type,...targetPoint,button,clickCount:1});
+     ok(await run('state.totalTaps')===initialTaps,button+' click must not attack');
+     if(trial)ok(await run('state.cometTrial.failed===false'),button+' click must preserve Quiet Guardian');
+    }
+   }
+   await run('state.cometTrial=null');
    await ev("document.getElementById('enemy-stage').click()");
    ok(await run('state.totalTaps')===initialTaps,'page-generated clicks cannot earn manual attacks');
    await ev("window.riftInputTime=1;Object.defineProperty(performance,'now',{configurable:true,value:()=>window.riftInputTime});document.getElementById('enemy-stage').focus()");
