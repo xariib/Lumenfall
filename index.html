@@ -7006,11 +7006,16 @@ function announcePersistenceStatus(repeatBlocked){
   }
   if(recoveredFromRecovery) showToast('Recovered your last known-good save.');
 }
+// A thrown read is not proof of an empty slot. Retry once before stopping boot.
+function readStartupKey(key){
+  try{ return localStorage.getItem(key); }
+  catch(e){ return localStorage.getItem(key); }
+}
 function readPersistedSlot(key){
   var raw;
-  try{ raw = localStorage.getItem(key); }
+  try{ raw = readStartupKey(key); }
   catch(e){ return {raw:null,state:null,error:persistenceError('storage-read-failed','Stored save data could not be read')}; }
-  if(!raw) return {raw:null,state:null,error:null};
+  if(raw===null) return {raw:null,state:null,error:null};
   try{ return {raw:raw,state:parsePersistedState(raw,key),error:null}; }
   catch(e){ return {raw:raw,state:null,error:e}; }
 }
@@ -7026,14 +7031,16 @@ function repairPrimaryFromRecovery(recovered){
 function preserveCometPrimary(slot){
   return slot.error && (slot.error.code==='invalid-comet-claims' || slot.error.code==='invalid-comet-state' || slot.error.code==='invalid-astral-state' || slot.error.code==='invalid-command-refund');
 }
+var startupReadFailed=false;
+function stopUnreadableSave(){
+  startupReadFailed=true;
+  setPersistenceBlocked('Storage could not be read. Your saves have not been changed.');
+  return null;
+}
 function loadState(){
   var resetMarker = null;
-  try{ resetMarker = localStorage.getItem(RESET_PENDING_KEY); }
-  catch(e){
-    setPersistenceBlocked('Browser storage is unavailable.');
-    isNewGame = true;
-    return freshState();
-  }
+  try{ resetMarker = readStartupKey(RESET_PENDING_KEY); }
+  catch(e){ return stopUnreadableSave(); }
 
   if(resetMarker==='1'){
     try{
@@ -7047,8 +7054,10 @@ function loadState(){
 
   var primary = readPersistedSlot(SAVE_KEY);
   if(primary.state) return primary.state;
+  if(primary.error && primary.error.code==='storage-read-failed')return stopUnreadableSave();
 
   var recovery = readPersistedSlot(RECOVERY_SAVE_KEY);
+  if(recovery.error && recovery.error.code==='storage-read-failed')return stopUnreadableSave();
   if(recovery.state){
     recoveredFromRecovery = true;
     if(primary.error && primary.error.code==='unsupported-future-schema'){
@@ -7063,7 +7072,7 @@ function loadState(){
     return recovery.state;
   }
 
-  if(!primary.raw && !recovery.raw){
+  if(primary.raw===null && recovery.raw===null){
     isNewGame = true;
     return freshState();
   }
@@ -15942,6 +15951,19 @@ function setupLeaderboard(){
 function init(){
   cacheEls();
   state = loadState();
+  if(startupReadFailed){
+    var cover=document.querySelector('.startup-loading');
+    cover.querySelector('span').textContent='Could not read your save. Your progress has not been changed.';
+    cover.style.cssText='padding:24px;text-align:center;line-height:1.5;overflow:auto';
+    var retry=document.createElement('button');
+    retry.type='button';
+    retry.className='primary-btn';
+    retry.textContent='Retry loading save';
+    retry.onclick=function(){location.reload();};
+    cover.appendChild(retry);
+    retry.focus();
+    return;
+  }
   beginSaveHistory(isNewGame);
   resetLiveClock();
   labMultiplier = state.savedLabMultiplier;
