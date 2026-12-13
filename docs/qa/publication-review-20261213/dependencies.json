@@ -1,0 +1,60 @@
+{
+  "npm": "11.6.2",
+  "productionOnly": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "full": {
+    "info": 0,
+    "low": 0,
+    "moderate": 4,
+    "high": 0,
+    "critical": 0,
+    "total": 4
+  },
+  "developmentEntries": [
+    "@capacitor/assets",
+    "css-select",
+    "css-what",
+    "node-html-parser"
+  ],
+  "openDependabotByManifest": {
+    "mobile/package-lock.json": {
+      "medium_development": 1
+    },
+    "docs/recovery/2026-10-07/runtime/RUNTIME/QA_04_05/BASE_SOURCES/mobile/package-lock.json": {
+      "medium_development": 8,
+      "high_development": 21,
+      "critical_development": 1,
+      "critical_runtime": 1
+    },
+    "docs/recovery/2026-10-07/runtime/CORE_01_06/RUNTIME_SOURCES/package-lock.json": {
+      "medium_development": 8,
+      "high_development": 21,
+      "critical_development": 1,
+      "critical_runtime": 1
+    },
+    "docs/handoffs/02_08/2026-10-07/SOURCE/mobile/package-lock.json": {
+      "medium_development": 8,
+      "high_development": 21,
+      "critical_development": 1,
+      "critical_runtime": 1
+    },
+    "docs/handoffs/02_08/2026-10-07/RUNTIME_BASELINE/package-lock.json": {
+      "medium_development": 8,
+      "high_development": 21,
+      "critical_development": 1,
+      "critical_runtime": 1
+    },
+    "docs/handoffs/01_06/2026-10-07/latest-review/RUNTIME_SOURCES/package-lock.json": {
+      "medium_development": 8,
+      "high_development": 21,
+      "critical_development": 1,
+      "critical_runtime": 1
+    }
+  }
+}
