@@ -47,3 +47,7 @@ The live manifest reproduced four moderate development entries and zero producti
 ## PR feedback
 
 The first full UI sweep passed the visual audit (2,307 checks, 16 profiles) and all 1,399 enemy framing checks with both negative controls. Six hosted startup fault profiles passed. Two Auto returns reached Rift 40 and one deliberate Stay reached 10. All 45 tab switches succeeded. The next pre-merge run caught two regressions. Moved the forecast just below Empower so wrapping cannot shift the purchase target (27,840 stationary checks), and moved the retreat deadline adjustment into the policy so the shared exact clock and embedded runtime remain identical. 94 cycle checks, 588 pacing checks with controls and all four eight-hour reference states passed on HTML 31e67721. Final Site source d3131769. Repeat acceptance and verify the release on the integrated revision.
+
+## Roster scroll correction
+
+The next pre-merge suite passed, but Shared UI caught a name above the visible area when the browser centered Bench at 320 pixels and double text size. Reproduced locally, then placed the roster toggle under its portrait. [The same fixture](../qa/publication-fixes-001/scroll.png) now keeps the name in view. HTML 227b7b22 passed 8,077 shared layout checks across 12 profiles and all three negative controls, 27,840 Wisp card checks, 632 permanent progression checks, all four independent eight-hour states and the targeted save, ranking, campaign, damage and pacing suites. Deployed Site source 17b8df00 for final testing.
