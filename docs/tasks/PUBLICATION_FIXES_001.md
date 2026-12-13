@@ -39,3 +39,7 @@ The [opening](../qa/publication-fixes-001/hint320.png) keeps the enemy visible. 
 ## Readability and art
 
 The compact region line prioritizes the Echo number with the full description accessible. [Large text](../qa/publication-fixes-001/big320.png) passed at [three sizes and widths](../qa/publication-fixes-001/type2.json), including all eight management views at double size. Party glyphs show the actual damage factor with spoken matchup names. Wisp contribution and light controls passed 1,306 checks. Six static foregrounds share the existing landscape. Trait crests distinguish bosses. Compared [Glass](../qa/publication-fixes-001/region-2.png) with [Drowned](../qa/publication-fixes-001/region-3.png). Regional and boss checks passed 235 assertions. Regenerated the independent one-second reference for HTML 3012a8d8. All four eight-hour full states matched, only the source digest changed. Private Site d34200d7 deployed for final gameplay checks. Next run the full PR gates.
+
+## Android development dependencies
+
+The live manifest reproduced four moderate development entries and zero production advisories. Applied a targeted css-what 8.1.0 override under css-select 4.3.0. Kept all unrelated lock metadata and archived packages unchanged. Clean Node 22.23.5 installation, selector query, Capacitor add and sync, generation of 123 Android asset files, APK and Play negative controls passed. npm audit on that installation and the mobile lockfile both reported zero. The Android toolchain uses Node 22. The new parser requires Node 20.19 or later.
