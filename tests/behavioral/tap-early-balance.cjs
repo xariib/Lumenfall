@@ -17,6 +17,20 @@ if(process.env.TAP_BALANCE_MUTANT){const id=process.env.TAP_BALANCE_MUTANT;asser
 function game(source=html,saved){return F.app(source,saved,{clockDate:true,retainWrites:false});}
 function encounter(q,depth=1){const s=q.fresh();s.depth=s.maxDepthEver=depth;s.lastSeen=F.CLOCK;s.questDay=q.day();q.set(s);q.restoreEnemy();}
 function tapsToFirstKill(source){const {q}=game(source);encounter(q);let taps=0;while(!q.get().totalKills&&taps<30){q.manualTap();taps++;}return {taps,depth:q.get().depth};}
+// Compare each preview to the actual charge and combat result, including new recruits.
+for(const depth of [1,10,60]){
+ const x=game(),q=x.q,s=q.fresh();Object.assign(s,{depth,maxDepthEver:Math.max(depth,5),lumen:1e10,totalKills:100,questDay:q.day()});
+ q.set(s);q.restoreEnemy();
+ for(const id of Array(25).fill('ember').concat(['tide','tide'])){
+   const before=JSON.stringify(q.get()),writes=x.writes.length;
+   const predicted=q.forecast(id);
+   eq(JSON.stringify(q.get()),before,'forecast never alters save');
+   eq(x.writes.length,writes,'no forecast writes');
+   ok(q.empower(id),'forecasted purchase');
+   near(predicted.tap,q.tap(),'next tap at Rift '+depth);
+   near(predicted.dps,q.idle(),'passive team DPS at Rift '+depth);
+ }
+}
 const opening={before:tapsToFirstKill(prior),after:tapsToFirstKill(html)};
 eq(opening.before.taps,14,'historical opening takes fourteen taps');
 eq(opening.after.taps,4,'opening clears in four taps');eq(opening.after.depth,2,'real tap kill advances to Rift2');

@@ -1785,6 +1785,8 @@
   #tab-spirits .hero-top{margin-bottom:6px;flex-wrap:wrap;}
   #tab-spirits .hero-id{min-width:min-content;}
   .wisp-empower-action{width:100%;min-width:44px;min-height:44px;margin:8px 0;display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:8px;flex-wrap:nowrap;white-space:nowrap;}
+  .empower-preview{font-size:.72rem;line-height:1.35;color:#a5e9bc;text-align:center;overflow-wrap:anywhere;margin:3px 0;}
+  .empower-preview.tap-decreases{color:#ffdc94;}
   .wisp-empower-action:not(:disabled){border-color:var(--lumen);color:var(--lumen);}
   .wisp-progression{border-top:1px solid var(--line);margin-top:4px;}
   .wisp-progression>summary,.wisp-progression-title{min-height:44px;padding:12px 0;margin:0;font-size:.75rem;color:var(--ink-dim);font-weight:700;}
@@ -8838,13 +8840,36 @@ function treeMentorAfterPaid(sp){
   });
   if(recipient) state.spirits[recipient.id]=Math.min(10000,state.spirits[recipient.id]+rank);
 }
+function applyEmpowerLevels(sp,plan){
+  state.spirits[sp.id]=Amount.add(state.spirits[sp.id],plan.levels);
+  reconcileFormationRebuild(state);
+  treeMentorAfterPaid(sp);
+}
+function addNewRecruit(sp,plan,rebuilding){
+  if(rebuilding || !plan.wasZero)return;
+  var members=chosenFormationMembers();
+  if(members.length<treeFormationCapacity() && members.indexOf(sp.id)===-1)commitFormationMembers(members.concat(sp.id));
+}
+function empowerForecast(sp,plan,buff){
+  if(!plan.levels)return null;
+  var original=state,rebuilding=!!state.formationRebuild;
+  // Project only level, mentor and party changes. Never charge, track or save.
+  try{
+    state=Object.assign({},original,{
+      spirits:Object.assign({},original.spirits),
+      formationPresets:Object.assign({},original.formationPresets),
+      cometTrial:original.cometTrial && Object.assign({},original.cometTrial)
+    });
+    applyEmpowerLevels(sp,plan);
+    addNewRecruit(sp,plan,rebuilding);
+    return {tap:currentWispDamageFactor(state.depth)===0?0:guardianTapDamageAt(state.depth,buff),dps:idleDps(buff)};
+  }finally{state=original;}
+}
 function treePaidEmpower(sp,plan){
   if(!plan || !plan.affordable || state.spirits[sp.id]!==plan.level || !forgeExactDebit(state.lumen,plan.cost)) return false;
   state.lumen=debitAmount(state.lumen,plan.cost);
-  state.spirits[sp.id]=Amount.add(state.spirits[sp.id],plan.levels);
+  applyEmpowerLevels(sp,plan);
   trackDaily('empowers');
-  reconcileFormationRebuild(state);
-  treeMentorAfterPaid(sp);
   return true;
 }
 function buySpirit(sp){
@@ -8854,10 +8879,7 @@ function buySpirit(sp){
   var rebuilding=!!state.formationRebuild && state.formationRebuild.members.length>0,changed=[];
   if(!forgeCommitPaidMutation(function(){
     treePaidEmpower(sp,plan);
-    var members=chosenFormationMembers();
-    if(!rebuilding && plan.wasZero && members.length<treeFormationCapacity() && members.indexOf(sp.id)===-1){
-      commitFormationMembers(members.concat(sp.id));
-    }
+    addNewRecruit(sp,plan,rebuilding);
     validateCometTrialParty(state);
     changed=applyAchievementChecks();
   })) return false;
@@ -10955,6 +10977,20 @@ function wispDamageMarkup(sp){
     (sp.id==='ember'?' Ember’s direct damage grows more slowly after Lv. 75. Its Formation Bonds benefit the team.':'')+'</p>'+
     '</section></div>';
 }
+function forecastNumber(n){
+  return !Amount.wide(n) && n<1000 ? String(Math.round(n*100)/100) : formatRiftNumber(n);
+}
+function renderEmpowerForecasts(){
+  var buff=simulationBuffMult(gameplayNowMs()),tap=tapDamage(),dps=idleDps(buff);
+  SPIRITS.forEach(function(sp){
+    var el=document.getElementById('empower-preview-'+sp.id);
+    if(!el)return;
+    var after=empowerForecast(sp,getSpiritBuyPlan(sp),buff);
+    if(!after){setLiveText(el,'');return;}
+    setLiveText(el,'Tap '+forecastNumber(tap)+' → '+forecastNumber(after.tap)+' · Party DPS '+forecastNumber(dps)+' → '+forecastNumber(after.dps));
+    el.classList.toggle('tap-decreases',Amount.lt(after.tap,tap));
+  });
+}
 function renderWispDamage(){
   if(!els['spirit-list']) return;
   var buffFactor=simulationBuffMult(gameplayNowMs());
@@ -10979,6 +11015,7 @@ function renderWispDamage(){
 }
 var wispRoleLastRenderMs=0;
 function renderWispRoles(){
+  renderEmpowerForecasts();
   if(!els['spirit-list']) return;
   var roleView=captureWispActionView();
   wispRoleLastRenderMs=Date.now();
@@ -11185,6 +11222,11 @@ function arrangeWispCards(){
     manage.addEventListener('click',function(){openWispManagement(id);});actions.appendChild(manage);
     ['.wisp-progression','.wisp-role-readout','.wisp-damage-summary'].forEach(function(selector){var el=card.querySelector(selector);if(el)management.appendChild(el);});
     var auto=card.querySelector('[data-empower-queue]');if(auto&&!managing)management.insertBefore(auto,management.firstChild);
+    if(empower && (state.spirits[id]||0)<10000){
+      var preview=document.createElement('div');
+      preview.className='empower-preview';preview.id='empower-preview-'+id;
+      empower.setAttribute('aria-describedby',preview.id);card.appendChild(preview);
+    }
     card.appendChild(actions);card.appendChild(management);
   });
 }

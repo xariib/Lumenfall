@@ -57,6 +57,7 @@ function app(source, saved, options) {
     supportProfile:function(id){return supportAbilityProfile(qaSpirit(id));},
     buff:simulationBuffMult,averageBuff:averageSupportBuffMult,chip:chipEffectivePower,
     supportDescription:function(id){return forgeAbilityDescription(qaSpirit(id));},ultimateDescription:function(id){return ultimateEffectText(qaSpirit(id));},
+    forecast:function(id){var sp=qaSpirit(id);return empowerForecast(sp,getSpiritBuyPlan(sp),simulationBuffMult(gameplayNowMs()));},idle:function(){return idleDps();},
     passive:passiveWispDpsAt,tap:tapDamage,tapAt:guardianTapDamageAt,
     regen:bossRegenRate,bossAbility:bossAbilityDamageMult,bossTap:bossTapDamageMult,formationDamage:formationContextDamageMult,
     fill:fillRateMult,cycle:abilityCycleSeconds,dps:sustainedCombatDps,sustained:sustainedCombatDps,estimatedBoss:estimatedBossKillSeconds,enemyHp:enemyHpFor,
