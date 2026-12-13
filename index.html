@@ -6543,6 +6543,8 @@ function normalizeCurrentSave(input,retainRecruitmentRefund,initializeSwiftRefun
   if(!out.owned.autoascend) out.autoAscendEnabled = false;
 
   out.enemyDepth = nonNegativeInt(source.enemyDepth,fresh.enemyDepth);
+  if(out.riftMode==='push' && out.enemyDepth===out.depth && Number.isSafeInteger(source.wallAwayMs) &&
+     source.wallAwayMs>0 && source.wallAwayMs<=OFFLINE_BOSS_RETREAT_GRACE_SEC*1000)out.wallAwayMs=source.wallAwayMs;
   out.enemyMaxHp = persistedAmount(source.enemyMaxHp,fresh.enemyMaxHp);
   out.enemyHp = persistedAmount(source.enemyHp,fresh.enemyHp);
   if(Amount.gt(out.enemyMaxHp,0)) out.enemyHp = Amount.min(out.enemyHp,out.enemyMaxHp);
@@ -8400,6 +8402,7 @@ function enemyNameFor(depth){
 }
 
 function spawnEnemy(rollLuminous){
+  delete state.wallAwayMs;
   recentEnemyHeal=null;
   if(state.lightPresets)state.enemyMove=makeEnemyMove(state.depth,state);
   state.cometMeteorUsed=false;state.cometCalled=false;
@@ -13558,15 +13561,19 @@ function automatedWallAt(depth){
   if(isBoss(depth))return forgeBossPolicyActive() ? forgeBossAssessment(depth).verdict==='wall' : !isFinite(estimatedBossKillSeconds(depth));
   return !!state.enemyMove && state.enemyMove.fullHeals>=2 && healingWallVerdict(depth)==='wall';
 }
+function retreatReadyAt(policy){
+  // spawnEnemy clears the credit before the next encounter.
+  return policy.bossRetreatNotBeforeMs-(state.wallAwayMs||0);
+}
 function simulationNextBossRetreatSeconds(nowMs,policy){
   if(!policy.allowBossRetreat || state.riftMode==='farm' || !automatedWallAt(state.depth)) return Infinity;
-  return Math.max(0,(policy.bossRetreatNotBeforeMs-nowMs)/1000);
+  return Math.max(0,(retreatReadyAt(policy)-nowMs)/1000);
 }
 function simulationMaybeRetreatFromBoss(policy,summary,nowMs){
   if(!policy.allowBossRetreat || state.riftMode==='farm') return false;
   // Keep the selected Push encounter during a brief screen lock. The same
-  // uninterrupted offline grace applies to a boss and a repeatedly full healer.
-  if(nowMs+SIM_EPS*1000 < policy.bossRetreatNotBeforeMs) return false;
+  // cumulative offline grace applies to a boss and a repeatedly full healer.
+  if(nowMs+SIM_EPS*1000 < retreatReadyAt(policy)) return false;
   if(!automatedWallAt(state.depth))return false;
   if(state.depth<=1) return false;
   state.farmReturnDepth = state.depth;
@@ -14411,7 +14418,7 @@ var createEndlessCycleRuntime=function createEndlessCycleRuntime(summary,policy,
     var key=resourceFallback||plan&&plan.passive?baseKey:exactKey;
     if(!plan||key!==(resourceFallback?plan.baseKey:plan.key)||Amount.gt(state.lumen,plan.cap))return null;
     if(policy.allowBossRetreat&&!plan.passiveBossSafe&&Number.isFinite(policy.bossRetreatNotBeforeMs)){
-      var retreat=clock.latticeUntil(policy.bossRetreatNotBeforeMs);if(Amount.le(retreat.ticks,0))return null;retreat.strict=true;if(clock.compareDuration(retreat,budget)<=0)budget=retreat;
+      var retreat=clock.latticeUntil(retreatReadyAt(policy));if(Amount.le(retreat.ticks,0))return null;retreat.strict=true;if(clock.compareDuration(retreat,budget)<=0)budget=retreat;
     }
     var period=cycleLatticeClock(Amount,plan.records.map(function(r){return r.intervals;}),budget,latticeMemo),maximum=period.cycles;
     if(budget.strict&&Amount.cmp(period.remaining.ticks,0)===0)maximum=Amount.max(0,Amount.exactSub(maximum,1));
@@ -15484,10 +15491,18 @@ function offlineProcessingClock(){
 }
 function* offlineProgressSteps(now,lastSeen,elapsedSec,effectiveSec,processingStart){
   var historyStart=historyBefore(false);
+  // Carry only the retreat delay across short check-ins on this encounter.
+  // Never replay combat, rewards or paid work from an earlier absence.
+  var encounter=state.depth, blocked=state.riftMode==='push' && automatedWallAt(encounter);
+  var prior=blocked ? Math.min(state.wallAwayMs||0,offlineBossRetreatGraceSeconds()*1000) : 0;
+  if(!blocked)delete state.wallAwayMs;
   var sim = yield* advanceAuthoritativeTime(effectiveSec,{
     kind:'offline',visual:false,clockStartMs:lastSeen,
     offlineWindowStartMs:lastSeen,resumable:true
   });
+  if(blocked && state.riftMode==='push' && !sim.kills && !sim.retreated && state.depth===encounter && automatedWallAt(encounter)){
+    state.wallAwayMs=Math.min(offlineBossRetreatGraceSeconds()*1000,Math.floor(prior+effectiveSec*1000));
+  }else delete state.wallAwayMs;
   // Combat and its automation stop at the farming cap. Paid Lab work and
   // explicitly enabled research/boost queues use the rest of the absence.
   if(elapsedSec>effectiveSec){

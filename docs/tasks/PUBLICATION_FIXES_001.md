@@ -23,3 +23,7 @@ Ported the API 36 unsigned candidate and artifact inspection from #63 at a50cc48
 ## Farm intent
 
 Farm now identifies Auto and Stay. A second press opens an explicit choice, preserving intent through cancellation, Back and reload. Selecting a depth deliberately pins it. The state-transition and negative tests passed. The full Rift screen test passed 787 checks. [Browser test](../qa/publication-fixes-001/farm.json) repeated switches on three viewports including a short landscape screen. Suppressed overlapping notifications while choosing.
+
+## Short returns
+
+Repeated short returns to the same blocked encounter now carry the offline retreat delay. A new enemy clears it. The combat clock and reward interval stay unchanged. Caught a normalization dependency on live Tree state and replaced it with a fixed validation limit. 535 checks plus negative controls passed, including repeated cold starts from 5 to 300 seconds, malformed counters and retry after a failed primary write. All [eight schedules](../qa/publication-fixes-001/windows.json) now yield 42 kills and 379.3 Lumen. Full offline suite running. The unsigned candidate workflow for 34719a62 passed in run 49176314525.
