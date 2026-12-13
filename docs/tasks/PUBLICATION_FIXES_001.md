@@ -51,3 +51,7 @@ The first full UI sweep passed the visual audit (2,307 checks, 16 profiles) and 
 ## Roster scroll correction
 
 The next pre-merge suite passed, but Shared UI caught a name above the visible area when the browser centered Bench at 320 pixels and double text size. Reproduced locally, then placed the roster toggle under its portrait. [The same fixture](../qa/publication-fixes-001/scroll.png) now keeps the name in view. HTML 227b7b22 passed 8,077 shared layout checks across 12 profiles and all three negative controls, 27,840 Wisp card checks, 632 permanent progression checks, all four independent eight-hour states and the targeted save, ranking, campaign, damage and pacing suites. Deployed Site source 17b8df00 for final testing.
+
+## Compact card correction
+
+The compact-card gate measured a default height of 229.53 pixels after the scroll correction. Kept the stacked control for large text and the smaller side-by-side layout for normal text. [Standard card](../qa/publication-fixes-001/compact.png) and [scaled card](../qa/publication-fixes-001/large.png). The combined revision 83021a7e passed 44,568 compact-card checks across 18 profiles, 1,182 flat-navigation checks, 8,077 shared layout checks and their negative controls. Re-ran the source-bound independent windows, save matrix, consent and SQLite tests, campaign, damage and pacing checks. Final Site source 380378f3. Next complete PR #114, integrated gates and official update.

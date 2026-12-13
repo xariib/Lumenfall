@@ -11240,6 +11240,7 @@ function arrangeWispCards(){
   var list=els['spirit-list'],selected=SPIRITS.find(function(sp){return sp.id===managedWispId;});
   if(!selected || !wispRecruitmentUnlocked(selected))managedWispId='';
   var rosterPanel=document.getElementById('tab-spirits');
+  var largeRosterText=parseFloat(getComputedStyle(document.documentElement).fontSize)>19;
   rosterPanel.classList.toggle('wisp-manager-open',!!managedWispId);
   if(rosterPanel.classList.contains('active'))document.getElementById('wisp-sections').hidden=!!managedWispId;
   if(managedWispId){
@@ -11273,7 +11274,7 @@ function arrangeWispCards(){
     if(rarity){var title=document.createElement('h3');title.className='wisp-section-title';title.textContent='Rarity';rarity.insertBefore(title,rarity.firstChild);}
     var head=card.querySelector('.hero-top'),identity=head.querySelector('.hero-id'),stats=card.querySelector('.hero-stats');
     if(stats){var dps=stats.querySelector('[data-wisp-current-dps]');if(dps)stats.appendChild(dps);if(!managing)identity.appendChild(stats);}
-    if(!managing){head.classList.add('roster-head');identity.querySelector('.name').textContent=sp.shortName;identity.querySelector('.class-tag').textContent=sp.role;}
+    if(!managing){if(largeRosterText)head.classList.add('roster-head');identity.querySelector('.name').textContent=sp.shortName;identity.querySelector('.class-tag').textContent=sp.role;}
     var actions=document.createElement('div');actions.className='wisp-card-actions';
     var empower=card.querySelector('[data-empower]');if(empower)actions.appendChild(empower);
     var manage=document.createElement('button');manage.type='button';manage.className='mini-btn wisp-manage';manage.dataset.wispDetails=id;manage.textContent='Upgrades';manage.hidden=managing;manage.setAttribute('aria-label','Upgrades for '+sp.name);manage.setAttribute('aria-controls',management.id);
