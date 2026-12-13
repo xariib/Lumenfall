@@ -1,0 +1,295 @@
+{
+  "url": "https://lumenfall-gameplay-test.xarib.chatgpt.site/wisp-upgrades/",
+  "source": "ac993752a654a560ff792e4f44c99d36988952e5db0fe6078e7807712742edcc",
+  "chrome": "158.0.8127.36",
+  "errors": [],
+  "leaderboard": "Intercepted locally before network. Fresh returned an error, new simulated successful registration. Trial entries are initial, after script click, after indicated physical input simulation.",
+  "profiles": [
+    {
+      "stage": "fresh",
+      "viewport": [
+        390,
+        844
+      ],
+      "screens": [
+        "start",
+        "taps",
+        "upgrade"
+      ],
+      "intercepted": [
+        {
+          "path": "/v1/test/me",
+          "method": "PUT",
+          "fields": [
+            "score",
+            "build",
+            "revision"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "short",
+      "viewport": [
+        320,
+        480
+      ],
+      "screens": [
+        "rift",
+        "spirits",
+        "workshop",
+        "lab",
+        "ascend",
+        "deeds",
+        "battle",
+        "upgrade"
+      ],
+      "intercepted": [],
+      "region": [
+        "region-label",
+        "GLASS WASTES · ECHO 2",
+        68,
+        129,
+        94,
+        12,
+        "10px"
+      ]
+    },
+    {
+      "stage": "rich",
+      "viewport": [
+        390,
+        844
+      ],
+      "screens": [
+        "rift",
+        "spirits",
+        "workshop",
+        "lab",
+        "ascend",
+        "deeds",
+        "battle",
+        "upgrade"
+      ],
+      "intercepted": []
+    },
+    {
+      "stage": "wide",
+      "viewport": [
+        844,
+        390
+      ],
+      "screens": [
+        "rift",
+        "spirits",
+        "workshop",
+        "lab",
+        "ascend",
+        "deeds",
+        "battle",
+        "upgrade"
+      ],
+      "intercepted": []
+    },
+    {
+      "stage": "medium",
+      "viewport": [
+        360,
+        640
+      ],
+      "screens": [
+        "rift",
+        "spirits",
+        "workshop",
+        "lab",
+        "ascend",
+        "deeds",
+        "battle",
+        "upgrade"
+      ],
+      "intercepted": [],
+      "region": [
+        "region-label",
+        "GLASS WASTES · ECHO 2",
+        68,
+        147,
+        134,
+        12,
+        "10px"
+      ]
+    },
+    {
+      "stage": "new",
+      "viewport": [
+        390,
+        844
+      ],
+      "screens": [
+        "settled",
+        "bought",
+        "back",
+        "settings",
+        "reset"
+      ],
+      "intercepted": [
+        {
+          "path": "/v1/test/me",
+          "method": "PUT",
+          "fields": [
+            "score",
+            "build",
+            "revision"
+          ]
+        }
+      ],
+      "reset": {
+        "previouslyRegistered": true,
+        "identityRetained": true,
+        "resetRift": 1
+      }
+    },
+    {
+      "stage": "type",
+      "viewport": [
+        320,
+        520
+      ],
+      "screens": [
+        "large",
+        "largeup"
+      ],
+      "intercepted": []
+    },
+    {
+      "stage": "wall",
+      "viewport": [
+        360,
+        640
+      ],
+      "screens": [
+        "boss",
+        "farm",
+        "roster",
+        "tide"
+      ],
+      "intercepted": [],
+      "rift": [
+        "Rift 60",
+        "— BOSS",
+        "GLASS WASTES",
+        "Farm",
+        "Push",
+        "The Hollow Leech",
+        "28.35K / 28.35K",
+        "Weak to ● Pearl 1.4× Resists ✦ Frost 0.8×",
+        "✦",
+        "Ember",
+        "50.7/s",
+        "▲ Neutral",
+        "✦",
+        "Tide",
+        "18.1/s",
+        "✦ Weak",
+        "Regen +170.1 HP/sNet −54.5/s",
+        "Boost · passive Wisps + Tap · Inactive",
+        "TAP DAMAGE",
+        "32.5",
+        "WISP DAMAGE/SEC",
+        "68.8"
+      ]
+    },
+    {
+      "stage": "early",
+      "viewport": [
+        390,
+        844
+      ],
+      "screens": [
+        "boss",
+        "farm",
+        "roster",
+        "tide"
+      ],
+      "intercepted": [],
+      "rift": [
+        "Rift 10 — BOSS",
+        "STARLIT VERGE",
+        "FarmRift 9",
+        "Push",
+        "The Hollow Serpent",
+        "1.19K / 1.20K",
+        "Ember",
+        "1/s",
+        "Regen +10.8 HP/sAuto DPS ≈ 1.8 · Net −9/s",
+        "Boost · passive Wisps + Tap · Inactive",
+        "TAP DAMAGE",
+        "20",
+        "WISP DAMAGE/SEC",
+        "1"
+      ]
+    },
+    {
+      "stage": "type150",
+      "viewport": [
+        320,
+        520
+      ],
+      "screens": [
+        "large",
+        "largeup"
+      ],
+      "intercepted": []
+    },
+    {
+      "stage": "mouse",
+      "viewport": [
+        390,
+        844
+      ],
+      "screens": [
+        "before",
+        "after"
+      ],
+      "intercepted": [],
+      "trial": [
+        "Quiet Guardian · Clear Rift 50 · Active; finish by Ascending",
+        "Quiet Guardian · Clear Rift 50 · Active; finish by Ascending",
+        "Quiet Guardian · Clear Rift 50 · Failed: manual attack"
+      ]
+    },
+    {
+      "stage": "middle",
+      "viewport": [
+        390,
+        844
+      ],
+      "screens": [
+        "before",
+        "after"
+      ],
+      "intercepted": [],
+      "trial": [
+        "Quiet Guardian · Clear Rift 50 · Active; finish by Ascending",
+        "Quiet Guardian · Clear Rift 50 · Active; finish by Ascending",
+        "Quiet Guardian · Clear Rift 50 · Failed: manual attack"
+      ]
+    },
+    {
+      "stage": "touch",
+      "viewport": [
+        390,
+        844
+      ],
+      "screens": [
+        "before",
+        "after"
+      ],
+      "intercepted": [],
+      "trial": [
+        "Quiet Guardian · Clear Rift 50 · Active; finish by Ascending",
+        "Quiet Guardian · Clear Rift 50 · Active; finish by Ascending",
+        "Quiet Guardian · Clear Rift 50 · Failed: manual attack"
+      ]
+    }
+  ]
+}

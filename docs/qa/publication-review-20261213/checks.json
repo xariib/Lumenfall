@@ -1,0 +1,126 @@
+{
+  "source": "ac993752a654a560ff792e4f44c99d36988952e5db0fe6078e7807712742edcc",
+  "apk": {
+    "sha256": "04599c08da1c39e7ba78e5136a7464c81632188e31ea63dba321f62f300d1575",
+    "package": "com.lumenfall.app",
+    "matchedAssets": 44,
+    "manifest": {
+      "versionCode": 1000239,
+      "versionName": "0.2.239",
+      "targetSdk": 34,
+      "minSdk": 22
+    },
+    "releaseEvidence": {
+      "debuggable": false,
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.REQUEST_INSTALL_PACKAGES",
+        "com.lumenfall.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ]
+    }
+  },
+  "node": "v24.24.0",
+  "runs": [
+    {
+      "entry": "scripts/ci/validate_source.cjs",
+      "exit": 0,
+      "summary": "QA passed: 2 scripts syntax-checked, 16 unique IDs verified, cache/state lifecycle guards present."
+    },
+    {
+      "entry": "tests/behavioral/full-game-audit.cjs",
+      "exit": 0,
+      "controlsEnabled": true,
+      "status": "pass",
+      "checks": 318,
+      "negativeControls": 3
+    },
+    {
+      "entry": "tests/behavioral/cheaper-payment-oracle.cjs",
+      "exit": 0,
+      "status": "PASS",
+      "cases": 3360
+    },
+    {
+      "entry": "tests/behavioral/exploit-balance-hunt.cjs",
+      "exit": 0,
+      "controlsEnabled": true,
+      "status": "pass",
+      "checks": 113,
+      "negativeControls": 7
+    },
+    {
+      "entry": "tests/behavioral/rift-enemy-light-types.cjs",
+      "exit": 0,
+      "status": "PASS",
+      "checks": 7702
+    },
+    {
+      "entry": "tests/behavioral/exploit-fixes.cjs",
+      "exit": 0,
+      "controlsEnabled": true,
+      "status": "PASS",
+      "checks": 277,
+      "negativeControls": 14
+    },
+    {
+      "entry": "tests/behavioral/permanent-progression.cjs",
+      "exit": 0,
+      "status": "pass",
+      "checks": 4225
+    },
+    {
+      "entry": "tests/behavioral/leaderboard.mjs",
+      "exit": 0,
+      "summary": "PASS leaderboard scoring, build updates, device identities, friendship lifecycle, ranked pages and test isolation"
+    },
+    {
+      "entry": "tests/behavioral/comet-expansion-core.cjs",
+      "exit": 0,
+      "status": "PASS",
+      "checks": 12776
+    },
+    {
+      "entry": "tests/behavioral/tap-early-balance.cjs",
+      "exit": 0,
+      "status": "pass",
+      "checks": 51
+    },
+    {
+      "entry": "tests/behavioral/campaign-pacing-current.cjs",
+      "exit": 0,
+      "status": "PASS"
+    },
+    {
+      "entry": "tests/behavioral/early-wisp-curve-current.cjs",
+      "exit": 0,
+      "status": "PASS",
+      "checks": 173492
+    },
+    {
+      "entry": "tests/behavioral/manual-offline-parity.cjs",
+      "exit": 0,
+      "status": "PASS",
+      "checks": 30502
+    },
+    {
+      "entry": "tests/behavioral/visual-audit.cjs",
+      "exit": 0,
+      "status": "pass",
+      "checks": 2307,
+      "profiles": 16,
+      "findings": []
+    },
+    {
+      "entry": "tests/behavioral/offline-12h.cjs",
+      "exit": 0,
+      "status": "pass"
+    },
+    {
+      "entry": "tests/behavioral/loadout-memory.cjs",
+      "exit": 0,
+      "status": "pass",
+      "checks": 1075,
+      "profiles": 6
+    }
+  ]
+}
