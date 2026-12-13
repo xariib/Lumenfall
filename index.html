@@ -11275,12 +11275,13 @@ function arrangeWispCards(){
     manage.addEventListener('click',function(){openWispManagement(id);});actions.appendChild(manage);
     ['.wisp-progression','.wisp-role-readout','.wisp-damage-summary'].forEach(function(selector){var el=card.querySelector(selector);if(el)management.appendChild(el);});
     var auto=card.querySelector('[data-empower-queue]');if(auto&&!managing)management.insertBefore(auto,management.firstChild);
+    card.appendChild(actions);
     if(empower && (state.spirits[id]||0)<10000){
       var preview=document.createElement('div');
       preview.className='empower-preview';preview.id='empower-preview-'+id;
       empower.setAttribute('aria-describedby',preview.id);card.appendChild(preview);
     }
-    card.appendChild(actions);card.appendChild(management);
+    card.appendChild(management);
   });
 }
 function beginWispDisclosureInput(){
@@ -12971,15 +12972,15 @@ function simulationPolicy(kind,options){
   options = options || {};
   var clockStartMs = Number.isFinite(options.clockStartMs) ? options.clockStartMs : Date.now();
   var offlineWindowStartMs = Number.isFinite(options.offlineWindowStartMs) ? options.offlineWindowStartMs : clockStartMs;
+  var retreatAt=kind==='offline' ? offlineWindowStartMs+offlineBossRetreatGraceSeconds()*1000 : Infinity;
   return {
     kind:kind,
     offline:kind==='offline',
     visual:!!options.visual,
     allowBossRetreat:kind==='offline',
     offlineWindowStartMs:offlineWindowStartMs,
-    bossRetreatNotBeforeMs:kind==='offline'
-      ? offlineWindowStartMs + offlineBossRetreatGraceSeconds()*1000
-      : Infinity
+    // All simulation paths use this deadline. Spawning clears the old encounter's credit.
+    get bossRetreatNotBeforeMs(){return retreatAt-(state.wallAwayMs||0);}
   };
 }
 function simulationRewardScale(policy){
@@ -13672,19 +13673,15 @@ function automatedWallAt(depth){
   if(isBoss(depth))return forgeBossPolicyActive() ? forgeBossAssessment(depth).verdict==='wall' : !isFinite(estimatedBossKillSeconds(depth));
   return !!state.enemyMove && state.enemyMove.fullHeals>=2 && healingWallVerdict(depth)==='wall';
 }
-function retreatReadyAt(policy){
-  // spawnEnemy clears the credit before the next encounter.
-  return policy.bossRetreatNotBeforeMs-(state.wallAwayMs||0);
-}
 function simulationNextBossRetreatSeconds(nowMs,policy){
   if(!policy.allowBossRetreat || state.riftMode==='farm' || !automatedWallAt(state.depth)) return Infinity;
-  return Math.max(0,(retreatReadyAt(policy)-nowMs)/1000);
+  return Math.max(0,(policy.bossRetreatNotBeforeMs-nowMs)/1000);
 }
 function simulationMaybeRetreatFromBoss(policy,summary,nowMs){
   if(!policy.allowBossRetreat || state.riftMode==='farm') return false;
   // Keep the selected Push encounter during a brief screen lock. The same
   // cumulative offline grace applies to a boss and a repeatedly full healer.
-  if(nowMs+SIM_EPS*1000 < retreatReadyAt(policy)) return false;
+  if(nowMs+SIM_EPS*1000 < policy.bossRetreatNotBeforeMs) return false;
   if(!automatedWallAt(state.depth))return false;
   if(state.depth<=1) return false;
   state.farmReturnDepth = state.depth;
@@ -14529,7 +14526,7 @@ var createEndlessCycleRuntime=function createEndlessCycleRuntime(summary,policy,
     var key=resourceFallback||plan&&plan.passive?baseKey:exactKey;
     if(!plan||key!==(resourceFallback?plan.baseKey:plan.key)||Amount.gt(state.lumen,plan.cap))return null;
     if(policy.allowBossRetreat&&!plan.passiveBossSafe&&Number.isFinite(policy.bossRetreatNotBeforeMs)){
-      var retreat=clock.latticeUntil(retreatReadyAt(policy));if(Amount.le(retreat.ticks,0))return null;retreat.strict=true;if(clock.compareDuration(retreat,budget)<=0)budget=retreat;
+      var retreat=clock.latticeUntil(policy.bossRetreatNotBeforeMs);if(Amount.le(retreat.ticks,0))return null;retreat.strict=true;if(clock.compareDuration(retreat,budget)<=0)budget=retreat;
     }
     var period=cycleLatticeClock(Amount,plan.records.map(function(r){return r.intervals;}),budget,latticeMemo),maximum=period.cycles;
     if(budget.strict&&Amount.cmp(period.remaining.ticks,0)===0)maximum=Amount.max(0,Amount.exactSub(maximum,1));
