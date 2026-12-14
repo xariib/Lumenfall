@@ -65,6 +65,50 @@ for(const auto of [false,true])for(const kind of ['live','offline'])for(const de
   c.get().spirits.ember=300;c.advance(1,{kind:'offline',clockStartMs:F.CLOCK+301000});eq(c.get().riftMode,'farm','manual takeover stays Farm after becoming strong');
   q.get().spirits.ember=300;const retry=q.advance(.01,{kind:'offline',clockStartMs:F.CLOCK+301000});eq(retry.retries,1,'automatic retreat still retries a beatable boss');eq(q.get().riftMode,'push','automatic retry resumes Push');eq(q.get().farmAutoResume,false,'retry consumes automatic intent');
 }
+// Short check-ins preserve time spent stuck on the same enemy, including across cold starts.
+for(const step of [5,15,30,60,100,150,300]){
+  let x=game(),s=x.q.fresh();
+  s.depth=s.enemyDepth=s.maxDepthEver=10;s.lastSeen=s.offlineClockHighWaterMs=F.CLOCK;s.questDay=x.q.day();
+  x.q.set(s);x.q.restoreEnemy();x.q.save();
+  for(let t=step;t<=300;t+=step){
+    x.clock(F.CLOCK+t*1000);x.q.offline();
+    if(t<300)eq(x.q.get().riftMode,'push','short absence must not skip the grace');
+    ok(x.q.save(),'persist retreat clock');
+    x=game(x.storage);
+  }
+  eq(x.q.get().riftMode,'farm','five cumulative minutes permit automatic retreat');
+  eq(x.q.get().farmAutoResume,true,'short sessions keep automatic retry');
+  ok(!x.q.get().wallAwayMs,'retreat clears previous delay');
+}
+{
+  const x=game(),s=x.q.fresh();
+  s.depth=s.enemyDepth=s.maxDepthEver=10;s.lastSeen=s.offlineClockHighWaterMs=F.CLOCK;s.questDay=x.q.day();
+  for(const ms of [-1,1.2,'300000',300001])ok(!x.q.accept({...s,wallAwayMs:ms}).wallAwayMs,'ignore malformed delay');
+  x.q.set(s);x.q.restoreEnemy();x.q.save();
+  x.clock(F.CLOCK+240000);x.q.offline();ok(x.q.save(),'persist initial check-in');
+  const before=Array.from(x.storage);
+  x.fail(true,false);x.clock(F.CLOCK+360000);
+  let failed=false;x.q.offline((result,error)=>{failed=!!error;});x.drain();
+  ok(failed,'failed write reported');eq(Array.from(x.storage),before,'failed retreat untouched');
+  eq(x.q.get().wallAwayMs,240000,'failed retreat rolls back');
+  const retry=game(x.storage);retry.clock(F.CLOCK+360000);retry.q.offline();
+  eq(retry.q.get().riftMode,'farm','retry uses remaining delay');
+  eq(retry.q.get().totalOfflineSeconds,360,'no replay after failed write');
+}
+{
+  const kept=source.match(/<div class="ab-col ab-keep">([\s\S]*?)<\/ul>/)[1];
+  for(const key of ['Shards','Motes','Sigils','Comets','Prisms'])ok(kept.includes(key),'Ascend lists '+key);
+  for(const depth of [1,15,16,17,60,101]){
+    const {q}=game(),s=q.fresh();
+    Object.assign(s,{depth,maxDepthEver:depth,enemyDepth:depth,lumen:999,shards:4321,motes:151,sigils:12,prisms:8,comets:111});
+    q.set(s);q.restoreEnemy();
+    const before=F.clone(q.get());ok(q.ascend(),'manual restart');
+    eq(q.get().ascendCount,before.ascendCount+(depth>15?1:0),'milestone credit');
+    eq(q.get().lumen,0,'no Lumen Memory');
+    for(const k of ['shards','motes','sigils'])eq(q.get()[k],before[k],'Ascend keeps '+k);
+    for(const k of ['comets','prisms'])ok(q.get()[k]>=before[k],k+' carry over with any newly earned reward');
+  }
+}
 // Passive-only throughput is bounded even with extreme existing investments.
 // Actual discrete casts/taps are additional, never mislabelled a global spawn cap.
 const income=[];

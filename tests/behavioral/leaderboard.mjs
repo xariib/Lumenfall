@@ -86,4 +86,5 @@ const p1=(await call(b,'GET','players')).data,p2=(await call(b,'GET','players?of
 assert.equal(p1.rows.length,25);assert.equal(p1.more,true);assert.equal(p2.rows.length,3);assert.equal(p2.more,false);
 assert.equal(new Set(p1.rows.concat(p2.rows).map(p=>p.id)).size,28);
 sqlite.close();
+await import('./leaderboard-consent.mjs');
 console.log('PASS leaderboard scoring, build updates, device identities, friendship lifecycle, ranked pages and test isolation');

@@ -2,6 +2,14 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const {parseManifest,inspect}=require('../../scripts/ci/verify_apk_security.cjs');
 const {hasVisibleGameControls}=require('../../scripts/lib/android-live-ui.cjs');
+// The Android asset generator uses selector parsing only at build time.
+const assetTools=require('../../mobile/package-lock.json').packages;
+const selectorParsers=Object.keys(assetTools).filter(k=>k.endsWith('node_modules/css-what'));
+assert(selectorParsers.length);
+for(const key of selectorParsers){
+  const entry=assetTools[key], [major,minor]=entry.version.split('.').map(Number);
+  assert(entry.dev && (major>8 || major===8 && minor>=1),'asset compiler requires a patched development-only selector parser');
+}
 const xml=`N: android=http://schemas.android.com/apk/res/android
   E: manifest (line=2)
     A: package="com.lumenfall.app" (Raw: "com.lumenfall.app")

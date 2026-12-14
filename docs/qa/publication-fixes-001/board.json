@@ -1,0 +1,38 @@
+{
+  "preview": true,
+  "sourceSha256": "85721f19c97ad614cf288f1ed558600685ee9014de9e59312b14884804f14284",
+  "browser": "158.0.8127.36",
+  "profiles": [
+    {
+      "scenario": "new",
+      "req": [
+        "PUT",
+        "GET",
+        "GET",
+        "DELETE"
+      ]
+    },
+    {
+      "scenario": "legacy",
+      "req": [
+        "DELETE"
+      ]
+    },
+    {
+      "scenario": "lost",
+      "req": [
+        "PUT",
+        "GET",
+        "GET",
+        "DELETE",
+        "DELETE"
+      ]
+    },
+    {
+      "scenario": "denied",
+      "req": []
+    }
+  ],
+  "allWisps": [],
+  "errors": []
+}

@@ -1785,6 +1785,8 @@
   #tab-spirits .hero-top{margin-bottom:6px;flex-wrap:wrap;}
   #tab-spirits .hero-id{min-width:min-content;}
   .wisp-empower-action{width:100%;min-width:44px;min-height:44px;margin:8px 0;display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:8px;flex-wrap:nowrap;white-space:nowrap;}
+  .empower-preview{font-size:.72rem;line-height:1.35;color:#a5e9bc;text-align:center;overflow-wrap:anywhere;margin:3px 0;}
+  .empower-preview.tap-decreases{color:#ffdc94;}
   .wisp-empower-action:not(:disabled){border-color:var(--lumen);color:var(--lumen);}
   .wisp-progression{border-top:1px solid var(--line);margin-top:4px;}
   .wisp-progression>summary,.wisp-progression-title{min-height:44px;padding:12px 0;margin:0;font-size:.75rem;color:var(--ink-dim);font-weight:700;}
@@ -1873,7 +1875,7 @@
   /* One continuous scenic field extends through HP, Boss status and the Formation. */
   .stage .battle-row{overflow:visible;border-radius:0;}
   .stage .rift-landscape{inset:-30px -4px -14px;border-radius:0;}
-  .stage .region-landmark{opacity:.24;}
+  .stage .region-landmark{opacity:.78;}
   .stage .rift-architecture{opacity:1;}
   .stage .stat-row{position:relative;z-index:1;align-items:stretch;}
   .stage .stat-box{border-color:#35425a88;border-radius:11px;background:linear-gradient(140deg,#26304b77,#131b2c);}
@@ -2361,7 +2363,8 @@
   .theme-info .name,.theme-info .desc,.theme-active-tag{word-wrap:break-word;overflow-wrap:break-word;}
   .theme-active-tag{flex:none;max-width:100%;white-space:normal;line-height:1.4;}
   @media(prefers-reduced-motion:reduce){.cosmetic-aurora,.cosmetic-radiant{animation:none;opacity:1;}}
-  /* One static Rift landscape; theme lighting is independent of regional progression. */
+  /* Keep the shared painting and frame its edges with static regional landmarks. */
+  .rift-backdrop .region-silhouettes{top:0;left:0;opacity:.81;pointer-events:none;}
   #tab-battle .stage{isolation:isolate;--rift-light:#9ebfff;--rift-shade:#6e87d4;}
   #tab-battle .stage .rift-landscape{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;z-index:-1;overflow:hidden;border-radius:inherit;pointer-events:none;}
   .rift-backdrop svg{display:block;width:100%;height:100%;opacity:1;}
@@ -2472,7 +2475,8 @@
     .rift-navigation{grid-column:1;gap:2px;}
     .stage .rift-heading .rift-mode-row{grid-column:2;width:88px;height:44px;padding:0;gap:0;border:0;background:none;}
     .rift-cosmetic-name{grid-column:1/-1;justify-self:center;}
-    .stage .rift-mode-btn .farm-depth{display:none;}
+    .stage .rift-mode-btn .farm-depth{display:block;max-width:100%;margin:0;overflow:hidden;text-overflow:ellipsis;font:600 10px/13px 'IBM Plex Mono',monospace;letter-spacing:0;}
+    .stage .rift-mode-btn .farm-depth .farm-prefix{display:none;}
     .stage .rift-mode-btn .control-state{white-space:normal;font-size:10px;line-height:10px;}
     .stage .rift-navigation .depth-label{font-size:12px;line-height:14px;letter-spacing:0;}
     .rift-number{display:block;white-space:nowrap;}
@@ -2650,6 +2654,7 @@
     .rift-wisp{width:calc((100% - 12px)/5);}
   }
   body.battle-covered #toast{z-index:41;}
+  #farm-options{z-index:42;}
   .save-times{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.5rem,1fr));margin:0 0 8px;border:1px solid var(--line);border-radius:12px;background:#111b2c;text-align:center;}
   .save-times>div{min-width:0;padding:10px 4px;}.save-times dt{font-size:.82rem;color:var(--ink-dim);}
   .save-times dd{margin:4px 0 0;font-weight:700;color:var(--lumen);overflow-wrap:break-word;}
@@ -2690,6 +2695,24 @@
   .study-help{font-size:.92rem;}
   .study-help .section-sub{padding:10px 4px;line-height:1.55;}
   #tab-spirits .hero-card .hero-id .name{font-size:1.07rem;}
+  #tab-spirits .hero-card .hero-top{display:flex;flex-wrap:wrap;}
+  #tab-spirits .hero-card .hero-top .wisp-portrait{flex:none;}
+  #tab-spirits .hero-card .hero-id{flex:1 1 auto;width:0;min-width:min-content;max-width:100%;}
+  #tab-spirits .hero-card .hero-id .name,#tab-spirits .hero-card .hero-id .class-tag{overflow-wrap:normal;word-break:normal;}
+  #tab-spirits .hero-card .active-toggle{margin-left:auto;max-width:100%;}
+  /* Keep the roster name in view when the browser centers the Bench control. */
+  #tab-spirits .hero-card .roster-head{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;gap:4px 8px;align-items:center;}
+  #tab-spirits .roster-head .wisp-portrait{grid-column:1;grid-row:1;justify-self:center;align-self:end;}
+  #tab-spirits .hero-card .roster-head .hero-id{grid-column:2;grid-row:1/3;width:auto;min-width:0;}
+  #tab-spirits .hero-card .roster-head .active-toggle{grid-column:1;grid-row:2;align-self:start;justify-self:center;margin:0;}
+  .stage .depth-label .region-label{display:flex;justify-content:center;letter-spacing:0;text-transform:none;text-shadow:0 1px 3px #000;}
+  .region-name{overflow:hidden;text-overflow:ellipsis;}
+  .region-echo{flex:none;color:#fce0a4;margin-left:4px;}
+  .region-short{display:none;}
+  @media(max-width:440px){
+    .region-full{display:none;}
+    .region-short{display:inline;}
+  }
   #tab-spirits .hero-card .class-tag,#tab-spirits .hero-stat-pill,#tab-spirits .rarity-badge{font-size:.76rem;}
   #tab-spirits .hero-card .hero-stats .mono,#tab-spirits .hero-card .active-toggle{font-size:.82rem;}
   #tab-spirits .hero-card .wisp-empower-action,#tab-spirits .wisp-card-actions .wisp-empower-action,#tab-spirits .wisp-manage{align-items:center;justify-content:center;text-align:center;font-size:.88rem;line-height:1.3;}
@@ -3345,6 +3368,41 @@
       <div class="card stage">
         <div class="rift-landscape rift-backdrop" data-scene="rift" aria-hidden="true">
           <img class="rift-painting" src="branding/art/rift-sanctuary.webp" alt="">
+          <svg class="region-silhouettes" viewBox="0 0 360 540" preserveAspectRatio="none" focusable="false" fill="#09152b" stroke-linejoin="round">
+            <g class="region-landmark region-verge" fill="#ffe4a0">
+              <path d="M22 209l2 7 6 2-6 2-2 7-2-7-6-2 6-2ZM318 304l2 6 5 2-5 2-2 6-2-6-5-2 5-2Z"/>
+              <path d="M22 218 46 258 32 304M318 312 346 270 341 218" stroke="#ffe4a0" stroke-opacity=".46" fill="none"/>
+              <circle cx="46" cy="258" r="2"/><circle cx="32" cy="304" r="2"/><circle cx="346" cy="270" r="2"/>
+            </g>
+            <g class="region-landmark region-canopy" fill="#241425" stroke="#c07e57">
+              <path d="M-5 461Q29 407 14 330T32 195L62 173 35 185 50 131 26 179 8 189 12 142-5 161ZM366 483Q307 396 350 299L337 269 304 237 333 250 318 194 346 248 366 259Z"/>
+              <path fill="#913f32" d="M15 197Q13 156 49 146Q47 179 15 197M32 196Q60 170 81 180Q64 203 32 196M337 249Q305 252 295 215Q324 223 337 249M326 221Q340 200 321 172Q308 195 326 221"/>
+              <path fill="#df874d" d="M42 289q15-9 12-24-14 8-12 24M302 353q-15-9-9-23 13 7 9 23"/>
+            </g>
+            <g class="region-landmark region-glass" stroke="#80efee">
+              <path fill="#12455c" d="M0 464V207L28 265 37 359 65 317 51 438ZM360 450V178L332 241 318 362 291 338 333 444Z"/>
+              <path fill="#238192" d="M0 207 28 265 15 287ZM15 287 37 359 28 265ZM65 317 34 411 37 359ZM360 178 347 284 332 241ZM332 241 318 362 347 284Z"/>
+              <path fill="#9bffff" d="M44 255l5-23 5 15-6 26ZM306 294l7-21 4 14-7 22Z"/>
+            </g>
+            <g class="region-landmark region-observatory" stroke="#95d7ed" fill="none">
+              <g transform="translate(-14 293) rotate(-23)">
+                <circle r="77" stroke="#3b637a" stroke-width="8"/><circle r="72"/><circle r="64" stroke-dasharray="1 6" stroke-width="5"/><ellipse rx="39" ry="78"/><ellipse rx="84" ry="25"/>
+                <circle cx="68" cy="15" r="8" fill="#3ba4c8"/>
+              </g>
+              <path fill="#122945" d="M360 438H297L310 405V296H300Q300 256 342 251V224L347 251H360Z"/>
+              <path d="M310 296H360M319 387V312H329V387M339 387V312H349V387M338 252Q314 265 314 296"/>
+              <path stroke="#6bbedb" stroke-width="4" d="M0 393Q24 382 53 393T109 393M270 407Q300 395 331 407T390 407"/>
+            </g>
+            <g class="region-landmark region-basilica" stroke="#ab8bdb" fill="#160e32">
+              <path d="M0 440V120L27 261 48 187 57 330 76 274 74 436ZM360 440V134L339 234 326 192 306 337 288 307 298 440Z"/>
+              <path fill="#724cb0" d="M11 385V308L18 277 25 308V385ZM32 385V313L42 272 49 313V385ZM317 385V296L325 270 331 296V385ZM339 385V285L347 253 354 285V385Z"/>
+            </g>
+            <g class="region-landmark region-crown" stroke="#fdc084" fill="#32172e">
+              <path d="M-4 393 18 178 38 323 72 268 49 403ZM364 393 342 178 322 323 288 268 311 403Z"/>
+              <path fill="#b14e82" d="M18 219 26 317 18 351 10 317ZM342 219 334 317 342 351 350 317Z"/>
+              <path fill="#ffe1a3" d="M18 143l6 17-6 16-6-16ZM342 143l6 17-6 16-6-16Z"/>
+            </g>
+          </svg>
         </div>
         <div class="rift-heading"><div class="rift-navigation" role="group" aria-label="Rift navigation">
           <button type="button" class="rift-step" id="rift-back-one" aria-label="Previous farming Rift" title="Previous farming Rift; boss Rifts are skipped"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14 6-6 6 6 6"/></svg></button>
@@ -3385,9 +3443,9 @@
                 <g class="cosmetic-pattern cosmetic-radiant"><use href="#rift-ring-radiant"/></g>
               </svg>
               <div class="enemy-glyph" id="enemy-glyph"><svg class="creature-art" viewBox="0 0 160 160" aria-hidden="true"><use href="#creature-prowler"/></svg><svg class="boss-regalia" viewBox="0 0 160 160" aria-hidden="true" fill="var(--creature-color)" stroke="var(--creature-rim)" stroke-width="1.5">
-                <g class="boss-crest boss-crest-regrowth"><path d="M18 116Q3 90 11 61 M142 116Q157 90 149 61"/><path d="M10 78Q1 70 8 60Q17 69 10 78Z M11 99Q4 90 17 84Q20 94 11 99Z M150 78Q159 70 152 60Q143 69 150 78Z M149 99Q156 90 143 84Q140 94 149 99Z" fill="var(--creature-rim)" stroke="var(--creature-eye)"/></g>
-                <g class="boss-crest boss-crest-fractured"><path d="M11 52 17 62 11 72 5 62Z M8 83 14 93 8 103 2 93Z M149 52 155 62 149 72 143 62Z M152 83 158 93 152 103 146 93Z" fill="var(--creature-color)"/><path d="M11 58V66 M8 89V97 M149 58V66 M152 89V97" stroke="var(--creature-eye)"/></g>
-                <g class="boss-crest boss-crest-guardian"><path d="M21 55H9V72 M9 91V110L21 118 M139 55H151V72 M151 91V110L139 118"/><path d="M5 77H15V86H5Z M145 77H155V86H145Z" fill="var(--creature-rim)" stroke="var(--creature-eye)"/></g>
+                <g class="boss-crest boss-crest-regrowth"><path d="M80 29Q54 29 48 14Q67 11 76 23Q68 11 80 4Q92 11 84 23Q93 11 112 14Q106 29 80 29Z" fill="#774525" stroke="#ffda81"/><path d="M80 11 85 18 80 24 75 18Z" fill="#fff1ba" stroke="#cf8737"/><path d="M18 116Q3 90 11 61 M142 116Q157 90 149 61"/><path d="M10 78Q1 70 8 60Q17 69 10 78Z M11 99Q4 90 17 84Q20 94 11 99Z M150 78Q159 70 152 60Q143 69 150 78Z M149 99Q156 90 143 84Q140 94 149 99Z" fill="var(--creature-rim)" stroke="var(--creature-eye)"/></g>
+                <g class="boss-crest boss-crest-fractured"><path d="M80 4 90 17 80 29 70 17ZM56 12 66 16 70 28 59 24ZM104 12 94 16 90 28 101 24Z" fill="#774525" stroke="#ffda81"/><path d="M80 11 85 18 80 24 75 18Z" fill="#fff1ba" stroke="#cf8737"/><path d="M11 52 17 62 11 72 5 62Z M8 83 14 93 8 103 2 93Z M149 52 155 62 149 72 143 62Z M152 83 158 93 152 103 146 93Z" fill="var(--creature-color)"/><path d="M11 58V66 M8 89V97 M149 58V66 M152 89V97" stroke="var(--creature-eye)"/></g>
+                <g class="boss-crest boss-crest-guardian"><path d="M52 11 67 19 80 4 93 19 108 11 98 29 62 29Z" fill="#774525" stroke="#ffda81"/><path d="M80 11 85 18 80 24 75 18Z" fill="#fff1ba" stroke="#cf8737"/><path d="M21 55H9V72 M9 91V110L21 118 M139 55H151V72 M151 91V110L139 118"/><path d="M5 77H15V86H5Z M145 77H155V86H145Z" fill="var(--creature-rim)" stroke="var(--creature-eye)"/></g>
               </svg>
                 <svg class="enemy-ability-art" id="enemy-ability-art" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
                   <g class="ability-dim" fill="#352146" fill-opacity=".72" stroke="#dcafff" stroke-width="2">
@@ -3454,7 +3512,7 @@
         <div style="font-size:.8rem;color:var(--ink-dim);width:100%;text-align:left;">Restart at any Rift. Clear Rift 15 to start earning Prisms. Beat your best rewarded clear for a new-record payout.</div>
         <div class="ascend-breakdown">
           <div class="ab-col ab-reset"><div class="ab-head">Resets</div><ul><li>Rift depth</li><li>Wisp levels</li><li>Current Lumen</li></ul></div>
-          <div class="ab-col ab-keep"><div class="ab-head">Keeps</div><ul><li>Wisp Rarity, Modules, Ultimates &amp; Mastery</li><li>Recruitment entitlements</li><li>Rift Forge upgrades</li><li>Research Lab progress</li><li>Prisms &amp; this tree</li><li>Comets, Motes, Sigils &amp; Deeds</li></ul></div>
+          <div class="ab-col ab-keep"><div class="ab-head">Keeps</div><ul><li>Wisp Rarity, Modules, Ultimates &amp; Mastery</li><li>Recruitment entitlements</li><li>Rift Forge upgrades</li><li>Research Lab progress</li><li>Prisms &amp; this tree</li><li>Shards, Comets, Motes, Sigils &amp; Deeds</li></ul></div>
         </div>
         <div class="prism-preview mono" id="prism-preview">+0 Prisms</div>
         <button class="big-btn" id="ascend-btn">Ascend</button>
@@ -3471,7 +3529,8 @@
       <details class="card" id="leaderboard">
         <summary>Leaderboard</summary>
         <div class="board-body">
-          <div class="board-controls" role="group" aria-label="Leaderboard views">
+          <p class="board-note">Scores are reported by players’ devices and are unverified. No prizes are awarded.</p>
+          <div class="board-controls" id="board-views" role="group" aria-label="Leaderboard views">
             <button type="button" id="board-all" aria-pressed="true">All Players</button>
             <button type="button" id="board-friends" aria-pressed="false">Friends</button>
             <button type="button" id="board-self">My build</button>
@@ -3487,6 +3546,10 @@
           <section id="board-profile" hidden aria-label="Player build"></section>
           <p class="board-note" role="status" id="board-message"></p>
           <button type="button" id="board-retry" hidden>Retry</button>
+          <details id="board-removal" hidden><summary>Stop sharing</summary>
+            <p class="board-note">Remove this profile and its friendships. This does not reset your game.</p>
+            <button type="button" id="board-leave">Leave leaderboard</button>
+          </details>
         </div>
       </details>
       <div class="card daily-card" id="daily-card">
@@ -3576,12 +3639,17 @@
           <button class="reset-btn" id="reset-btn">Reset Save</button>
         </div>
         <div class="reset-confirm-row" id="reset-confirm-row" style="display:none;">
-          <div class="reset-warning">This permanently deletes every Wisp, Rarity tier, Rift Forge upgrade, Research Project, Prism, Motes, Comet and Deed. This cannot be undone.</div>
+          <div class="reset-warning">This permanently erases your local progress. Your leaderboard record, friendships and sharing choice stay. To remove your profile first, go to Deeds → Leaderboard → Stop sharing.</div>
           <div class="reset-confirm-actions">
             <button class="mini-btn" id="reset-cancel-btn">Cancel</button>
-            <button class="reset-btn" id="reset-confirm-btn">Yes, delete everything</button>
+            <button class="reset-btn" id="reset-confirm-btn">Delete local save</button>
           </div>
         </div>
+        <details class="board-note"><summary>Privacy and leaderboards</summary>
+          <p>Lumenfall stores game progress on this device. A backup code contains your progress. Keep it private. It does not include your leaderboard identity.</p>
+          <p>Joining sends a random installation identity, highest Rift cleared and current build to the leaderboard. All players can see your alias, code, score, formation, Wisps and upgrades. Friend requests and connections are stored to show your friends list. Changes sync while connected.</p>
+          <p>To delete the profile and friendships, choose Deeds → Leaderboard → Stop sharing. Keep this installation until removal is confirmed. Resetting progress or uninstalling does not remove a profile. The direct-download version checks GitHub for app updates.</p>
+        </details>
         <div class="fine-print">Lumenfall is an original idle RPG by xaribapps. Settings and Encyclopedia do not pause combat — your Wisps keep fighting behind this window.</div>
       </div>
 
@@ -3650,6 +3718,15 @@
   <button type="button" class="startup-skip" id="startup-skip">Skip intro</button>
 </div>
 
+<div class="overlay" id="farm-options" style="display:none;">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="farm-options-title" tabindex="-1">
+    <h2 id="farm-options-title">Farming</h2>
+    <p id="farm-options-status"></p>
+    <p>Auto Farm retries your saved Push while away when your Wisps are strong enough. Stay here keeps farming this Rift until you choose Push.</p>
+    <button class="primary-btn" id="farm-change" type="button"></button>
+    <button class="ghost-btn" id="farm-cancel" type="button">Cancel</button>
+  </div>
+</div>
 <div class="overlay" id="tutorial-overlay" style="display:none;">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tut-title" tabindex="-1">
     <div class="tut-dots" id="tut-dots"></div>
@@ -4254,7 +4331,7 @@ function synchronizeRecruitmentEntitlements(snapshot){
 }
 function wispRecruitmentRequirementText(sp){
   var g=ENDLESS_PROGRESSION.recruit[sp.id];
-  return 'Rift '+treeWispUnlockDepth(sp)+(g.lab?' · Wisp Ascendancy Lv. '+g.lab:'')+(g.kills?' · '+g.kills+' enemies defeated':'');
+  return 'Rift '+treeWispUnlockDepth(sp)+(g.lab?' · Wisp Ascendancy Lv. '+g.lab:'')+(g.kills?' · '+Amount.min(state.totalKills,g.kills)+'/'+g.kills+' enemies defeated':'');
 }
 function treeNodeUnlocked(node,snapshot){
   var s=snapshot || state;
@@ -6522,6 +6599,8 @@ function normalizeCurrentSave(input,retainRecruitmentRefund,initializeSwiftRefun
   if(!out.owned.autoascend) out.autoAscendEnabled = false;
 
   out.enemyDepth = nonNegativeInt(source.enemyDepth,fresh.enemyDepth);
+  if(out.riftMode==='push' && out.enemyDepth===out.depth && Number.isSafeInteger(source.wallAwayMs) &&
+     source.wallAwayMs>0 && source.wallAwayMs<=OFFLINE_BOSS_RETREAT_GRACE_SEC*1000)out.wallAwayMs=source.wallAwayMs;
   out.enemyMaxHp = persistedAmount(source.enemyMaxHp,fresh.enemyMaxHp);
   out.enemyHp = persistedAmount(source.enemyHp,fresh.enemyHp);
   if(Amount.gt(out.enemyMaxHp,0)) out.enemyHp = Amount.min(out.enemyHp,out.enemyMaxHp);
@@ -7006,11 +7085,16 @@ function announcePersistenceStatus(repeatBlocked){
   }
   if(recoveredFromRecovery) showToast('Recovered your last known-good save.');
 }
+// A thrown read is not proof of an empty slot. Retry once before stopping boot.
+function readStartupKey(key){
+  try{ return localStorage.getItem(key); }
+  catch(e){ return localStorage.getItem(key); }
+}
 function readPersistedSlot(key){
   var raw;
-  try{ raw = localStorage.getItem(key); }
+  try{ raw = readStartupKey(key); }
   catch(e){ return {raw:null,state:null,error:persistenceError('storage-read-failed','Stored save data could not be read')}; }
-  if(!raw) return {raw:null,state:null,error:null};
+  if(raw===null) return {raw:null,state:null,error:null};
   try{ return {raw:raw,state:parsePersistedState(raw,key),error:null}; }
   catch(e){ return {raw:raw,state:null,error:e}; }
 }
@@ -7026,14 +7110,16 @@ function repairPrimaryFromRecovery(recovered){
 function preserveCometPrimary(slot){
   return slot.error && (slot.error.code==='invalid-comet-claims' || slot.error.code==='invalid-comet-state' || slot.error.code==='invalid-astral-state' || slot.error.code==='invalid-command-refund');
 }
+var startupReadFailed=false;
+function stopUnreadableSave(){
+  startupReadFailed=true;
+  setPersistenceBlocked('Storage could not be read. Your saves have not been changed.');
+  return null;
+}
 function loadState(){
   var resetMarker = null;
-  try{ resetMarker = localStorage.getItem(RESET_PENDING_KEY); }
-  catch(e){
-    setPersistenceBlocked('Browser storage is unavailable.');
-    isNewGame = true;
-    return freshState();
-  }
+  try{ resetMarker = readStartupKey(RESET_PENDING_KEY); }
+  catch(e){ return stopUnreadableSave(); }
 
   if(resetMarker==='1'){
     try{
@@ -7047,8 +7133,10 @@ function loadState(){
 
   var primary = readPersistedSlot(SAVE_KEY);
   if(primary.state) return primary.state;
+  if(primary.error && primary.error.code==='storage-read-failed')return stopUnreadableSave();
 
   var recovery = readPersistedSlot(RECOVERY_SAVE_KEY);
+  if(recovery.error && recovery.error.code==='storage-read-failed')return stopUnreadableSave();
   if(recovery.state){
     recoveredFromRecovery = true;
     if(primary.error && primary.error.code==='unsupported-future-schema'){
@@ -7063,7 +7151,7 @@ function loadState(){
     return recovery.state;
   }
 
-  if(!primary.raw && !recovery.raw){
+  if(primary.raw===null && recovery.raw===null){
     isNewGame = true;
     return freshState();
   }
@@ -7318,17 +7406,33 @@ function nextAscendClearedRift(){
 function canFarmCurrentProgress(){
   return progressionDepth()>1;
 }
-function selectFarmDepth(depth){
+function selectFarmDepth(depth,autoRetry){
   if(!flushLiveProgress())return false;
   var returning=progressionDepth();
   if(!Number.isInteger(depth)||depth<1||depth>=returning||isBoss(depth)||!canFarmCurrentProgress())return false;
   if(state.riftMode==='farm'&&state.farmDepth===depth){
     return !state.farmAutoResume || cometCommitMutation(function(){state.farmAutoResume=false;});
   }
-  if(!cometCommitMutation(function(){state.farmReturnDepth=returning;state.farmDepth=depth;state.farmAutoResume=false;state.riftMode='farm';state.depth=depth;spawnEnemy(false);}))return false;
+  if(!cometCommitMutation(function(){state.farmReturnDepth=returning;state.farmDepth=depth;state.farmAutoResume=autoRetry===true&&!state.riftLimitCleared;state.riftMode='farm';state.depth=depth;spawnEnemy(false);}))return false;
   renderAll();return true;
 }
-function enterFarmMode(){if(state.riftMode==='farm'||!canFarmCurrentProgress())return false;return selectFarmDepth(highestFarmableDepth(progressionDepth()));}
+function enterFarmMode(autoRetry){if(state.riftMode==='farm'||!canFarmCurrentProgress())return false;return selectFarmDepth(highestFarmableDepth(progressionDepth()),autoRetry);}
+function closeFarmOptions(){closeOverlay(document.getElementById('farm-options'));}
+function handleFarmButton(){
+  if(state.riftMode!=='farm'){enterFarmMode(true);return;}
+  if(state.riftLimitCleared)return;
+  var depth=state.farmDepth,enable=!state.farmAutoResume;
+  document.getElementById('farm-options-title').textContent='Farm Rift '+formatRiftNumber(depth);
+  document.getElementById('farm-options-status').textContent=(enable?'Staying here':'Auto Farm on')+' · Push saved at Rift '+formatRiftNumber(state.farmReturnDepth);
+  var change=document.getElementById('farm-change');
+  change.textContent=enable?'Enable Auto Farm':'Stay here';
+  change.onclick=function(){
+    if(!flushLiveProgress() || state.riftMode!=='farm' || state.farmDepth!==depth || state.riftLimitCleared){closeFarmOptions();return;}
+    if(!cometCommitMutation(function(){state.farmAutoResume=enable;})){document.getElementById('farm-options-status').textContent='Could not save your Farm choice. Try again.';return;}
+    renderRiftMode();closeFarmOptions();
+  };
+  openOverlay(document.getElementById('farm-options'),closeFarmOptions,els['rift-farm-btn']);
+}
 function enterPushMode(){
   if(!flushLiveProgress())return false;
   if(state.riftMode!=='farm'||state.riftLimitCleared)return false;
@@ -7547,6 +7651,11 @@ function wispUpgradeButtonMarkup(sp,key,plan){
   return '<span class="wisp-purchase-title">'+label+'</span>'+(key==='rarity'?purchasePriceMarkup('lumen',plan.cost.lumen,'wisp-upgrade-price')+purchasePriceMarkup('shard',plan.cost.shard,'wisp-upgrade-price'):key==='ultimate'?purchasePriceMarkup('sigil',plan.cost,'wisp-upgrade-price'):purchasePriceMarkup('prism',plan.cost.prism,'wisp-upgrade-price')+purchasePriceMarkup('sigil',plan.cost.sigil,'wisp-upgrade-price'));
 }
 function refreshWispUpgradeButtons(){
+  SPIRITS.forEach(function(sp){
+    if(!ENDLESS_PROGRESSION.recruit[sp.id].kills)return;
+    var note=document.getElementById('wisp-recruit-requirement-'+sp.id);
+    if(note)setLiveText(note,'Requires '+wispRecruitmentRequirementText(sp));
+  });
   var plans={empower:getSpiritBuyPlan,rarity:getWispRarityPlan,module:getWispModulePlan,ultimate:getWispUltimatePlan,mastery:getWispMasteryPlan};
   Object.keys(plans).forEach(function(key){
     els['spirit-list'].querySelectorAll('[data-'+key+']').forEach(function(btn){
@@ -8354,6 +8463,7 @@ function enemyNameFor(depth){
 }
 
 function spawnEnemy(rollLuminous){
+  delete state.wallAwayMs;
   recentEnemyHeal=null;
   if(state.lightPresets)state.enemyMove=makeEnemyMove(state.depth,state);
   state.cometMeteorUsed=false;state.cometCalled=false;
@@ -8784,13 +8894,36 @@ function treeMentorAfterPaid(sp){
   });
   if(recipient) state.spirits[recipient.id]=Math.min(10000,state.spirits[recipient.id]+rank);
 }
+function applyEmpowerLevels(sp,plan){
+  state.spirits[sp.id]=Amount.add(state.spirits[sp.id],plan.levels);
+  reconcileFormationRebuild(state);
+  treeMentorAfterPaid(sp);
+}
+function addNewRecruit(sp,plan,rebuilding){
+  if(rebuilding || !plan.wasZero)return;
+  var members=chosenFormationMembers();
+  if(members.length<treeFormationCapacity() && members.indexOf(sp.id)===-1)commitFormationMembers(members.concat(sp.id));
+}
+function empowerForecast(sp,plan,buff){
+  if(!plan.levels)return null;
+  var original=state,rebuilding=!!state.formationRebuild;
+  // Project only level, mentor and party changes. Never charge, track or save.
+  try{
+    state=Object.assign({},original,{
+      spirits:Object.assign({},original.spirits),
+      formationPresets:Object.assign({},original.formationPresets),
+      cometTrial:original.cometTrial && Object.assign({},original.cometTrial)
+    });
+    applyEmpowerLevels(sp,plan);
+    addNewRecruit(sp,plan,rebuilding);
+    return {tap:currentWispDamageFactor(state.depth)===0?0:guardianTapDamageAt(state.depth,buff),dps:idleDps(buff)};
+  }finally{state=original;}
+}
 function treePaidEmpower(sp,plan){
   if(!plan || !plan.affordable || state.spirits[sp.id]!==plan.level || !forgeExactDebit(state.lumen,plan.cost)) return false;
   state.lumen=debitAmount(state.lumen,plan.cost);
-  state.spirits[sp.id]=Amount.add(state.spirits[sp.id],plan.levels);
+  applyEmpowerLevels(sp,plan);
   trackDaily('empowers');
-  reconcileFormationRebuild(state);
-  treeMentorAfterPaid(sp);
   return true;
 }
 function buySpirit(sp){
@@ -8800,10 +8933,7 @@ function buySpirit(sp){
   var rebuilding=!!state.formationRebuild && state.formationRebuild.members.length>0,changed=[];
   if(!forgeCommitPaidMutation(function(){
     treePaidEmpower(sp,plan);
-    var members=chosenFormationMembers();
-    if(!rebuilding && plan.wasZero && members.length<treeFormationCapacity() && members.indexOf(sp.id)===-1){
-      commitFormationMembers(members.concat(sp.id));
-    }
+    addNewRecruit(sp,plan,rebuilding);
     validateCometTrialParty(state);
     changed=applyAchievementChecks();
   })) return false;
@@ -10324,12 +10454,15 @@ function renderRiftMode(){
   els['rift-farm-btn'].setAttribute('aria-pressed',String(farming));
   els['rift-farm-btn'].classList.toggle('active', farming);
   els['rift-farm-btn'].disabled = !farming && !canFarmCurrentProgress();
-  els['rift-farm-btn'].textContent = farming ? ('Farm Rift '+state.farmDepth) : (canFarmCurrentProgress() ? ('Farm Rift '+highestFarmableDepth(progressionDepth())) : 'Farm');
+  var farmTarget=farming ? state.farmDepth : highestFarmableDepth(progressionDepth());
+  var farmMode=state.farmAutoResume?'Auto':'Stay';
+  var farmLabel=farming ? 'Farm Rift '+state.farmDepth+' · '+(state.farmAutoResume?'Automatic retry while away':'Staying here') : 'Auto Farm Rift '+farmTarget;
+  if(farming&&!state.riftLimitCleared)farmLabel+=' · Change Farm settings';
   els['rift-farm-btn'].setAttribute('data-state',els['rift-farm-btn'].disabled ? 'locked' : 'available');
-  els['rift-farm-btn'].setAttribute('aria-label',els['rift-farm-btn'].disabled ? 'Farm unavailable — clear Rift 1 to unlock' : els['rift-farm-btn'].textContent);
+  els['rift-farm-btn'].setAttribute('aria-label',els['rift-farm-btn'].disabled ? 'Farm unavailable — clear Rift 1 to unlock' : farmLabel);
   els['rift-farm-btn'].title = els['rift-farm-btn'].disabled ? 'Clear Rift 1 to unlock Farm' : '';
   if(els['rift-farm-btn'].disabled) els['rift-farm-btn'].innerHTML='Farm<span class="control-state">Clear Rift 1</span>';
-  else els['rift-farm-btn'].innerHTML='Farm<span class="farm-depth">Rift '+formatRiftNumber(farming ? state.farmDepth : highestFarmableDepth(progressionDepth()))+'</span>';
+  else els['rift-farm-btn'].innerHTML='Farm<span class="farm-depth">'+(farming ? farmMode : '<span class="farm-prefix">Rift </span>'+formatRiftNumber(farmTarget))+'</span>';
   els['rift-back-one'].disabled=state.depth<=1;
   els['rift-forward-one'].disabled=!farming || !!state.riftLimitCleared && state.depth>=highestFarmableDepth(state.farmReturnDepth);
 }
@@ -10577,6 +10710,7 @@ function renderEnemyMatchup(now){
   setLiveText(skill,description+' in '+Math.ceil(state.enemyMove.left)+'s');
 }
 var lastBattleDetailsAt=-Infinity;
+var openingGift=0;
 function updateBattleFast(live){
   // HP and charge keep the combat cadence. Advice and static encounter details
   // need at most two refreshes a second; explicit actions refresh immediately.
@@ -10602,7 +10736,11 @@ function updateBattleFast(live){
   renderLabCapacityBadge();
   var zone = riftZoneFor(state.depth);
   applyRiftZoneVisual(state.depth);
-  var depthMarkup=('<span class="rift-number"><span class="rift-prefix">Rift </span>' + formatRiftNumber(state.depth) + '</span>' + (isBoss(state.depth) ? ' <span class="boss-tag">&mdash; BOSS</span>' : '') + '<span class="region-label" style="color:' + zone.accent + '">' + zone.name + '</span>');
+  var region=zone.index%RIFT_ZONES.length,echo=Math.floor(zone.index/RIFT_ZONES.length)+1;
+  var regionColor=['#ffe39a','#ffc1a8','#a6f1ff','#bbd8ff','#d7beff','#ffbfdf'][region];
+  var regionText='<span class="region-name"><span class="region-full">'+RIFT_ZONES[region].name+'</span><span class="region-short">'+['Verge','Canopy','Glass','Drowned','Basilica','Crown'][region]+'</span></span>';
+  if(echo>1)regionText+='<span class="region-echo">Echo '+formatRiftNumber(echo)+'</span>';
+  var depthMarkup=('<span class="rift-number"><span class="rift-prefix">Rift </span>' + formatRiftNumber(state.depth) + '</span>' + (isBoss(state.depth) ? ' <span class="boss-tag">&mdash; BOSS</span>' : '') + '<span class="region-label" title="'+zone.name+'" style="color:' + regionColor + '">' + regionText + '</span>');
   if(els['depth-label']._liveMarkup!==depthMarkup){els['depth-label'].innerHTML=depthMarkup;els['depth-label']._liveMarkup=depthMarkup;}
   setLiveAttribute(els['depth-label'],'aria-label','Rift '+state.depth+(isBoss(state.depth)?' Boss':'')+' · '+zone.name);
   var enemyTitle=enemyNameFor(state.depth);
@@ -10650,6 +10788,16 @@ function updateBattleFast(live){
     var secLeft = Amount.max(0,Amount.round(simulationNextBuffSeconds(buffNow),'ceil'));
     var expiryLabel = state.supportBuffs ? 'next expiry ' : '';
     buffText = ('Boost · passive Wisps + Tap · <strong>+' + pct + '% · ' + expiryLabel + secLeft + 's</strong>');
+  }
+  var wall=bossNow && !enough && state.riftMode==='push' && automatedWallAt(state.depth);
+  if(wall){
+    var advice='Boss outheals party · Farm Rift '+formatRiftNumber(highestFarmableDepth(state.depth));
+    buffText=Amount.gt(buffFactor,1) ? buffText.replace('Boost · passive Wisps + Tap', 'Farm '+formatRiftNumber(highestFarmableDepth(state.depth))+' · Boost') : '<strong>'+advice+'</strong>';
+  }else if(!state.ascendCount && !state.spirits.tide && state.maxDepthEver<=10 && !Amount.gt(buffFactor,1)){
+    var goal=ENDLESS_PROGRESSION.recruit.tide,tide=SPIRITS.find(function(sp){return sp.id==='tide';});
+    if(!state.totalTaps && state.depth===1)buffText='<strong>Tap the enemy to attack</strong>'+(openingGift?' · Gift +'+openingGift+' Comets':'');
+    else if(!wispRecruitmentUnlocked(tide))buffText='Tide · Rift '+Math.min(state.maxDepthEver,goal.depth)+'/'+goal.depth+' · '+Amount.min(state.totalKills,goal.kills)+'/'+goal.kills+' foes defeated';
+    else buffText='<strong>Recruit Tide in Wisps · '+formatRiftNumber(spiritCost(tide))+' Lumen</strong>';
   }
   if(els['buff-indicator'].innerHTML!==buffText) els['buff-indicator'].innerHTML=buffText;
   els['buff-indicator'].classList.toggle('is-active',Amount.gt(buffFactor,1));
@@ -10742,7 +10890,7 @@ function renderRiftWispLight(slot,id,weak,powered){
   slot.setAttribute('aria-label',description);
   slot.dataset.matchup=powered ? matchup : 'Unpowered';
   slot.style.setProperty('--light-color',type.color);
-  slot.innerHTML='<span class="light-mark" aria-hidden="true">'+type.mark+'</span> '+(powered ? matchup : '—');
+  slot.innerHTML='<span class="light-mark" aria-hidden="true">'+type.mark+'</span> '+(powered ? factor+'×' : '—');
 }
 // Read the same resource and fill rate used by the authoritative simulation.
 // The DOM is retained between ticks; these observers never mutate save state.
@@ -10887,6 +11035,20 @@ function wispDamageMarkup(sp){
     (sp.id==='ember'?' Ember’s direct damage grows more slowly after Lv. 75. Its Formation Bonds benefit the team.':'')+'</p>'+
     '</section></div>';
 }
+function forecastNumber(n){
+  return !Amount.wide(n) && n<1000 ? String(Math.round(n*100)/100) : formatRiftNumber(n);
+}
+function renderEmpowerForecasts(){
+  var buff=simulationBuffMult(gameplayNowMs()),tap=tapDamage(),dps=idleDps(buff);
+  SPIRITS.forEach(function(sp){
+    var el=document.getElementById('empower-preview-'+sp.id);
+    if(!el)return;
+    var after=empowerForecast(sp,getSpiritBuyPlan(sp),buff);
+    if(!after){setLiveText(el,'');return;}
+    setLiveText(el,'Tap '+forecastNumber(tap)+' → '+forecastNumber(after.tap)+' · Party DPS '+forecastNumber(dps)+' → '+forecastNumber(after.dps));
+    el.classList.toggle('tap-decreases',Amount.lt(after.tap,tap));
+  });
+}
 function renderWispDamage(){
   if(!els['spirit-list']) return;
   var buffFactor=simulationBuffMult(gameplayNowMs());
@@ -10911,6 +11073,7 @@ function renderWispDamage(){
 }
 var wispRoleLastRenderMs=0;
 function renderWispRoles(){
+  renderEmpowerForecasts();
   if(!els['spirit-list']) return;
   var roleView=captureWispActionView();
   wispRoleLastRenderMs=Date.now();
@@ -11059,6 +11222,7 @@ function closeStudyCatalogue(){
   studySlotScroll=null;
 }
 function handleGameBack(){
+  if(overlayFocus && overlayFocus.el.id==='farm-options'){closeFarmOptions();return true;}
   if(document.getElementById('app-update-dialog').open)return false;
   if(startupIntroPlaying)return false;
   if(document.getElementById('settings-overlay').style.display!=='none'){
@@ -11076,6 +11240,7 @@ function arrangeWispCards(){
   var list=els['spirit-list'],selected=SPIRITS.find(function(sp){return sp.id===managedWispId;});
   if(!selected || !wispRecruitmentUnlocked(selected))managedWispId='';
   var rosterPanel=document.getElementById('tab-spirits');
+  var largeRosterText=parseFloat(getComputedStyle(document.documentElement).fontSize)>19;
   rosterPanel.classList.toggle('wisp-manager-open',!!managedWispId);
   if(rosterPanel.classList.contains('active'))document.getElementById('wisp-sections').hidden=!!managedWispId;
   if(managedWispId){
@@ -11109,14 +11274,20 @@ function arrangeWispCards(){
     if(rarity){var title=document.createElement('h3');title.className='wisp-section-title';title.textContent='Rarity';rarity.insertBefore(title,rarity.firstChild);}
     var head=card.querySelector('.hero-top'),identity=head.querySelector('.hero-id'),stats=card.querySelector('.hero-stats');
     if(stats){var dps=stats.querySelector('[data-wisp-current-dps]');if(dps)stats.appendChild(dps);if(!managing)identity.appendChild(stats);}
-    if(!managing){identity.querySelector('.name').textContent=sp.shortName;identity.querySelector('.class-tag').textContent=sp.role;}
+    if(!managing){if(largeRosterText)head.classList.add('roster-head');identity.querySelector('.name').textContent=sp.shortName;identity.querySelector('.class-tag').textContent=sp.role;}
     var actions=document.createElement('div');actions.className='wisp-card-actions';
     var empower=card.querySelector('[data-empower]');if(empower)actions.appendChild(empower);
     var manage=document.createElement('button');manage.type='button';manage.className='mini-btn wisp-manage';manage.dataset.wispDetails=id;manage.textContent='Upgrades';manage.hidden=managing;manage.setAttribute('aria-label','Upgrades for '+sp.name);manage.setAttribute('aria-controls',management.id);
     manage.addEventListener('click',function(){openWispManagement(id);});actions.appendChild(manage);
     ['.wisp-progression','.wisp-role-readout','.wisp-damage-summary'].forEach(function(selector){var el=card.querySelector(selector);if(el)management.appendChild(el);});
     var auto=card.querySelector('[data-empower-queue]');if(auto&&!managing)management.insertBefore(auto,management.firstChild);
-    card.appendChild(actions);card.appendChild(management);
+    card.appendChild(actions);
+    if(empower && (state.spirits[id]||0)<10000){
+      var preview=document.createElement('div');
+      preview.className='empower-preview';preview.id='empower-preview-'+id;
+      empower.setAttribute('aria-describedby',preview.id);card.appendChild(preview);
+    }
+    card.appendChild(management);
   });
 }
 function beginWispDisclosureInput(){
@@ -12807,15 +12978,15 @@ function simulationPolicy(kind,options){
   options = options || {};
   var clockStartMs = Number.isFinite(options.clockStartMs) ? options.clockStartMs : Date.now();
   var offlineWindowStartMs = Number.isFinite(options.offlineWindowStartMs) ? options.offlineWindowStartMs : clockStartMs;
+  var retreatAt=kind==='offline' ? offlineWindowStartMs+offlineBossRetreatGraceSeconds()*1000 : Infinity;
   return {
     kind:kind,
     offline:kind==='offline',
     visual:!!options.visual,
     allowBossRetreat:kind==='offline',
     offlineWindowStartMs:offlineWindowStartMs,
-    bossRetreatNotBeforeMs:kind==='offline'
-      ? offlineWindowStartMs + offlineBossRetreatGraceSeconds()*1000
-      : Infinity
+    // All simulation paths use this deadline. Spawning clears the old encounter's credit.
+    get bossRetreatNotBeforeMs(){return retreatAt-(state.wallAwayMs||0);}
   };
 }
 function simulationRewardScale(policy){
@@ -13515,7 +13686,7 @@ function simulationNextBossRetreatSeconds(nowMs,policy){
 function simulationMaybeRetreatFromBoss(policy,summary,nowMs){
   if(!policy.allowBossRetreat || state.riftMode==='farm') return false;
   // Keep the selected Push encounter during a brief screen lock. The same
-  // uninterrupted offline grace applies to a boss and a repeatedly full healer.
+  // cumulative offline grace applies to a boss and a repeatedly full healer.
   if(nowMs+SIM_EPS*1000 < policy.bossRetreatNotBeforeMs) return false;
   if(!automatedWallAt(state.depth))return false;
   if(state.depth<=1) return false;
@@ -15434,10 +15605,18 @@ function offlineProcessingClock(){
 }
 function* offlineProgressSteps(now,lastSeen,elapsedSec,effectiveSec,processingStart){
   var historyStart=historyBefore(false);
+  // Carry only the retreat delay across short check-ins on this encounter.
+  // Never replay combat, rewards or paid work from an earlier absence.
+  var encounter=state.depth, blocked=state.riftMode==='push' && automatedWallAt(encounter);
+  var prior=blocked ? Math.min(state.wallAwayMs||0,offlineBossRetreatGraceSeconds()*1000) : 0;
+  if(!blocked)delete state.wallAwayMs;
   var sim = yield* advanceAuthoritativeTime(effectiveSec,{
     kind:'offline',visual:false,clockStartMs:lastSeen,
     offlineWindowStartMs:lastSeen,resumable:true
   });
+  if(blocked && state.riftMode==='push' && !sim.kills && !sim.retreated && state.depth===encounter && automatedWallAt(encounter)){
+    state.wallAwayMs=Math.min(offlineBossRetreatGraceSeconds()*1000,Math.floor(prior+effectiveSec*1000));
+  }else delete state.wallAwayMs;
   // Combat and its automation stop at the farming cap. Paid Lab work and
   // explicitly enabled research/boost queues use the rest of the absence.
   if(elapsedSec>effectiveSec){
@@ -15747,7 +15926,7 @@ function setupLeaderboard(){
   var api='https://lumenfall-leaderboard.xarib.chatgpt.site/v1/'+(isTest?'test':'live');
   var key='lumenfall_leaderboard_'+(isTest?'test':'live')+'_v1';
   var token='',myId='',revision=0,lastSent='',syncing=null,busy=false,nextAttempt=0,delay=30000;
-  var view='all',offset=0,selected='',generation=0,disabled=false;
+  var view='all',offset=0,selected='',generation=0,removing=false;
   function el(id){return document.getElementById('board-'+id);}
   function node(parent,tag,text,cls){
     var child=document.createElement(tag);if(cls)child.className=cls;
@@ -15764,16 +15943,50 @@ function setupLeaderboard(){
   }
   function readIdentity(){
     var saved=localStorage.getItem(key);
-    if(saved==='off'){disabled=true;return;}
-    if(!/^[a-f0-9]{64}$/.test(saved||'')){
-      var bytes=window.crypto.getRandomValues(new Uint8Array(32));
-      saved=Array.prototype.map.call(bytes,function(b){return ('0'+b.toString(16)).slice(-2);}).join('');
-      localStorage.setItem(key,saved);
+    // Bare identities predate explicit consent. Keep them available for removal.
+    var match=/^(?:(joined|removing):)?([a-f0-9]{64})$/.exec(saved||'');
+    var id=match ? match[2] : '';
+    if(token!==id){token=id;myId='';revision=0;lastSent='';}
+    return match ? match[1]||'legacy' : 'off';
+  }
+  function joinBoard(){
+    try{
+      var choice=readIdentity();
+      if(choice==='removing'||removing||busy)return;
+      if(!token){
+        var bytes=window.crypto.getRandomValues(new Uint8Array(32));
+        token=Array.prototype.map.call(bytes,function(b){return ('0'+b.toString(16)).slice(-2);}).join('');
+      }
+      localStorage.setItem(key,'joined:'+token);
+      selectView('all');
+    }catch(e){message('Could not save your sharing choice. Check device storage.',true);}
+  }
+  function sharingAllowed(){
+    return !removing && !!token && localStorage.getItem(key)==='joined:'+token;
+  }
+  function stopUploads(){
+    generation++;
+    selected='';lastSent='';myId='';revision=0;
+    el('views').hidden=el('directory').hidden=el('removal').hidden=true;
+    el('profile').hidden=false;
+    el('profile').textContent='';
+    el('rows').textContent='';
+    el('removal').open=false;
+  }
+  function showChoice(choice){
+    stopUploads();
+    if(choice==='removing'||removing){
+      message('Sharing stopped. Profile removal is pending. Reconnect and retry before uninstalling.',!busy);
+      return;
     }
-    token=saved;
+    el('removal').hidden=choice!=='legacy';
+    node(el('profile'),'p','Joining shares a device identity, your highest Rift and current build. All players can see your alias, code, score, Wisps and upgrades. Changes sync automatically. Leave anytime under Stop sharing.','board-note');
+    action(el('profile'),'Join leaderboard',joinBoard);
+    message(choice==='legacy'?'Sync paused. Your old profile may still be visible. Join to resume or choose Stop sharing to remove it.':'Sharing is off.',false);
   }
   function request(method,path,body){
     return new Promise(function(resolve,reject){
+      if(!(method==='DELETE' && path==='me') && !sharingAllowed())throw Error('Sharing is off.');
       var xhr=new XMLHttpRequest();
       xhr.open(method,api+'/'+path);xhr.timeout=12000;
       xhr.setRequestHeader('Authorization','Bearer '+token);
@@ -15796,8 +16009,7 @@ function setupLeaderboard(){
     syncing=(async function(){
       if(!isAndroid && !isTest)throw Error('Open the Android game or the gameplay Site to see the shared leaderboard.');
       if(!ready())throw Error('Waiting for your save to finish loading.');
-      if(!token)readIdentity();
-      if(disabled)throw Error('Your profile is hidden.');
+      if(!sharingAllowed())throw Error('Sharing is off.');
       var snapshot=leaderboardSnapshot(),signature=JSON.stringify(snapshot);
       if(myId && signature===lastSent)return;
       snapshot.revision=revision;
@@ -15815,8 +16027,13 @@ function setupLeaderboard(){
     return syncing;
   }
   function passiveSync(){
+    if(busy||!ready()||Date.now()<nextAttempt)return;
+    var choice;
+    try{choice=readIdentity();}catch(e){return;}
+    if(choice==='removing'||removing){leaveBoard();return;}
+    if(choice!=='joined')return;
     if(!myId && !state.totalTaps && !state.totalKills && state.maxDepthEver<=1)return;
-    if((isAndroid||isTest) && !disabled && !busy && ready() && Date.now()>=nextAttempt)sync().catch(function(){});
+    sync().catch(function(){});
   }
   function message(text,retry){el('message').textContent=text;el('retry').hidden=!retry;}
   function selectView(next){
@@ -15883,26 +16100,38 @@ function setupLeaderboard(){
     });
     if(focus)heading.focus();
   }
-  function showHidden(){
-    el('directory').hidden=true;el('profile').hidden=false;el('profile').textContent='';
-    message('Your profile is hidden.',false);
-    action(el('profile'),'Join leaderboard',function(){
-      try{localStorage.removeItem(key);disabled=false;token='';selectView('all');}
-      catch(e){message('Device storage is unavailable.',true);}
-    });
-  }
   async function leaveBoard(){
-    if(busy)return;busy=true;
+    if(busy||!token)return;
+    busy=removing=true;
+    showChoice('removing');
+    var pending='removing:'+token,recorded=false;
     try{
-      if(syncing)await syncing;
-      await request('DELETE','me');
-      localStorage.setItem(key,'off');token='';myId='';revision=0;lastSent='';disabled=true;generation++;showHidden();
-    }catch(err){message(err.message,true);}
-    busy=false;
+      localStorage.setItem(key,pending);
+      recorded=true;
+      if(syncing)await syncing.catch(function(){});
+      try{await request('DELETE','me');}
+      catch(err){
+        // A lost response may mean deletion already succeeded.
+        if(err.status!==404||!err.result||err.result.error!=='Player unavailable')throw err;
+      }
+      if(localStorage.getItem(key)===pending)localStorage.setItem(key,'off');
+      token='';removing=false;showChoice('off');
+      message('Leaderboard profile removed. Sharing is off.',false);
+    }catch(err){
+      nextAttempt=Date.now()+30000;
+      message(recorded?'Sharing stopped. Removal pending. Reconnect and retry.':'Could not save your choice. Free device storage and retry before closing the game.',true);
+    }finally{busy=false;}
   }
   async function refresh(focus){
     var stamp=++generation;
     if(!root.open)return;
+    if(isAndroid||isTest){
+      var choice;
+      try{choice=readIdentity();}catch(e){stopUploads();message('Cannot read sharing settings. Retry when storage is available.',true);return;}
+      if(choice==='removing'||removing){if(!busy)leaveBoard();return;}
+      if(choice!=='joined'){showChoice(choice);return;}
+      el('views').hidden=el('removal').hidden=false;
+    }
     el('all').setAttribute('aria-pressed',String(view==='all'));
     el('friends').setAttribute('aria-pressed',String(view!=='all'));
     el('requests').hidden=view==='all';el('requests').textContent=view==='requests'?'Show friends':'Friend requests';
@@ -15922,8 +16151,9 @@ function setupLeaderboard(){
         if(focus)el(view==='all'?'all':'friends').focus();
       }
       message('',false);
-    }catch(err){if(stamp===generation){if(disabled)showHidden();else message(err.message,true);}}
+    }catch(err){if(stamp===generation)message(err.message,true);}
   }
+  el('leave').onclick=leaveBoard;
   root.addEventListener('toggle',function(){if(root.open)refresh();else generation++;});
   el('all').onclick=function(){selectView('all');};el('friends').onclick=function(){selectView('friends');};
   el('self').onclick=function(){openProfile('me');};el('retry').onclick=function(){refresh();};
@@ -15942,6 +16172,19 @@ function setupLeaderboard(){
 function init(){
   cacheEls();
   state = loadState();
+  if(startupReadFailed){
+    var cover=document.querySelector('.startup-loading');
+    cover.querySelector('span').textContent='Could not read your save. Your progress has not been changed.';
+    cover.style.cssText='padding:24px;text-align:center;line-height:1.5;overflow:auto';
+    var retry=document.createElement('button');
+    retry.type='button';
+    retry.className='primary-btn';
+    retry.textContent='Retry loading save';
+    retry.onclick=function(){location.reload();};
+    cover.appendChild(retry);
+    retry.focus();
+    return;
+  }
   beginSaveHistory(isNewGame);
   resetLiveClock();
   labMultiplier = state.savedLabMultiplier;
@@ -15957,7 +16200,7 @@ function init(){
   var recentTapTimes = [];
   var MAX_TAPS_PER_SEC = 20;
   function guardianInput(e){
-    if(!e.isTrusted) return;
+    if(!e.isTrusted || (e.pointerType!=='touch' && e.button!==undefined && e.button!==0)) return;
     var now = liveMonotonicNow();
     if(now===null)now=Date.now();
     while(recentTapTimes.length && now-recentTapTimes[0]>=1000) recentTapTimes.shift();
@@ -15981,7 +16224,8 @@ function init(){
     if(card)openWispManagement(card.dataset.riftWisp,true);
   });
   document.getElementById('rift-push-btn').addEventListener('click', enterPushMode);
-  document.getElementById('rift-farm-btn').addEventListener('click',function(){if(state.riftMode==='farm')selectFarmDepth(state.farmDepth);else enterFarmMode();});
+  document.getElementById('rift-farm-btn').addEventListener('click',handleFarmButton);
+  document.getElementById('farm-cancel').addEventListener('click',closeFarmOptions);
   document.getElementById('rift-back-one').onclick=function(){stepRift(-1);};
   document.getElementById('rift-forward-one').onclick=function(){stepRift(1);};
   document.getElementById('ascend-btn').addEventListener('click', function(){ doAscend(false); });
@@ -16143,11 +16387,10 @@ function init(){
       saveState();
       if(pendingDailyReward && pendingDailyReward.reward){
         var welcomeComets = pendingDailyReward.reward.comets||0;
-        if(welcomeComets>0) showToast('Welcome gift — +'+welcomeComets+' Comets');
+        if(welcomeComets>0){openingGift=welcomeComets;updateBattleFast();}
       }
       pendingDailyReward = null;
       pendingDailyRewardQueue = [];
-      showRiftMilestone('FIRST GOAL','Reach Rift 5 · Defeat 25 enemies','Recruit Tide Sprite in Wisps','#3aa0c9',4500);
       initAppUpdater();
     });
   } else {

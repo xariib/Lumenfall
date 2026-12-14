@@ -47,6 +47,13 @@ driver=driver.slice(0,start)+String.raw`
   ok(geometry.main.top-geometry.hud.bottom<=10,'no reserved hint-bar gap');
   ok(!geometry.overflow&&geometry.scroll[0]===0&&geometry.scroll[1]<=geometry.scroll[2]+1&&geometry.enemy.height>=120&&geometry.stage.bottom<=geometry.nav.top,'Rift fits viewport and attack target remains usable');
   await tap('#rift-farm-btn');ok(await run('state.riftMode==="farm"'),'left Farm touch selects farming');
+  ok(await run('state.farmAutoResume && els["rift-farm-btn"].textContent.includes("Auto")'),'Farm shows automatic retry');
+  await tap('#rift-farm-btn');await tap('#farm-cancel');
+  ok(await run('state.farmAutoResume'),'opening Farm options preserves automatic retry');
+  await tap('#rift-farm-btn');await tap('#farm-change');
+  ok(await run('!state.farmAutoResume && els["rift-farm-btn"].textContent.includes("Stay") && [SAVE_KEY,RECOVERY_SAVE_KEY].every(k=>!JSON.parse(localStorage.getItem(k)).farmAutoResume)'),'explicit Stay persists and is visible');
+  await tap('#rift-farm-btn');await tap('#farm-change');
+  ok(await run('state.farmAutoResume && [SAVE_KEY,RECOVERY_SAVE_KEY].every(k=>JSON.parse(localStorage.getItem(k)).farmAutoResume)'),'enable automatic retry in both slots');
   await ev("document.getElementById('rift-farm-btn').focus({preventScroll:true})");await key('Tab','Tab',9);ok(await ev('document.activeElement.id==="rift-push-btn"'),'Tab from Farm reaches Push');
   await key('Enter','Enter',13);ok(await run('state.riftMode==="push"'),'right Push keyboard resumes pushing');
   ok(await run('[SAVE_KEY,RECOVERY_SAVE_KEY].every(k=>JSON.parse(localStorage.getItem(k)).riftMode==="push")'),'mode actions persist in both save slots');
@@ -125,6 +132,16 @@ driver=driver.slice(0,start)+String.raw`
    await send('Emulation.setDeviceMetricsOverride',{width,height:width===320?640:844,deviceScaleFactor:1,mobile:true});
    await ev("document.documentElement.style.fontSize='16px';prismQa.fixture()");
    const initialTaps=await run('state.totalTaps');
+   const targetPoint=await point('#enemy-stage');
+   for(const trial of [false,true]){
+    if(trial)await run("state.cometTrial={id:'quiet',phase:'active',failed:false,target:15}");
+    for(const button of ['right','middle']){
+     for(const type of ['mousePressed','mouseReleased'])await send('Input.dispatchMouseEvent',{type,...targetPoint,button,clickCount:1});
+     ok(await run('state.totalTaps')===initialTaps,button+' click must not attack');
+     if(trial)ok(await run('state.cometTrial.failed===false'),button+' click must preserve Quiet Guardian');
+    }
+   }
+   await run('state.cometTrial=null');
    await ev("document.getElementById('enemy-stage').click()");
    ok(await run('state.totalTaps')===initialTaps,'page-generated clicks cannot earn manual attacks');
    await ev("window.riftInputTime=1;Object.defineProperty(performance,'now',{configurable:true,value:()=>window.riftInputTime});document.getElementById('enemy-stage').focus()");

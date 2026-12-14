@@ -113,4 +113,5 @@ for(const outcome of ['commit','error','cancel']){
  eq(saves,outcome==='commit'?1:0,'only successful completion saves');
  eq(callbackResults,[{commit:'result',error:'offline slice failed',cancel:'Offline catch-up cancelled'}[outcome]],'settlement callback fires once');
 }
-console.log(JSON.stringify({status:'PASS',checks,sourceSha256:crypto.createHash('sha256').update(source).digest('hex')}));
+const recovery=require('./save-read-recovery.cjs');
+console.log(JSON.stringify({status:'PASS',checks,saveReadBoots:recovery.boots,sourceSha256:crypto.createHash('sha256').update(source).digest('hex')}));
