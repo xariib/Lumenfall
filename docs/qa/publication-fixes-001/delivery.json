@@ -1,0 +1,126 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-12-14T00:55:52.391Z",
+  "commit": "d20fbe54cd9d61e2c937ef281103edbdde63fcfd",
+  "pr": 114,
+  "release": "https://github.com/xariib/Lumenfall/releases/tag/android-1000241",
+  "version": "0.2.241",
+  "versionCode": 1000241,
+  "previousVersionCode": 1000239,
+  "package": "com.lumenfall.app",
+  "signerSha256": "A9:1C:BF:34:27:D2:CE:B1:CD:BE:07:E5:22:5F:17:D4:71:B1:82:9E:52:F7:AB:66:49:7E:75:49:75:AD:3E:21",
+  "apkSha256": "c16393e32bddef4daafd19f4f597eb5c49f1045b1fe30cbfdee3f29b83cb5a0a",
+  "bytes": 6320109,
+  "releaseAssetsVerified": 10,
+  "packagedGameFiles": 44,
+  "htmlSha256": "83021a7e318bc4216e0d29e79f7957c71616069846ed4264f2a71e71335a2c36",
+  "retailLaunch": "PASS",
+  "identicalToSignedCandidate": true,
+  "latestDownloads": [
+    "https://github.com/xariib/Lumenfall/releases/latest/download/Lumenfall.apk",
+    "https://github.com/xariib/Lumenfall/releases/latest/download/apk-sha256.txt"
+  ],
+  "bothSaveSlotsRetained": true,
+  "installedUpdate": "PASS",
+  "installedMatchupsFit": [
+    {
+      "rift": 61,
+      "clearance": 5.733215860420572
+    },
+    {
+      "rift": 117,
+      "clearance": 3.0569988637226118
+    },
+    {
+      "rift": 128,
+      "clearance": 4.1874701847359574
+    }
+  ],
+  "physicalDevice": false,
+  "sites": "https://lumenfall-gameplay-test.xarib.chatgpt.site/readiness/",
+  "siteVersion": "appgprj_6b175f10b8848191b294a2d7e30295c9~appgver_56002741c3c081919cba794991d70f9d",
+  "integrated": [
+    {
+      "workflow": "pre-merge-validation",
+      "id": 49183898921,
+      "attempt": 2
+    },
+    {
+      "workflow": "comet-expansion-validation",
+      "id": 49183901133,
+      "attempt": 1
+    },
+    {
+      "workflow": "forge-expansion-validation",
+      "id": 49183903289,
+      "attempt": 1
+    },
+    {
+      "workflow": "lab-expansion-validation",
+      "id": 49183905480,
+      "attempt": 1
+    },
+    {
+      "workflow": "shared-ui-validation",
+      "id": 49183907439,
+      "attempt": 1
+    },
+    {
+      "workflow": "tree-focused-qa",
+      "id": 49183909579,
+      "attempt": 1
+    },
+    {
+      "workflow": "migration-focused-validation",
+      "id": 49183916138,
+      "attempt": 1
+    },
+    {
+      "workflow": "permanent-progression-validation",
+      "id": 49183912021,
+      "attempt": 1
+    },
+    {
+      "workflow": "wisp-scroll-validation",
+      "id": 49183914071,
+      "attempt": 1
+    }
+  ],
+  "candidateRun": "49186305983",
+  "publicationRun": "49186305983",
+  "latestPublicUpgrade": {
+    "from": 1000239,
+    "to": 1000241,
+    "origin": "https://localhost",
+    "sameUid": true,
+    "sameSentinel": true,
+    "before": [
+      {
+        "paidResearch": 4,
+        "emberRarity": 5
+      },
+      {
+        "paidResearch": 4,
+        "emberRarity": 5
+      }
+    ],
+    "after": [
+      {
+        "paidResearch": 4,
+        "emberRarity": 5
+      },
+      {
+        "paidResearch": 4,
+        "emberRarity": 5
+      }
+    ]
+  },
+  "mobileAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  }
+}

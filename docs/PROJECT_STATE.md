@@ -1,6 +1,8 @@
 # Lumenfall — current delivery status
 
-The [second publication review of Android 0.2.239](qa/publication-review-20261213/recheck/README.md) recommends disposable test saves until the game protects existing progress during read errors. It documents the Farm retry setting, an interrupted leaderboard removal and three days of simulated idle play. The [first review](tasks/PUBLICATION_REVIEW_20261213.md) covers Play distribution and visuals. No game or release changes.
+[Android 0.2.241](https://github.com/xariib/Lumenfall/releases/tag/android-1000241) is live in the official in-game feed. Save reads retry and stop safely on persistent failure. Leaderboard sharing requires Join, and interrupted removal retries. Farm shows Auto or Stay. Short visits preserve the retreat delay on the same enemy, and Empower previews tap and party damage. The upgrade from 0.2.239 retained the tested values in both slots. All nine integrated workflows passed. [Publication fixes](tasks/PUBLICATION_FIXES_001.md) · [Hosted gameplay](qa/publication-fixes-001/gameplay.json) · [Signed release verification](qa/publication-fixes-001/delivery.json)
+
+The [unsigned Play candidate](qa/publication-fixes-001/play-verification.json) passed artifact inspection. Play signing, store disclosures, device and player testing are still open. Keep leaderboard scores informational. The [first review](tasks/PUBLICATION_REVIEW_20261213.md) and [second review](qa/publication-review-20261213/recheck/README.md) describe 0.2.239 before these fixes.
 
 Tapping a Wisp on the Rift opens its individual upgrades. Back returns to that Wisp. All eight Wisps passed the private Sites gameplay check, and the signed update from 0.2.237 retained both save slots. [Android 0.2.239](https://github.com/xariib/Lumenfall/releases/tag/android-1000239) · [Task and gameplay evidence](tasks/RIFT_WISP_SHORTCUT_001.md) · [Release verification](qa/rift-wisp-shortcut-001/delivery.json)
 

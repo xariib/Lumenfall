@@ -1,0 +1,296 @@
+{
+  "sourceSha256": "83021a7e318bc4216e0d29e79f7957c71616069846ed4264f2a71e71335a2c36",
+  "status": "PASS",
+  "node": "v24.24.0",
+  "browser": "158.0.8127.36",
+  "url": "https://lumenfall-gameplay-test.xarib.chatgpt.site/readiness/",
+  "siteVersion": "appgprj_6b175f10b8848191b294a2d7e30295c9~appgver_56002741c3c081919cba794991d70f9d",
+  "siteCommit": "380378f39a3a561e5fe34f623dcaddc2546436bf",
+  "startup": {
+    "status": "PASS",
+    "checks": 72,
+    "saveReadBoots": 209,
+    "sourceSha256": "83021a7e318bc4216e0d29e79f7957c71616069846ed4264f2a71e71335a2c36"
+  },
+  "pacing": 588,
+  "damage": 461,
+  "save": [
+    {
+      "stage": "both",
+      "width": 320,
+      "height": 520,
+      "screens": {},
+      "requests": [],
+      "slots": [
+        [
+          21,
+          10,
+          887
+        ],
+        [
+          21,
+          10,
+          887
+        ]
+      ]
+    },
+    {
+      "stage": "older",
+      "width": 320,
+      "height": 520,
+      "screens": {},
+      "requests": [],
+      "slots": [
+        [
+          21,
+          10,
+          887
+        ],
+        [
+          21,
+          10,
+          887
+        ]
+      ]
+    },
+    {
+      "stage": "blocked",
+      "width": 320,
+      "height": 520,
+      "screens": {},
+      "requests": [],
+      "unchanged": true,
+      "slots": [
+        [
+          21,
+          10,
+          887
+        ],
+        [
+          21,
+          10,
+          887
+        ]
+      ]
+    },
+    {
+      "stage": "marker",
+      "width": 320,
+      "height": 520,
+      "screens": {},
+      "requests": [],
+      "slots": [
+        [
+          21,
+          10,
+          887
+        ],
+        [
+          21,
+          10,
+          887
+        ]
+      ]
+    },
+    {
+      "stage": "recovery",
+      "width": 320,
+      "height": 520,
+      "screens": {},
+      "requests": [],
+      "slots": [
+        [
+          21,
+          10,
+          887
+        ],
+        [
+          21,
+          10,
+          887
+        ]
+      ]
+    },
+    {
+      "stage": "absent",
+      "width": 320,
+      "height": 520,
+      "screens": {},
+      "requests": [],
+      "slots": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "w": 320,
+      "h": 480,
+      "tip": "Boss outheals party · Farm Rift 9"
+    },
+    {
+      "w": 320,
+      "h": 480,
+      "tip": "Boss outheals party · Farm Rift 59"
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "tip": "Boss outheals party · Farm Rift 9"
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "tip": "Boss outheals party · Farm Rift 59"
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "tip": "Boss outheals party · Farm Rift 9"
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "tip": "Boss outheals party · Farm Rift 59"
+    },
+    {
+      "w": 320,
+      "h": 520,
+      "lines": [
+        "Tap 19.6 → 19.07 · Party DPS 3.04 → 4.07",
+        "Tap 19.07 → 18.37 · Party DPS 4.07 → 5.12",
+        "Tap 18.37 → 17.55 · Party DPS 5.12 → 6.18",
+        "Tap 17.55 → 16.63 · Party DPS 6.18 → 7.26"
+      ]
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "lines": [
+        "Tap 6.82 → 6.41 · Party DPS 22.23 → 23.46",
+        "Tap 6.41 → 6.03 · Party DPS 23.46 → 24.7",
+        "Tap 6.03 → 5.7 · Party DPS 24.7 → 25.95",
+        "Tap 5.7 → 5.39 · Party DPS 25.95 → 27.21"
+      ]
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "lines": [
+        "Tap 6.41 → 6.03 · Party DPS 23.46 → 24.7",
+        "Tap 6.03 → 5.7 · Party DPS 24.7 → 25.95",
+        "Tap 5.7 → 5.39 · Party DPS 25.95 → 27.21",
+        "Tap 5.39 → 5.11 · Party DPS 27.21 → 28.47"
+      ]
+    },
+    {
+      "w": 320,
+      "h": 480
+    },
+    {
+      "w": 390,
+      "h": 844
+    },
+    {
+      "w": 844,
+      "h": 390
+    }
+  ],
+  "overnight": [
+    {
+      "stage": "normal",
+      "width": 320,
+      "height": 520,
+      "requests": [],
+      "observed": {
+        "max": 40,
+        "kills": 1796,
+        "depth": 39,
+        "retry": true
+      },
+      "switched": 15,
+      "perf": {
+        "tasks": 0,
+        "maxTask": 0,
+        "frames": 188,
+        "maxFrame": 67,
+        "countAbove100": 0
+      }
+    },
+    {
+      "stage": "pinned",
+      "width": 320,
+      "height": 520,
+      "requests": [],
+      "observed": {
+        "max": 10,
+        "kills": 7873,
+        "depth": 9,
+        "retry": false
+      },
+      "switched": 15,
+      "perf": {
+        "tasks": 0,
+        "maxTask": 0,
+        "frames": 199,
+        "maxFrame": 17,
+        "countAbove100": 0
+      }
+    },
+    {
+      "stage": "wideReturn",
+      "width": 360,
+      "height": 640,
+      "requests": [],
+      "observed": {
+        "max": 40,
+        "kills": 1796,
+        "depth": 39,
+        "retry": true
+      },
+      "switched": 15,
+      "perf": {
+        "tasks": 0,
+        "maxTask": 0,
+        "frames": 200,
+        "maxFrame": 17,
+        "countAbove100": 0
+      }
+    }
+  ],
+  "campaign": [
+    {
+      "fixture": "fresh",
+      "seconds": 7200,
+      "maxDepth": 60,
+      "kills": 75,
+      "empowers": 84,
+      "secondsSinceLastKill": 5402
+    },
+    {
+      "fixture": "mid-game",
+      "seconds": 1800,
+      "maxDepth": 60,
+      "kills": 43,
+      "empowers": 59,
+      "secondsSinceLastKill": 426
+    },
+    {
+      "fixture": "mature-high-power",
+      "seconds": 1800,
+      "maxDepth": 215,
+      "kills": 120,
+      "empowers": 175,
+      "secondsSinceLastKill": 28
+    }
+  ]
+}

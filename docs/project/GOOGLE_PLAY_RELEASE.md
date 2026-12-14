@@ -1,5 +1,7 @@
 # Google Play preparation — Lumenfall
 
+On 14 December 2026 the [integrated candidate](../qa/publication-fixes-001/play-verification.json) passed API 36 build and asset checks. See [current delivery status](../tasks/PUBLICATION_FIXES_001.md) for updated sharing, distribution and verification. The material below describes earlier preparation.
+
 Status19 November2026: build candidate preparation, **not ready for store upload**.
 Owner/checkpoint: [GOOGLE_PLAY_READINESS_001](../tasks/GOOGLE_PLAY_READINESS_001.md).
 The user reports a harmful-app warning. Its precise string, flagged version/hash,

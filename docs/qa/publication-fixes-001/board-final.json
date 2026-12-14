@@ -1,0 +1,39 @@
+{
+  "url": "https://lumenfall-gameplay-test.xarib.chatgpt.site/readiness/",
+  "sourceSha256": "83021a7e318bc4216e0d29e79f7957c71616069846ed4264f2a71e71335a2c36",
+  "browser": "158.0.8127.36",
+  "profiles": [
+    {
+      "scenario": "new",
+      "req": [
+        "PUT",
+        "GET",
+        "GET",
+        "DELETE"
+      ]
+    },
+    {
+      "scenario": "legacy",
+      "req": [
+        "DELETE"
+      ]
+    },
+    {
+      "scenario": "lost",
+      "req": [
+        "PUT",
+        "GET",
+        "GET",
+        "DELETE",
+        "DELETE"
+      ]
+    },
+    {
+      "scenario": "denied",
+      "req": []
+    }
+  ],
+  "allWisps": [],
+  "errors": [],
+  "status": "PASS"
+}
