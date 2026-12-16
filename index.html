@@ -2447,7 +2447,7 @@
   #light-puzzle>summary{overflow-wrap:anywhere;cursor:pointer;padding:14px 16px;min-height:44px;font-weight:700;color:var(--ink);}
   .deed-summary{display:inline-flex;vertical-align:middle;width:calc(100% - 1.5em);gap:6px;flex-wrap:wrap;justify-content:space-between;align-items:center;}
   .deed-summary small{color:#f5dc9c;font-size:.78rem;padding:3px 8px;border-radius:8px;background:#11192f;}
-  #light-puzzle{margin:12px 0;padding:0;overflow:hidden;}
+  #light-puzzle{--card-scene:url('branding/art/collection.webp');margin:12px 0;padding:0;overflow:hidden;}
   .puzzle-body{padding:0 14px 14px;font-size:.85rem;line-height:1.45;text-align:center;overflow-wrap:anywhere;}
   .puzzle-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px;}
   #light-puzzle button{min-height:44px;min-width:44px;border-radius:10px;border:1px solid #667997;color:var(--ink);background:#19263c;font:inherit;cursor:pointer;padding:7px 12px;}
@@ -2456,7 +2456,7 @@
   #puzzle-grid button[data-lit="true"]{border-color:var(--light-color);background:#343046;}
   #puzzle-result{font-weight:600;color:#f5dc9c;margin:8px auto;}
   #puzzle-rule{color:var(--ink-dim);margin:6px auto;}
-  #leaderboard summary{cursor:pointer;padding:14px 16px;min-height:44px;font-weight:700;color:var(--ink);}
+  #leaderboard summary{overflow-wrap:anywhere;cursor:pointer;padding:14px 16px;min-height:44px;font-weight:700;color:var(--ink);}
   #leaderboard .board-body{padding:0 12px 12px;}
   #leaderboard [hidden]{display:none!important;}
   .board-controls,.board-paging,.board-search{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0;}
@@ -5825,15 +5825,17 @@ function refreshDailyQuest(id){
 }
 // Settle in the same working state as the progress. Purchases, live ticks
 // and offline catch-up each own their save boundary and any rollback.
+function claimQuest(id,metric){
+  if(state.questClaimed[id] || state.questIds.indexOf(id)<0)return false;
+  var q=QUEST_POOL.find(function(item){return item.id===id;});
+  if(!q || (metric && q.metric!==metric) || Amount.lt(state.dailyStats[q.metric]||0,q.goal))return false;
+  state.questClaimed[id]=true;
+  state.comets=creditAmount(state.comets,q.reward.comets||0);
+  if(q.reward.prisms)state.prisms=creditAmount(state.prisms,q.reward.prisms);
+  return true;
+}
 function awardDailyQuests(metric){
-  (state.questIds||[]).forEach(function(id){
-    if(state.questClaimed[id])return;
-    var q=QUEST_POOL.find(function(item){return item.id===id;});
-    if(!q || (metric && q.metric!==metric) || Amount.lt(state.dailyStats[q.metric]||0,q.goal))return;
-    state.questClaimed[id]=true;
-    state.comets=creditAmount(state.comets,q.reward.comets||0);
-    if(q.reward.prisms)state.prisms=creditAmount(state.prisms,q.reward.prisms);
-  });
+  state.questIds.forEach(function(id){claimQuest(id,metric);});
 }
 var dailyGoalLimits={};
 QUEST_POOL.forEach(function(q){dailyGoalLimits[q.metric]=Math.max(dailyGoalLimits[q.metric]||0,q.goal);});
@@ -12594,7 +12596,7 @@ function showDailyOverlay(info,onDone){
   var reward = info.reward;
   var rewardText = '+'+formatNum(reward.comets||0)+' Comets'+(reward.prisms ? ' and +'+reward.prisms+' Prisms' : '');
   document.getElementById('daily-title').textContent = 'Day ' + info.streak + ' streak';
-  document.getElementById('daily-text').textContent = 'Welcome back — you earned ' + rewardText + ' for returning today. Keep the streak alive by coming back tomorrow, or try today\'s light puzzles in Deeds.';
+  document.getElementById('daily-text').textContent = 'Welcome back — you earned ' + rewardText + ' for returning today. Try today\'s light puzzles in Deeds. Come back tomorrow to keep your streak.';
   var claimBtn = document.getElementById('daily-claim');
   function handler(){
     closeOverlay(overlay);
@@ -15426,8 +15428,7 @@ function advanceLiveTick(visual){
       studyClockMemo={state:null,endMs:null,anchors:{}};return null;
     }
   }
-  // Ordinary live combat keeps its progress in memory if a write fails.
-  else if(questsPaid)saveState();
+  else if(questsPaid)saveState(); // Ordinary combat retains progress in memory on a write failure.
   if(dailyRolled)sim.dailyRolled=true;
   return sim;
 }
@@ -16030,7 +16031,7 @@ function setupLeaderboard(){
   var key='lumenfall_leaderboard_'+(isTest?'test':'live')+'_v1';
   var token='',myId='',revision=0,lastSent='',syncing=null,busy=false,nextAttempt=0,delay=30000;
   var view='all',offset=0,selected='',generation=0,removing=false;
-  var rankDue=0,rankRequest=0;
+  var rankDue=0,rankRequest=0,rankScore=-1;
   function resetRank(){
     rankRequest++;rankDue=0;
     el('rank').textContent='Unranked';
@@ -16146,7 +16147,7 @@ function setupLeaderboard(){
         result=await request('PUT','me',snapshot);
       }
       if(!sharingAllowed())return;
-      if(!myId || JSON.parse(lastSent).score!==snapshot.score)rankDue=0;
+      if(!myId || rankScore!==snapshot.score){rankDue=0;rankScore=snapshot.score;}
       myId=result.id;revision=result.revision;lastSent=signature;
     })().then(function(){syncing=null;delay=30000;nextAttempt=Date.now()+delay;},function(error){
       syncing=null;nextAttempt=Date.now()+delay;delay=Math.min(300000,delay*2);throw error;
@@ -16159,7 +16160,7 @@ function setupLeaderboard(){
     try{choice=readIdentity();}catch(e){return;}
     if(choice==='removing'||removing){leaveBoard();return;}
     if(choice!=='joined')return;
-    if(!myId && !state.totalTaps && !state.totalKills && state.maxDepthEver<=1)return;
+    if(!myId && !state.totalTaps && !state.totalKills && state.maxDepthEver<=1 && !liveTabVisible('deeds'))return;
     sync().then(loadRank).catch(function(){if(!removing && token)el('rank').textContent='Rank unavailable';});
   }
   function message(text,retry){el('message').textContent=text;el('retry').hidden=!retry;}

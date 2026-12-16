@@ -8,7 +8,7 @@ if(process.env.FULL_GAME_AUDIT_MUTANT){
   const changes={
     recruitment:["eligible:eligible,affordable:eligible&&funded,reason:!recruited?'recruit':!eligible?'requirements':funded?'available':'funds'","eligible:eligible,affordable:funded,reason:!recruited?'recruit':!eligible?'requirements':funded?'available':'funds'"],
     canonical:["if(SPIRITS.indexOf(sp)===-1)return {affordable:false,reason:'invalid'};\n  var level=moduleLevel(sp.id);","if(!sp)return {affordable:false,reason:'invalid'};\n  var level=moduleLevel(sp.id);"],
-    quest:["    state.questClaimed[id]=true;","    /* missing receipt */"]
+    quest:["  state.questClaimed[id]=true;","  /* missing receipt */"]
   };
   const patch=changes[process.env.FULL_GAME_AUDIT_MUTANT];assert(patch);assert.equal(product.split(patch[0]).length,2);product=product.replace(...patch);
 }
