@@ -32,7 +32,8 @@ const hook=`window.scrollQa={ready:function(){return !!els.toast;},
   }else if(kind==='astral'){
    var n=SHOP.find(function(n){return n.id==='astralcore';});state.comets=getCometBuyPlan(n).cost;selector='[data-shop="'+n.id+'"]';tab='comets';read=function(){return state.astralUpgrades[n.id];};
   }else if(kind==='quest'){
-   var n=QUEST_POOL[0];state.questIds=[n.id];state.questClaimed={};state.dailyStats[n.metric]=n.goal;selector='[data-quest-claim="'+n.id+'"]';tab='deeds';read=function(){return state.questClaimed[n.id]?1:0;};
+   state.questIds=['q_empower'];state.questClaimed={};state.dailyStats.empowers=14;
+   selector='[data-empower="ember"]';tab='spirits';read=function(){return state.questClaimed.q_empower?1:0;};
   }else if(kind==='lab'){
    state.activeStudies=[{id:'guardmastery',slot:0,remainingSec:10000,totalDurationSec:10000,speedMult:1}];state.studySlotProjects[0]='guardmastery';
    state.motes=getStudyBoostPlan('guardmastery',1.5,8).cost;selector='[data-speed-study="guardmastery"]';tab='research';read=function(){return state.studyBoosts.slot0?1:0;};

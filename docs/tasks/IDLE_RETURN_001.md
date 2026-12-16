@@ -1,0 +1,30 @@
+# IDLE_RETURN_001 — daily play and return visits
+
+This chat owns the four screenshot requests from 16 December 2026 on feature/idle-return-001 in C:/lf-return, from main 2a91e161 (Android 0.2.241). PRs #63, #92 and #95 cover Play, a progression study and Swift Recovery. Keep their changes separate.
+
+1. Show the player's rank on the folded Leaderboard in Deeds. Preserve consent, offline use and removal.
+2. Automatically pay completed Daily Quests, including idle progress, exactly once. Preserve uncompleted progress, rewards, login streaks, Deeds and recoverable saves.
+3. Remove the Tap text below Empower. Keep prices and useful party DPS information.
+4. Give returning players an active objective. The older save in the screenshot shows 26m 57s tracked active play and at least 9d 7h 34m of save age. Lifetime play and retention cannot be inferred. Preserve time accounting, idle income, automation and balance.
+
+In progress. Next check baseline, implement and test the requested flows, then verify private Sites, integration, gates and [signed distribution](OFFICIAL_IN_GAME_FEED_001.md).
+
+## Initial checks and design
+
+Node 24.24.0 on baseline 83021a7e passed source guards, leaderboard and the 318-check audit with controls. The candidate pays within the existing progress transaction and uses the existing daily receipts, including before rollover. Only joined profiles request the global place. Party DPS remains below Empower. Three optional 3×3 boards in Deeds use the four existing light symbols. The day's fewest moves survive reload in optional dailyStats fields. No additional currency, streak requirement, combat or timer change. This design is an implementation choice for the open-ended return goal. Actual player engagement remains unmeasured.
+
+Initial HTML e7db7fc5 passed source guards, the 632-check audit, consent and SQLite tests, 1,225 mobile assertions with the expected focus-control failure, accessibility and day rollover. All four 8-hour independent endpoints from offline-catchup.cjs --generate-swift-golden matched main, including full-state hashes. The historical pre-migration generate-offline-swift-golden.cjs expects retired auto-Ascension and fails. The current browser retry test assumed no quest income while away. Validate exact earned receipts in addition to the original login check. Next run both browser variants, private hosted gameplay and PR validation.
+
+## PR and hosted gameplay
+
+[PR #115](https://github.com/xariib/Lumenfall/pull/115) first exposed the archived campaign's direct claimQuest dependency and an assertion helper without deepEqual. Retained the existing callable quest function as the guarded single-goal operation and restored the campaign sources unchanged. The live game has no Claim control for quests. The current and older browser styles both passed retry across midnight with precisely 25 extra Comets (10 + 15). The separate Lab job hit its Chrome startup deadline before any assertions. No timeout or gate changes. GitHub's push banner also reported repository-wide dependency alerts, outside this task.
+
+Revised game HTML 7c5666d5 passed source guards, leaderboard tests, [632 audit checks and negative controls](../qa/idle-return-001/audit.json), the full-day paired campaign (84,600 offline seconds, 41 purchase receipts), the four complete independent offline windows, and [1,225 phone assertions](../qa/idle-return-001/mobile.json). Changes cover index.html, the accessibility, audit, leaderboard consent, offline UI, stationary purchase and quest UI tests and the independent source digest. No native, API or workflow changes.
+
+[Private Sites test](https://lumenfall-gameplay-test.xarib.chatgpt.site/idle-return/) at Site commit 82700674 passed at 320, 390 and 430 CSS pixels. Both game scripts matched production. Sites injected a separate script. In a disposable save two returning quests paid 33 Comets, the final Empower paid another 10, and all three receipts and best scores survived reload. Intercepted test-server responses showed [global rank 327](../qa/idle-return-001/deeds-390.png) while folded. No live leaderboard writes. [Puzzle](../qa/idle-return-001/puzzle-390.png) · [Solved](../qa/idle-return-001/solved-320.png) · [Empower](../qa/idle-return-001/wisps-390.png) · [Results](../qa/idle-return-001/gameplay.json)
+
+Next verify revised PR checks, integrate and dispatch release checks on the exact merge.
+
+## Artwork correction
+
+The 82cd6e54 check reproduced a missing image on loadout-memory-mobile. The background URL resolved relative to gallery.css and repeated branding/art twice. Moved the reference into branding/art/gallery.css beside the Collection rule. The same loadout test went from two HTTP 404 responses at check 546 to all 1,075 checks passing. On HTML ff6cc279 the hosted phone test matched every requested game asset to the checkout, including the puzzle illustration. Source, ranking, 632 audit checks, the 1,225 phone assertions, all four independent offline endpoints and [nine goals through gameplay actions](../qa/idle-return-001/actions.json) passed. One manual attack paid 38 Comets for three simultaneous goals in both slots. The 7c5666d5 HTML also passed all 496 stationary purchase checks, three negative controls and the Node 8.3.0 V8 6.0 offline probe. Next confirm all revised PR checks.

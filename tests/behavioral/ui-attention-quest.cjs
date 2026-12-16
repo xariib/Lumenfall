@@ -10,14 +10,18 @@ const selected=args.includes('--quest-only')?'quest':args.includes('--ascend-onl
 let source=fs.readFileSync(sourcePath,'utf8');
 const mutation=args.includes('--mutate-attention')?'attention':args.includes('--mutate-quest-focus')?'quest-focus':null;
 if(mutation){
- const anchor=mutation==='attention' ? "ascendTab.classList.toggle('has-attention',eligible && !ascendAttentionAcknowledged)" : "var claimSlot=previousQuest && (document.activeElement.hasAttribute('data-quest-claim') || document.activeElement.classList.contains('quest-name')) ? Number(previousQuest.getAttribute('data-quest-slot')) : -1;";
+ const anchor=mutation==='attention' ? "ascendTab.classList.toggle('has-attention',eligible && !ascendAttentionAcknowledged)" : "var claimSlot=previousQuest && document.activeElement.classList.contains('quest-name') ? Number(previousQuest.getAttribute('data-quest-slot')) : -1;";
  const replacement=mutation==='attention' ? "ascendTab.classList.toggle('has-attention',eligible)" : 'var claimSlot=-1;';
  assert.equal(source.split(anchor).length,2,'one actual causal mutation anchor');source=source.replace(anchor,replacement);
 }
 const sourceSha256=crypto.createHash('sha256').update(source).digest('hex');
 let html=source.replace('<head>','<head><script>window.uiRegressionErrors=[];addEventListener("error",e=>uiRegressionErrors.push(e.message));addEventListener("unhandledrejection",e=>uiRegressionErrors.push(String(e.reason)));const normalInterval=window.setInterval;window.setInterval=(fn,ms)=>normalInterval(()=>{},ms);</script>');
 const marker="if(document.readyState==='loading'){";assert.equal(html.split(marker).length,2,'unique production bridge anchor');
-html=html.replace(marker,`window.uiRegression={ready:()=>!!els.toast,setup:function(restStop){var s=freshState();s.questDay=todayStr();s.lastSeen=Date.now();s.depth=33;s.maxDepthEver=250;s.questIds=QUEST_POOL.slice(0,3).map(q=>q.id);s.dailyStats={};QUEST_POOL.slice(0,3).forEach(q=>s.dailyStats[q.metric]=q.goal);if(restStop){s.owned.autoascend=true;s.legacyCometPurchases={offline24:true,offline48:true,rememberbulk:true};}state=acceptPersistedState(s);restoreEnemyOrSpawn();renderAll();return {ids:state.questIds,rewards:QUEST_POOL.slice(0,3).map(q=>q.reward)};},get:()=>JSON.parse(JSON.stringify(state)),daily:()=>renderDaily(true),summary:renderAscendSummary,setDepth:function(depth){state.depth=depth;state.enemyDepth=depth;restoreEnemyOrSpawn();renderAscendSummary();}};`+marker);
+html=html.replace(marker,`window.uiRegression={ready:()=>!!els.toast,setup:function(restStop){var s=freshState();s.questDay=todayStr();s.lastSeen=Date.now();s.depth=33;s.maxDepthEver=250;s.questIds=QUEST_POOL.slice(0,3).map(q=>q.id);s.dailyStats={};if(restStop){s.owned.autoascend=true;s.legacyCometPurchases={offline24:true,offline48:true,rememberbulk:true};}state=acceptPersistedState(s);restoreEnemyOrSpawn();renderAll();return {ids:state.questIds,rewards:QUEST_POOL.slice(0,3).map(q=>q.reward)};},complete:function(slot){
+  var q=QUEST_POOL[slot];
+  trackDaily(q.metric,q.goal-state.dailyStats[q.metric]);
+  saveState();renderDaily(true);
+},get:()=>JSON.parse(JSON.stringify(state)),daily:()=>renderDaily(true),summary:renderAscendSummary,setDepth:function(depth){state.depth=depth;state.enemyDepth=depth;restoreEnemyOrSpawn();renderAscendSummary();}};`+marker);
 html=require('./fixture-live-clock.cjs')(html,null,true);
 let browser,server,profile,stage,session,seq=0,buffer='',closed=false,checks=0;const pending=new Map(),records=[];
 function check(value,message){checks++;assert(value,message);}
@@ -43,14 +47,16 @@ async function run(){
   if(selected!=='ascend')for(const restStop of [false,true])for(const input of ['touch','keyboard']){
    const config=await ev('uiRegression.setup('+restStop+')');await tap('[data-tab="deeds"]');await pause(240);
    for(let slot=0;slot<3;slot++){
-    const sel='[data-quest-slot="'+slot+'"] [data-quest-claim]';await ev(`(()=>{var e=document.querySelector(${JSON.stringify(sel)});e.scrollIntoView({block:'center'});e.focus({preventScroll:true});})()`);await pause(40);
+    const sel='[data-quest-slot="'+slot+'"] .quest-name';await ev(`(()=>{var e=document.querySelector(${JSON.stringify(sel)});e.scrollIntoView({block:'center'});e.focus({preventScroll:true});})()`);await pause(40);
     const before=await ev('({scroll:document.querySelector("main").scrollTop,state:uiRegression.get(),observedAt:Date.now()})');
     if(input==='touch'){const rect=await ev(`(()=>{var r=document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()`);await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[rect]});await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await pause(60);}else await key();
-    const after=await ev('({scroll:document.querySelector("main").scrollTop,state:uiRegression.get(),observedAt:Date.now(),slot:document.activeElement.closest("[data-quest-slot]")?.dataset.questSlot,claimed:document.activeElement.closest("[data-quest-slot]")?.querySelector("[data-quest-claim]").disabled})');
-    check(Math.abs(after.scroll-before.scroll)<=1,'claim keeps exact scroll position '+width+'/'+scale+'/'+input+'/'+slot);check(after.slot===String(slot),'claim keeps focus in original quest row');check(after.claimed,'claimed control remains disabled');check(after.state.comets===before.state.comets+(config.rewards[slot].comets||0),'one exact Comet quest award');check(after.state.prisms===before.state.prisms+(config.rewards[slot].prisms||0),'one exact Prism quest award');
+    await ev('uiRegression.complete('+slot+')');
+    const after=await ev('({scroll:document.querySelector("main").scrollTop,state:uiRegression.get(),observedAt:Date.now(),slot:document.activeElement.closest("[data-quest-slot]")?.dataset.questSlot,claimed:document.activeElement.closest("[data-quest-slot]")?.querySelector(".quest-status")?.textContent==="Auto-claimed",buttons:document.querySelectorAll("[data-quest-claim]").length})');
+    check(Math.abs(after.scroll-before.scroll)<=1,'claim keeps exact scroll position '+width+'/'+scale+'/'+input+'/'+slot);check(after.slot===String(slot),'claim keeps focus in original quest row');check(after.claimed&&!after.buttons,'auto-claimed status without manual claims');check(after.state.comets===before.state.comets+(config.rewards[slot].comets||0),'one exact Comet quest award');check(after.state.prisms===before.state.prisms+(config.rewards[slot].prisms||0),'one exact Prism quest award');
     const {questClaimed:oldClaims,comets:oldComets,prisms:oldPrisms,...protectedBefore}=before.state;
     const {questClaimed:newClaims,comets:newComets,prisms:newPrisms,...protectedAfter}=after.state;
     check(after.state.lastSeen>=before.observedAt&&after.state.lastSeen<=after.observedAt,'claim saves within the actual native-input wall-clock interval');
+    protectedBefore.dailyStats[slot===2?'kills':'taps']=[200,600,40][slot];
     expectSaveClock(protectedBefore,protectedAfter);
     assert.deepEqual(protectedAfter,protectedBefore,'quest claim preserves all other save/paid-value fields');
     assert.deepEqual(newClaims,{...oldClaims,[config.ids[slot]]:true},'only the requested quest becomes claimed');

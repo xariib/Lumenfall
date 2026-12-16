@@ -1,0 +1,73 @@
+{
+  "status": "pass",
+  "checks": 632,
+  "sourceSha256": "ff6cc27900b2cc1fac3156dcf994192457b679472a35217a2338da2b0b638c98",
+  "records": [
+    {
+      "name": "module-recruitment-and-canonical-price",
+      "status": "pass",
+      "checks": 5
+    },
+    {
+      "name": "module-payment-cap-and-storage-failures",
+      "status": "pass",
+      "checks": 52
+    },
+    {
+      "name": "quest-claim-durable-and-once",
+      "status": "pass",
+      "checks": 20
+    },
+    {
+      "name": "all daily goals, shared metrics and unpaid old saves",
+      "status": "pass",
+      "checks": 31
+    },
+    {
+      "name": "solvable daily light puzzles",
+      "status": "pass",
+      "checks": 288
+    },
+    {
+      "name": "workshop-catalogue-and-cap-boundaries",
+      "status": "pass",
+      "checks": 236
+    }
+  ],
+  "controls": [
+    {
+      "id": "recruitment",
+      "status": "killed",
+      "failures": [
+        {
+          "name": "module-recruitment-and-canonical-price",
+          "error": "unrecruited Wisp cannot buy ability upgrades\n\ntrue !== false\n"
+        }
+      ]
+    },
+    {
+      "id": "canonical",
+      "status": "killed",
+      "failures": [
+        {
+          "name": "module-recruitment-and-canonical-price",
+          "error": "forged Wisp cannot substitute a free price\n\ntrue !== false\n"
+        }
+      ]
+    },
+    {
+      "id": "quest",
+      "status": "killed",
+      "failures": [
+        {
+          "name": "quest-claim-durable-and-once",
+          "error": "claim survives immediate cold reload\n+ actual - expected\n\n+ undefined\n- true\n"
+        },
+        {
+          "name": "all daily goals, shared metrics and unpaid old saves",
+          "error": "once per earned goal q_tap_small\n+ actual - expected\n\n+ 1000000000016\n- 1000000000008\n             ^\n"
+        }
+      ]
+    }
+  ]
+}
