@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { promote } = require('../../scripts/ci/promote_android_release.cjs');
-const { restoreScanCandidate } = require('../../scripts/ci/android-release-version.cjs');
+const { restoreScanCandidate, publishedReleases, assertNewerThanPublished } = require('../../scripts/ci/android-release-version.cjs');
 
 const sha = '1'.repeat(40);
 const apk = Buffer.from('exact signed candidate fixture');
@@ -29,12 +29,23 @@ const candidate = {
   conclusion: 'success'
 };
 
+// Use a real child process to reproduce the release history growing beyond 1 MiB.
+const history = publishedReleases(env.GITHUB_REPOSITORY, (command, args, settings) => {
+  assert.equal(command, 'gh');
+  assert.deepEqual(args, ['api', '--paginate', '--slurp', 'repos/xariib/Lumenfall/releases?per_page=100']);
+  const script = "process.stdout.write(JSON.stringify([[{body:'x'.repeat(1100000),assets:[]}],[{tag_name:'android-1000242',assets:[{name:'Lumenfall.apk'}]}]]))";
+  return require('node:child_process').execFileSync(process.execPath, ['-e', script], settings);
+});
+assert.equal(assertNewerThanPublished(1000243, history), 1000242);
+assert.throws(() => assertNewerThanPublished(1000242, history), /versionCode must exceed/);
+assert.throws(() => publishedReleases(env.GITHUB_REPOSITORY, () => '[[],null]'), /complete release pages/);
+
 function exercise(options = {}, expectedError) {
   let directory;
   let publication;
   let testedIntegratedCommit = false;
 
-  function run(command, args) {
+  function run(command, args, settings) {
     if (command === 'git') {
       assert.deepEqual(args, ['rev-parse', 'HEAD']);
       return (options.checkout || sha) + '\n';
@@ -55,6 +66,7 @@ function exercise(options = {}, expectedError) {
         case 'repos/xariib/Lumenfall/git/ref/heads/main':
           return JSON.stringify({ object: { sha: options.main || sha } });
         case 'repos/xariib/Lumenfall/releases?per_page=100':
+          assert(settings.maxBuffer > 1100000, 'Promotion must read the same large history');
           return JSON.stringify([[{
             tag_name: 'android-' + (options.publishedVersion || 1000210),
             assets: [{ name: 'Lumenfall.apk' }]
