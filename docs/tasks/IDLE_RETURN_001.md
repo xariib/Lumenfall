@@ -2,6 +2,8 @@
 
 ## Correction after 0.2.242
 
+Complete on 16 December 2026. [Android 0.2.244](https://github.com/xariib/Lumenfall/releases/tag/android-1000244) is live through Settings → App updates → Check for updates. [Signed update and upgrade results](../qa/idle-return-001/cleanup/delivery.json)
+
 On 16 December the user clarified that no text should appear under Empower and requested removal of the Daily Light Puzzle. This supersedes items 3 and 4 below. Keep the existing price, total passive damage, upgrade details, global rank and automatic quest payouts. No replacement activity requested.
 
 Implemented from bd3d62ab on feature/idle-return-cleanup in C:/lf-return. PRs #63, #92 and #95 remain separate. The 632-check baseline passed. Removed the preview, puzzle, login reminder and score handling from index.html and removed the puzzle selector from branding/art/gallery.css. Moved the purchase projection into the Forge test harness for the existing damage comparison. Replaced board tests with 0.2.242 save regression coverage. Added mobile checks for the Wisp and Deeds layouts. On HTML 87d2a4cb, Node 24.24.0 passed 356 audit assertions, 461 balance checks, 520 purchase checks, their defect controls, leaderboard consent and all nine quest types. The four independent eight-hour offline endpoints matched. Only the source digest changed in the reference. The phone suite passed 1,273 checks and detected the focus defect control. [Local results](../qa/idle-return-001/cleanup/checks.json)
@@ -18,7 +20,9 @@ All nine main workflows passed including the 11 [pre-merge jobs](https://github.
 
 All nine workflows dispatched at 72161bb7 passed on the first attempt, including [full validation](https://github.com/xariib/Lumenfall/actions/runs/49856654833). [Build 244](https://github.com/xariib/Lumenfall/actions/runs/49859291024) passed version selection. Maven Central returned HTTP 429 on the first build attempt. The second built with the expected signer and stopped at a DevTools screenshot deadline in the instrumented Android upgrade. No tests or timeouts changed.
 
-Release pending on delivery/idle-return-cleanup-feed in C:/lf-return. Verify the signed upgrade from 0.2.242 and the public feed after the full Android retry.
+[Attempt three](https://github.com/xariib/Lumenfall/actions/runs/49859291024/attempts/3) passed the upgrade, installer and normal retail launch checks and published 0.2.244 (1000244). The upgrade from 0.2.242 kept the UID, origin, paid research and Ember rarity in both slots. All 10 anonymous feed downloads matched their digests. The 6,320,038-byte APK and eight accompanying records matched signed artifact 17028799669. Package com.lumenfall.app and the signing certificate match the prior build. verify_apk_assets.cjs matched all 44 files, including the tested HTML. verify_upgrade_receipt.cjs passed with the public APK. The mobile audit still reports one moderate finding and no high or critical findings.
+
+Gameplay ran on the private Site. Android release tests used emulator images. No physical device or TalkBack session was used. Self-review and automated checks are complete. No new project rule or outstanding delivery step.
 
 ## Original 0.2.242 delivery
 

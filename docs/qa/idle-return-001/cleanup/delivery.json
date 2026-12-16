@@ -1,0 +1,137 @@
+{
+  "status": "PASS",
+  "buildAttempt": 3,
+  "portraits": [
+    {
+      "rift": 61,
+      "creature": "wyvern",
+      "matchupFits": true,
+      "paintedRingSectors": 24
+    },
+    {
+      "rift": 117,
+      "creature": "gargoyle",
+      "matchupFits": true,
+      "paintedRingSectors": 24
+    },
+    {
+      "rift": 128,
+      "creature": "harrier",
+      "matchupFits": true,
+      "paintedRingSectors": 24
+    }
+  ],
+  "retailLaunch": "PASS",
+  "signedArtifactId": 17028799669,
+  "identicalToSignedCandidate": true,
+  "sites": "https://lumenfall-gameplay-test.xarib.chatgpt.site/idle-return/",
+  "siteVersion": "appgprj_6b175f10b8848191b294a2d7e30295c9~appgver_fff31d25275881919674e3470f3e78fa",
+  "checkedAt": "2026-12-16T17:49:37.809Z",
+  "commit": "72161bb789e52f99cf916401b2f9d804ec1d4bf5",
+  "pr": 116,
+  "gameCommit": "c909166f39576ab1419781e4bd7026c263c87741",
+  "releaseFixPr": 117,
+  "priorBuildFailure": {
+    "run": 49851574073,
+    "versionCode": 1000243,
+    "stage": "version selection",
+    "error": "ENOBUFS",
+    "published": false
+  },
+  "checks": [
+    {
+      "workflow": "pre-merge-validation.yml",
+      "run": 49856654833,
+      "attempt": 1
+    },
+    {
+      "workflow": "comet-expansion-validation.yml",
+      "run": 49856663743,
+      "attempt": 1
+    },
+    {
+      "workflow": "forge-expansion-validation.yml",
+      "run": 49856671761,
+      "attempt": 1
+    },
+    {
+      "workflow": "lab-expansion-validation.yml",
+      "run": 49856681210,
+      "attempt": 1
+    },
+    {
+      "workflow": "shared-ui-validation.yml",
+      "run": 49856690672,
+      "attempt": 1
+    },
+    {
+      "workflow": "tree-focused-qa.yml",
+      "run": 49856699661,
+      "attempt": 1
+    },
+    {
+      "workflow": "migration-focused-validation.yml",
+      "run": 49856708696,
+      "attempt": 1
+    },
+    {
+      "workflow": "permanent-progression-validation.yml",
+      "run": 49856716930,
+      "attempt": 1
+    },
+    {
+      "workflow": "wisp-scroll-validation.yml",
+      "run": 49856725634,
+      "attempt": 1
+    }
+  ],
+  "build": "https://github.com/xariib/Lumenfall/actions/runs/49859291024",
+  "release": "https://github.com/xariib/Lumenfall/releases/tag/android-1000244",
+  "version": "0.2.244",
+  "versionCode": 1000244,
+  "previousVersionCode": 1000242,
+  "package": "com.lumenfall.app",
+  "signerSha256": "A9:1C:BF:34:27:D2:CE:B1:CD:BE:07:E5:22:5F:17:D4:71:B1:82:9E:52:F7:AB:66:49:7E:75:49:75:AD:3E:21",
+  "apkSha256": "2777ed53b06691a27ef5b49348e4c1dcd3dfdf036d58624efbcd4e5b53f96b20",
+  "bytes": 6320038,
+  "assetsVerified": 10,
+  "packagedGameFiles": 44,
+  "sourceSha256": "87d2a4cb38ab9529fc288c0f19e4be338efe804ebe460a4f28de84e652be197b",
+  "feed": [
+    "https://github.com/xariib/Lumenfall/releases/latest/download/Lumenfall.apk",
+    "https://github.com/xariib/Lumenfall/releases/latest/download/apk-sha256.txt"
+  ],
+  "mobileAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 1,
+    "high": 0,
+    "critical": 0,
+    "total": 1
+  },
+  "physicalDevice": false,
+  "uidRetained": true,
+  "origin": "https://localhost",
+  "bothSaveSlotsRetained": true,
+  "installedUpdate": "PASS",
+  "priorSlots": [
+    {
+      "paidResearch": 4,
+      "emberRarity": 5
+    },
+    {
+      "paidResearch": 4,
+      "emberRarity": 5
+    }
+  ],
+  "upgradedSlots": [
+    {
+      "paidResearch": 4,
+      "emberRarity": 5
+    },
+    {
+      "paidResearch": 4,
+      "emberRarity": 5
+    }
+  ]
+}
