@@ -121,7 +121,8 @@ async function run(){
  const rolledComets=await evaluate('window.__lumenfallQaBridge.getState().comets');
  const firstStreak=await evaluate('window.__lumenfallQaBridge.getState().loginStreak');
  await evaluate('(()=>{const b=window.__lumenfallQaBridge,d=new Date(b.clockNow());b.dispatchVisibility(true);b.setLocalClock(d.getFullYear(),d.getMonth(),d.getDate()+1,12,0,0);b.dispatchVisibility(false);})()');
- const retryComets=await evaluate('window.__lumenfallQaBridge.getState().comets');
+ const retry=await evaluate('window.__lumenfallQaBridge.getState()'),retryComets=retry.comets;
+ assert.deepEqual(retry.questClaimed,{},'fresh day starts before catch-up with no payments');
  assert(retryComets>rolledComets,'next rollover awards its own existing reward');
  await until('!window.__lumenfallQaBridge.getFlags().offlineBusy','daily rollover retry');
  await until('document.getElementById("startup-intro").style.display==="none"','daily retry intro finishes');
@@ -129,13 +130,24 @@ async function run(){
  await click('welcome-claim');
  assert(await evaluate('document.getElementById("daily-overlay").style.display!=="none"'),'daily reward presented after failure retry');
  assert(await evaluate('document.getElementById("daily-title").textContent')==='Day '+firstStreak+' streak','failed first rollover presentation survives another midnight');
- assert(await evaluate('window.__lumenfallQaBridge.getState().comets')===retryComets,'daily reward not awarded twice');
+ // Only the assigned goals actually reached while away can supplement login.
+ const goals={q_tap_small:['taps',200,8],q_tap_big:['taps',600,15],q_kill_small:['kills',40,10],q_kill_big:['kills',120,18],
+  q_empower:['empowers',15,10],q_research:['research',5,10],q_boss:['bossKills',1,20],q_luminous:['luminousKills',1,15],q_ascend:['ascends',1,25]};
+ const settled=await evaluate('window.__lumenfallQaBridge.getState()'),claims={};let earned=0;
+ for(const id of retry.questIds){
+  const [metric,goal,reward]=goals[id];
+  if(settled.dailyStats[metric]>=goal){claims[id]=true;earned+=reward;}
+ }
+ assert.deepEqual(settled.questClaimed,claims,'offline retry pays exactly the completed goals');
+ assert.equal(settled.comets,retryComets+earned,'daily reward not awarded twice');
+ assert.deepEqual(await evaluate('JSON.parse(window.__lumenfallQaBridge.rawSave()).questClaimed'),claims,'paid offline quests survive reload');
  await click('daily-claim');
  assert(await evaluate('document.getElementById("daily-title").textContent')==='Day '+(firstStreak+1)+' streak','next rollover presentation follows first in order');
  await click('daily-claim');
  await evaluate('(()=>{const b=window.__lumenfallQaBridge;b.dispatchVisibility(true);b.advanceTime(1000);b.dispatchVisibility(false);})()');
  assert(await evaluate('document.getElementById("daily-overlay").style.display==="none"'),'daily presentation consumed once');
- records.push({case:'daily rollover/failure/retry across next midnight',firstStreak,comets:retryComets});
+ assert.equal(await evaluate('window.__lumenfallQaBridge.getState().comets'),settled.comets,'no duplicate rewards after dismissing recaps');
+ records.push({case:'daily rollover/failure/retry across next midnight',firstStreak,comets:retryComets,earned,claims});
  await send('Target.disposeBrowserContext',{browserContextId:ctx.browserContextId},null);
  return {status:'pass',scenario,records};
 }

@@ -30,7 +30,6 @@ window.endlessQa={
     var chosen=owned.filter(function(sp){return forced.indexOf(sp.id)===-1;}).slice(0,treeFormationCapacity()-forced.length).map(function(sp){return sp.id;}).concat(forced);
     commitFormationMembers(chosen);
   },
-  claim:function(){(state.questIds||[]).forEach(function(id){claimQuest(id);});},
   mastery:function(sp){return typeof buyWispMastery==='function' && buyWispMastery(sp);},
   masterworkPower:function(){return typeof masterworkPowerFactor==='function'?masterworkPowerFactor(researchLevel('masterwork')+1):ENDLESS_PROGRESSION.masterworkPowerGrowth||1;},
   speed:function(preferred,budget,hours){
@@ -191,7 +190,7 @@ function campaign(){
       });
       for(const study of studies)q.startStudy(study.id);
     }
-    b.claim();note();
+    note();
     const state=q.get();
     if(!state.owned.autoascend&&!saving&&b.eligible()&&(state.ascendCount===0||elapsed-lastRecordAt>3600)&&elapsed-lastAscendAt>=(policy.ascendInterval||3600)){
       q.ascend();lastAscendAt=elapsed;note();

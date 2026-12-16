@@ -154,9 +154,9 @@
     if(!maxed || !stateReason(maxed,['maxed','complete','completed']) || !/maxed/i.test(maxed.textContent) || maxed.querySelector('[data-rarity]')){
       add(findings,'state-maxed','Completed Rarity must expose textual and data-state completion without a repurchase control.');
     }
-    var claimed=qa('[data-quest-claim]').find(function(el){return el.disabled && /claimed/i.test(accessibleName(el));});
+    var claimed=qa('.quest-status').find(function(el){return el.tagName==='SPAN' && /auto-claimed/i.test(accessibleName(el));});
     if(!claimed || !stateReason(claimed,['claimed','complete','completed'])){
-      add(findings,'state-completed','Completed/claimed actions must remain distinguishable from generic disabled controls.');
+      add(findings,'state-completed','Completed quests must show a readable automatic payment status.');
     }
     var unaffordable=qa('button:disabled').find(function(el){
       return (el.matches('[data-research],[data-module],[data-rarity],[data-ultimate],[data-study],[data-shop]')) &&
