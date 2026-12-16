@@ -6,7 +6,7 @@ const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { officialBuildVersion, assertNewerThanPublished } = require('./android-release-version.cjs');
+const { officialBuildVersion, publishedReleases, assertNewerThanPublished } = require('./android-release-version.cjs');
 
 const repo = 'xariib/Lumenfall';
 const releaseFiles = [
@@ -53,7 +53,7 @@ function promote(env, run = execFileSync) {
   for (const file of requiredAssets) assert(fs.statSync(file).isFile(), 'Missing release asset: ' + file);
 
   run(process.execPath, [path.join(__dirname, 'release-ci-gate.cjs')], { stdio: 'inherit', env });
-  const published = api('--paginate', '--slurp', 'repos/' + repo + '/releases?per_page=100').flat();
+  const published = publishedReleases(repo, run);
   assertNewerThanPublished(versionCode, published);
   assert.equal(api('repos/' + repo + '/git/ref/heads/main').object.sha, sha, 'Main moved after the candidate was built');
 

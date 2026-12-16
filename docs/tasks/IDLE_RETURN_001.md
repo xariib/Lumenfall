@@ -12,7 +12,9 @@ The [private gameplay test](https://lumenfall-gameplay-test.xarib.chatgpt.site/i
 
 All nine main workflows passed including the 11 [pre-merge jobs](https://github.com/xariib/Lumenfall/actions/runs/49848980539). The [Lab](https://github.com/xariib/Lumenfall/actions/runs/49849011098) and [Wisp](https://github.com/xariib/Lumenfall/actions/runs/49849056821) jobs passed on unchanged retries after Browser.getVersion timed out before the first assertion. Lab speed controls also passed 1,182 local assertions on c909166f.
 
-Release pending on delivery/idle-return-cleanup. Check [Android build 243](https://github.com/xariib/Lumenfall/actions/runs/49851574073), the upgrade from 0.2.242 and the anonymous feed before closing.
+[Android build 243](https://github.com/xariib/Lumenfall/actions/runs/49851574073) stopped during version selection before signing. The 64 releases returned 1,054,005 bytes. Reproduced ENOBUFS with Node’s default 1 MiB child output limit. The same query would have blocked publication. Both scripts under scripts/ci now use publishedReleases in android-release-version.cjs with a 32 MiB buffer. This preserves pagination, version checks and every release gate. The updated tests/tooling/android-promotion.cjs covers an oversized response, a later page with a conflicting version and invalid page structure. All 23 rejection controls and repository migration passed. The live response returned the correct 1000242 version floor.
+
+Release pending on fix/idle-return-release-history in C:/lf-return. Integrate the release script repair, repeat the nine main checks, then verify the signed update from 0.2.242 and public feed. The game files remain unchanged from c909166f.
 
 ## Original 0.2.242 delivery
 

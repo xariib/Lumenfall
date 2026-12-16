@@ -15,6 +15,13 @@ function releaseVersion(runNumber){
   assert(code>HISTORICAL_VERSION_FLOOR,'Android versionCode must exceed historical releases');
   return {versionCode:code,versionName:'0.2.'+run};
 }
+function publishedReleases(repo,run=execFileSync){
+  // GitHub includes full asset metadata. Even the first 64 releases exceed Node's default 1 MiB.
+  const pages=JSON.parse(run('gh',['api','--paginate','--slurp','repos/'+repo+'/releases?per_page=100'],
+    {encoding:'utf8',maxBuffer:32*1024*1024}));
+  assert(Array.isArray(pages)&&pages.length>0&&pages.every(Array.isArray),'Expected complete release pages');
+  return pages.flat();
+}
 function assertNewerThanPublished(code,releases){
  let floor=HISTORICAL_VERSION_FLOOR;
  for(const r of releases){
@@ -58,13 +65,13 @@ function restoreScanCandidate(env,run=execFileSync){
   assert.equal(read('version-code.txt'),String(version.versionCode),'Scan candidate receipt version mismatch');
   return {version,apk,runId};
 }
-module.exports={releaseVersion,assertNewerThanPublished,officialBuildVersion,restoreScanCandidate,VERSION_CODE_BASE,HISTORICAL_VERSION_FLOOR};
+module.exports={releaseVersion,publishedReleases,assertNewerThanPublished,officialBuildVersion,restoreScanCandidate,VERSION_CODE_BASE,HISTORICAL_VERSION_FLOOR};
 if(require.main===module){
   assert.equal(process.env.GITHUB_REPOSITORY,'xariib/Lumenfall');
   if(process.env.SCAN_ONLY==='true')assert.equal(process.env.GITHUB_REF,'refs/heads/main','Create scan candidates from integrated main');
   const original=process.env.SCAN_CANDIDATE_RUN_ID?.trim()?restoreScanCandidate(process.env):null;
   const v=original?original.version:releaseVersion(process.env.GITHUB_RUN_NUMBER);
-  const releases=JSON.parse(execFileSync('gh',['api','--paginate','--slurp','repos/'+process.env.GITHUB_REPOSITORY+'/releases?per_page=100'],{encoding:'utf8'})).flat();
+  const releases=publishedReleases(process.env.GITHUB_REPOSITORY);
   const floor=assertNewerThanPublished(v.versionCode,releases);
   if(process.argv[2]==='--check-published'){assert.equal(String(v.versionCode),process.env.EXPECTED_VERSION_CODE);console.log('Release version '+v.versionCode+' exceeds published floor '+floor);process.exit(0);}
   assert.equal(process.argv.length,2,'Unexpected version command argument');
