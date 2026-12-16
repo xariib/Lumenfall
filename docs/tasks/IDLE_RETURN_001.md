@@ -10,7 +10,9 @@ The [private gameplay test](https://lumenfall-gameplay-test.xarib.chatgpt.site/i
 
 [PR #116](https://github.com/xariib/Lumenfall/pull/116) merged as [c909166f](https://github.com/xariib/Lumenfall/commit/c909166f39576ab1419781e4bd7026c263c87741) with the exact tree of 621a2207. All nine applicable PR workflows passed. The [Linux Wisp check](https://github.com/xariib/Lumenfall/actions/runs/49845966611) needed a retry after a Browser.getVersion timeout at zero assertions. Its local replay passed 61 checks with both negative controls. Repeated the audit, consent, action and four offline endpoint tests on main with matching results. Self-review and automated checks only.
 
-Release pending on delivery/idle-return-cleanup. Check the nine main workflows including [full validation](https://github.com/xariib/Lumenfall/actions/runs/49848980539), then build, verify and publish the update from 0.2.242.
+All nine main workflows passed including the 11 [pre-merge jobs](https://github.com/xariib/Lumenfall/actions/runs/49848980539). The [Lab](https://github.com/xariib/Lumenfall/actions/runs/49849011098) and [Wisp](https://github.com/xariib/Lumenfall/actions/runs/49849056821) jobs passed on unchanged retries after Browser.getVersion timed out before the first assertion. Lab speed controls also passed 1,182 local assertions on c909166f.
+
+Release pending on delivery/idle-return-cleanup. Check [Android build 243](https://github.com/xariib/Lumenfall/actions/runs/49851574073), the upgrade from 0.2.242 and the anonymous feed before closing.
 
 ## Original 0.2.242 delivery
 
