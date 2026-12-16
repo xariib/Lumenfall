@@ -35,4 +35,10 @@ Rechecked source, consent, scoring, all 632 audit assertions, controls and nine 
 
 All nine workflows dispatched at a294d179 passed, including all 11 [pre-merge jobs](https://github.com/xariib/Lumenfall/actions/runs/49835536332). The [Wisp scrolling workflow](https://github.com/xariib/Lumenfall/actions/runs/49835606851) passed on attempt two after a Browser.getVersion deadline before the first assertion. Local setup on main passed all 61 checks and both negative controls. Gates and timeouts remained intact.
 
+## Android delivery
+
+On [attempt one](https://github.com/xariib/Lumenfall/actions/runs/49838188294/attempts/1) the five-Wisp migration passed after a cold restart, including both save slots. During the subsequent enemy portrait check, the instrumented x86_64 WebView 91.0.4472.114 exited with SIGSEGV in Trichrome. The [0.2.226 check](WORKSHOP_CATEGORY_ART_001.md) recorded a similar failure at the same stage. The cause remains unconfirmed. No publication on attempt one.
+
+[Attempt two](https://github.com/xariib/Lumenfall/actions/runs/49838188294/attempts/2) passed the upgrade check with both saves. The Rift 61, 117 and 128 matchups fit and all 24 ring sectors were visible for each. The separate updater test received HTTP 403 while fetching the previous release. The runner had zero anonymous GitHub API calls remaining. Retried from the unchanged commit without modifying any check.
+
 The delivery branch is delivery/idle-return-001 in C:/lf-return. Check build 49838188294, compare the anonymous feed with the signed candidate and verify the upgrade from 0.2.241.
