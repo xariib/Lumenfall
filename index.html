@@ -1787,7 +1787,6 @@
   #tab-spirits .hero-top{margin-bottom:6px;flex-wrap:wrap;}
   #tab-spirits .hero-id{min-width:min-content;}
   .wisp-empower-action{width:100%;min-width:44px;min-height:44px;margin:8px 0;display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:8px;flex-wrap:nowrap;white-space:nowrap;}
-  .empower-preview{font-size:.72rem;line-height:1.35;color:#a5e9bc;text-align:center;overflow-wrap:anywhere;margin:3px 0;}
   .wisp-empower-action:not(:disabled){border-color:var(--lumen);color:var(--lumen);}
   .wisp-progression{border-top:1px solid var(--line);margin-top:4px;}
   .wisp-progression>summary,.wisp-progression-title{min-height:44px;padding:12px 0;margin:0;font-size:.75rem;color:var(--ink-dim);font-weight:700;}
@@ -2444,18 +2443,8 @@
   .enemy-matchup[hidden],.enemy-matchup span[hidden]{display:none;}
   .enemy-matchup>span{display:block;}
   #leaderboard{margin:12px 0;padding:0;overflow:hidden;}
-  #light-puzzle>summary{overflow-wrap:anywhere;cursor:pointer;padding:14px 16px;min-height:44px;font-weight:700;color:var(--ink);}
   .deed-summary{display:inline-flex;vertical-align:middle;width:calc(100% - 1.5em);gap:6px;flex-wrap:wrap;justify-content:space-between;align-items:center;}
   .deed-summary small{color:#f5dc9c;font-size:.78rem;padding:3px 8px;border-radius:8px;background:#11192f;}
-  #light-puzzle{margin:12px 0;padding:0;overflow:hidden;}
-  .puzzle-body{padding:0 14px 14px;font-size:.85rem;line-height:1.45;text-align:center;overflow-wrap:anywhere;}
-  .puzzle-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px;}
-  #light-puzzle button{min-height:44px;min-width:44px;border-radius:10px;border:1px solid #667997;color:var(--ink);background:#19263c;font:inherit;cursor:pointer;padding:7px 12px;}
-  #puzzle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:224px;margin:12px auto;}
-  #puzzle-grid button{height:60px;font-size:26px;padding:0;color:var(--light-color);}
-  #puzzle-grid button[data-lit="true"]{border-color:var(--light-color);background:#343046;}
-  #puzzle-result{font-weight:600;color:#f5dc9c;margin:8px auto;}
-  #puzzle-rule{color:var(--ink-dim);margin:6px auto;}
   #leaderboard summary{overflow-wrap:anywhere;cursor:pointer;padding:14px 16px;min-height:44px;font-weight:700;color:var(--ink);}
   #leaderboard .board-body{padding:0 12px 12px;}
   #leaderboard [hidden]{display:none!important;}
@@ -3563,21 +3552,6 @@
             <p class="board-note">Remove this profile and its friendships. This does not reset your game.</p>
             <button type="button" id="board-leave">Leave leaderboard</button>
           </details>
-        </div>
-      </details>
-      <details class="card" id="light-puzzle">
-        <summary><span class="deed-summary">Daily Light Puzzle <small id="puzzle-score">0/3 solved</small></span></summary>
-        <div class="puzzle-body">
-          <strong id="puzzle-goal"></strong>
-          <p id="puzzle-rule">Turn every tile into the target light. Each move flips one tile and its neighbours above, below, left and right.</p>
-          <div id="puzzle-grid" role="group" aria-labelledby="puzzle-goal" aria-describedby="puzzle-rule"></div>
-          <div id="puzzle-result" role="status"></div>
-          <div class="puzzle-tools">
-            <button type="button" id="puzzle-reset">Restart</button>
-            <button type="button" id="puzzle-hint">Hint</button>
-            <button type="button" id="puzzle-next">Next puzzle</button>
-          </div>
-          <p>Three new puzzles each day. Beat your best while your Wisps fight.</p>
         </div>
       </details>
       <div class="card daily-card" id="daily-card">
@@ -6678,10 +6652,6 @@ function normalizeCurrentSave(input,retainRecruitmentRefund,initializeSwiftRefun
   var metrics = {};
   QUEST_POOL.forEach(function(q){ metrics[q.metric] = true; });
   Object.keys(metrics).forEach(function(metric){ out.dailyStats[metric] = persistedAmount(dailyStats[metric],0); });
-  [0,1,2].forEach(function(i){
-    var key='lightBest'+i,best=dailyStats[key];
-    if(Number.isSafeInteger(best) && best>=2+i)out.dailyStats[key]=best;
-  });
 
   out.lastSeen = finiteNonNegative(source.lastSeen,Date.now());
   if(out.lastSeen<=0) out.lastSeen = Date.now();
@@ -8959,21 +8929,6 @@ function addNewRecruit(sp,plan,rebuilding){
   var members=chosenFormationMembers();
   if(members.length<treeFormationCapacity() && members.indexOf(sp.id)===-1)commitFormationMembers(members.concat(sp.id));
 }
-function empowerForecast(sp,plan,buff){
-  if(!plan.levels)return null;
-  var original=state,rebuilding=!!state.formationRebuild;
-  // Project only level, mentor and party changes. Never charge, track or save.
-  try{
-    state=Object.assign({},original,{
-      spirits:Object.assign({},original.spirits),
-      formationPresets:Object.assign({},original.formationPresets),
-      cometTrial:original.cometTrial && Object.assign({},original.cometTrial)
-    });
-    applyEmpowerLevels(sp,plan);
-    addNewRecruit(sp,plan,rebuilding);
-    return {tap:currentWispDamageFactor(state.depth)===0?0:guardianTapDamageAt(state.depth,buff),dps:idleDps(buff)};
-  }finally{state=original;}
-}
 function treePaidEmpower(sp,plan){
   if(!plan || !plan.affordable || state.spirits[sp.id]!==plan.level || !forgeExactDebit(state.lumen,plan.cost)) return false;
   state.lumen=debitAmount(state.lumen,plan.cost);
@@ -11085,19 +11040,6 @@ function wispDamageMarkup(sp){
     (sp.id==='ember'?' Ember’s direct damage grows more slowly after Lv. 75. Its Formation Bonds benefit the team.':'')+'</p>'+
     '</section></div>';
 }
-function forecastNumber(n){
-  return !Amount.wide(n) && n<1000 ? String(Math.round(n*100)/100) : formatRiftNumber(n);
-}
-function renderEmpowerForecasts(){
-  var buff=simulationBuffMult(gameplayNowMs()),dps=idleDps(buff);
-  SPIRITS.forEach(function(sp){
-    var el=document.getElementById('empower-preview-'+sp.id);
-    if(!el)return;
-    var after=empowerForecast(sp,getSpiritBuyPlan(sp),buff);
-    if(!after){setLiveText(el,'');return;}
-    setLiveText(el,'Party DPS '+forecastNumber(dps)+' → '+forecastNumber(after.dps));
-  });
-}
 function renderWispDamage(){
   if(!els['spirit-list']) return;
   var buffFactor=simulationBuffMult(gameplayNowMs());
@@ -11122,7 +11064,6 @@ function renderWispDamage(){
 }
 var wispRoleLastRenderMs=0;
 function renderWispRoles(){
-  renderEmpowerForecasts();
   if(!els['spirit-list']) return;
   var roleView=captureWispActionView();
   wispRoleLastRenderMs=Date.now();
@@ -11331,11 +11272,6 @@ function arrangeWispCards(){
     ['.wisp-progression','.wisp-role-readout','.wisp-damage-summary'].forEach(function(selector){var el=card.querySelector(selector);if(el)management.appendChild(el);});
     var auto=card.querySelector('[data-empower-queue]');if(auto&&!managing)management.insertBefore(auto,management.firstChild);
     card.appendChild(actions);
-    if(empower && (state.spirits[id]||0)<10000){
-      var preview=document.createElement('div');
-      preview.className='empower-preview';preview.id='empower-preview-'+id;
-      empower.setAttribute('aria-describedby',preview.id);card.appendChild(preview);
-    }
     card.appendChild(management);
   });
 }
@@ -12438,86 +12374,6 @@ function renderAll(){
   renderSideStats(true);
 }
 
-// Each move is its own inverse. Start from the solved board and undo
-// distinct moves so every daily layout has a short, reproducible solution.
-function lightPuzzlePattern(day,level){
-  var seed=dateSeed(day+'-'+level),choices=[0,1,2,3,4,5,6,7,8],pattern=0;
-  for(var i=0;i<level+2;i++){
-    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
-    pattern|=1<<choices.splice(seed%choices.length,1)[0];
-  }
-  return pattern;
-}
-function puzzleTiles(pattern){
-  var tiles=0;
-  for(var i=0;i<9;i++){
-    if(!(pattern & (1<<i)))continue;
-    tiles^=1<<i;
-    if(i>2)tiles^=1<<(i-3);
-    if(i<6)tiles^=1<<(i+3);
-    if(i%3)tiles^=1<<(i-1);
-    if(i%3!==2)tiles^=1<<(i+1);
-  }
-  return tiles;
-}
-var puzzleDay='',puzzleLevel=0,puzzlePattern=0,puzzleMoves=0;
-function startLightPuzzle(level){
-  puzzleDay=state.questDay;
-  puzzleLevel=level;
-  puzzlePattern=lightPuzzlePattern(puzzleDay,level);
-  puzzleMoves=0;
-  renderLightPuzzle();
-}
-function renderLightPuzzle(hint){
-  var lights=Object.keys(LIGHT_TYPES),target=lights[(dateSeed(puzzleDay)+puzzleLevel)%lights.length];
-  var tiles=puzzleTiles(puzzlePattern),grid=document.getElementById('puzzle-grid');
-  var best=state.dailyStats['lightBest'+puzzleLevel];
-  var solved=[0,1,2].filter(function(i){return state.dailyStats['lightBest'+i];}).length;
-  document.getElementById('puzzle-score').textContent=solved+'/3 solved';
-  document.getElementById('puzzle-goal').innerHTML='Puzzle '+(puzzleLevel+1)+' · Match '+lightLabelMarkup(target);
-  for(var i=0;i<9;i++){
-    var tile=grid.children[i],lit=!(tiles & (1<<i));
-    var light=lit?target:LIGHT_TYPES[target].resist;
-    tile.textContent=LIGHT_TYPES[light].mark;
-    tile.style.setProperty('--light-color',LIGHT_TYPES[light].color);
-    tile.dataset.lit=String(lit);
-    tile.setAttribute('aria-label','Row '+(Math.floor(i/3)+1)+', column '+(i%3+1)+', '+light+(lit?', matched':''));
-    tile.setAttribute('aria-disabled',String(!tiles));
-  }
-  var result=(tiles?'Moves '+puzzleMoves:'Solved in '+puzzleMoves+' moves')+' · Par '+(puzzleLevel+2)+(best?' · Best '+best:'');
-  if(hint && tiles){
-    var next=0;
-    while(!(puzzlePattern & (1<<next)))next++;
-    result+=' · Try row '+(Math.floor(next/3)+1)+', column '+(next%3+1)+'.';
-  }
-  document.getElementById('puzzle-result').textContent=result;
-  document.getElementById('puzzle-hint').disabled=!tiles;
-}
-function setupLightPuzzle(){
-  var grid=document.getElementById('puzzle-grid');
-  function move(i){
-    if(!puzzlePattern || state.questDay!==puzzleDay)return;
-    puzzlePattern^=1<<i;
-    puzzleMoves++;
-    if(!puzzlePattern){
-      var key='lightBest'+puzzleLevel;
-      if(!state.dailyStats[key] || puzzleMoves<state.dailyStats[key]){
-        state.dailyStats[key]=puzzleMoves;
-        saveState();
-      }
-    }
-    renderLightPuzzle();
-  }
-  for(var i=0;i<9;i++){
-    var tile=document.createElement('button');
-    tile.type='button';
-    tile.addEventListener('click',move.bind(null,i));
-    grid.appendChild(tile);
-  }
-  document.getElementById('puzzle-reset').onclick=function(){startLightPuzzle(puzzleLevel);};
-  document.getElementById('puzzle-hint').onclick=function(){renderLightPuzzle(true);};
-  document.getElementById('puzzle-next').onclick=function(){startLightPuzzle((puzzleLevel+1)%3);};
-}
 var DAILY_RENDER_INTERVAL_MS = 250;
 var lastDailyRenderAt = 0;
 var dailyRenderTimer = null;
@@ -12538,11 +12394,6 @@ function renderDaily(force){
   }
   if(dailyRenderTimer){ clearTimeout(dailyRenderTimer); dailyRenderTimer=null; }
   lastDailyRenderAt = now;
-  if(puzzleDay!==state.questDay){
-    var next=0;
-    while(next<3 && state.dailyStats['lightBest'+next])next++;
-    startLightPuzzle(next%3);
-  }
   els['daily-streak-badge'].textContent = 'Day ' + (state.loginStreak||1) + ' streak';
   var html = '';
   var questViewport=captureControlViewport(els['daily-quest-list']);
@@ -12596,7 +12447,7 @@ function showDailyOverlay(info,onDone){
   var reward = info.reward;
   var rewardText = '+'+formatNum(reward.comets||0)+' Comets'+(reward.prisms ? ' and +'+reward.prisms+' Prisms' : '');
   document.getElementById('daily-title').textContent = 'Day ' + info.streak + ' streak';
-  document.getElementById('daily-text').textContent = 'Welcome back — you earned ' + rewardText + ' for returning today. Try today\'s light puzzles in Deeds. Come back tomorrow to keep your streak.';
+  document.getElementById('daily-text').textContent = 'Welcome back — you earned ' + rewardText + ' for returning today. Come back tomorrow to keep your streak.';
   var claimBtn = document.getElementById('daily-claim');
   function handler(){
     closeOverlay(overlay);
@@ -16331,7 +16182,6 @@ function init(){
   restoreEnemyOrSpawn();
   setupTabs();
   setupLeaderboard();
-  setupLightPuzzle();
   setupOverlayFocus();
   syncMainScrollMode();
   setupStars();

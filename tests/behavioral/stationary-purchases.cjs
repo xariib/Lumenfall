@@ -90,6 +90,12 @@ async function run(){
    ok(fallback.focused&&fallback.visible&&fallback.below>1,'the surviving Forge Queue receives focus without scrolling its clipped edge into view');
   }
   await ev('scrollQa.refresh()');await pause(100);const refreshed=await measure();record.refreshed=refreshed;ok(Math.abs(refreshed.scroll-after.scroll)<=1,'refresh must preserve scroll '+kind);ok(refreshed.errors.length===0,'no runtime errors');
+  if(kind==='wisp'||kind==='quest'){
+   ok(await ev(`Array.from(document.querySelectorAll('[data-empower]')).every(button=>{
+    const row=button.closest('.wisp-card-actions');
+    return row && row.nextElementSibling.matches('.wisp-management') && !button.hasAttribute('aria-describedby');
+   }) && !document.querySelector('.empower-preview')`),'Empower has no forecast text or dangling description after purchase and refresh');
+  }
   if(kind==='tree')ok(after.tree==='swift'&&refreshed.tree==='swift','refresh must retain purchased Tree card');
  }
  return version;

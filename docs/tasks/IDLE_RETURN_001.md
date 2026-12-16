@@ -1,5 +1,13 @@
 # IDLE_RETURN_001 — daily play and return visits
 
+## Correction after 0.2.242
+
+On 16 December the user clarified that no text should appear under Empower and requested removal of the Daily Light Puzzle. This supersedes items 3 and 4 below. Keep the existing price, total passive damage, upgrade details, global rank and automatic quest payouts. No replacement activity requested.
+
+In progress from bd3d62ab on feature/idle-return-cleanup in C:/lf-return. PRs #63, #92 and #95 remain separate. The 632-check baseline passed. Removed the preview, puzzle, login reminder and score handling from index.html and removed the puzzle selector from branding/art/gallery.css. Moved the purchase projection into the Forge test harness for the existing damage comparison. Replaced board tests with 0.2.242 save regression coverage. Added mobile checks for the Wisp and Deeds layouts. On HTML 87d2a4cb, Node 24.24.0 passed 356 audit assertions, 461 balance checks, 520 purchase checks, their defect controls, leaderboard consent and all nine quest types. The four independent eight-hour offline endpoints matched. Only the source digest changed in the reference. Next verify private Sites, PR and integrated checks, then release through the existing feed.
+
+## Original 0.2.242 delivery
+
 This chat owns the four screenshot requests from 16 December 2026 on feature/idle-return-001 in C:/lf-return, from main 2a91e161 (Android 0.2.241). PRs #63, #92 and #95 cover Play, a progression study and Swift Recovery. Keep their changes separate.
 
 1. Show the player's rank on the folded Leaderboard in Deeds. Preserve consent, offline use and removal.
