@@ -7,7 +7,7 @@ This chat owns the four screenshot requests from 16 December 2026 on feature/idl
 3. Remove the Tap text below Empower. Keep prices and useful party DPS information.
 4. Give returning players an active objective. The older save in the screenshot shows 26m 57s tracked active play and at least 9d 7h 34m of save age. Lifetime play and retention cannot be inferred. Preserve time accounting, idle income, automation and balance.
 
-Integrated. [Android 0.2.242](https://github.com/xariib/Lumenfall/actions/runs/49838188294) is building on a294d179. Verify [signed distribution](OFFICIAL_IN_GAME_FEED_001.md) before closing.
+Complete on 16 December 2026. [Android 0.2.242](https://github.com/xariib/Lumenfall/releases/tag/android-1000242) is live in Settings → App updates → Check for updates. [Release verification](../qa/idle-return-001/delivery.json) · [Release procedure](OFFICIAL_IN_GAME_FEED_001.md)
 
 ## Initial checks and design
 
@@ -41,4 +41,6 @@ On [attempt one](https://github.com/xariib/Lumenfall/actions/runs/49838188294/at
 
 [Attempt two](https://github.com/xariib/Lumenfall/actions/runs/49838188294/attempts/2) passed the upgrade check with both saves. The Rift 61, 117 and 128 matchups fit and all 24 ring sectors were visible for each. The separate updater test received HTTP 403 while fetching the previous release. The runner had zero anonymous GitHub API calls remaining. Retried from the unchanged commit without modifying any check.
 
-The delivery branch is delivery/idle-return-001 in C:/lf-return. Check build 49838188294, compare the anonymous feed with the signed candidate and verify the upgrade from 0.2.241.
+[Attempt three](https://github.com/xariib/Lumenfall/actions/runs/49838188294/attempts/3) passed all checks and published 0.2.242 (1000242) from a294d179. The in-game installer, normal launch on a retail Android image and all three enemy portraits passed. The upgrade from 0.2.241 retained the Android UID, https://localhost origin, paid research and Ember rarity in both save slots. Anonymous downloads of all 10 release files matched the release digests. The 6,322,110-byte APK and eight accompanying build records matched signed artifact 17022345248 byte for byte. Package com.lumenfall.app and the signing certificate match 0.2.241. verify_apk_assets.cjs matched all 44 files, including the hosted game HTML hash. verify_upgrade_receipt.cjs passed on the public APK.
+
+Private Sites covered gameplay with a simulated rank. Android release tests used emulator images. No physical phone, TalkBack or live player retention study was involved. Self-review covered the final diff and delivery records. The mobile dependency audit reported one moderate advisory for indirect semver and no high or critical findings. Track dependency maintenance separately. No new project rule or pending delivery step.
