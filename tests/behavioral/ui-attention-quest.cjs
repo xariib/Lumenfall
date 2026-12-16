@@ -46,6 +46,7 @@ async function run(){
   }
   if(selected!=='ascend')for(const restStop of [false,true])for(const input of ['touch','keyboard']){
    const config=await ev('uiRegression.setup('+restStop+')');await tap('[data-tab="deeds"]');await pause(240);
+   check(await ev('!!document.querySelector("#leaderboard + #daily-card") && !document.querySelector("#light-puzzle") && !/puzzle/i.test(document.getElementById("daily-text").textContent)'),'daily quests follow leaderboard without a puzzle or reminder');
    for(let slot=0;slot<3;slot++){
     const sel='[data-quest-slot="'+slot+'"] .quest-name';await ev(`(()=>{var e=document.querySelector(${JSON.stringify(sel)});e.scrollIntoView({block:'center'});e.focus({preventScroll:true});})()`);await pause(40);
     const before=await ev('({scroll:document.querySelector("main").scrollTop,state:uiRegression.get(),observedAt:Date.now()})');

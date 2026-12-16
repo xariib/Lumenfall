@@ -16,7 +16,7 @@ const marker="if(document.readyState==='loading'){";
 assert.equal(raw.split(marker).length,2);
 const source=product.replace(marker,`window.endlessQa={module:buyModule,moduleCost:moduleCost,
   modulePlan:typeof getWispModulePlan==='function'?getWispModulePlan:null,
-  settle:awardDailyQuests,ensure:ensureDaily,track:trackDaily,quests:QUEST_POOL,pattern:lightPuzzlePattern,tiles:puzzleTiles,rarity:buyRarity,ultimate:buyUltimate,
+  settle:awardDailyQuests,ensure:ensureDaily,track:trackDaily,quests:QUEST_POOL,rarity:buyRarity,ultimate:buyUltimate,
   nodes:function(){return NODES;},buyNode:buyNode,nodePlan:getNodeBuyPlan,
   studyCost:studyCost,studyDuration:studyDuration,studyPlan:getStudyStartPlan,
   toggle:toggleActive,preset:applyFormationPreset};`+marker);
@@ -84,25 +84,22 @@ test('all daily goals, shared metrics and unpaid old saves',()=>{
     const wallet=q.get().comets;q.kill(kind);eq(q.get().comets,wallet+10+18+15,kind+' pays all matching quests exactly once');
   }
 });
-test('solvable daily light puzzles',()=>{
-  const {q,b}=game();
-  const boards=new Set();
-  for(let p=0;p<512;p++)boards.add(b.tiles(p));
-  eq(boards.size,512,'all flip patterns have distinct boards');
-  for(let level=0;level<3;level++){
-    const layouts=new Set();
-    for(let i=1;i<=31;i++){
-      const day='2026-12-'+i,pattern=b.pattern(day,level);layouts.add(pattern);
-      eq(pattern,b.pattern(day,level),'deterministic puzzle');
-      eq(pattern.toString(2).split('1').length-1,2+level,'minimum moves');
-      ok(b.tiles(pattern)!==0,'board starts unsolved');
-    }
-    ok(layouts.size>10,'varied daily layouts');
+test('0.2.242 saves retain daily progress and receipts without puzzle scores',()=>{
+  const {q,b}=game(),s=seed(q);
+  s.questIds=['q_kill_big','q_luminous','q_empower'];
+  s.questClaimed={q_luminous:true};
+  s.dailyStats={kills:119,luminousKills:1,empowers:14};
+  const expected=F.clone(q.accept(s));
+  for(const scores of [[2,3,4],[2,-1,'4']]){
+    q.set({...s,dailyStats:{...s.dailyStats,lightBest0:scores[0],lightBest1:scores[1],lightBest2:scores[2]}});
+    eq(q.get(),expected,'only obsolete scores are discarded on import');
+    ok(q.save(),'upgraded save persists');q.load();b.ensure();
+    eq(q.get().comets,s.comets,'a paid quest stays paid');
+    eq(q.get().dailyStats,expected.dailyStats,'daily goals survive reload');
+    b.track('kills',1);b.settle();
+    eq(q.get().comets,s.comets+18,'remaining kill pays exactly once');
+    eq(q.get().questClaimed,{q_luminous:true,q_kill_big:true},'partial Empower remains unclaimed');
   }
-  const s=seed(q);s.dailyStats={lightBest0:2,lightBest1:-1,lightBest2:'4'};q.set(s);
-  ok(q.save(),'best persists');q.load();eq(q.get().dailyStats.lightBest0,2,'best restored');
-  eq(q.get().dailyStats.lightBest1,undefined,'bad score dropped');eq(q.get().dailyStats.lightBest2,undefined,'type checked');
-  q.get().questDay='2020-01-01';b.ensure();eq(q.get().dailyStats.lightBest0,undefined,'new day clears records');
 });
 test('workshop-catalogue-and-cap-boundaries',()=>{
   const {q,b}=game(),s=seed(q);s.lumen=s.shards='1e400';q.set(s);

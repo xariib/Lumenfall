@@ -31,6 +31,22 @@ function app(source, saved, options) {
   showToast=spawnFloatNum=emitCombatVfx=flashBattleStage=pulseWispCard=renderDynamic=function(){};
   function qaSpirit(id){return SPIRITS.find(function(sp){return sp.id===id;});}
   function qaResearch(id){return RESEARCH.find(function(node){return node.id===id;});}
+  // Keep the balance comparison in QA after the roster preview was removed.
+  function qaEmpowerForecast(sp,plan,buff){
+    if(!plan.levels)return null;
+    var original=state,rebuilding=!!state.formationRebuild;
+    // Project only level, mentor and party changes. Never charge, track or save.
+    try{
+      state=Object.assign({},original,{
+        spirits:Object.assign({},original.spirits),
+        formationPresets:Object.assign({},original.formationPresets),
+        cometTrial:original.cometTrial && Object.assign({},original.cometTrial)
+      });
+      applyEmpowerLevels(sp,plan);
+      addNewRecruit(sp,plan,rebuilding);
+      return {tap:currentWispDamageFactor(state.depth)===0?0:guardianTapDamageAt(state.depth,buff),dps:idleDps(buff)};
+    }finally{state=original;}
+  }
   window.qa={
     endless:window.endlessQa,
     fresh:freshState,get:function(){return state;},set:function(s){state=acceptPersistedState(s);},accept:acceptPersistedState,load:function(){state=loadState();},day:todayStr,
@@ -57,7 +73,7 @@ function app(source, saved, options) {
     supportProfile:function(id){return supportAbilityProfile(qaSpirit(id));},
     buff:simulationBuffMult,averageBuff:averageSupportBuffMult,chip:chipEffectivePower,
     supportDescription:function(id){return forgeAbilityDescription(qaSpirit(id));},ultimateDescription:function(id){return ultimateEffectText(qaSpirit(id));},
-    forecast:function(id){var sp=qaSpirit(id);return empowerForecast(sp,getSpiritBuyPlan(sp),simulationBuffMult(gameplayNowMs()));},idle:function(){return idleDps();},
+    forecast:function(id){var sp=qaSpirit(id);return qaEmpowerForecast(sp,getSpiritBuyPlan(sp),simulationBuffMult(gameplayNowMs()));},idle:function(){return idleDps();},
     passive:passiveWispDpsAt,tap:tapDamage,tapAt:guardianTapDamageAt,
     regen:bossRegenRate,bossAbility:bossAbilityDamageMult,bossTap:bossTapDamageMult,formationDamage:formationContextDamageMult,
     fill:fillRateMult,cycle:abilityCycleSeconds,dps:sustainedCombatDps,sustained:sustainedCombatDps,estimatedBoss:estimatedBossKillSeconds,enemyHp:enemyHpFor,
