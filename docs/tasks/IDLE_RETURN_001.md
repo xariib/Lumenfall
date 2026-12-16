@@ -16,7 +16,9 @@ All nine main workflows passed including the 11 [pre-merge jobs](https://github.
 
 [PR #117](https://github.com/xariib/Lumenfall/pull/117) merged as [72161bb7](https://github.com/xariib/Lumenfall/commit/72161bb789e52f99cf916401b2f9d804ec1d4bf5) with the tested tree of ce4abc74. All eight applicable workflows passed. Browser.getVersion timed out before assertions on the Windows Wisp replay and the Linux formation test. Both passed on unchanged retries. The local formation run passed 517 checks. The integrated version passed the game audit, migration checks, 68 CI rejection controls, 23 promotion controls and 37 native updater checks with the installed OpenJDK 21.0.8 selected via JAVA_HOME. The live history read still returned the 1000242 floor. The game files and workflow definitions are unchanged from c909166f.
 
-Release pending on delivery/idle-return-cleanup-feed in C:/lf-return. Verify all nine checks on 72161bb7 including [full validation](https://github.com/xariib/Lumenfall/actions/runs/49856654833), then the signed upgrade from 0.2.242 and the public feed.
+All nine workflows dispatched at 72161bb7 passed on the first attempt, including [full validation](https://github.com/xariib/Lumenfall/actions/runs/49856654833). [Build 244](https://github.com/xariib/Lumenfall/actions/runs/49859291024) passed version selection. Maven Central returned HTTP 429 on the first build attempt. The second built with the expected signer and stopped at a DevTools screenshot deadline in the instrumented Android upgrade. No tests or timeouts changed.
+
+Release pending on delivery/idle-return-cleanup-feed in C:/lf-return. Verify the signed upgrade from 0.2.242 and the public feed after the full Android retry.
 
 ## Original 0.2.242 delivery
 
