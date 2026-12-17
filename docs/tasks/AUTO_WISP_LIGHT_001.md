@@ -1,0 +1,19 @@
+# Automatic Wisp damage light
+
+The player requested “Damage light should automatically be switched to the one that the enemy is weak against. Make it more visible which light is choosen.”
+
+This feature owner starts from main 244ab253, Android 0.2.244, on feature/auto-wisp-light-001 in C:/lf-auto-wisp-light. Open PRs #118 and #95 also edit index.html in separate Tree and Forge sections. #92 and #63 share project status only. The baseline passes 7,702 light checks on Node 24.24.0. No baseline light failures observed.
+
+## Acceptance
+
+Use each Wisp's [two available lights](RIFT_ENEMY_LIGHT_TYPES_001.md) automatically from Rift 11, including bosses, live play, offline progression, forecasts and retries. Prefer the weakness, otherwise neutral, with the saved choice as a tiebreaker. Retain per-formation manual control and old choices. Make the active light clear in [Upgrades](WISP_LIGHT_DISPLAY_001.md) and on the [Rift](RIFT_PARTY_LIGHT_001.md). Preserve tap neutrality, multipliers, timers, charge, legacy saves and keyboard access. Test a real enemy change, manual override and reset, reload, failed save, phone layouts and independent offline replay. Run gameplay on the existing private Site, then integrate and verify the [signed in-game update](OFFICIAL_IN_GAME_FEED_001.md).
+
+In progress. Next implement the selector, display and regressions, and run the acceptance checks.
+
+## Candidate
+
+In index.html automatic selection is derived per target. The optional manual map inside each saved light preset stores only explicit locks. The two radios select a fixed light and Auto-match enemy restores automatic play. The chosen light and matchup appear in the Upgrades legend, with the selected radio outlined in its light color. Rift cards use higher contrast and include the name when the viewport is at least 690 CSS pixels high.
+
+Updated the light, party, role, formation, Support, Forge and progression fixtures in tests/behavioral. Node 24.24.0 passed 11,415 combat checks, including all 23 species, target forecasts, a real Rift 13 to 14 switch in both timelines, manual choices, failed writes and reloads. The level-two Tide test cleared Rift 14 on Auto and stalled on manual Frost. At Rift 2,500 the same one-hour budget reached 2,500 with the manual control, 2,510 with manual Pearl and 2,524 on Auto. The old manual pulse fixture needed its Push roster to match the party. All 130 Forge effect checks and 2,530 V8 6.0 checks on Node 8.3.0 then passed. Chrome 157.0.8103.78 passed 1,423 mobile checks across 12 profiles, up from 1,306 at baseline. The independent one-second offline replay regenerated offline-swift-current-golden.json with 378, 657, 616 and 626 kills. Candidate HTML SHA-256 is 0a9b8e1e9d0636603f4377379206da48ae7eb3f978551f018e7fcc478109f897.
+
+Next check private Sites gameplay, PR validation and integrated acceptance.

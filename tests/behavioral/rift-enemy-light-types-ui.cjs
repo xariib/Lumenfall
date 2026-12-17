@@ -32,22 +32,30 @@ module.exports = async function checkLightControls({send,ev,ok}) {
         return inputs.map(radio=>{
           const label=radio.labels[0],mark=label.querySelector('.light-mark'),rect=label.getBoundingClientRect();
           return {name:label.textContent,markColor:getComputedStyle(mark).color,decorative:mark.getAttribute('aria-hidden'),
-            checked:radio.checked,fit:rect.height>=44&&rect.left>=0&&rect.right<=innerWidth};
+            checked:radio.checked,selected:label.classList.contains('selected'),border:getComputedStyle(label).borderColor,
+            fit:rect.height>=44&&rect.left>=0&&rect.right<=innerWidth};
         });
       })()`);
       ok(result.length===2&&result.every((r,i)=>r.name===marks[names[i]]+' '+names[i]),id+' shows just the two symbols and names');
       ok(result.every((r,i)=>r.markColor===colors[names[i]]&&r.decorative==='true'&&r.fit),id+' colored symbols and touch targets fit');
-      ok(result[0].checked&&!result[1].checked,id+' signature light selected');
+      const active=names.includes('Pearl') ? 'Pearl' : names[0];
+      ok(result.every((r,i)=>r.checked===(names[i]===active)&&r.selected===r.checked),id+' correct automatic choice highlighted');
+      ok(result.find(r=>r.checked).border===colors[active],id+' active outline matches light');
+      ok(await ev("document.querySelector('[data-light-auto="+id+"]').checked"),id+' starts in automatic mode');
       if(id!=='tide')await ev('roleQa.close()');
     }
-    await ev("document.querySelector('[data-wisp-light=tide]:checked').focus()");
+    const legend="document.querySelector('[data-light-for=tide] legend').textContent";
+    ok(await ev(legend)==='Damage light · Pearl 1.4×','names the active light and multiplier');
+    await ev("roleQa.evaluate('state.depth=20');roleQa.readout()");
+    ok(await ev(checked)==='Frost'&&await ev(legend)==='Damage light · Frost 1.4×','open panel updates with the target');
+    await ev("roleQa.evaluate('state.depth=14');roleQa.readout();document.querySelector('[data-light-auto=tide]').click();document.querySelector('[data-wisp-light=tide][value=Frost]').click();document.querySelector('[data-wisp-light=tide]:checked').focus()");
     await send('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});
     await send('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});
     ok(await ev("roleQa.get().lightPresets.push.tide==='Pearl'"),'native keyboard selects Pearl');
     await ev('roleQa.render()');
     ok(await ev("document.activeElement.matches('[data-wisp-light=tide][value=Pearl]:checked')"),'exact focused radio survives a redraw');
     await ev("roleQa.load();document.querySelector('[data-tab=spirits]').click();roleQa.open('tide')");
-    ok(await ev(checked)==='Pearl','saved choice displayed after reload');
+    ok(await ev(checked)==='Pearl'&&await ev("!document.querySelector('[data-light-auto=tide]').checked"),'saved manual choice displayed after reload');
     const point=await ev(`(()=>{const label=document.querySelector('[data-wisp-light=tide][value=Frost]').labels[0];
       label.scrollIntoView({block:'center'});const r=label.getBoundingClientRect();return {x:r.right-8,y:r.top+r.height/2};})()`);
     await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});
@@ -57,6 +65,8 @@ module.exports = async function checkLightControls({send,ev,ok}) {
       try{document.querySelector('[data-wisp-light=tide][value=Pearl]').click();}
       finally{roleQa.evaluate("persistenceBlocked=false");}`);
     ok(await ev(checked)==='Frost','rejected selection restores the saved radio');
+    await ev("document.querySelector('[data-light-auto=tide]').click()");
+    ok(await ev(checked)==='Pearl'&&await ev(legend)==='Damage light · Pearl 1.4×','automatic mode restores weakness immediately');
     await ev('roleQa.close()');
     ok(await ev(`(()=>{const s=roleQa.fresh();s.depth=s.maxDepthEver=10;s.spirits.tide=2;roleQa.set(s);roleQa.render();
       const info=document.getElementById('enemy-matchup');

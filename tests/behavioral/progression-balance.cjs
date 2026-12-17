@@ -77,10 +77,13 @@ function farmAndPush(depth, level, masterwork, lab, hours, kind = 'live', voidLi
   const party = historical ? undefined : ['ember', 'stone', 'gale', 'thorn', 'void'];
   const save = roster(q, depth, level, masterwork, lab, party);
   if(depth===2500 && save.lightPresets){
-    // Keep the paid Farm benchmark at a neutral boss matchup for Void.
-    // A separate replay exercises the Basilisk's Pearl weakness.
+    // Keep the original manual party as a control. Compare Auto on the
+    // same budget, including the Basilisk's Pearl weakness.
     save.formationPresets.push=save.activeParty.slice();
-    save.lightPresets.push.void=voidLight;
+    if(voidLight!=='auto'){
+      save.lightPresets.push.void=voidLight;
+      save.lightPresets.push.manual=Object.fromEntries(party.map(id=>[id,true]));
+    }
   }
   for (const id of save.activeParty) {
     save.wispUltimate[id] = true;
@@ -130,7 +133,9 @@ function compareBosses() {
     if(depth===2500 && openGame().q.fresh().lightPresets){
       const pearl=farmAndPush(depth,level,masterwork,lab,1,'live','Pearl');
       assert(pearl.record>depth,'a matched Pearl formation clears the Basilisk on the one-hour budget');
-      return {depth,oneHour,longer,offline,pearl};
+      const auto=farmAndPush(depth,level,masterwork,lab,1,'live','auto');
+      assert(auto.record>depth,'automatic light selection also clears the Basilisk in the same budget');
+      return {depth,oneHour,longer,offline,pearl,auto};
     }
     return {depth, oneHour, longer, offline};
   });

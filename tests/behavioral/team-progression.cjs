@@ -80,15 +80,14 @@ function verify(html){
  // Independent shared-growth oracle and useful marginal Empower for all roles.
  const weights={ember:1,tide:.8,stone:1.1,gale:.9,thorn:.9,void:1.15,aurora:.9,titan:1.25};
  const rarity=[1,1.5,2.25,3.5,5.5,9],shares=[],legalPartyShares=[];
- // Compare the paid Wisp roles at equal elemental effectiveness. These are
- // the independently specified signature matchups in these fixture Rifts.
- const signature={ember:'Cinder',tide:'Frost',stone:'Amber',gale:'Frost',thorn:'Cinder',void:'Pearl',aurora:'Pearl',titan:'Amber'};
- const encounters={100:['Frost','Amber'],101:['Pearl','Frost'],51129:['Amber','Cinder'],
-   51130:['Frost','Amber'],51140:['Cinder','Pearl'],51150:['Amber','Cinder']};
+ // Normalize automatic matchups independently. With two lights and a single
+ // resistance, a Wisp without the matching light always has a neutral option.
+ const strong={Frost:['tide','gale','thorn','titan'],Pearl:['tide','stone','void','aurora'],
+   Amber:['ember','stone','aurora','titan'],Cinder:['ember','gale','thorn','void']};
+ const encounters={100:'Frost',101:'Pearl',51129:'Amber',51130:'Frost',51140:'Cinder',51150:'Amber'};
  function lightFactor(id,depth){
    if(!q.get().lightPresets)return 1;
-   const [weak,resist]=encounters[depth];
-   return signature[id]===weak ? 1.4 : signature[id]===resist ? .8 : 1;
+   return strong[encounters[depth]].includes(id) ? 1.4 : 1;
  }
  function neutralRole(row,depth){
    return (row.passiveDps+row.abilityDps)/lightFactor(row.id,depth)+row.autoTapDps;
