@@ -505,6 +505,41 @@ function ascendCases(html,a,mutant=false) {
   }
 }
 
+function shardHarvestCases(html,a) {
+  const {q}=app(html);
+  for(const [level,rank,percent] of [[1,0,24/51],[10,0,4],[25,0,8],[50,0,12],[100,0,16],[250,20,30],[10000,20,24*10000/10050+10]]){
+    const s=battle(q,['gale','stone','tide','aurora'],19);
+    s.spirits.gale=level;s.wispModules.gale=rank;
+    s.longStudyLevels.shardstudy=5;s.longStudyLevels.luminousdistill=3;s.longStudyLevels.bossledger=2;
+    s.research.harvesttempering=15;s.research.conduction=10;
+    s.activeParty=s.activeParty.filter(id=>id!=='gale');q.set(s);
+    const base=[q.shards(19),q.shards(19,true),q.shards(20)],lumen=q.lumen(19),motes=q.motes(19);
+    a.ok(base[1]>base[0],'Luminous has a distinct drop');
+    s.activeParty.push('gale');q.set(s);
+    const drops=[q.shards(19),q.shards(19,true),q.shards(20)];
+    for(let i=0;i<3;i++)a.near(drops[i],base[i]*(1+percent/100),'Harvest once on the final kill '+level+'/'+rank+'/'+i);
+    a.eq(q.lumen(19),lumen,'no Harvest on Lumen');a.eq(q.motes(19),motes,'no Harvest on Motes');
+    a.eq(q.abilityReward('gale').shards,Math.round(Math.min(130*level*(1+.01*(level-1)),40*1.09**19)*.05*(1+.05*rank)*1.25*1.4*1.2),'Quarry cast remains independent');
+  }
+  for(const kind of ['live','offline']){
+    const scale=kind==='live'?1:.7;
+    const s=battle(q,['gale','ember'],1);
+    s.spirits.ember=100;s.spirits.gale=10;s.wispModules.gale=1;s.shards=0;
+    s.riftMode='farm';s.farmDepth=1;s.farmReturnDepth=100;
+    q.set(s);q.spawn(false);
+    a.eq(q.shards(1),1.045,'small kill retains fractions');
+    const single=q.kill(kind);
+    a.near(single.shardGained,1.045*scale,'single kill pays once '+kind);
+    const before=q.get().shards,group=advance(q,4,kind);
+    a.ok(group.kills>1,'multiple Farm kills before a cast');
+    a.near(group.shardGained,1.045*scale*group.kills,'grouped Farm recap '+kind);
+    a.near(q.get().shards-before,group.shardGained,'credited wallet '+kind);
+    a.ok(q.save(),'save Harvest');q.load();
+    a.eq(q.shards(1),1.045,'paid rank survives reload');
+    q.get().spirits.gale=0;
+    a.eq(q.shards(1),1,'no reward during formation rebuild');
+  }
+}
 function combinedCases(html,a) {
   // Cross-currency rewards use the original rounded native cast, even when
   // the same hit earns Overflow and one Spillway child kill.
@@ -518,7 +553,11 @@ function combinedCases(html,a) {
     const expectedL=lumenCasts+q.lumen(1,false)+q.lumen(2,false),expectedS=shardCasts+q.shards(1,false)+q.shards(2,false),before=clone(q.get()),scale=kind==='offline'?.7:1;
     const out=cast(q,who,kind);a.eq(out.summary.kills,2,'utility cast kills source plus one Spillway child '+who+'/'+kind);a.eq(q.get().depth,3,'combined utility spill is bounded to one child');
     const compare=kind==='live'?a.eq:a.near;
-    compare(q.get().lumen-before.lumen,expectedL*scale,'original native Lumen ledger with Dual/Overflow/Spillway '+who+'/'+kind);compare(q.get().shards-before.shards,expectedS*scale,'original native Shard ledger with Dual/Overflow/Spillway '+who+'/'+kind);
+    compare(q.get().lumen-before.lumen,expectedL*scale,'original native Lumen ledger with Dual/Overflow/Spillway '+who+'/'+kind);
+    // Fractional kill bonuses make subtracting the opening wallet lossy.
+    // Require each ordered credit and the independently summed recap.
+    a.eq(q.get().shards,before.shards+shardCasts*scale+q.shards(1,false)*scale+q.shards(2,false)*scale,'ordered Shard credits '+who+'/'+kind);
+    compare(out.summary.shardGained,expectedS*scale,'original native Shard ledger with Dual/Overflow/Spillway '+who+'/'+kind);
     a.eq(q.get().enemyHp,q.enemyHp(3),'combined utility never recursively spills');
   }
   for(const who of ['gale','thorn']){
@@ -739,6 +778,7 @@ function verify(html,options={}) {
     saves:()=>savedValues(html,a),
     ascend:()=>ascendCases(html,a),
     combined:()=>combinedCases(html,a),
+    shardHarvest:()=>shardHarvestCases(html,a),
     unsafeCounters:()=>unsafeCounterCases(html,a),
     unsafeRuns:()=>unsafeRunCases(html,a),
     controller:()=>controllerCases(html,a),

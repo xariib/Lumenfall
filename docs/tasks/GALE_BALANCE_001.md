@@ -1,6 +1,20 @@
 # Gale Shard income
 
-**Proposal only.** While Gale is active, give the party extra Shards based on each enemy’s Shard reward. Keep Piercing Volley and all current prices and damage. In a party matching the four visible Wisp cards, the first Upgrade Shards rank would recover its Shard cost in **9.72 hours** on Rift 88. Today the same purchase takes **393.53 hours** there.
+## Implementation
+
+The user approved Shard Harvest and the Upgrade Shards change below, including visible next-level gains. Implement active-only kill Shards, current and next Empower and Module effects and real cast payouts. Preserve prices, damage, existing paid bonuses, caps, saves, automation, offline parity and all other rewards. Check single and grouped kills, purchase boundaries, mobile layout, maximum levels, reload, private Sites gameplay, integration and [official release](OFFICIAL_IN_GAME_FEED_001.md).
+
+Baseline main fde537d4, Android 0.2.247. Same owner and isolated checkout, now on feature/gale-shard-harvest-001. PR #95 edits Swift charge elsewhere in index.html. PRs #63 and #92 cover Play packaging and Tree measurements.
+
+The candidate applies Harvest once in shardRewardFor after encounter modifiers, preserving fractional credits before offline scaling. The legacy damage settlement uses its original rules. Levels and paid Modules remain the only inputs, with no new save fields. The Upgrades table previews each purchase separately using the same cast calculation as combat. [Preview](../qa/gale-balance-001/upgrades-390.png) · [Module](../qa/gale-balance-001/module-320.png)
+
+The [owner-private Site](https://lumenfall-gameplay-test.xarib.chatgpt.site/shard-harvest/) deployed source 0b863f3d. [Gameplay](../qa/gale-balance-001/gameplay.json) on the exact packaged files in Sites portable preview confirmed purchases and reload at 320, 390 and 430 pixels with isolated saves. No Android emulator was used for gameplay. At level 10 with Stone, 4% and 85 became 4.33% and 94 after Empower, then 4.83% and 99 after Upgrade Shards.
+
+Baseline and candidate passed source validation. The Forge suite grew from 9,667 to 9,736 assertions. A new ordered-wallet check resolves the observed subtraction error on fractional Spillway payments and separately checks the recap. Node 24.24.0 and Chrome 157 passed 1,461 mobile assertions including the final level, capped ranks and both previews. Node 8.3.0 passed 2,530 V8 6.0 checks. The old optional verify-deeds-offline helper mismatched the unmodified baseline and candidate at the same first window. The production offline-catchup.cjs --generate-swift-golden replay reproduced all four independent eight-hour states. Only the source binding changed. HTML SHA-256 is 6e8e1c20c0eb2281379863a6e0bab7c03cf3a46cb7a9186ee8942dadc9ce97f6. Next, run integrated checks and release.
+
+## Original proposal
+
+While Gale is active, give the party extra Shards based on each enemy’s Shard reward. Keep Piercing Volley and all current prices and damage. In a party matching the four visible Wisp cards, the first Upgrade Shards rank would recover its Shard cost in **9.72 hours** on Rift 88. On 0.2.247 the same purchase takes **393.53 hours** there.
 
 The player wants Gale to be worth upgrading for Shard production. The screenshot shows Common Gale 10 (130 passive DPS, next Empower 7.89M Lumen), Rare Ember 115, Tide 105 and Stone 109, with 1.20B Shards. The balance alone cannot establish earnings. The actual Rift, save, studies and Module ranks are unknown.
 
@@ -53,7 +67,7 @@ The projected Gale party earns 23.5% more Shards than Void's at 176. At 265 the 
 
 This chat owns the balance study. Baseline is main `f3f60001`, Android 0.2.247, on branch `analysis/gale-balance-001` in `C:/lf-gale-balance-001`. The [damage design](../project/DAMAGE_SCHEMA.md) assigns Gale a farming role. The changes are this task, its comparison script and a [project status](../PROJECT_STATE.md) entry next to the Farm study, separate from the introduction touched by PRs #63, #92 and #95. Gameplay, saves and builds are unchanged.
 
-Run with Node 24.24.0 from the repository root.
+Reproduce the original proposal with Node 24.24.0 from the repository root at fde537d4, before Harvest was added.
 
 ```sh
 node docs/qa/gale-balance-001/compare.cjs index.html
