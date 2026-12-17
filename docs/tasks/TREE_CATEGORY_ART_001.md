@@ -20,4 +20,10 @@ The mobile Tree suite passed 25,010 checks. The old keyboard test started one Ta
 
 The first PR revision missed the source binding for the offline reference. The older optional `verify-deeds-offline.cjs` produced the same first-window state mismatch on both the unmodified baseline and candidate. It omits the current offline-time accounting. The current `node tests/behavioral/offline-catchup.cjs --generate-swift-golden` replay independently reproduced all four eight-hour sequences including their complete state hashes. Only the source hash changed in `tests/behavioral/offline-swift-current-golden.json`.
 
-Next verify all PR checks, integrate the corrected test revision and run integrated acceptance and signed release.
+## Integrated acceptance
+
+All nine applicable PR workflows passed. GitHub merged PR #118 at `0ba535f1dae8173587b4ba16ec176e0cd317c89a` with the same Git tree as tested head `7e0d7a94`. The open Wisp light change in #119 shares the offline reference file but edits different product sections. It was not part of this merge. Reviewed the complete diff and repeated the Workshop, Tree core, source and context checks on integrated main. [Check counts and workflow IDs](../qa/tree-category-art-001/validation.json)
+
+The [first Tree run](https://github.com/xariib/Lumenfall/actions/runs/49954986438/attempts/1) hit Chrome's 25-second deadline before returning a Prism contract result. The local wrapper also timed out on the original and updated game. An independent timing run of the same assertions completed all 5,935 checks on each in 42 and 38 seconds respectively. The [unchanged hosted gate passed on retry](https://github.com/xariib/Lumenfall/actions/runs/49954986438/attempts/2). The 16-profile visual audit passed 2,307 checks. Desktop Chromium 60.0.3112.0 at 320px with double text folded and reopened every group with its image URL present.
+
+Integrated, delivery in progress on `delivery/tree-category-art-001`. Nine exact-commit workflows and the [signed Android 0.2.245 candidate](https://github.com/xariib/Lumenfall/actions/runs/49957758304) started on integrated main. Next check their results, promote the verified build through the official feed and verify the public release before updating project status.

@@ -1,0 +1,109 @@
+{
+  "pr": 118,
+  "baseline": "244ab2536dd38b7f569448f563015e1caa42a65c",
+  "head": "7e0d7a9421debb1497f8ad414499b84fc9a09411",
+  "integrated": "0ba535f1dae8173587b4ba16ec176e0cd317c89a",
+  "gitTree": "94bf6b5767830a6abce61ff81bd8db06121bf1e0",
+  "sourceSha256": "dd7a0ed2b6c69f64c202a2746f26652e3cff4c8582aa973b33e4f6b354853c90",
+  "prChecks": [
+    [
+      "comet-expansion-validation.yml",
+      49954986545,
+      1
+    ],
+    [
+      "build-google-play-candidate.yml",
+      49954986249,
+      1
+    ],
+    [
+      "permanent-progression-validation.yml",
+      49954986458,
+      1
+    ],
+    [
+      "lab-expansion-validation.yml",
+      49954986422,
+      1
+    ],
+    [
+      "wisp-scroll-validation.yml",
+      49954986239,
+      1
+    ],
+    [
+      "forge-expansion-validation.yml",
+      49954986324,
+      1
+    ],
+    [
+      "pre-merge-validation.yml",
+      49954986359,
+      1
+    ],
+    [
+      "tree-focused-qa.yml",
+      49954986438,
+      2
+    ],
+    [
+      "shared-ui-validation.yml",
+      49954986675,
+      1
+    ]
+  ],
+  "local": {
+    "node": "24.24.0",
+    "chrome": "141.0.7390.37",
+    "baseline": {
+      "workshop": 89,
+      "treeCore": 10486
+    },
+    "integrated": {
+      "workshop": 101,
+      "treeCore": 10486
+    },
+    "candidate": {
+      "treeMobile": 25010,
+      "visualAudit": 2307,
+      "visualProfiles": 16,
+      "cheaperRecruitment": [
+        31,
+        47
+      ],
+      "treePurchases": {
+        "widths": [
+          320,
+          390,
+          430
+        ],
+        "layout": [
+          1,
+          2
+        ],
+        "normal": 241,
+        "reduced": 242
+      },
+      "offlineHoursCompared": 32
+    },
+    "prismDiagnostic": {
+      "runnerTimeoutMs": 25000,
+      "baselineMs": 42059,
+      "candidateMs": 37976,
+      "checksEach": 5935,
+      "runtimeErrorsEach": 0
+    },
+    "legacy": {
+      "browser": "HeadlessChrome 60.0.3112.0",
+      "width": 320,
+      "scale": 2,
+      "checks": "All four independently folded and reopened with fitting titles and the matching background URLs",
+      "cardsPerGroup": [
+        4,
+        6,
+        5,
+        4
+      ]
+    }
+  }
+}
