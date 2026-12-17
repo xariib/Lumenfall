@@ -52,6 +52,23 @@ async function run(){
   await ev('document.querySelector("[data-toggle=tide]").scrollIntoView({block:"center"})');await pause(50);let rect=await ev('(()=>{var r=document.querySelector("[data-toggle=tide]").getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()');
   await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[rect]});await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});ok(await ev('!roleQa.get().activeParty.includes("tide") && document.querySelector("[data-wisp-role=tide]").textContent===""'),'real touch bench refresh');
   await ev('document.querySelector("[data-toggle=tide]").focus()');await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',text:'\r',windowsVirtualKeyCode:13});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});ok(await ev('roleQa.get().activeParty.includes("tide") && document.querySelector("[data-wisp-role=tide]").textContent===""'),'real keyboard field refresh');
+  const harvest=await ev(`(()=>{
+    var q=roleQa,s=q.get();
+    s.activeParty=['gale','stone'];s.activeFormationPreset='custom';s.depth=88;
+    s.spirits.gale=10;s.heroRarity.gale=0;s.wispModules.gale=0;s.wispUltimate.gale=false;
+    function read(){
+      q.set(s);q.render();q.open('gale');
+      var t=document.querySelector('[data-wisp-role=gale] table');
+      var fit=t.getBoundingClientRect().right<=innerWidth+1&&Array.from(t.querySelectorAll('th,td')).every(e=>e.scrollWidth<=e.clientWidth+1);
+      return {fit:fit,rows:Array.from(t.tBodies[0].rows,r=>Array.from(r.cells,c=>c.textContent))};
+    }
+    var first=read();s.spirits.gale=9999;s.wispModules.gale=20;
+    var late=read();s.spirits.gale=10000;
+    var max=read();return {first:first,late:late,max:max};
+  })()`);
+  ok(harvest.first.fit&&harvest.late.fit&&harvest.max.fit,'Harvest rows fit');
+  ok(JSON.stringify(harvest.first.rows.map(r=>r.slice(1)))==='[["+4%","85"],["+4.33%","94"],["+4.5%","89"]]','independent Empower and Module forecasts');
+  ok(harvest.late.rows.length===2&&harvest.late.rows[0][1]!==harvest.late.rows[1][1]&&harvest.max.rows.length===1,'last Empower is visible and capped upgrades have no next row');
   records.push({width,fontPercent,motion,contrast,elapsedMs:observed.elapsedMs,fit:true,realTouch:true,realKeyboard:true});
   if(width===390&&motion==='reduce'){await ev('document.getElementById("nav-formation").click();document.querySelector(".formation-help").scrollIntoView({block:"center"})');const shot=await send('Page.captureScreenshot',{format:'png'});fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'roles-390-'+fontPercent+'.png'),Buffer.from(shot.data,'base64'));}
  }

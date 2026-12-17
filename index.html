@@ -2125,6 +2125,11 @@
   #tab-spirits .ultimate-badge{background:transparent;border:0;border-radius:0;box-shadow:none;padding:6px 0;text-align:left;font-size:.75rem;line-height:1.45;}
   #tab-spirits .wisp-role-readout{margin:4px 0;padding:4px 0;}
   #tab-spirits .wisp-role-line,#tab-spirits .wisp-role-note{font-size:.8125rem;margin:3px 0;}
+  #tab-spirits .harvest-values{table-layout:fixed;border-collapse:collapse;width:100%;font-size:.875rem;line-height:1.4;font-variant-numeric:tabular-nums;overflow-wrap:break-word;overflow-wrap:anywhere;}
+  #tab-spirits .harvest-values th,#tab-spirits .harvest-values td{padding:5px 2px;text-align:right;font-weight:600;}
+  #tab-spirits .harvest-values thead th{color:var(--ink-dim);font-size:.8125rem;vertical-align:bottom;}
+  #tab-spirits .harvest-values th:first-child{text-align:left;width:39%;}
+  #tab-spirits .harvest-values tbody tr:first-child{color:var(--shard);border-top:1px solid var(--line);}
   #tab-spirits #spirit-list .wisp-action-primary:not(:disabled){border-color:var(--lumen);box-shadow:inset 0 0 0 1px var(--lumen);transition:none;}
   #tab-spirits .wisp-next-label{color:var(--lumen);font-size:.6875rem;}
   #tab-spirits .ability-mechanics{font-size:.75rem;color:var(--ink-dim);}
@@ -4076,7 +4081,7 @@ var RARITY_LUMEN_BASE_MULTS = ENDLESS_PROGRESSION.rarity.lumen;
 var MODULE_INFO = {
   dps:     {name:'Overcharge Core',  upgradeLabel:'Upgrade Ability', effect:function(lvl){ return '+'+Math.round(lvl*5)+'% ability burst damage'; }},
   breaker: {name:'Impact Core',      upgradeLabel:'Upgrade Ability', effect:function(lvl){ return '+'+Math.round(lvl*5)+'% ability burst damage'; }},
-  ranged:  {name:'Piercing Lens',    upgradeLabel:'Upgrade Shards', effect:function(lvl){ return '+'+Math.round(lvl*5)+'% bonus Shards from its ability'; }},
+  ranged:  {name:'Piercing Lens',    upgradeLabel:'Upgrade Shards', effect:function(lvl){ return '+'+Math.round(lvl*5)+'% cast Shards · +'+(lvl*0.5)+' pts to Shard Harvest'; }},
   druid:   {name:'Bloom Catalyst',   upgradeLabel:'Upgrade Lumen', effect:function(lvl){ return '+'+Math.round(lvl*5)+'% bonus Lumen from its ability'; }},
   support: {name:'Resonant Focus',   upgradeLabel:'Upgrade Motes', effect:function(lvl){ return '+'+Math.round(lvl*5)+'% Motes from Luminous kills while Active'; }}
 };
@@ -7650,7 +7655,7 @@ function baseSigilsFromBoss(depth){
 function sigilsFromBoss(depth){return creditAmount(baseSigilsFromBoss(depth),labExpansionLevel('sigilcartography'));}
 
 function moduleLevel(id){ return (state.wispModules && state.wispModules[id]) || 0; }
-function moduleMult(id){ return 1 + moduleLevel(id)*0.05; }
+function moduleMult(id,rank){ return 1 + (rank===undefined?moduleLevel(id):rank)*0.05; }
 function modulePacingMult(level){
   var lateLevels=Math.max(0,level+1-MODULE_LATE_GROWTH_START);
   var finalLevels=Math.max(0,level+2-MODULE_FINAL_LEVEL_START);
@@ -8291,7 +8296,7 @@ function abilityBurstDamage(sp, depth, level){
   var hit=Amount.mul(Amount.mul(abilityRawBurst(sp,level),formationContextDamageMult(depth)),bossAbilityDamageMult(depth));
   return Amount.mul(hit,wispMatchup(sp.id,lightWeakness(depth)));
 }
-function abilityRewardRaw(sp,level,conductionLevel,ids){
+function abilityRewardRaw(sp,level,conductionLevel,ids,previewRank){
   if(!sp || Amount.le(level,0)) return {lumen:0,shards:0};
   var power = wispResourcePower(sp,level);
   // Overkill cannot print unlimited currency on a shallow Rift. Cap only the
@@ -8299,14 +8304,14 @@ function abilityRewardRaw(sp,level,conductionLevel,ids){
   // Damage and Support strength continue to use their own uncapped formulas.
   if(sp.abilityType==='druid')power=Amount.min(power,Amount.mul(100,Amount.pow(1.11,endlessCurveDepth(state.depth))));
   if(sp.abilityType==='ranged')power=Amount.min(power,Amount.mul(40,Amount.pow(1.09,endlessCurveDepth(state.depth))));
-  var mult = Amount.mul(Amount.mul(Amount.mul(moduleMult(sp.id),abilityUltimateMult(sp)),formationRewardMult(ids)),researchFactor('conduction',conductionLevel)*astralFactor('astralecho'));
+  var mult = Amount.mul(Amount.mul(Amount.mul(moduleMult(sp.id,previewRank),abilityUltimateMult(sp)),formationRewardMult(ids)),researchFactor('conduction',conductionLevel)*astralFactor('astralecho'));
   return {
     lumen:sp.abilityType==='druid' ? Amount.mul(Amount.mul(Amount.mul(power,0.10),mult),bondActive('harvest',ids)?1.20:1) : 0,
     shards:sp.abilityType==='ranged' ? Amount.mul(Amount.mul(Amount.mul(power,0.05),mult),bondActive('quarry',ids)?1.20:1) : 0
   };
 }
-function abilityRewardPerCast(sp,level,conductionLevel,ids){
-  var raw = abilityRewardRaw(sp,level,conductionLevel,ids);
+function abilityRewardPerCast(sp,level,conductionLevel,ids,previewRank){
+  var raw = abilityRewardRaw(sp,level,conductionLevel,ids,previewRank);
   var result={lumen:Amount.round(raw.lumen,'round'),shards:Amount.round(raw.shards,'round')},level=forgeLevel('dualchannel');
   if(level && sp.abilityType==='ranged') result.lumen=Amount.add(result.lumen,Amount.round(Amount.mul(result.shards,Amount.mul(0.20,level)),'floor'));
   if(level && sp.abilityType==='druid') result.shards=Amount.add(result.shards,Amount.round(Amount.mul(result.lumen,Amount.mul(0.02,level)),'floor'));
@@ -8509,8 +8514,15 @@ function farmKillIncomeFactor(depth){
 function enemyRewardFor(depth,luminous){
   return labEncounterReward(Amount.round(Amount.mul(Amount.mul(Amount.mul(Amount.mul(5,Amount.pow(1.11,endlessCurveDepth(depth))),isBoss(depth)?8:1),lumenMult()),formationRewardMult()*farmKillIncomeFactor(depth)),'round'),depth,luminous);
 }
+function shardHarvestPercent(level,rank){
+  return level>0 ? 24*level/(level+50)+0.5*rank : 0;
+}
 function shardRewardFor(depth,luminous){
-  return labEncounterReward(Amount.round(Amount.mul(Amount.mul(Amount.mul(Amount.mul(1,Amount.pow(1.09,endlessCurveDepth(depth))),isBoss(depth)?5:1),shardMult()),formationRewardMult()*farmKillIncomeFactor(depth)),'round'),depth,luminous);
+  var reward=labEncounterReward(Amount.round(Amount.mul(Amount.mul(Amount.mul(Amount.mul(1,Amount.pow(1.09,endlessCurveDepth(depth))),isBoss(depth)?5:1),shardMult()),formationRewardMult()*farmKillIncomeFactor(depth)),'round'),depth,luminous);
+  // Share the final kill payout, including encounter bonuses. Keep fractions
+  // for small drops. The simulation applies the offline rate separately.
+  if(state.legacyDamagePending || !state.spirits.gale || state.activeParty.indexOf('gale')===-1)return reward;
+  return Amount.mul(reward,1+shardHarvestPercent(state.spirits.gale,moduleLevel('gale'))/100);
 }
 function enemyNameFor(depth){
   var adj = ENEMY_ADJ[depth % ENEMY_ADJ.length];
@@ -9348,7 +9360,7 @@ function wispAbilitySummary(sp){
     return intro+'Boosts passive damage and taps by '+earnedPercent(profile.strength-1)+'% for '+(profile.durationMs/1000)+'s. Its Mote upgrade improves eligible Luminous payouts, not the buff.';
   }
   var hit='Hits for '+abilityDamageCoefficient(sp)+' × Wisp Power before damage upgrades.';
-  if(sp.abilityType==='ranged')hit+=' Also earns Shards; Upgrade Shards increases that payout.';
+  if(sp.abilityType==='ranged')hit+=' Earns Shards on every cast. Each Upgrade Shards rank adds 5% of base cast Shards and 0.5 percentage points to Shard Harvest.';
   else if(sp.abilityType==='druid')hit+=' Also earns Lumen; Upgrade Lumen increases that payout.';
   else hit+=' Upgrade Ability strengthens this hit.';
   return intro+hit;
@@ -11114,6 +11126,30 @@ function renderWispDamage(){
     value('[data-damage-next]',level>0 && level<10000 ? '+'+Number((100*(Amount.ratio(wispPower(sp,level+1),power)-1)).toFixed(2))+'% Power' : level>=10000 ? 'Level maxed' : 'Recruit first');
   });
 }
+function galeHarvestReadout(sp,level,active){
+  var rank=moduleLevel(sp.id),next=level ? level+1 : 1+treeRunBonus('veteranrecruits');
+  var ids=poweredActiveIds();
+  if(!active)ids=ids.concat([sp.id]);
+  // Keep the next gain visible even when two adjacent levels round to the
+  // same hundredth. Preview the actual rounded cast on the current Rift.
+  var digits=2;
+  while(next<=10000 && digits<5 && shardHarvestPercent(level,rank).toFixed(digits)===shardHarvestPercent(next,rank).toFixed(digits))digits++;
+  function row(label,l,r){
+    var pct=Number(shardHarvestPercent(l,r).toFixed(digits));
+    var cast=abilityRewardPerCast(sp,l,undefined,ids,r);
+    return '<tr><th scope="row">'+label+'</th><td>+'+pct+'%</td><td>'+formatGroupedNumber(cast.shards)+'</td></tr>';
+  }
+  var text='<h3 class="wisp-section-title">Shard Harvest</h3>'+
+    '<p class="wisp-role-note">'+(active?'Extra Shards from every enemy defeated.':'Inactive. Preview if fielded with the current team.')+'</p>'+
+    '<table class="harvest-values" aria-label="Gale Shard rewards"><thead><tr><th scope="col">Upgrade</th><th scope="col">Shards from kills</th><th scope="col">Shards per cast</th></tr></thead><tbody>'+
+    row('Now · Lv. '+level,level,rank);
+  if(next<=10000)text+=row((level?'Empower':'Recruit')+' → '+next,next,rank);
+  if(level && rank<MODULE_MAX_LEVEL)text+=row('Upgrade Shards → '+(rank+1),level,rank+1);
+  text+='</tbody></table>';
+  var rewards=abilityRewardPerCast(sp,level,undefined,ids);
+  if(rewards.lumen>0)text+=roleValueLine('Lumen per cast',formatNum(rewards.lumen));
+  return text+'<p class="wisp-role-note">Cast rewards before overkill bonuses.</p>';
+}
 var wispRoleLastRenderMs=0;
 function renderWispRoles(){
   if(!els['spirit-list']) return;
@@ -11122,6 +11158,12 @@ function renderWispRoles(){
   renderWispDamage();
   SPIRITS.forEach(function(sp){
     var el=els['spirit-list'].querySelector('[data-wisp-role="'+sp.id+'"]');if(!el) return;
+    if(sp.id==='gale'){
+      var level=state.spirits.gale||0;
+      var harvest=galeHarvestReadout(sp,level,level>0 && state.activeParty.indexOf('gale')!==-1);
+      if(el.innerHTML!==harvest)el.innerHTML=harvest;
+      return;
+    }
     if(state.activeParty.indexOf(sp.id)===-1 || (state.spirits[sp.id]||0)<=0){
       setLiveText(el,'');
     }else{
@@ -11322,6 +11364,7 @@ function arrangeWispCards(){
     var manage=document.createElement('button');manage.type='button';manage.className='mini-btn wisp-manage';manage.dataset.wispDetails=id;manage.textContent='Upgrades';manage.hidden=managing;manage.setAttribute('aria-label','Upgrades for '+sp.name);manage.setAttribute('aria-controls',management.id);
     manage.addEventListener('click',function(){openWispManagement(id);});actions.appendChild(manage);
     ['.wisp-progression','.wisp-role-readout','.wisp-damage-summary'].forEach(function(selector){var el=card.querySelector(selector);if(el)management.appendChild(el);});
+    if(id==='gale')management.insertBefore(management.querySelector('.wisp-role-readout'),management.firstChild);
     var auto=card.querySelector('[data-empower-queue]');if(auto&&!managing)management.insertBefore(auto,management.firstChild);
     card.appendChild(actions);
     card.appendChild(management);
@@ -12354,7 +12397,7 @@ var ENCYCLOPEDIA_MECHANICS = [
   {name:'Modules & Ultimates', meta:'Wisp progression', desc:'Upgrade Ability improves burst damage. Upgrade Shards, Upgrade Lumen and Upgrade Motes improve those currency rewards. These permanent upgrades are called Modules, cost Lumen and Shards, and have 20 levels. Each level adds +5% to Burst/Breaker ability damage, Gale/Thorn ability resources, or Luminous Motes for a recruited Active Amplifier. Prices rise faster from level 16. Levels 16–17 require Epic rarity, 18–19 require Legendary, and level 20 requires Mythic. Ultimate requires Mythic, ability level 15 and the Rift, Ascend, Lab, Forge and Sigil requirements shown on the Wisp card. Ultimates double damaging/resource ability output; Amplifier buffs change from +25% to +50% before Amplifier Trim, both initially lasting 3s. Support Endurance extends future casts up to 6s; level 8 and sufficient Charge Rate unlock sustained uptime after at least 360 fastest dedicated research days. Modules and Ultimates stay through Ascend.'},
   {name:'Wisp Mastery', meta:'Repeatable permanent growth', desc:'A Mythic Wisp with ability level 20 and its Ultimate opens Mastery. Each explicit purchase consumes Prisms and Sigils and compounds its own Power by 10%, with no training timer. Successive ranks require deeper Rift records, completed Wisp Ascendancy, Masterwork Tempering (up to level 500) and Swift Ascension. Existing upgrades and purchased ranks stay through Ascend. Support buff strength, duration and recast timing remain unchanged.'},
   {name:'Endgame Currency Utility',meta:'Sigils and permanent Comet investments',desc:'Sigils fund Ultimates and Resonate. Comets fund permanent Astral upgrades. These investments remain through Ascend.'},
-  {name:'Wisp Roles', meta:'Build label', desc:'Roles describe authoritative ability output: Burst delivers the highest raw ability coefficient; Breaker delivers heavy ability hits; Amplifier buffs passive Wisp damage and your tap damage; Shard Utility and Lumen Utility add their named resource to ability casts. These are output and utility roles, not defensive combat roles.'},
+  {name:'Wisp Roles', meta:'Build label', desc:'Burst delivers the highest raw ability coefficient. Breaker delivers heavy ability hits. Amplifier buffs passive Wisp damage and tap damage. Thorn earns Lumen on casts. Gale earns Shards on casts and adds Shard Harvest to every enemy kill while active. Empower improves Harvest. Each Upgrade Shards rank adds 0.5 percentage points to Harvest and 5% of base cast Shards.'},
   {name:'Ascend', meta:'Permanent progression', desc:'Restart at any Rift. Rift progress, Wisp levels and Lumen reset according to your Tree bonuses. Recruitment access, Rarity, Modules, Ultimates, Mastery, Forge, paid Lab work, the Tree and other currencies stay. Clear Rift 15 to earn Prisms and Ascension milestone credit. New records keep the protected base and full Tree/Lab bonus, plus a new-depth bonus. Frontier Record adds Prisms for new 25-Rift blocks.'},
   {name:'Rift Forge', meta:'Workshop · immediate upgrades', desc:'Pay the shown Lumen and Shards for an immediate permanent upgrade. Current and purchase effects are shown beside the price. Queue ON authorizes automatic affordable purchases, including offline; it does not make upgrades free. Unlock requirements and level caps still apply.'},
   {name:'Research Lab', meta:'Workshop · timed projects', desc:'Pay Lumen and Shards when starting a project level. Its permanent bonus arrives only when that level completes. Slot capacity grows with your original project unlocks; Expanded Apparatus adds up to two slots. Lab Queue ON allows affordable starts in free slots. Paid running work and completed bonuses survive Ascend.'},
