@@ -31,3 +31,11 @@ Next verify PR checks, integrate, run all nine exact-commit workflows and comple
 Main advanced to 0ba535f1 (PR #118, Android 0.2.245). The only conflict was the offline source hash. The full independent one-second replay on the combined HTML 6149d8465c1dbf71251acaf3ab8263af58743fe984e9f75888740e039685cd18 reproduced all four candidate endpoints. All 11,415 light checks, 1,425 mobile assertions and 101 Workshop history checks passed. The linked gameplay record and screenshots now cover the new combined package at Site commit f737b91f, including the Tree artwork. Live input, overrides and both reloads passed at all three widths.
 
 The earlier d904dea3 PR run saw two Chrome startup deadlines and a Lab touch timeout. The Lab and purchase reruns passed on unchanged code. Locally the same game passed 7,080 Lab, 520 purchase and 89 phone-menu checks. The combined PR will run its own validation. No gates changed.
+
+## Integration
+
+[PR #119](https://github.com/xariib/Lumenfall/pull/119) merged as [849af78d](https://github.com/xariib/Lumenfall/commit/849af78d9108e159acdc3bdea10707b2a180bb96). Its Git tree 80d822ba matches the tested merge with the Tree delivery documentation. All nine applicable workflows passed at e1a07960. The [first run](https://github.com/xariib/Lumenfall/actions/runs/49960283396/attempts/1) timed out in Browser.getVersion before running any rarity assertion. The dedicated workflow, local 3,277 checks and [unchanged retry](https://github.com/xariib/Lumenfall/actions/runs/49960283396/attempts/2) passed. Two historical Prism workflows skipped by design.
+
+On integrated main, source validation, context checks, 11,415 light checks, 1,425 browser checks and 2,530 V8 6.0 checks passed. The gameplay replay of the exact Sites package reproduced the saved JSON byte for byte. Self-review covered the full change and the combined source. There was no independent reviewer. No new project rule.
+
+Integrated acceptance is in progress. The nine main workflows and [signed build](https://github.com/xariib/Lumenfall/actions/runs/49963143875) target 849af78d. Next verify all checks, promote the successful build, and confirm the feed and both save slots against Android 0.2.245.
