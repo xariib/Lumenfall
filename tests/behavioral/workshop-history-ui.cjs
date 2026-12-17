@@ -39,7 +39,7 @@ module.exports = async function({ev, check, send, records}) {
         });
       }
       const s=uiRegression.fresh();
-      s.depth=s.maxDepthEver=201;s.lumen=s.shards=1e9;s.spirits.ember=95;
+      s.depth=s.maxDepthEver=201;s.lumen=s.shards=1e9;s.spirits.ember=95;s.prisms=10;
       s.research.resonancereclaim=1;s.activeStudies=[{id:'guardmastery',slot:0,remainingSec:300,totalDurationSec:600,speedMult:1}];
       uiRegression.set(s);window.workshopHistoryStart(false);
       el('[data-tab=forge]').click();
@@ -87,6 +87,20 @@ module.exports = async function({ev, check, send, records}) {
       const marked=help.open && getComputedStyle(help.querySelector('summary'),'::after').content.includes('−');
       const detailArt=rechargePaint.includes('forge-rhythm.webp') && speedPaint.includes('lab-laboratory.webp') &&
         getComputedStyle(help.querySelector('summary')).backgroundImage.includes('journal.webp');
+      el('[data-tab=ascend]').click();
+      art.push(...categoryArt('#node-list .workshop-group'));
+      const treeGroups=Array.from(document.querySelectorAll('#node-list .workshop-group'),group=>[
+        group.querySelector('[data-tree-group]').textContent,
+        ...Array.from(group.querySelectorAll('[data-tree-node]'),card=>card.dataset.treeNode)
+      ]);
+      const folded='[data-card-details="tree-recruitment"]';
+      el(folded+' summary').click();
+      const treeCloses=!el(folded).open && !visible(el('[data-node=bonds]')) && visible(el('[data-node=swift]'));
+      el('[data-node=swift]').click();
+      const treePurchase=uiRegression.get().nodes.swift===.5 && uiRegression.get().prisms<10 &&
+        !el(folded).open && visible(el('[data-node=swift]'));
+      el(folded+' summary').click();
+      const treeReopens=visible(el('[data-node=bonds]'));
       el('[data-tab=deeds]').click();
       const deedsIcons=tabIcons('#deeds-sections');
       el('[data-tab=spirits]').click();
@@ -113,6 +127,7 @@ module.exports = async function({ev, check, send, records}) {
       const backToSettings=window.lumenfallHandleBack() && visible(el('#save-history-btn'));
       window.lumenfallHandleBack();
       return {forgeCloses,retained,forgeQueue,labCloses,gaps,gate,canCancel,modalBack,pickerBack,speedBack,marked,art,detailArt,
+        treeGroups,treeCloses,treePurchase,treeReopens,
         labText,catalogueText,speedShape,speedCentered,speedTarget,deedsIcons,wispIcons,rosterText,rosterOrder,upgradeText,empowerCentered,closeSize,
         arrowDelta:Math.abs(labBack-wispBack),roster:roster.textContent,times,plot,entry,historyFits,graphFirst,backToSettings};
     }.toString() + ')()');
@@ -123,8 +138,17 @@ module.exports = async function({ev, check, send, records}) {
     check(observed.gaps.length>1 && observed.gaps.every(x=>x===10),'even research spacing '+JSON.stringify(observed.gaps));
     check(observed.gate==='Continues at Rift 350','single accurate rank requirement');
     const expected=['forge-core','forge-boss-craft','forge-rhythm','forge-resources','forge-resonance','forge-enhancements',
-      'lab-foundations','lab-wisp-fundamentals','lab-laboratory','lab-expedition','lab-refinement'];
-    check(observed.art.map(a=>a.id).join()===expected.join(),'all Forge and Lab categories have artwork coverage');
+      'lab-foundations','lab-wisp-fundamentals','lab-laboratory','lab-expedition','lab-refinement',
+      'tree-prism-paths','tree-new-beginnings','tree-recruitment','tree-automation'];
+    check(observed.art.map(a=>a.id).join()===expected.join(),'all Forge, Lab and Tree categories have artwork coverage');
+    assert.deepEqual(observed.treeGroups,[
+      ['Prism paths','swift','swiftcharter','frontier','stardust'],
+      ['New beginnings','lumenmemory','rosterrecall','chargememory','supportmemory','phasememory','riftstep'],
+      ['Recruitment','bonds','veteranrecruits','gentlegrowth','benchmentor','invitations'],
+      ['Automation','echo','empowerbatch','wallwisdom','recruitreserve']
+    ]);
+    check(observed.treeCloses && observed.treeReopens,'fold and reopen Recruitment independently at '+width+'px');
+    check(observed.treePurchase,'a Swift purchase preserves folded Recruitment at '+width+'px');
     for (const a of observed.art) check(a.closed && a.opened && a.fits,'category painting and label at '+width+'px '+JSON.stringify(a));
     check(observed.detailArt,'the smaller Forge and Lab disclosures have task-specific art');
     check(observed.arrowDelta<=1 && observed.roster==='Upgrades','matching right-hand arrows and Upgrades action');

@@ -1,0 +1,12 @@
+# Ascension Tree illustrations
+
+Four original paintings generated with built-in ImageGen, exported as [720 × 240 WebP banners](../../../branding/art/workshop). Each final prompt uses the shared brief followed by the corresponding scene.
+
+> Use case: stylized-concept. A single original horizontal environmental vignette for an expandable category banner in Lumenfall, a dark-fantasy mobile RPG. Painted gouache and finely brushed oil, readable silhouettes, small touches of gold craftsmanship, atmospheric ancient stone sanctuary with midnight-navy shadows. Make it panoramic, 3:1 aspect ratio. One simple recognizable still life, completely legible when displayed only 64 pixels tall. Compose main subject entirely around 65% across and center vertically, kept compact inside the middle 55% of picture height for safe cropping. Left half quiet dark negative space, keep far right clear as well. Text-free full-bleed painting, no letters, words, numbers, border, UI, people, logos or watermark. Scene:
+
+| File | Scene |
+| --- | --- |
+| [tree-prism-paths.webp](../../../branding/art/workshop/tree-prism-paths.webp) | A single luminous floating diamond-shaped amethyst Prism with a cut glass top and tapering point, framed by an incomplete slim gold halo over a worn stone dais. A ribbon of lavender light leads toward distant arches. Deep indigo and orchid purple. |
+| [tree-new-beginnings.webp](../../../branding/art/workshop/tree-new-beginnings.webp) | A young sapling with a small cluster of luminous golden leaves sprouting from a cracked stone altar at dawn. The clear trunk splits into elegant branches, silhouetted against the sunrise beyond the sanctuary. Warm honey-gold and dusky peach with midnight blue. |
+| [tree-recruitment.webp](../../../branding/art/workshop/tree-recruitment.webp) | A friendly small gathering of three floating Wisp spirits, one larger turquoise flame made of light with tapering petal-shaped fins and two smaller azure and pearl flames curling into its orbit, grouped close together over an ancient summoning bowl. A few faint motes, rich teal light and blue-black shadows. |
+| [tree-automation.webp](../../../branding/art/workshop/tree-automation.webp) | A magical brass clockwork engine. Two interlocking antique bronze cogwheels, one large with a bright amber crystal in its center, one smaller, in a gold astrolabe frame on a dark stone bench. Strong round toothed silhouette, glowing copper and petrol blue. |
