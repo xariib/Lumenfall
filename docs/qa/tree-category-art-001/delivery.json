@@ -1,0 +1,131 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-12-17T02:32:08.904Z",
+  "commit": "0ba535f1dae8173587b4ba16ec176e0cd317c89a",
+  "pr": 118,
+  "checks": [
+    {
+      "workflow": "wisp-scroll-validation.yml",
+      "run": 49957786440,
+      "attempt": 1
+    },
+    {
+      "workflow": "permanent-progression-validation.yml",
+      "run": 49957781155,
+      "attempt": 3
+    },
+    {
+      "workflow": "migration-focused-validation.yml",
+      "run": 49957776307,
+      "attempt": 1
+    },
+    {
+      "workflow": "tree-focused-qa.yml",
+      "run": 49957771519,
+      "attempt": 1
+    },
+    {
+      "workflow": "shared-ui-validation.yml",
+      "run": 49957767142,
+      "attempt": 1
+    },
+    {
+      "workflow": "lab-expansion-validation.yml",
+      "run": 49957762465,
+      "attempt": 1
+    },
+    {
+      "workflow": "forge-expansion-validation.yml",
+      "run": 49957757309,
+      "attempt": 1
+    },
+    {
+      "workflow": "comet-expansion-validation.yml",
+      "run": 49957752661,
+      "attempt": 1
+    },
+    {
+      "workflow": "pre-merge-validation.yml",
+      "run": 49957747765,
+      "attempt": 1
+    }
+  ],
+  "build": 49957758304,
+  "buildNumber": 245,
+  "signedArtifactId": 17073062381,
+  "signedArtifactDigest": "sha256:5ea67d161ea8ad548a4435a86859c510e09c4dbb71751e9b6ba3b5a3d6b8b1a3",
+  "publication": 49959848999,
+  "version": "0.2.245",
+  "versionCode": 1000245,
+  "release": "https://github.com/xariib/Lumenfall/releases/tag/android-1000245",
+  "previousVersionCode": 1000244,
+  "package": "com.lumenfall.app",
+  "signerSha256": "A9:1C:BF:34:27:D2:CE:B1:CD:BE:07:E5:22:5F:17:D4:71:B1:82:9E:52:F7:AB:66:49:7E:75:49:75:AD:3E:21",
+  "apkSha256": "b2f5758c3a12a2c78ce33bdaf139542d6f1c76e37671e028d2e0bd24f95b2782",
+  "bytes": 6409558,
+  "feed": [
+    "https://github.com/xariib/Lumenfall/releases/latest/download/Lumenfall.apk",
+    "https://github.com/xariib/Lumenfall/releases/latest/download/apk-sha256.txt"
+  ],
+  "anonymousAssetDigests": 10,
+  "identicalToSignedCandidate": true,
+  "gameFiles": 48,
+  "sourceSha256": "dd7a0ed2b6c69f64c202a2746f26652e3cff4c8582aa973b33e4f6b354853c90",
+  "siteVersion": "appgprj_6b175f10b8848191b294a2d7e30295c9~appgver_7bd702e9a6248191aa7ea03efb7505df",
+  "paintings": [
+    {
+      "path": "branding/art/workshop/tree-automation.webp",
+      "bytes": 26934,
+      "sha256": "1aa6725a31b8e1750b16cd49120180643fbb82fbe9d8b1b6b04e6e01dc35c04a"
+    },
+    {
+      "path": "branding/art/workshop/tree-new-beginnings.webp",
+      "bytes": 22106,
+      "sha256": "ff30f3b5570b32fea9acefbebabe172ff7b6246afb6c63322cbbb94e02c601f8"
+    },
+    {
+      "path": "branding/art/workshop/tree-prism-paths.webp",
+      "bytes": 22130,
+      "sha256": "66816451fd79770a45fba8a3ac3692ddccc40cc6d58a91075aa052e29e7a9d00"
+    },
+    {
+      "path": "branding/art/workshop/tree-recruitment.webp",
+      "bytes": 16936,
+      "sha256": "5b0f5674577fc852b2686f0124f832ae7a524c65fd228fa88beb7ff0f4254551"
+    }
+  ],
+  "retailLaunch": "PASS",
+  "mobileAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 1,
+    "high": 0,
+    "critical": 0,
+    "total": 1
+  },
+  "physicalDevice": false,
+  "uidRetained": true,
+  "origin": "https://localhost",
+  "bothSaveSlotsRetained": true,
+  "priorSlots": [
+    {
+      "paidResearch": 4,
+      "emberRarity": 5
+    },
+    {
+      "paidResearch": 4,
+      "emberRarity": 5
+    }
+  ],
+  "upgradedSlots": [
+    {
+      "paidResearch": 4,
+      "emberRarity": 5
+    },
+    {
+      "paidResearch": 4,
+      "emberRarity": 5
+    }
+  ],
+  "installedUpdate": "PASS"
+}
