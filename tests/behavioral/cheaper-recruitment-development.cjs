@@ -137,7 +137,7 @@ async function run(){
   assert(after.disabled&&after.kind==='maxed'&&after.fit,'maxed state fit after native purchase');
   assert(after.focusedCard==='bonds'&&Math.abs(after.scroll-before.scroll)<=1,'final purchase retains Recruitment card and scroll');
   if(motion==='reduce')assert(after.reduced&&parseFloat(after.animation)<=.001,'reduced motion');
-  await evaluate(`(()=>{var b=__cheaperRecruitment;b.set(cheaperRecruitmentSeed(19.5));b.render();document.querySelector('[data-node="echo"]').focus();})()`);
+  await evaluate(`(()=>{var b=__cheaperRecruitment;b.set(cheaperRecruitmentSeed(19.5));b.render();document.querySelector('[data-card-details-summary="tree-recruitment"]').focus();})()`);
   await key('Tab');assert(await evaluate(`(()=>{var c=document.querySelector('[data-tree-node="bonds"]'),d=c.querySelector('.desc');return !c.querySelector('details,summary')&&d&&d.getClientRects().length&&d.textContent.includes('normal price before whole-Lumen rounding');})()`),'Recruitment explanation stays visible without a disclosure');
   let focused=await evaluate('cheaperRecruitmentObservation()');
   assert(focused.focused==='bonds'&&focused.focusStyle.style==='solid'&&parseFloat(focused.focusStyle.width)>=2,'visible keyboard focus on Recruitment');
