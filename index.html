@@ -2694,6 +2694,7 @@
   .workshop-group:not([open])>.workshop-group-cards{display:none;}
   #research-list .workshop-group-cards>.card,#study-list .workshop-group-cards>.card{margin:0;}
   #research-list .workshop-group-cards>.card+.card,#study-list .workshop-group-cards>.card+.card{margin-top:10px;}
+  #node-list .workshop-group-cards>.node-card:last-child{margin-bottom:0;}
   .study-help{font-size:.92rem;}
   .study-help .section-sub{padding:10px 4px;line-height:1.55;}
   #tab-spirits .hero-card .hero-id .name{font-size:1.07rem;}
@@ -4277,10 +4278,10 @@ var FORGE_PRICES = {
 var NODES = [
   {id:'starlight', name:'Starlight Affinity', desc:'+10% Lumen from every kill, per level.', baseCost:1, growth:1.35},
   {id:'steady',    name:'Steady Hands',        desc:'+8% tap damage, per level.',              baseCost:1, growth:1.30},
-  {id:'echo',      name:'Echoing Rest',        desc:'+2.5 percentage points offline earning rate per rank, up to 100% before Projects. Productive offline time stays capped at 12 hours.', baseCost:2, growth:1.40, levelCap:12, rankStep:0.5},
-  {id:'bonds',     name:'Cheaper Recruitment', desc:'1.5 percentage points more discount per rank, up to 60%. Wisp recruiting and Empower cost at least 40% of the normal price before whole-Lumen rounding.', baseCost:2, growth:1.45, levelCap:40, rankStep:0.5},
+  {id:'echo',      name:'Echoing Rest',        treeGroup:'Automation', desc:'+2.5 percentage points offline earning rate per rank, up to 100% before Projects. Productive offline time stays capped at 12 hours.', baseCost:2, growth:1.40, levelCap:12, rankStep:0.5},
+  {id:'bonds',     name:'Cheaper Recruitment', treeGroup:'Recruitment', desc:'1.5 percentage points more discount per rank, up to 60%. Wisp recruiting and Empower cost at least 40% of the normal price before whole-Lumen rounding.', baseCost:2, growth:1.45, levelCap:40, rankStep:0.5},
 
-  {id:'swift',     name:'Swift Ascension',     desc:'+2% Prisms earned per Ascend, per rank.', baseCost:3, growth:1.50, levelCap:500, rankStep:0.5},
+  {id:'swift',     name:'Swift Ascension',     treeGroup:'Prism paths', desc:'+2% Prisms earned per Ascend, per rank.', baseCost:3, growth:1.50, levelCap:500, rankStep:0.5},
   {id:'momentum',  name:'Eternal Momentum',    desc:'+6% passive Wisp damage per level; also raises the Wisp-powered part of your tap damage.', baseCost:5, growth:1.55, requiresAchievement:'asc5'},
   {id:'reserves',  name:'Deep Reserves',       desc:'Retired offline extension. Previous purchases are refunded in Prisms.', baseCost:6, growth:1.60, requiresAchievement:'d100', retired:true}
 ];
@@ -11458,7 +11459,8 @@ function workshopGroupStart(section,group){
   if(!current && openCardDetails[id]===undefined){
     try{open=localStorage.getItem('lumenfall_fold_'+id)!=='closed';}catch(e){}
   }
-  var heading=section==='forge'?'<h3 data-forge-group>'+group+'</h3>':'<h4 data-study-group="'+group+'">'+group+'</h4>';
+  var heading=section==='lab'?'<h4 data-study-group="'+group+'">'+group+'</h4>':
+    '<h3 data-'+section+'-group>'+group+'</h3>';
   return '<details class="workshop-group" data-card-details="'+id+'" '+(open?'open':'')+'><summary data-card-details-summary="'+id+'">'+heading+'</summary><div class="workshop-group-cards">';
 }
 function renderResearch(){
@@ -12005,13 +12007,22 @@ function renderAscendSummary(){
 
 function renderNodes(){
   var nodeViewport=captureControlViewport(els['node-list']);
-  var html = '<div class="section-sub">19 Tree paths: Ascend rewards, new beginnings, recruitment and automation.</div>',legacyHtml='';
+  var html = '<div class="section-sub">Spend Prisms on 19 permanent upgrades.</div>',legacyHtml='';
+  var groups={'Prism paths':[],'New beginnings':[],Recruitment:[],Automation:[]};
   NODES.forEach(function(node){
     if(node.retired) return;
     if(node.retiredTo){
       if(Amount.gt(nodeLevel(node.id),0)) legacyHtml=Amount.add(legacyHtml,legacyUpgradeMarkup(node,('<div class="earned-effect" data-node-effect="' + node.id + '">Level ' + nodeLevel(node.id) + ' · ' + nodeEarnedEffect(node.id) + '</div>')));
       return;
     }
+    groups[node.treeGroup].push(node);
+  });
+  Object.keys(groups).forEach(function(group){
+    html+=workshopGroupStart('tree',group);
+    groups[group].forEach(appendTreeCard);
+    html+='</div></details>';
+  });
+  function appendTreeCard(node){
     if(!treeNodeUnlocked(node)){
       var reqAch = ACHIEVEMENTS.find(function(a){ return a.id===node.requiresAchievement; });
       var requirement=node.requiresAchievement ? ('Unlocks with the Deed “' + (reqAch?reqAch.name:'') + '”') : ('Unlocks at Rift ' + (node.unlockDepth||1));
@@ -12027,7 +12038,7 @@ function renderNodes(){
     var levelText=('Level ' + level + (node.levelCap!==undefined?Amount.add(' · Cap ',node.levelCap):'') + (node.levelCap!==undefined && Amount.gt(level,node.levelCap)?' · Saved level preserved':''));
     if(node.id==='bonds'){levelText=('Level ' + Amount.min(level,node.levelCap) + ' / '+node.levelCap);if(Amount.gt(level,node.levelCap))levelText=(levelText + ' · ' + formatGroupedNumber(level) + ' purchased levels preserved');}
     html=(html + '<div class="card node-card" data-tree-node="' + node.id + '"' + (capped?' data-state="maxed"':'') + '>' + '<span class="shape shape-diamond" style="width:30px;height:30px;background:var(--prism);"></span>' + '<div class="node-info" style="flex:1;">' + '<div class="name">' + node.name + '</div>' + '<p class="desc">'+node.desc+'</p>' + '<div class="lvl" style="color:var(--prism);">' + levelText + '</div>' + '<div class="earned-effect" data-node-effect="' + node.id + '">Bonus: ' + nodeEarnedEffect(node.id) + '</div>' + '' + (node.id==='bonds' && state.feedbackMigration.receipts['node.bonds'] ? Amount.add(Amount.add('<div class="effect-note">Saved level preserved; ',state.feedbackMigration.receipts['node.bonds'].unpricedFrom ? 'refunds cover purchases with available prices.' : 'purchases above level 20 refunded in Prisms.'),'</div>') : '') + (node.id==='bonds' && Amount.gt(prismRefundCreditTotal(),0) ? Amount.add(Amount.add('<div class="effect-note">Remaining Prism refund credit: ',Amount.valid(prismRefundCreditTotal()) ? formatNum(prismRefundCreditTotal()) : 'above display range'),'. Available for Tree purchases.</div>') : '') + (node.id==='echo' && state.feedbackMigration.receipts['node.echo'] ? Amount.add(Amount.add('<div class="effect-note">Saved level preserved; purchases above level 6 refunded in Prisms',state.feedbackMigration.receipts['node.echo'].unpricedFrom ? ' where original prices are available' : ''),'.</div>') : '') + (node.id==='echo' && Amount.gt(prismRefundCreditTotal(),0) ? Amount.add(Amount.add('<div class="effect-note">Remaining Prism refund credit: ',Amount.valid(prismRefundCreditTotal()) ? formatNum(prismRefundCreditTotal()) : 'above display range'),'. Available for Tree purchases.</div>') : '') + '</div>' + '<button class="buy-btn" data-node="' + node.id + '" ' + (plan.affordable?'':'disabled') + ' aria-label="' + (capped?Amount.add(node.name,' maximum level reached'):unavailable?Amount.add(node.name,' price unavailable'):Amount.add(Amount.add(Amount.add(Amount.add(Amount.add(Amount.add('Buy ',node.name),' level '),Amount.add(level,1)),' for '),formatNum(plan.cost)),' Prisms')) + '" style="min-width:78px;">' + (capped?'<span class="label">Maxed</span>':unavailable&&!priced?'<span class="label">Unavailable</span>':Amount.add(Amount.add(Amount.add(purchasePriceMarkup('prism',plan.cost,'cost mono'),'<span class="label">'),unavailable?'Unavailable':'Prisms'),'</span>')) + '</button>' + '</div>');
-  });
+  }
   replaceControlMarkup(els['node-list'],html);
   els['node-list'].querySelectorAll('[data-node]').forEach(function(btn){
     btn.addEventListener('click', function(){
