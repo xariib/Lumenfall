@@ -60,4 +60,4 @@ node docs/qa/gale-balance-001/compare.cjs index.html
 node scripts/codex/check_context.cjs --task docs/tasks/GALE_BALANCE_001.md
 ```
 
-All 37 live scenarios and their offline counterparts passed on the baseline, including wallet reconciliation, equal kill counts and income scaled by the offline rate. The proposal is an arithmetic projection. No gameplay change has been approved or tested on a device.
+The study integrated by fast-forward at [10dbb97d](https://github.com/xariib/Lumenfall/commit/10dbb97ddc4c486762354c1a401c7e58db28db24). On that integrated version, all 37 live simulations and their offline counterparts passed, including wallet reconciliation, equal kill counts and income scaled by the offline rate. Context checks passed for 29 entrypoints and 173 links. The three-file diff passed whitespace checks and self-review. The proposal is an arithmetic projection. The study is complete. A gameplay decision and a playable test remain separate from this work.
