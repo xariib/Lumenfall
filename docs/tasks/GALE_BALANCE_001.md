@@ -1,0 +1,63 @@
+# Gale Shard income
+
+**Proposal only.** While Gale is active, give the party extra Shards based on each enemy’s Shard reward. Keep Piercing Volley and all current prices and damage. In a party matching the four visible Wisp cards, the first Upgrade Shards rank would recover its Shard cost in **9.72 hours** on Rift 88. Today the same purchase takes **393.53 hours** there.
+
+The player wants Gale to be worth upgrading for Shard production. The screenshot shows Common Gale 10 (130 passive DPS, next Empower 7.89M Lumen), Rare Ember 115, Tide 105 and Stone 109, with 1.20B Shards. The balance alone cannot establish earnings. The actual Rift, save, studies and Module ranks are unknown.
+
+## What the upgrades would buy
+
+Use a bonus of `24 × level / (level + 50) + 0.5 × Module rank` percent. Each Empower increases the bonus, with smaller gains at high levels. The level component gives 4% at 10, 8% at 25, 12% at 50 and 16% at 100. Each of the 20 permanent Upgrade Shards ranks adds half a percentage point alongside its existing +5% of base ability Shards. Even at level 10,000 and rank 20, the bonus stays below 34%. A benched or unpowered Gale contributes zero.
+
+Apply the share once to the team's actual kill Shards, including existing kill modifiers. Preserve fractions on small payouts, and apply the offline rate once. Exclude ability rewards, conversions, refunds and the bonus itself. Keep Quarry, Conduction, Ultimate, Overflow and Dual Channel on their existing cast paths. Show both effects in Upgrades, for example “85 Shards per cast · +4% Shards from kills” and preview the next purchase.
+
+[Current resource power](../../index.html#L7933) rises with level. [Piercing Volley](../../index.html#L8294) limits its base reward at the current Rift before cast bonuses. At Rift 19, both levels 10 and 50 paid 12 per cast in this test. At Rifts 45, 65, 88 and 111, level 10 paid 85 each time while [normal kill rewards](../../index.html#L8512) climbed from 110 to 24,748. Doubling the cast payout would preserve both problems.
+
+## Ten-minute comparisons
+
+These are gross Shards per minute, rounded to the nearest whole Shard. The [comparison script](../qa/gale-balance-001/compare.cjs) runs current combat with fixed upgrades. It adds the proposed share to measured kill income afterward. Each level has its own measured kill rate. The cost column sums Empower quotes from level 10, with the modeled 1.5% discount.
+
+| Rift 88, no Module | Lumen spent | Current | Proposed | New bonus per minute |
+|---|---:|---:|---:|---:|
+| Gale benched | 0 | 312,484 | 312,484 | 0 |
+| Level 10 | 0 | 316,623 | 329,254 | 12,631 |
+| Level 11 | 7.89M | 316,713 | 330,379 | 13,666 |
+| Level 25 | 319.09M | 321,482 | 347,007 | 25,525 |
+| Level 50 | 2.00B | 333,330 | 372,633 | 39,302 |
+
+At level 10 on Rift 88, 67.2 kills per minute at 4,699 Shards each provided 315,772.8 Shards. Ten casts added 850, or 0.27% of the total. Gale also helped secure kills. The benched row measures an empty slot, without a substitute Wisp.
+
+The first Module costs 944,473 Shards and 9,444,732 Lumen before discounts. Its extra four Shards per cast currently earn 40 per minute. Doubling both cast payouts would earn 80 extra per minute and repay the Shards in 196.77 hours. The proposed rank adds another 0.5% of kill income, bringing the gain to 1,618.864 per minute and total income to 330,873. Payback covers only the Shards at a steady live rate. It varies with the farm, from 33.74 hours at Rift 65 to 5.88 hours at 111 in this example.
+
+| Other checks | Current per minute | Proposed per minute |
+|---|---:|---:|
+| Rift 19, level 10, rank 0 | 2,320 | 2,408 |
+| Rift 19, level 50, rank 0 | 2,320 | 2,584 |
+| Rift 176, level 179, rank 20 | 136,203,289 | 174,429,368 |
+| Rift 310, same developed party, no kills | 3,438,700 | 3,438,700 |
+
+The early example uses synthetic inputs with Auto-Tap, Shard Attunement 15, Stone's Quarry Bond, base charge and no manual input. It matches the four rounded DPS values and Empower prices on an Amber enemy. The developed example uses the [historical save](../../tests/behavioral/fixtures/team-progression-user-save.json) from the [Farm study](RIFT_FARM_INCOME_001.md). Spending and active studies were paused. No other Wisp generated Shards in these runs.
+
+## When the fifth slot matters
+
+A 28.76% bonus at level 179 and rank 20 offsets about 22% fewer kill Shards before counting casts. To test whether the bonus could outweigh a damage dealer, a separate hypothetical roster kept Ember, Tide, Stone and Aurora active, then alternated Gale and Void. The historical party supplied the base. Aurora and Void matched Gale's level, Epic rarity, Module rank and initial charge. This holds development equal, even though their prices and unlocks differ. All three are in the collection in both cases.
+
+| Rift | Gale kills/min | Void kills/min | Gale today, Shards/min | Gale proposed, Shards/min | Void, Shards/min |
+|---|---:|---:|---:|---:|---:|
+| 136 | 257.1 | 275.3 | 69.34M | 88.00M | 69.49M |
+| 176 | 159.2 | 168.9 | 198.38M | 254.19M | 205.88M |
+| 265 | 8.7 | 11.6 | 81.84M | 104.22M | 103.74M |
+
+The projected Gale party earns 23.5% more Shards than Void's at 176. At 265 the gap is only 0.47%, too small to call a reliable win over ten minutes. Gale could become essential in fast farms. Before shipping, test more formations and longer runs at equal spending, purchase timing, fractional rewards, formation changes and offline catch-up.
+
+## Scope and evidence
+
+This chat owns the balance study. Baseline is main `f3f60001`, Android 0.2.247, on branch `analysis/gale-balance-001` in `C:/lf-gale-balance-001`. The [damage design](../project/DAMAGE_SCHEMA.md) assigns Gale a farming role. The changes are this task, its comparison script and a [project status](../PROJECT_STATE.md) entry next to the Farm study, separate from the introduction touched by PRs #63, #92 and #95. Gameplay, saves and builds are unchanged.
+
+Run with Node 24.24.0 from the repository root.
+
+```sh
+node docs/qa/gale-balance-001/compare.cjs index.html
+node scripts/codex/check_context.cjs --task docs/tasks/GALE_BALANCE_001.md
+```
+
+All 37 live scenarios and their offline counterparts passed on the baseline, including wallet reconciliation, equal kill counts and income scaled by the offline rate. The proposal is an arithmetic projection. No gameplay change has been approved or tested on a device.
