@@ -11073,13 +11073,18 @@ function wispDamageMarkup(sp){
     (sp.id==='ember'?' Ember’s direct damage grows more slowly after Lv. 75. Its Formation Bonds benefit the team.':'')+'</p>'+
     '</section></div>';
 }
-function refreshWispLight(group,id){
-  var selected=selectedWispLight(id),mult=wispMatchup(id,lightWeakness(state.depth));
-  group.querySelector('[data-light-auto]').checked=automaticLight(id);
-  group.querySelectorAll('[data-wisp-light]').forEach(function(input){
-    input.checked=input.value===selected;
-    input.parentNode.classList.toggle('selected',input.checked);
-  });
+function refreshWispLight(group,id,force){
+  var weak=lightWeakness(state.depth),selected=selectedWispLight(id,weak),mult=wispMatchup(id,weak);
+  // Trusted input settles live time before the change handler. Leave the
+  // browser's pending choice intact while the game selection is unchanged.
+  if(force || group.dataset.light!==selected){
+    group.dataset.light=selected;
+    group.querySelectorAll('[data-wisp-light]').forEach(function(input){
+      input.checked=input.value===selected;
+      input.parentNode.classList.toggle('selected',input.checked);
+    });
+  }
+  if(force)group.querySelector('[data-light-auto]').checked=automaticLight(id);
   setLiveText(group.querySelector('legend'),'Damage light · '+selected+' '+mult+'×');
 }
 function renderWispDamage(){
@@ -11297,11 +11302,11 @@ function arrangeWispCards(){
         WISP_LIGHTS[id].map(function(light){
           return '<label style="--light-color:'+LIGHT_TYPES[light].color+'"><input type="radio" name="wisp-light-'+id+'" data-wisp-light="'+id+'" value="'+light+'">'+lightLabelMarkup(light)+'</label>';
         }).join('')+'</div>';
-      refreshWispLight(group,id);
+      refreshWispLight(group,id,true);
       group.addEventListener('change',function(event){
         var target=event.target;
         setWispLight(id,target.type==='checkbox' ? (target.checked ? 'auto' : selectedWispLight(id)) : target.value);
-        refreshWispLight(group,id);
+        refreshWispLight(group,id,true);
       });
       management.appendChild(group);
     }
