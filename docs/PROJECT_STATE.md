@@ -1,5 +1,7 @@
 # Lumenfall — current delivery status
 
+[Android 0.2.249](https://github.com/xariib/Lumenfall/releases/tag/android-1000249) is live through Settings → App updates → Check for updates. Active Gale adds Shard Harvest to kill rewards. Wisps → Gale → Upgrades shows the current bonus and Shards per cast alongside the results of the next Empower or Upgrade Shards purchase. All nine integrated workflows passed and the signed update from 0.2.247 retained both save slots. [Task](tasks/GALE_BALANCE_001.md) · [Preview](qa/gale-balance-001/upgrades-390.png) · [Income checks](qa/gale-balance-001/income.json) · [Release verification](qa/gale-balance-001/delivery.json)
+
 [Android 0.2.247](https://github.com/xariib/Lumenfall/releases/tag/android-1000247) is live through Settings → App updates → Check for updates. From Rift 11 each Wisp automatically uses its strongest available light against the current enemy. Upgrades names and outlines the active light and shows its damage multiplier. Select either light to set a manual choice for that formation, or turn Auto-match enemy back on. All nine integrated workflows passed. The signed update from 0.2.245 retained both save slots. [Task](tasks/AUTO_WISP_LIGHT_001.md) · [Upgrades](qa/auto-wisp-light-001/upgrades-320.png) · [Rift](qa/auto-wisp-light-001/rift-390.png) · [Gameplay](qa/auto-wisp-light-001/gameplay.json) · [Release verification](qa/auto-wisp-light-001/delivery.json)
 
 [Android 0.2.245](https://github.com/xariib/Lumenfall/releases/tag/android-1000245) is live through Settings → App updates → Check for updates. Ascend → Ascension Tree now has four illustrated categories that remember which ones you fold. All 19 upgrades keep their effects and prices. All nine integrated workflows passed. The signed update from 0.2.244 retained both save slots. [Task](tasks/TREE_CATEGORY_ART_001.md) · [Folded](qa/tree-category-art-001/closed-390.png) · [Expanded](qa/tree-category-art-001/open-390.png) · [Private Site test](qa/tree-category-art-001/sites.json) · [Release verification](qa/tree-category-art-001/delivery.json)
@@ -43,8 +45,6 @@ The [mandatory Android update](tasks/MANDATORY_UPDATE_001.md) checks the officia
 The [combined Wisp damage display](tasks/WISP_TOTAL_DAMAGE_001.md) shows the active party’s current passive DPS above the roster. Browser acceptance passed and the display shipped in Android 0.2.216.
 
 On the saved party that stalled at Rift 310, Rift 174 earned 2.50× the Lumen and 3.90× the Shards of the best farm within fifteen Rifts of the boss. Rift 168 led for Shards and Rifts 292–293 tied for Motes in one-hour trials on Android 0.2.218 combat code. [Farming rates by Rift](tasks/RIFT_FARM_INCOME_001.md)
-
-The [Gale balance study](tasks/GALE_BALANCE_001.md) proposes extra Shards from kills while Gale is active. In a modeled Rift 88 farm, the first Module would repay its Shard cost in 9.72 hours, down from 393.53. The live game is unchanged.
 
 [Anytime manual Ascension](tasks/GAME_REVIEW_ASCENSION_001.md) merged through [PR #90](https://github.com/xariib/Lumenfall/pull/90) at `84a423d8`. First and new-record payouts retain their existing curve. From clear 15, every tie or lower clear pays 10% of the actual record payout, rounded down. Integrated checks and signed Android acceptance are in progress.
 
