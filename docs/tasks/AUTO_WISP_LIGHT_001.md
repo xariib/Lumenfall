@@ -25,3 +25,9 @@ The first Sites preview exposed a lost tap during active play. Settling live tim
 [PR #119](https://github.com/xariib/Lumenfall/pull/119) includes the correction. HTML dd2b4c9a39889f5d29fb26c0fa298ebc6c3440f90d21972dfdb8318bb758206a passed all 11,415 combat and 1,425 mobile assertions. Replaying all four independent windows reproduced the candidate state hashes. The [private Site](https://lumenfall-gameplay-test.xarib.chatgpt.site/auto-light/) deployed at Site commit 50cdd643. Gameplay ran on its exact packaged files in the portable Sites preview with isolated saves. At 320, 390 and 430 pixels, Tide switched from Pearl to Frost and back across Rift 14, 13 and 14. Manual Frost at 0.8× and restored automatic Pearl at 1.4× both persisted after reload. [Gameplay results](../qa/auto-wisp-light-001/gameplay.json) · [Upgrades](../qa/auto-wisp-light-001/upgrades-320.png) · [Rift](../qa/auto-wisp-light-001/rift-390.png)
 
 Next verify PR checks, integrate, run all nine exact-commit workflows and complete Android release acceptance.
+
+## Combined with the Tree release
+
+Main advanced to 0ba535f1 (PR #118, Android 0.2.245). The only conflict was the offline source hash. The full independent one-second replay on the combined HTML 6149d8465c1dbf71251acaf3ab8263af58743fe984e9f75888740e039685cd18 reproduced all four candidate endpoints. All 11,415 light checks, 1,425 mobile assertions and 101 Workshop history checks passed. The linked gameplay record and screenshots now cover the new combined package at Site commit f737b91f, including the Tree artwork. Live input, overrides and both reloads passed at all three widths.
+
+The earlier d904dea3 PR run saw two Chrome startup deadlines and a Lab touch timeout. The Lab and purchase reruns passed on unchanged code. Locally the same game passed 7,080 Lab, 520 purchase and 89 phone-menu checks. The combined PR will run its own validation. No gates changed.

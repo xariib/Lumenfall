@@ -12,7 +12,7 @@
 .theme-card { --card-scene: url("collection.webp"); }
 .study-confirm-overlay .modal, .study-speed-menu { --card-scene: url("laboratory.webp"); }
 
-/* Each Workshop category keeps its painting when folded. The open tray carries
+/* Each Workshop and Tree category keeps its painting when folded. The open tray carries
    the same pigment between cards, leaving their own state borders visible. */
 [data-card-details="forge-core"] { --group-paint: url("workshop/forge-core.webp"); --group-pigment: 211,151,87; }
 [data-card-details="forge-boss-craft"] { --group-paint: url("workshop/forge-boss-craft.webp"); --group-pigment: 190,100,103; }
@@ -25,6 +25,10 @@
 [data-card-details="lab-laboratory"] { --group-paint: url("workshop/lab-laboratory.webp"); --group-pigment: 103,182,155; }
 [data-card-details="lab-expedition"] { --group-paint: url("workshop/lab-expedition.webp"); --group-pigment: 144,160,197; }
 [data-card-details="lab-refinement"] { --group-paint: url("workshop/lab-refinement.webp"); --group-pigment: 200,130,165; }
+[data-card-details="tree-prism-paths"] { --group-paint: url("workshop/tree-prism-paths.webp"); --group-pigment: 174,133,223; }
+[data-card-details="tree-new-beginnings"] { --group-paint: url("workshop/tree-new-beginnings.webp"); --group-pigment: 231,171,105; }
+[data-card-details="tree-recruitment"] { --group-paint: url("workshop/tree-recruitment.webp"); --group-pigment: 97,194,191; }
+[data-card-details="tree-automation"] { --group-paint: url("workshop/tree-automation.webp"); --group-pigment: 207,137,78; }
 
 .workshop-group {
   border-radius: 12px;
