@@ -1827,8 +1827,13 @@
   .rift-wisp-bonds .rift-bond-mark{font-size:8px;line-height:8px;margin:0;}
   .rift-wisp-name{grid-column:1;grid-row:3;font-size:10px;line-height:13px;color:#c7cbe0;text-align:center;white-space:nowrap;}
   .rift-wisp-power{grid-column:1;grid-row:4;font:10px/14px 'IBM Plex Mono',monospace;color:#f0effb;text-align:center;}
-  .rift-wisp-light{display:none;grid-column:1;grid-row:5;font-size:10px;line-height:14px;font-weight:650;white-space:nowrap;color:var(--ink-dim);}
+  .rift-wisp-light{display:none;grid-column:1;grid-row:5;font-size:11px;line-height:14px;font-weight:750;white-space:nowrap;color:var(--ink);background:#080f20;border-radius:4px;text-align:center;width:100%;}
   .has-wisp-lights .rift-wisp-light{display:block;}
+  .rift-light-name{display:none;color:var(--light-color);}
+  @media (min-height:690px){
+    #rift-party.has-wisp-lights{--light-row:28px;}
+    .rift-light-name{display:block;}
+  }
   .rift-wisp-light[data-matchup="Strong"]{color:var(--good);}
   .rift-wisp-light[data-matchup="Weak"]{color:var(--danger);}
   .rift-wisp-state{position:absolute;top:2px;right:2px;padding:0 2px;border-radius:3px;background:#0b132ade;font:10px/12px 'IBM Plex Mono',monospace;color:#c4cfe4;text-align:center;}
@@ -2465,10 +2470,13 @@
   .damage-light{white-space:nowrap;}
   .light-mark,.enemy-matchup .damage-light{color:var(--light-color);}
   .wisp-light-choice{min-width:0;margin:6px 0 12px;padding:0;border:0;color:var(--ink);}
-  .wisp-light-choice legend{padding:0;}
+  .wisp-light-choice legend{padding:0;font-weight:700;}
+  .wisp-light-auto{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;}
+  .wisp-light-choice input{width:18px;height:18px;margin:0 6px 0 0;accent-color:var(--lumen);}
   .wisp-light-options{display:flex;flex-wrap:wrap;}
-  .wisp-light-options label{display:inline-flex;align-items:center;min-height:44px;margin:3px 6px 0 0;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg-elev);cursor:pointer;}
-  .wisp-light-options input{margin:0 6px 0 0;accent-color:var(--lumen);}
+  .wisp-light-options label{display:inline-flex;align-items:center;justify-content:center;flex:1 0 auto;min-height:44px;margin:0 3px 4px;padding:4px 6px;border:2px solid var(--line);border-radius:8px;background:var(--bg-elev);cursor:pointer;}
+  .wisp-light-options label.selected{border-color:var(--light-color);background:#304363;color:var(--light-color);font-weight:750;}
+  .wisp-light-options .selected input{accent-color:var(--light-color);}
   /* Keep floating creature art inside the ring even when an enlarged wallet shortens the arena. */
   .enemy-visuals{position:absolute;top:42px;right:0;bottom:0;left:0;z-index:1;isolation:isolate;display:flex;align-items:center;justify-content:center;padding:6px;pointer-events:none;}
   #tab-battle .stage .enemy-glyph{margin-top:0;max-height:calc(100% - 8px);}
@@ -5596,20 +5604,44 @@ function normalizeLightPresets(source){
     if(!isPlainObject(saved))return;
     SPIRITS.forEach(function(sp){
       if(saved[sp.id]===WISP_LIGHTS[sp.id][1])presets[name][sp.id]=saved[sp.id];
+      if(isPlainObject(saved.manual) && saved.manual[sp.id]===true){
+        if(!presets[name].manual)presets[name].manual={};
+        presets[name].manual[sp.id]=true;
+      }
     });
   });
   return presets;
 }
-function selectedWispLight(id){
-  var choices=state.lightPresets && state.lightPresets[state.activeFormationPreset || 'custom'];
-  return choices && choices[id] || WISP_LIGHTS[id][0];
+function currentLightPreset(){
+  return state.lightPresets && state.lightPresets[state.activeFormationPreset || 'custom'];
+}
+function automaticLight(id){
+  var choices=currentLightPreset();
+  return !(choices && choices.manual && choices.manual[id]);
+}
+// Resolve for the target being evaluated, which can be a future Push encounter.
+// Automatic matches never overwrite the player's saved tie-breaker.
+function selectedWispLight(id,weak){
+  var choices=currentLightPreset(),pair=WISP_LIGHTS[id],preferred=choices && choices[id] || pair[0];
+  if(weak===undefined)weak=lightWeakness(state.depth);
+  if(!weak || !automaticLight(id))return preferred;
+  if(pair.indexOf(weak)>=0)return weak;
+  if(preferred===LIGHT_TYPES[weak].resist)return preferred===pair[0] ? pair[1] : pair[0];
+  return preferred;
 }
 function setWispLight(id,light){
   if(!flushLiveProgress() || !lightSystemOpen(state) || !state.spirits[id] ||
-     !WISP_LIGHTS[id] || WISP_LIGHTS[id].indexOf(light)<0)return false;
-  if(light===selectedWispLight(id))return true;
+     !WISP_LIGHTS[id] || (light!=='auto' && WISP_LIGHTS[id].indexOf(light)<0))return false;
+  if(automaticLight(id) ? light==='auto' : light===selectedWispLight(id))return true;
   if(!cometCommitMutation(function(){
-    var choices=state.lightPresets[state.activeFormationPreset || 'custom'];
+    var choices=currentLightPreset();
+    if(light==='auto'){
+      delete choices.manual[id];
+      if(!Object.keys(choices.manual).length)delete choices.manual;
+      return;
+    }
+    if(!choices.manual)choices.manual={};
+    choices.manual[id]=true;
     if(light===WISP_LIGHTS[id][0])delete choices[id];
     else choices[id]=light;
   }))return false;
@@ -5619,7 +5651,7 @@ function setWispLight(id,light){
 }
 function wispMatchup(id,weak){
   if(!weak)return 1;
-  var light=selectedWispLight(id);
+  var light=selectedWispLight(id,weak);
   return light===weak ? LIGHT_WEAK_MULT : light===LIGHT_TYPES[weak].resist ? LIGHT_RESIST_MULT : 1;
 }
 function enemyMoveFor(depth,snapshot){
@@ -10888,7 +10920,7 @@ function renderBondSummary(){
   els['bond-summary'].setAttribute('aria-label',active.length ? 'Active Bonds: '+active.map(function(b){return b.name;}).join(', ') : 'No Formation Bond active.');
 }
 function renderRiftWispLight(slot,id,weak,powered){
-  var light=selectedWispLight(id),factor=wispMatchup(id,weak);
+  var light=selectedWispLight(id,weak),factor=wispMatchup(id,weak);
   var matchup=factor>1 ? 'Strong' : factor<1 ? 'Weak' : 'Neutral';
   var description=light+' light, '+(powered ? matchup.toLowerCase()+' against this enemy, '+factor+'× damage' : 'unpowered');
   if(slot.getAttribute('aria-label')===description)return;
@@ -10896,7 +10928,8 @@ function renderRiftWispLight(slot,id,weak,powered){
   slot.setAttribute('aria-label',description);
   slot.dataset.matchup=powered ? matchup : 'Unpowered';
   slot.style.setProperty('--light-color',type.color);
-  slot.innerHTML='<span class="light-mark" aria-hidden="true">'+type.mark+'</span> '+(powered ? factor+'×' : '—');
+  slot.innerHTML='<span class="light-mark" aria-hidden="true">'+type.mark+'</span> '+(powered ? factor+'×' : '—')+
+    '<span class="rift-light-name">'+light+'</span>';
 }
 // Read the same resource and fill rate used by the authoritative simulation.
 // The DOM is retained between ticks; these observers never mutate save state.
@@ -11041,8 +11074,26 @@ function wispDamageMarkup(sp){
     (sp.id==='ember'?' Ember’s direct damage grows more slowly after Lv. 75. Its Formation Bonds benefit the team.':'')+'</p>'+
     '</section></div>';
 }
+function refreshWispLight(group,id,force){
+  var weak=lightWeakness(state.depth),selected=selectedWispLight(id,weak),mult=wispMatchup(id,weak);
+  // Trusted input settles live time before the change handler. Leave the
+  // browser's pending choice intact while the game selection is unchanged.
+  if(force || group.dataset.light!==selected){
+    group.dataset.light=selected;
+    group.querySelectorAll('[data-wisp-light]').forEach(function(input){
+      input.checked=input.value===selected;
+      input.parentNode.classList.toggle('selected',input.checked);
+    });
+  }
+  if(force)group.querySelector('[data-light-auto]').checked=automaticLight(id);
+  setLiveText(group.querySelector('legend'),'Damage light · '+selected+' '+mult+'×');
+}
 function renderWispDamage(){
   if(!els['spirit-list']) return;
+  if(managedWispId){
+    var group=els['spirit-list'].querySelector('.wisp-light-choice[data-light-for="'+managedWispId+'"]');
+    if(group)refreshWispLight(group,managedWispId);
+  }
   var buffFactor=simulationBuffMult(gameplayNowMs());
   setLiveText(els['wisp-party-dps'],formatRiftNumber(idleDps(buffFactor))+' DPS');
   SPIRITS.forEach(function(sp){
@@ -11086,7 +11137,7 @@ function renderWispRoles(){
 }
 // Purchases can disable their own control. Keep the same Wisp and exact scroll
 // instead of moving focus and the viewport to another enabled action.
-var WISP_ACTION_KEYS=['empower','rarity','module','ultimate','mastery','sigil-resonate','empower-queue','toggle','wisp-details','damage-details','ability-details','wisp-back','wisp-light'];
+var WISP_ACTION_KEYS=['empower','rarity','module','ultimate','mastery','sigil-resonate','empower-queue','toggle','wisp-details','damage-details','ability-details','wisp-back','wisp-light','light-auto'];
 function wispActionLayoutTop(el){
   // Layout offsets exclude the temporary transforms used by reward pulses.
   var top=0;
@@ -11245,18 +11296,18 @@ function arrangeWispCards(){
     if(card.classList.contains('locked'))return;
     var management=document.createElement('div');management.className='wisp-management';management.id='wisp-management-'+id;management.hidden=!managing;
     if(lightSystemOpen(state) && state.spirits[id]>0){
-      var group=document.createElement('fieldset'),selected=selectedWispLight(id);
+      var group=document.createElement('fieldset');
       group.className='wisp-light-choice';
-      group.setAttribute('aria-label','Damage light for '+sp.name);
-      group.innerHTML='<legend>Damage light</legend><div class="wisp-light-options">'+
+      group.dataset.lightFor=id;
+      group.innerHTML='<legend></legend><label class="wisp-light-auto"><input type="checkbox" data-light-auto="'+id+'">Auto-match enemy</label><div class="wisp-light-options">'+
         WISP_LIGHTS[id].map(function(light){
-          return '<label><input type="radio" name="wisp-light-'+id+'" data-wisp-light="'+id+'" value="'+light+'"'+
-            (light===selected?' checked':'')+'>'+lightLabelMarkup(light)+'</label>';
+          return '<label style="--light-color:'+LIGHT_TYPES[light].color+'"><input type="radio" name="wisp-light-'+id+'" data-wisp-light="'+id+'" value="'+light+'">'+lightLabelMarkup(light)+'</label>';
         }).join('')+'</div>';
+      refreshWispLight(group,id,true);
       group.addEventListener('change',function(event){
-        if(!setWispLight(id,event.target.value)){
-          group.querySelector('input[value="'+selectedWispLight(id)+'"]').checked=true;
-        }
+        var target=event.target;
+        setWispLight(id,target.type==='checkbox' ? (target.checked ? 'auto' : selectedWispLight(id)) : target.value);
+        refreshWispLight(group,id,true);
       });
       management.appendChild(group);
     }

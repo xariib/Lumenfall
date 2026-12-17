@@ -291,9 +291,9 @@ function supportFallbackRates(source,checks){
     q.set(fixedState(q,{party:['tide'],depth:101,auto:false,endurance:row.rank,swift:row.swift,forge:{resonantedge:5,amplifiertrim:5}}));
     checks.eq(q.profile(101),null,'no charge-grant estimator in independent Support fallback');
     const power=.73*50*149/80;
-    // Both passive damage and Resonant Edge use Tide's Frost against the Rift 101 Hydra.
-    const frostDamage=power*.8;
-    const expected=frostDamage*(1+.30*Math.min(1,row.duration/row.cycle))+frostDamage*.5/row.cycle;
+    // Both passive damage and Resonant Edge use Pearl against the Rift 101 Hydra.
+    const pearlDamage=power*1.4;
+    const expected=pearlDamage*(1+.30*Math.min(1,row.duration/row.cycle))+pearlDamage*.5/row.cycle;
     checks.near(q.dps(101),expected,2e-15,'Support fallback independently uses its own recast interval');
     observe(a,row.cycle*1024,CLOCK,checks);
     const actual=observe(a,row.cycle*4096,CLOCK+row.cycle*1024*1000,checks);
