@@ -1,0 +1,230 @@
+{
+  "commit": "00a5943db40d33a8b447630b5ef4181ecd226b99",
+  "chrome": "159.0.8154.112",
+  "siteSource": "0b863f3d8babd7533a1add992493fcae1e88120a",
+  "integrated": {
+    "node": "v24.24.0",
+    "files": 48,
+    "sha256": "6e8e1c20c0eb2281379863a6e0bab7c03cf3a46cb7a9186ee8942dadc9ce97f6",
+    "widths": [
+      320,
+      390,
+      430
+    ],
+    "@playwright/mcp": "0.0.88",
+    "firstHpDrop": 20.8,
+    "chrome-devtools-mcp": "1.17.0",
+    "first": {
+      "fcpMs": 1660,
+      "lcpMs": 6236,
+      "lcpSource": "trace",
+      "cls": 0,
+      "warnings": ""
+    },
+    "return": {
+      "fcpMs": 100,
+      "lcpMs": 324,
+      "lcpSource": "trace",
+      "cls": 0,
+      "warnings": ""
+    }
+  },
+  "beforeMerge": {
+    "node": "v24.24.0",
+    "files": 48,
+    "sha256": "6e8e1c20c0eb2281379863a6e0bab7c03cf3a46cb7a9186ee8942dadc9ce97f6",
+    "widths": [
+      320,
+      390,
+      430
+    ],
+    "@playwright/mcp": "0.0.88",
+    "firstHpDrop": 20.9,
+    "chrome-devtools-mcp": "1.17.0",
+    "first": {
+      "fcpMs": 2116,
+      "lcpMs": 7320,
+      "lcpSource": "trace",
+      "cls": 0,
+      "warnings": ""
+    },
+    "return": {
+      "fcpMs": 216,
+      "lcpMs": 671,
+      "lcpSource": "trace",
+      "cls": 0,
+      "warnings": ""
+    }
+  },
+  "focusKey": "Elapsed ms from sampling start, aria-hidden / display / active element / focus inside intro",
+  "focus": [
+    {
+      "reduced": false,
+      "focus": [
+        {
+          "ms": 1,
+          "state": "false/flex/startup-skip/true"
+        },
+        {
+          "ms": 3113,
+          "state": "true/flex/startup-skip/true"
+        },
+        {
+          "ms": 3558,
+          "state": "true/none/startup-skip/true"
+        },
+        {
+          "ms": 3562,
+          "state": "true/none/BODY/false"
+        }
+      ]
+    },
+    {
+      "reduced": true,
+      "focus": [
+        {
+          "ms": 0,
+          "state": "false/flex/startup-skip/true"
+        },
+        {
+          "ms": 740,
+          "state": "true/flex/startup-skip/true"
+        },
+        {
+          "ms": 756,
+          "state": "true/flex/BODY/false"
+        },
+        {
+          "ms": 1221,
+          "state": "true/none/BODY/false"
+        }
+      ]
+    }
+  ],
+  "exitChecks": [
+    {
+      "method": "Enter",
+      "skipFocused": true,
+      "rift": true
+    },
+    {
+      "method": "Escape",
+      "skipFocused": true,
+      "rift": true
+    },
+    {
+      "method": "timer",
+      "skipFocused": true,
+      "rift": true
+    },
+    {
+      "method": "reduced",
+      "skipFocused": true,
+      "rift": true
+    }
+  ],
+  "sampling": "Separate headless DevTools observations on the same HTML, 390x844. Frame intervals from seconds 6 to 18. Long tasks and raw layout shift counts cover the full visit. Shift counts are not CLS.",
+  "samples": [
+    {
+      "visit": "first",
+      "lcp": [
+        [
+          532,
+          "SPAN",
+          3066
+        ],
+        [
+          868,
+          "startup-title",
+          69420
+        ],
+        [
+          2940,
+          "IMG",
+          313684
+        ]
+      ],
+      "longTasks": 1,
+      "afterFirstSixSeconds": 0,
+      "longestMs": 175,
+      "frames": 676,
+      "frameMsMedian": 17.8,
+      "frameMs95": 18.4,
+      "frameGapsOver50Ms": 0,
+      "layoutShifts": 32,
+      "screen": "Dusk Prowler"
+    },
+    {
+      "visit": "reload",
+      "lcp": [
+        [
+          300,
+          "IMG",
+          313684
+        ]
+      ],
+      "longTasks": 1,
+      "afterFirstSixSeconds": 0,
+      "longestMs": 118,
+      "frames": 673,
+      "frameMsMedian": 17.8,
+      "frameMs95": 18.4,
+      "frameGapsOver50Ms": 0,
+      "layoutShifts": 42,
+      "screen": "Rift-Touched Gargoyle"
+    }
+  ],
+  "workflows": [
+    {
+      "name": "Prism feature validation",
+      "id": 50605703044,
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Prism mobile engine and economy acceptance",
+      "id": 50605703034,
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Permanent progression and direct cards validation",
+      "id": 50605703086,
+      "conclusion": "success"
+    },
+    {
+      "name": "Wisp scroll validation",
+      "id": 50605703095,
+      "conclusion": "success"
+    },
+    {
+      "name": "Comet shop and Deeds validation",
+      "id": 50605703072,
+      "conclusion": "success"
+    },
+    {
+      "name": "Research Lab expansion validation",
+      "id": 50605703015,
+      "conclusion": "success"
+    },
+    {
+      "name": "Ascension Tree focused validation",
+      "id": 50605703058,
+      "conclusion": "success"
+    },
+    {
+      "name": "Pre-merge validation",
+      "id": 50605703115,
+      "conclusion": "success"
+    },
+    {
+      "name": "Shared UI layout validation",
+      "id": 50605703013,
+      "conclusion": "success"
+    },
+    {
+      "name": "Rift Forge expansion validation",
+      "id": 50605703124,
+      "conclusion": "success"
+    }
+  ],
+  "installationRun": 50606883200
+}

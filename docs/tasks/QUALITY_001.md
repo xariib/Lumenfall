@@ -7,7 +7,7 @@ Codex Action alongside existing AGENTS.md. Baseline main 8d14304f, Android
 cover Play packaging, progression and Swift. Keep gameplay, saves, assets,
 existing gates, Android packaging and release feed unchanged.
 
-Acceptance in progress. Exercise both servers on the matching private Sites
+Acceptance criteria. Exercise both servers on the matching private Sites
 portable preview with isolated saves, capture measurements, verify reproducible
 tooling and review access, integrate and check the resulting main. No emulator.
 
@@ -78,4 +78,35 @@ No physical accessibility, WebView or Android performance claims.
 
 Changed paths are the browser runner, manual workflow, local ignore entries,
 this checkpoint, project status and the findings register. No new binding rules.
-Next, check integration, rerun diagnostics and exercise installation on main.
+
+## Integration and remaining work
+
+[PR #121](https://github.com/xariib/Lumenfall/pull/121) merged at
+[00a5943d](https://github.com/xariib/Lumenfall/commit/00a5943db40d33a8b447630b5ef4181ecd226b99).
+The tested PR merge f23c805f and main had identical tree 1a2024f6.
+All eight applicable workflows passed, including all 11 jobs in
+[pre-merge validation](https://github.com/xariib/Lumenfall/actions/runs/50605703115).
+Two Prism workflows skipped under their existing conditions. Self-review only.
+
+[Results and run IDs](../qa/quality-001/results.json) include the integrated
+48-file browser check, three widths, zero reported CLS at trace precision,
+and a 20.8 HP drop including passive damage. First-visit LCP was 6236 ms,
+reload 324 ms. Timings varied substantially between runs. Neither is a target
+or evidence of a speedup. Two additional early combat samples showed no frame
+interval over 50 ms during the 12 seconds measured after each warmup.
+Startup order passed 72 checks and 209 save-read boots. Context, whitespace
+and actionlint passed again. Both installed MCP configurations launched.
+
+The integrated trace was clean. Separate Playwright samples on the same game
+confirmed Skip intro still held focus after aria-hidden changed. The normal
+animation kept the button focused for about 445 ms before the dialog stopped
+displaying. Enter, Escape, timer and reduced motion all reached the Rift.
+Address INTRO-FOCUS in a separate app task with accessibility regression coverage.
+
+[Codex Action setup](https://github.com/xariib/Lumenfall/actions/runs/50606883200)
+passed on main with input 0. No inference ran. Live model review is still
+blocked by the absent repository OPENAI_API_KEY. Once configured, dispatch with
+a PR number and verify the review summary. No app build or release was needed.
+
+Separate follow-up. GitHub reported existing default-branch dependency alerts
+during the push. Their relevance to shipped code has not been assessed here.
