@@ -16,4 +16,4 @@ You can also check from **Settings → App updates**.
 If Android asks, allow Lumenfall to install the update. Your saves stay in place.
 When the installer shows **Open**, tap it to launch the updated game.
 
-[Project status](docs/PROJECT_STATE.md) · [Development](AGENTS.md) · [Repository handoff](docs/tasks/LOCAL_HANDOFF_20261109.md)
+[Project status](docs/PROJECT_STATE.md) · [Development](AGENTS.md) · [Start in Claude](CLAUDE.md) · [Repository handoff](docs/tasks/CLAUDE_HANDOFF_001.md)
