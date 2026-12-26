@@ -37,14 +37,10 @@ Start gameplay and feature work from the current `main` or assigned PR branch.
 | `ci/delivery-speed-verified` | `783645d5` | `delivery-speed-verified` |
 | `codex/retain-android-rift-20261216` | `7da3329b` | `android-rift-retained` |
 | `docs/game-startup-001-delivery` | `a6cc3a81` | `game-startup-delivery` |
+| `feature/damage-schema-tap` | `e8e5752d` | `damage-schema-tap` |
 | `fix/exploit-balance-hunt-001` | `c9c09c94` | `balance-hunt-delivery` |
 | `release/android-five-changes-001` | `a11d1712` | `android-five-changes` |
 | `release/play-protect-gate` | `574c206b` | `play-protect-gate` |
-
-The older `feature/damage-schema-tap` tip is already available as
-[commit e8e5752d](https://github.com/xariib/Lumenfall/commit/e8e5752d1a35b0aa55521dc9d88e6420940ce09b).
-GitHub declined an additional branch for this commit because it modifies a
-workflow and the local Git credential lacks workflow scope.
 
 The public repository contains the tracked product, project decisions, evidence
 and recovery material. Local chat attachments, machine-specific backups, Codex
