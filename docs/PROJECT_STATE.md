@@ -1,5 +1,7 @@
 # Lumenfall — current delivery status
 
+For continuation in Claude, start with [CLAUDE.md](../CLAUDE.md). The [repository handoff](tasks/CLAUDE_HANDOFF_001.md) records the December baseline, open work and preserved Git history.
+
 [Browser diagnostics and Codex review](tasks/QUALITY_001.md) merged in [PR #121](https://github.com/xariib/Lumenfall/pull/121). The private Sites browser check and Codex installation passed. Model review awaits an API key. The startup focus finding remains open. Android stays on 0.2.249.
 
 [Android 0.2.249](https://github.com/xariib/Lumenfall/releases/tag/android-1000249) is live through Settings → App updates → Check for updates. Active Gale adds Shard Harvest to kill rewards. Wisps → Gale → Upgrades shows the current bonus and Shards per cast alongside the results of the next Empower or Upgrade Shards purchase. All nine integrated workflows passed and the signed update from 0.2.247 retained both save slots. [Task](tasks/GALE_BALANCE_001.md) · [Preview](qa/gale-balance-001/upgrades-390.png) · [Income checks](qa/gale-balance-001/income.json) · [Release verification](qa/gale-balance-001/delivery.json)
