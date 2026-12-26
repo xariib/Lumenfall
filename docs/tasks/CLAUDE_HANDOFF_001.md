@@ -49,12 +49,19 @@ tracked checks with the [setup guide](../project/CODEX_START.md). Private Sites
 access, model credentials and Android signing depend on the assigned task and
 the available accounts.
 
-## Acceptance
+## Delivery and verification
 
-Before publishing, the context check passed with the handoff task selected on
-Node 24.24.0. The archive check passed 1,509 checks over 96 sources. Historical
-Git objects were reviewed by path and checked for common credential patterns.
+[PR #122](https://github.com/xariib/Lumenfall/pull/122) integrated the handoff at
+`2a88829b625f959a835f4ee1a9801c00fde0c506`. The published tree matched the reviewed
+PR. In a clean worktree at the integrated commit, the task context check passed
+under Node 24.24.0 with 179 local links, and the archive check passed 1,509 checks
+covering 96 sources. The Claude import and its local links passed review. GitHub
+serves `CLAUDE.md` on the default branch and all eight historical tips match their
+published refs. This was self-review. Claude Code was not run in this checkout.
 
-Verify the context checks, the GitHub default branch entrypoints, and the saved
-branch tips from a fresh checkout. Documentation and historical Git snapshots
-carry no APK release scope.
+The [Android dependency audit](https://github.com/xariib/Lumenfall/actions/runs/52005149620/job/160794269382)
+reported one moderate and four high findings. The same lockfile and findings
+were verified on the pre-handoff baseline using
+`npm audit --prefix mobile --package-lock-only --audit-level=high`. The handoff
+is documentation only. Dependency remediation and Android release acceptance
+remain separate work.
