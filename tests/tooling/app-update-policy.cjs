@@ -28,5 +28,33 @@ try {
   const command=name=>bin ? path.join(bin,name+(process.platform==='win32'?'.exe':'')) : name;
   cp.execFileSync(command('javac'),['-d',temp,'mobile/native/UpdatePolicy.java','tests/tooling/UpdatePolicyTest.java'],{stdio:'inherit'});
   cp.execFileSync(command('java'),['-cp',temp,'com.lumenfall.app.UpdatePolicyTest'],{stdio:'inherit'});
+  // Exercise the plugin's actual Calendar arithmetic without the Android runtime.
+  const reminders=fs.readFileSync(path.join(java,'JourneyReminders.java'),'utf8');
+  const quiet=reminders.match(/static long afterQuiet\([^]*?\n    \}/);
+  assert(quiet);
+  const check=path.join(temp,'QuietHours.java');
+  fs.writeFileSync(check,`import java.util.*;
+    class QuietHours {
+      ${quiet[0]}
+      static void expect(String in, int start, int end, String out) {
+        long at = java.time.Instant.parse("2026-"+in+":00Z").toEpochMilli();
+        long expected = java.time.Instant.parse("2026-"+out+":00Z").toEpochMilli();
+        if (afterQuiet(at,start,end)!=expected) throw new AssertionError(in);
+      }
+      public static void main(String[] args) {
+        TimeZone.setDefault(TimeZone.getTimeZone("Europe/Copenhagen"));
+        expect("12-09T21:00",22,7,"12-10T06:00");
+        expect("12-10T05:59",22,7,"12-10T06:00");
+        expect("12-10T06:00",22,7,"12-10T06:00");
+        expect("12-10T11:10",12,14,"12-10T13:00");
+        expect("12-10T11:10",12,12,"12-10T11:10");
+        expect("12-10T11:10",-1,14,"12-10T11:10");
+        expect("03-28T22:15",22,7,"03-29T05:00");
+        expect("10-24T21:15",22,7,"10-25T06:00");
+      }
+    }`);
+  cp.execFileSync(command('javac'),['-d',temp,check],{stdio:'inherit'});
+  cp.execFileSync(command('java'),['-cp',temp,'QuietHours'],{stdio:'inherit'});
+  console.log('PASS reminder quiet windows, midnight, disabled and daylight saving boundaries');
   console.log('PASS generated Android registration, permission, narrow FileProvider and overwrite control');
 } finally {fs.rmSync(temp,{recursive:true,force:true});}
