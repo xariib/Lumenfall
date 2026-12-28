@@ -28,4 +28,6 @@ The private Site package passed touch tests at 320, 390 and 430px. A player pinn
 
 At 88420311 the original updater browser test passed on GitHub. Lab ran into a Chrome connection timeout before any assertions. A six-hour simulated return secured Infernal Ember and retained the purchase after reload. It revealed a one-minute rounding difference between the pinned forecast and route tile. Unified expedition countdowns, including the final seconds, and added coverage. The updated guide is [Adventures](../project/ADVENTURES.md).
 
-Next verify the corrected private Site package and PR, run the exact-commit main workflows, then publish the verified Android build. Physical notification timing and phone feedback remain open.
+At 6f5a1072 the browser protected-state check for quest claims expected no Adventure record on an untouched save. The new requirement credits one daily and one weekly action. The regression now specifies the complete initial record independently and checks exactly those two increments alongside all original protected fields and both save slots. All 1,273 local checks passed, and both deliberately broken controls failed for the expected reasons.
+
+Next verify the corrected PR, run the exact-commit main workflows, then publish the verified Android build. Physical notification timing and phone feedback remain open.

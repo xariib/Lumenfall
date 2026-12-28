@@ -53,6 +53,21 @@ async function run(){
     const {questClaimed:newClaims,comets:newComets,prisms:newPrisms,...protectedAfter}=after.state;
     check(after.state.lastSeen>=before.observedAt&&after.state.lastSeen<=after.observedAt,'claim saves within the actual native-input wall-clock interval');
     expectSaveClock(protectedBefore,protectedAfter);
+    // A fresh player can claim a quest before opening Adventures. Specify the
+    // entire initial record independently and allow exactly one credit per period.
+    if(!protectedBefore.adventure){
+      const day=Math.floor(after.state.lastSeen/86400000);
+      const empty={quest:0,trip:0,work:0,boss:0,paid:false};
+      protectedBefore.adventure={
+        sparks:0,fragments:0,voyages:0,victories:0,mystery:false,stage:0,
+        dailyDay:day,dailyWin:false,dailyBest:0,weeklyWeek:day-(day+3)%7,worldDay:day,worldBest:0,
+        forms:{ember:0,tide:0,stone:0,gale:0,thorn:0,void:0,aurora:0,titan:0},
+        artifacts:[],equipped:{},trips:[],crews:{},pin:'',personal:0,prizes:[],
+        today:{...empty},week:{...empty}
+      };
+    }
+    protectedBefore.adventure.today.quest++;
+    protectedBefore.adventure.week.quest++;
     assert.deepEqual(protectedAfter,protectedBefore,'quest claim preserves all other save/paid-value fields');
     assert.deepEqual(newClaims,{...oldClaims,[config.ids[slot]]:true},'only the requested quest becomes claimed');
     const slots=await ev('["lumenfall_save_v2","lumenfall_save_recovery_v1"].map(function(key){return JSON.parse(localStorage.getItem(key));})');
