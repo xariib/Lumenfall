@@ -1,6 +1,8 @@
 # Lumenfall — current delivery status
 
-[Android 0.2.256](https://github.com/xariib/Lumenfall/releases/tag/android-1000256) is live through Settings → App updates → Check for updates. The Awakening adds illustrated scenes and Wisp forms, rematches, a weekly trial, training, profiles, extra pins and optional audio. Start in Adventures → Sound & FX to enable it. The automated upgrade from 0.2.255 retained both slots. [Guide](project/ADVENTURES.md) · [Task](tasks/AWAKENING_001.md) · [Release verification](qa/awakening-001/delivery.json)
+[Android 0.2.257](https://github.com/xariib/Lumenfall/releases/tag/android-1000257) is live through Settings → App updates → Check for updates. Sound starts on in Adventures. Use Settings → Game sound to mute or restore the mix on this device. Both save slots survived the automated upgrade from 0.2.256. [Guide and migration](project/ADVENTURES.md) · [Task](tasks/SOUND_SETTINGS_001.md) · [Verification](qa/sound-settings-001/delivery.json)
+
+[Android 0.2.256](https://github.com/xariib/Lumenfall/releases/tag/android-1000256) introduced The Awakening with illustrated scenes and Wisp forms, rematches, a weekly trial, training, profiles, extra pins and audio. The automated upgrade from 0.2.255 retained both slots. [Guide](project/ADVENTURES.md) · [Task](tasks/AWAKENING_001.md) · [Release verification](qa/awakening-001/delivery.json)
 
 [Android 0.2.255](https://github.com/xariib/Lumenfall/releases/tag/android-1000255) combined the upgrades from 0.2.252 with Abyss descent, the Sanctuary, rotating chapters, Wisp paths, paired casts, artifact tempering and new Star Eater battles. Both save slots survived the automated upgrade. [Guide](project/ADVENTURES.md) · [Task](tasks/LIVING_WORLD_001.md) · [Release verification](qa/living-world-001/delivery.json)
 

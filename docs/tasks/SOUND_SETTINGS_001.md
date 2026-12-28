@@ -9,3 +9,11 @@ Implemented a device-local Settings → Game sound switch, mixer notice, version
 Source 10b6c2a0e2 passed Awakening, Living World, startup, updater and source validation. Edge 159 [touch checks](../qa/sound-settings-001/touch.json) on Sites source passed at 320, 390 and 430px. Tested migration from an old silent fixture with a pin, audible playback progression, preview suppression, muted reload and restored custom mix. [Private Site v55](https://lumenfall-gameplay-test.xarib.chatgpt.site/adventures/?v=e84c8d71) deployed. Next run PR checks, integrate and verify delivery.
 
 PR 127 at ee8364f exposed a missing audio capability guard in the isolated battle harness. Reproduced locally, fixed the order of the checks in wakeSound and kept the harness unchanged. Added a stored custom mix regression. Source 8efbf0a5a4 passed 1,200 weekly runs, Adventure suites, Living World, Awakening, World Boss, updater, startup, validation, identical offline simulation and all three [phone sizes](../qa/sound-settings-001/touch.json). Updated [private Site v56](https://lumenfall-gameplay-test.xarib.chatgpt.site/adventures/?v=d69dc0ef). Rerun PR and release gates on corrected code.
+
+## Delivery · 28 December 2026
+
+[PR 127](https://github.com/xariib/Lumenfall/pull/127) head 599f7ce passed 21 applicable jobs (two conditional Prism skips). The Ubuntu scroll runner timed out at Browser.getVersion before any assertion. The failed job passed on replay with the same code and checks. Merged b7b365f matches the tested tree. Local checks on main passed for context, Awakening, battle simulations and updater. All nine integrated workflows passed.
+
+[Build 257](https://github.com/xariib/Lumenfall/actions/runs/52323629782) passed signed Android upgrade and production launch. Downloaded the [published release](https://github.com/xariib/Lumenfall/releases/tag/android-1000257) via the public feed and checked identity, signer record, checksum, both save slots from 0.2.256, security and 66 packaged assets. [Receipts](../qa/sound-settings-001/delivery.json). No release blocker. Speaker balance remains unmeasured on a physical phone.
+
+Follow-up ideas for separate work include connecting the three extra pins to the return screen, rotating the weekly trial beyond floor 10 and making boss retries more useful. Existing GitHub dependency alerts remain separate.
