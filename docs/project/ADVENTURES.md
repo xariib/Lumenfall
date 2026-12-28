@@ -117,3 +117,19 @@ Open **Adventures → My journey**. Start the personal challenge to lock this we
 - Weather, daylight, constellations, individual Wisp reactions and six regional music selections follow game-wide controls under **Settings → Sound & visuals**. Scout and Moon crossing reminders are optional on Android.
 
 Run `node tests/behavioral/personal-journey.cjs` for the new mechanics and save handling.
+
+## The Living Kingdoms (0.2.265)
+
+**Start in Adventures.** The two illustrated shortcuts lead to Lost Kingdoms and the next visitor or finale. The Guide searches currencies, equipment, quest styles, medals and keepsakes. Use Bonds for companion quests and favourites. My journey still holds expeditions, Moon crossings and personal challenges.
+
+**Discoveries.** One choice is available per UTC day. The seven visitors advance only on a choice. A missed day leaves the same visitor waiting. Each of the 14 different choices lights a pane of the Sanctuary window. The last choice sets the first attack in a border battle. After three discoveries in a Monday UTC week, fight the Bell Warden for a cosmetic tower seal. An earned invitation survives reset. The third decision determines the opening attack. No currency is at stake.
+
+**Campaign.** Each kingdom has one map secret, a border encounter, a permanent choice with both consequences shown, and a guardian whose first attack depends on that choice. Clear the guardian to earn a medal and open the next region. Choices, medals, secrets and friendships survive Ascension. Revisit earlier maps or look up a medal in the Guide. Sanctuary's illustrated Dock opens Discoveries, the Belfry opens Bonds and the Sky pier opens the campaign.
+
+**Companions.** Select any recruited Wisp in Bonds and choose which one to show in the Rift header. Cast and finish a regular, kingdom or finale battle to earn two friendship points for a victory or one for a loss. Friendship advances at 3, 10, 25 and 50 points. Each Wisp has a quest for casts, wins or interrupts. Claim its style manually, then wear or remove it independently. The original portraits and combat power stay intact.
+
+**Timing.** Pick the training dummy under Combat for the standard 30-second test or a 60-second drill. Practice gives no friendship or quest progress. Time a cast within the first second of a shield, heal or opening to register perfect timing once per window. It does not change damage. New personal bests keep up to 20 recent boss-health traces from the Abyss, unmodified replays, atlas and trial courses. Compare the first observed health percentage each second. Missing samples and older records use the time target. No inputs are replayed.
+
+**Device settings.** Sound & visuals includes a battery saver that reduces decorative motion without changing combat timing or muting the game. Goals & rewards → Phone reminders lets Android players choose a local hour per category and quiet hours. Reminders remain opt-in. The next selected hour follows the event, and quiet time defers delivery until its end. Android can delay alarms. Local schedule choices stay on this device.
+
+Run `node tests/behavioral/living-kingdoms.cjs` and `node tests/tooling/app-update-policy.cjs` (JDK required) for campaign, saves, records and quiet time boundaries.

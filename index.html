@@ -3207,6 +3207,86 @@
 #pj-rival{font-size:.76rem;color:#ffe19b;line-height:1.4;min-height:1.4em}
 
 
+/* Living Kingdoms • six equal illustrated tiles. Crop landscapes inside
+   dedicated square layers so adjacent regions never bleed into a scene. */
+.lk-map{position:relative;overflow:hidden;isolation:isolate;border-radius:15px;background:#13172c}
+.lk-map:before{content:"";position:absolute;z-index:-1;left:0;top:50%;width:100%;padding-bottom:100%;transform:translateY(-50%);background-image:url(branding/art/kingdoms.webp);background-repeat:no-repeat;background-size:200% 300%;background-position:inherit}
+.lk-map:after{content:"";position:absolute;inset:0;left:0;right:0;top:0;bottom:0;z-index:-1;background:linear-gradient(180deg,#0b102b14 48%,#080d2680);pointer-events:none}
+.lk-chart{height:0;padding-bottom:94%;border:1px solid #8e765a}
+.lk-head{padding:3px 4px 11px}.lk-head h3{margin:2px 0!important;font-size:19px;color:#ffe8bd}
+.lk-head small,.lk-jump small{display:block;color:#9be0dd;letter-spacing:.06em;font-size:11px;text-transform:uppercase;font-weight:700}
+.lk-route{position:absolute;top:0;left:0;width:100%;height:100%}
+.lk-node{position:absolute;transform:translate(-50%,-50%);background:#12162f;border:2px solid #ffdfa3;color:#ffdea3;font-weight:bold;text-align:center;border-radius:50%;width:32px;height:32px;line-height:28px;box-shadow:0 3px 9px #080915}
+.lk-node.lk-here{color:#2c160e;background:#ffd287;border-color:#fff8cc;width:40px;height:40px;line-height:36px}
+.lk-pos0{top:78%;left:22%}.lk-pos1{top:52%;left:48%}.lk-pos2{top:22%;left:77%}
+#adv-content .lk-secret{position:absolute;top:19%;left:10%;width:46px;height:46px;color:#fff4b8;font-size:28px;border:none;background:#0d0e2573;border-radius:50%;padding:0;text-shadow:0 1px 5px #0a0c27}
+.lk-plot{margin-top:8px}.lk-plot>button,.lk-lands>button,.lk-options button{width:100%}
+.lk-lands,.lk-options{display:grid;grid-gap:8px;margin:12px 0;text-align:center}
+.lk-lands small,.lk-options small,.lk-grid small{display:block;font:inherit;font-size:12px;font-weight:500;line-height:1.45}
+.lk-options small{color:#adc7df}.lk-options button{text-align:left}
+.lk-leads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:7px;margin:8px 0}
+#adv-content .lk-jump{display:flex;align-items:flex-end;text-align:left;overflow:hidden;min-height:84px;position:relative;isolation:isolate;border-radius:14px;border:1px solid #695970;background:#1f2842 url(branding/art/journal.webp) center/cover;padding:10px;font-size:14px;line-height:1.25;color:#fff7e2}
+.lk-jump .lk-thumb{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:0;z-index:-2}
+.lk-jump:after{content:"";position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(#0b11252e,#0c1027e8 65%);z-index:-1}
+.lk-jump small{margin-bottom:3px;color:#ffdc95;font-size:10px}
+.lk-village{height:0;padding-bottom:87%;margin:12px 0}
+#adv-content .lk-village button{position:absolute;background:#151930ea;color:#ffe2ae;border:1px solid #ddb783;box-shadow:0 3px 8px #11142c;padding:7px 10px}
+.lk-village button:nth-child(1){bottom:9%;left:12%}.lk-village button:nth-child(2){left:40%;top:32%}.lk-village button:nth-child(3){right:4%;top:9%}
+.lk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:5px;margin:4px 0 12px}
+#adv-content .lk-grid button{padding:6px 0}
+.lk-grid .adv-portrait{width:40px;height:40px}
+.lk-say{display:flex;align-items:center;margin:10px 0}
+.lk-say .adv-portrait{margin-right:12px}
+.lk-stat,.lk-prize{background:#19243a;border-left:2px solid #f8c779;padding:10px;color:#ffe2ac;line-height:1.45;margin:8px 0;border-radius:5px}
+.lk-stat{font-size:13px;color:#bcefe1;border-color:#79dcd3}
+.lk-search{display:block;margin-bottom:12px;color:#ffdda0;font-weight:700}
+.lk-search input,.lk-clock select{font:inherit;background:#11162c;color:#f6f7ff;border:1px solid #6f7597;min-height:44px;border-radius:9px;padding:8px;margin-top:8px}
+.lk-search input{display:block;width:100%;box-sizing:border-box}
+.lk-entry[hidden],#welcome-adventure[hidden]{display:none!important}
+.lk-clock label{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.lk-clock select{max-width:49%}
+.lk-clock summary{padding:12px 0;color:#ffe0a6}
+#adv-content .aw-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-gap:4px}
+#adv-content .aw-nav>button{padding:5px 1px;font-size:12px;margin:0}
+#adv-content .aw-nav>button:nth-child(3){font-size:11px}
+.lk-bg{position:absolute;left:0;top:0;width:100%;height:100%}
+.lk-bg:after{background:#0b0e235c}
+.lk-ritual,.lk-finish,.lk-ascent{height:126px;margin:8px 0 14px;display:flex;align-items:center;justify-content:center}
+.lk-ritual:after,.lk-ascent:after{background:radial-gradient(#12153550,#111128b5)}
+.lk-ascent{height:94px}.lk-whisper{font-size:12px;margin-top:9px;color:#ffe0a1}
+.lk-medal{display:inline-block;font-size:28px;vertical-align:middle;line-height:32px;text-shadow:0 2px 5px #000;margin-right:10px}
+.lk-finish .lk-medal{margin:0;font-size:54px;border:2px solid #f9d896;background:#0d132ade;border-radius:50%;width:78px;text-align:center;line-height:74px}
+#aw-field[data-warn=yes]:after{content:"";position:absolute;right:4%;bottom:2px;width:32%;border-bottom:3px solid #ffcd80}
+#aw-field[data-round="2"] .aw-enemy,#aw-field[data-round="3"] .aw-enemy,#aw-field[data-round="4"] .aw-enemy{filter:hue-rotate(35deg) saturate(1.45) drop-shadow(0 3px 3px #000)}
+#aw-field[data-round="4"] .aw-enemy{transform:scale(1.11)}
+#adventure-btn.lk-favorite>svg{display:none}
+#adventure-btn .lk-fav,#adventure-btn .lk-fav .adv-portrait{display:inline-flex;width:27px;height:27px}
+#adventure-btn .lk-fav{margin-right:3px}
+#adventure-btn .lk-fav svg{display:block;width:100%;height:100%;margin:0}
+@keyframes lk-float{0%,100%{transform:translateY(1px)}50%{transform:translateY(-3px) rotate(3deg)}}
+@keyframes lk-open{from{transform:translateY(-50%) scale(1) translateY(-10%)}to{transform:translateY(-50%)}}
+@keyframes lk-crown{from{transform:translateY(29px) rotate(-35deg) scale(.38)}to{transform:none}}
+@keyframes lk-drift{from{transform:translateX(-22%)}to{transform:translateX(10%)}}
+@media(prefers-reduced-motion:no-preference){
+ .lk-rise .lk-ascent:before,#adv-content:not(.realm-still):not([data-detail="0"]) .lk-ritual:before{animation:lk-open 2.4s ease-out}
+ #adv-content:not(.realm-still):not([data-detail="0"]) .lk-medal{animation:lk-crown .72s ease-out}
+ #adv-content:not(.realm-still):not([data-detail="0"]) .lk-say .adv-portrait{animation:lk-float 4s infinite ease-in-out}
+ #adv-content:not(.realm-still):not([data-detail="0"]) .lk-say:nth-child(odd) .adv-portrait{animation-delay:-2s}
+ .stage[data-motion=on] .lk-mist{content:"";position:absolute;left:0;bottom:0;width:134%;height:24%;background:radial-gradient(ellipse at 29% 92%,#a7cfff38,transparent 58%);animation:lk-drift 16s ease-in-out infinite alternate;pointer-events:none}
+}
+
+
+
+.lk-arc{position:absolute;left:13%;top:48%;width:46%;height:4px;opacity:0;pointer-events:none;transform-origin:left center;border-radius:100%;background:linear-gradient(90deg,transparent,var(--lk-tone))}
+[data-strike=tide] .lk-arc,[data-strike=thorn] .lk-arc{height:13px;border:2px solid var(--lk-tone);background:none;border-left:0}
+[data-strike=stone] .lk-arc,[data-strike=titan] .lk-arc{border-top:6px dotted var(--lk-tone);background:none}
+.lk-foe{position:absolute;opacity:0}.lk-foe>*{width:78px;height:78px}
+.lk-finish b{position:absolute;bottom:4px;text-align:center;font-size:12px;padding:2px 8px;background:#101329dc;border-radius:7px;color:#ffe1b3}
+@keyframes lk-fall{0%{opacity:1;transform:scale(1.05)}100%{opacity:0;transform:translateY(40px) rotate(23deg) scale(.5)}}
+@media(prefers-reduced-motion:no-preference){
+ #adv-content:not(.realm-still):not([data-detail="0"]) .lk-foe{animation:lk-fall .57s ease-in both}
+ #adv-content:not(.realm-still):not([data-detail="0"]) .lk-finish .lk-medal{animation-delay:.45s}
+}
 </style>
 <link rel="stylesheet" href="branding/art/gallery.css">
 </head>
@@ -3902,6 +3982,7 @@
               <span class="enemy-matchup" id="enemy-matchup" hidden><span id="enemy-light"></span><span id="enemy-skill" hidden></span></span>
             </span>
               <span class="enemy-visuals"><span class="rr-sky" aria-hidden="true"><span class="pj-weather"></span>
+                <span class="lk-mist" aria-hidden="true"></span>
                 <svg class="pj-constellation" viewBox="0 0 128 128" aria-hidden="true">
                   <polyline points="5,39 23,18 42,20 69,6 94,16 119,11" stroke="#ffe0a6" opacity=".65"/>
                   <g fill="#fff3ac"><circle cx="23" cy="18" r="2"/><circle cx="69" cy="6" r="2"/><circle cx="94" cy="16" r="2"/></g>
@@ -10495,6 +10576,12 @@ function showAscendFlash(gain,auto,count){
   flash.innerHTML =
     '<span>'+(auto?'AUTO ASCEND':'ASCENDED')+'</span>'+
     '<strong></strong><small></small>';
+  if(!auto&&state.adventure){
+    var buddy=lkId(state.adventure);
+    flash.innerHTML=lkPanel(4,'lk-ascent','')+flash.innerHTML+'<div class="lk-whisper">'+wakeName(buddy)+' · “'+
+      ['I kept the first fire for us.','Even the tide comes back.','We made it home.','One more lap?','The roots survived.','A clean sky.','Here comes our morning.','I remember the road back.'][wakeIds.indexOf(buddy)]+'”</div>';
+    if(lkMotion())flash.classList.add('lk-rise');
+  }
   document.body.appendChild(flash);
   ascendFeedback={element:flash,auto:!!auto,gain:gain,count:count,updateTimer:0,leaveTimer:0,endTimer:0};
   renderAscendFeedback();
@@ -16473,7 +16560,7 @@ function showReturnFlow(offline,dailyWasRolled){
       maybeShowDaily();
     };
     var nextAdventure=document.getElementById('welcome-adventure');
-    if(nextAdventure)nextAdventure.hidden=!!pendingDailyReward;
+    if(nextAdventure)nextAdventure.hidden=!!pendingDailyReward||!!(state.adventure&&rrPins(state.adventure).length);
     adventureShortcut('welcome-adventure',document.getElementById('welcome-claim').onclick);
     openOverlay(welcomeOverlay,function(){ document.getElementById('welcome-claim').click(); });
     welcomeText.scrollTop = 0;
@@ -16500,7 +16587,7 @@ var adventureRoutes=[
   {name:'Moonlit Isle',hours:4,item:'Fragments',guides:['tide','aurora'],art:'rift-crystal'}
 ];
 var adventurePage='', adventureRoute=0, adventureParty=[], adventureBridge=null;
-var adventureLabels={trail:'My journey',tales:'Wisp stories',beyond:'Star atlas',map:'Abyss map',dummy:'Training dummy',trial:'Time trial',replay:'Rematch',profile:'Player profile',milestones:'Next milestones',town:'Sanctuary',collection:'Collection',journal:'Progress',event:'Living world',abyss:'Abyss descent',echo:'Star Eater',home:'Adventures',goals:'Goals & rewards',report:'Party damage',voyages:'Expeditions',daily:'Daily Boss',weekly:'Weekly Challenge',
+var adventureLabels={kingdoms:'Lost Kingdoms',crown:'Kingdom battle',companions:'Companions',library:'Field guide',chorus:'Weekly finale',range:'Training arena',discovery:'Discoveries',trail:'My journey',tales:'Wisp stories',beyond:'Star atlas',map:'Abyss map',dummy:'Training dummy',trial:'Time trial',replay:'Rematch',profile:'Player profile',milestones:'Next milestones',town:'Sanctuary',collection:'Collection',journal:'Progress',event:'Living world',abyss:'Abyss descent',echo:'Star Eater',home:'Adventures',goals:'Goals & rewards',report:'Party damage',voyages:'Expeditions',daily:'Daily Boss',weekly:'Weekly Challenge',
   world:'World Boss',evolve:'Wisp Evolution',artifacts:'Artifacts',story:'Story'};
 function adventureNow(){return Math.max(Date.now(),state.offlineClockHighWaterMs||0);}
 function adventureDay(){return Math.floor(adventureNow()/86400000);}
@@ -16781,7 +16868,7 @@ function reminderSettings(){
     Object.keys(reminderNames).map(function(k){
       return advButton('remind',k,reminderNames[k]+' · '+(reminderPrefs[k]?'On':'Off'),'goal-task',
         'aria-pressed="'+!!reminderPrefs[k]+'"'+(reminderBusy?' disabled':''));
-    }).join('')+'<div role="status" class="adv-note">'+reminderNote+'</div></section>';
+    }).join('')+lkClockUI()+'<div role="status" class="adv-note">'+reminderNote+'</div></section>';
 }
 function reminderSync(method,options){
   if(!reminderPlugin)return;
@@ -16815,7 +16902,7 @@ function setupReminders(){
   document.addEventListener('visibilitychange',function(){
     if(!document.hidden)resume();
     else if(!offlineCatchup && !offlinePending && Object.keys(reminderNames).some(function(k){return reminderPrefs[k];}))
-      reminderSync('schedule',reminderDates(Date.now()));
+      reminderSync('schedule',lkSchedule(reminderDates(Date.now()),lkClock()));
   });
 }
 
@@ -16851,6 +16938,7 @@ function normalizeAdventure(raw){
   if(isPlainObject(raw.realm))a.realm=normalizeRealm(raw.realm,a);
   if(isPlainObject(raw.awake))a.awake=wakeNormalize(raw.awake,a);
   if(isPlainObject(raw.trail))a.trail=trailSave(raw.trail);
+  if(isPlainObject(raw.kingdom))a.kingdom=lkParse(raw.kingdom);
   if(a.prizes.length || a.worldBest===1000){
     var r=worldWrite(a);
     if(a.worldBest===1000 && !r.seen.includes('world3'))r.seen.push('world3');
@@ -16929,6 +17017,7 @@ function adventurePortrait(id){
     'M4 23Q19-12 60 14Q20 5 4 23','M5 16L21 12 32 2 43 12 59 16M32 2V18'];
   var crest=r.skin?'<path d="'+crests[r.skin]+'" fill="none" stroke="'+worldColors[r.skin]+'" stroke-width="3"/>':'';
   crest+=rrFrame(waking(state.adventure));
+  crest+=lkMark(state.adventure,id);
   if(item)crest+=rrRelic(item,level);
   return wakeFigure(id,state.adventure.forms[id]||0,wakeBadge(id,r.paths[id])+crest);
 }
@@ -17323,6 +17412,7 @@ var worldSeasons=[
   ['The Void Awakens','Night weaver','One by one the stars go missing.','Aurora knots a thread to the last star.','The thread leads home. The sky fills again.','Void veil',3]
 ];
 function worldEnemy(f){
+  if(f.face)return f.face;
   if(f.mode==='event')return ['crystalstag','templemoth','runegolem','arachnid'][f.index];
   if(f.mode==='echo')return ['husk','abyssmedusa','watcher'][(f.level-1)%3];
   if(!['abyss','trial','replay'].includes(f.mode))return advBosses[f.boss][1];
@@ -17513,6 +17603,7 @@ function worldLoot(f){
 function worldResult(f,next,won){
   if(f.deep && !worldCurrent(f))return false;
   trailRecord(next,f,won);
+  if(f.log&&!f.practice)lkBond(lkEdit(next),f,won);
   var r=worldWrite(next);
   if(f.mode==='abyss')r.near=won?0:Math.ceil(f.hp/f.max*100);
   f.links.forEach(function(v,i){
@@ -17601,7 +17692,8 @@ function worldSanctuary(a,r){
       '<path d="M223 66Q224 41 249 45Q247 26 268 27L259 40 270 45 248 58Z M280 28Q310 14 319 49L305 42 310 51 292 46Z" fill="url(#town-leaves)"/>'+
       '<path d="M248 70v13m52-20v17m-36-54v14" stroke="#ffe597"/><path d="M248 78l4 5-4 5-4-5zm52-4 4 5-4 5-4-5zm-36-38 4 5-4 5-4-5z" fill="#ffed99"/>':'')+
     '<path d="M0 137Q109 129 209 138T320 134M104 146H240" stroke="#6289a5" fill="none"/>'+lights+'</svg>';
-  return '<section class="realm-town"><div class="adv-kicker">Sanctuary · '+(tier+1)+' / 5</div><h3>'+worldSites[tier]+'</h3>'+wakeTown(a,tier,scene,faces(home)||'Your Wisps are away')+'</section>'+
+  return '<section class="realm-town"><div class="adv-kicker">Sanctuary · '+(tier+1)+' / 5</div><h3>'+worldSites[tier]+'</h3>'+lkTown(lkRead(a))+
+wakeTown(a,tier,scene,faces(home)||'Your Wisps are away')+'</section>'+
     '<section class="adv-card"><b>'+['Craft an artifact to light the Forge','Collect three voyages to grow the garden','Solve The Missing Bell to restore the tower','Collect 10 voyages and clear Abyss 25','All buildings restored'][tier]+'</b>'+
     '<p class="adv-note">◆ '+a.victories+' daily victories · ⚑ '+a.voyages+' voyages · ✦ Abyss '+r.floor+'</p>'+
     a.trips.map(function(t){return '<div class="adv-row">'+faces(t.party)+advButton('visit','voyages',ready.includes(t)?'Arrived · Collect':adventureRoutes[t.route].name+' · Away')+'</div>';}).join('')+
@@ -17662,9 +17754,10 @@ function worldReturn(offline){
   }
   if(offline.bossKills)lines.push(formatNum(offline.bossKills)+' bosses defeated');
   if(offline.elapsedSec>=86400 && adventurers().length){
-    var friend=adventurers()[adventureDay()%adventurers().length].id;
-    lines.push(wakeName(friend)+' · '+wakeLines[wakeIds.indexOf(friend)][0]);
+    var friend=a.kingdom&&a.kingdom.favorite?lkId(a):adventurers()[adventureDay()%adventurers().length].id;
+    lines.push(wakeName(friend)+' · '+(a.kingdom?lkFriends[wakeIds.indexOf(friend)][4]:wakeLines[wakeIds.indexOf(friend)][0]));
   }
+  if(a.kingdom&&lkReady(a.kingdom))lines.push('New visitor · '+lkMeet[a.kingdom.found%7][0]);
   if(r.near)lines.push('Abyss '+(r.floor+1)+' · '+r.near+'% HP left last time');
   return trailReturn(offline)+(lines.length?'<p>'+lines.join(' · ')+'</p>':'')+
     (trailReady(a)?'<button class="rr-pin" type="button" data-return="trail">My journey · Check your rewards and scout ›</button>':'')+rrReturn(a);
@@ -17769,7 +17862,7 @@ function rrCue(type,id){
 }
 function rrSky(stage,boss){
   if(!stage)return;
-  var a=state.adventure,w=waking(a),motion=!!w.quality && !(a && worldState(a).still) && !document.hidden && !overlayFocus;
+  var a=state.adventure,w=waking(a),motion=!!w.quality && !(a && (worldState(a).still||a.kingdom&&a.kingdom.saver)) && !document.hidden && !overlayFocus;
   var mode=motion?(w.fps===30?'slow':'full'):'still';
   setLiveAttribute(stage,'data-sky',mode);
   trailScene(stage,motion);
@@ -17847,6 +17940,421 @@ function rrBuild(a){
 // Each weekly score is comparable only within one floor and modifier.
 // Personal journeys use save-local receipts. All keepsakes are cosmetic.
 var journeyDayMs=86400000;
+// Living Kingdoms. Only validated numeric choices, earned objects and bounded
+// records enter the save. All dialogue, art and labels come from this table.
+var lkLands=[
+ ['The Ashen Kingdom','Cinder courier','The Kiln Stag','Sparks spill from a furnace built around a nest. The courier begs you to choose before the bridge melts.',
+  'Carry the eggs','Divert the lava','The hatchlings lead you past the first shield.','A river of glass seals the vents. Watch for healing.',
+  'A warm egg taps back in time with your heart.','A boot print in the glass points out to sea.','A copper chick sleeps beneath the arch.','Coal finch'],
+ ['The Drowned Citadel','Reef sentinel','The Pearl Leviathan','The city rises for one tide. A little ferry has room for either a choir or its great bronze bell.',
+  'Rescue the choir','Lift the bell','The singers draw the beast into the open.','One deep note raises a shield of salt.',
+  'The rescued voices remember a forest song.','A seed rattles inside the bell.','A drowned sundial still tells the time.','Tide dial'],
+ ['The Whispering Forest','Bark dancer','The Root Mother','The oldest tree knows your name. It asks for a memory to shelter through the winter.',
+  'Give it a song','Give it a dream','Roots keep time with your song. Break the healing chant.','A sleeping branch parts and the heart is exposed.',
+  'Your tune returns in the voices of the leaves.','A sleeping owl dreams you a staircase.','Someone carved a tiny door into an acorn.','Acorn key'],
+ ['The Shattered Heavens','Rain shepherd','The Broken Seraph','Five islands drift apart. The last bridge can carry a single thread between them.',
+  'Weave a kite','Anchor a rope','A gust tears the wings wide open.','The rope pulls a cloud wall across the temple.',
+  'A kite string catches on the edge of a crown.','A golden thread descends from the highest peak.','The underside of a cloud is stitched with stars.','Dawn thread'],
+ ['The Forgotten Crown','Sunless scribe','The Last Regent','The throne has been empty for a thousand years. The waiting regent offers you its final wish.',
+  'Return the crown','Melt it into bells','The crown rebuilds its last defenses.','A thousand bells sing a healing chord.',
+  'The crown rests on the hill. No one kneels. Every door opens.','Every house receives a bell. For the first time, they ring together.','A child’s handprint fits inside the crown.','Sun medal']
+];
+var lkScores=['lkash','lkwave','lkwood','lksky','lkgold'];
+var lkMeet=[
+ ['The night merchant','A travelling merchant unrolls a map drawn in soot.','Trade a story','Draw a road','She writes your name beside a shortcut.','She copies the curve of your road onto her sleeve.'],
+ ['Steps below the Rift','A slate stair leads into a room untouched by rain.','Read the walls','Open the skylight','A drawing reveals the guardian’s first move.','Daylight finds a garden underground.'],
+ ['A wandering guardian','A giant lays its broken sword at your feet.','Mend the blade','Plant the blade','It offers to stand watch until sunrise.','Small white flowers climb the hilt.'],
+ ['The last ferry','A boat arrives with an empty seat and a letter.','Read it aloud','Deliver it sealed','The river remembers every word.','A lamp comes on across the water.'],
+ ['A fallen star','A small constellation is missing a light.','Guide it home','Share its warmth','A new line crosses the sky.','The village oven stays warm all night.'],
+ ['The quiet parade','An empty suit of armor marches past the gate.','Join the march','Follow quietly','A second drum starts in the woods.','You find the road used by the departed.'],
+ ['The glass orchard','A single apple hangs above a frozen pool.','Save its seeds','Share the fruit','A silver shoot curls out of your pocket.','For a moment every Wisp can taste summer.']
+];
+var lkFriends=[
+ ['Kindle the watchfires','cast',8,'Cinder wings','I saved a coal from our first fire.','Can you see our light from there?'],
+ ['Hold back the tide','wins',3,'Sea glass','I could hear your steps across the water.','I hear the river answering.'],
+ ['Stand at the gate','stop',3,'Granite halo','I counted the nights. The gate held.','I kept a place for both of us.'],
+ ['Chase the storm','cast',10,'Wind ribbons','It was too quiet without you.','Race you to the next bend!'],
+ ['Tend the orchard','wins',4,'Wild bloom','Look what grew while you were away.','Leave a seed here for the next traveller.'],
+ ['Silence the dark','stop',4,'Eclipse veil','Even shadows missed your company.','I will take the darker path.'],
+ ['Catch the first light','cast',9,'Dawn rays','A new colour appeared while you slept.','The morning found us again.'],
+ ['Raise the last wall','wins',5,'Crown of peaks','The little ones slept safely.','Lean on me. We have time.']
+];
+var lkView=-1,lkCompanion='',lkDrill=0,lkReceipt='';
+function lkParse(v){
+  var o=isPlainObject(v)?v:{};
+  function num(x,max){return Number.isSafeInteger(x)&&x>=0&&x<=max?x:0;}
+  var k={step:num(o.step,15),route:num(o.route,31),secrets:num(o.secrets,31),favorite:wakeIds.includes(o.favorite)?o.favorite:'',
+    glass:num(o.glass,16383),day:num(o.day,10000000),found:num(o.found,10000000),last:num(o.last,1),week:num(o.week,10000000),marks:num(o.marks,3),
+    ticket:num(o.ticket,10000000),anthem:num(o.anthem,1),nextAnthem:num(o.nextAnthem,1),finals:num(o.finals,10000000),
+    bonds:{},traces:[],saver:o.saver===true};
+  wakeIds.forEach(function(id,i){
+    var p=isPlainObject(o.bonds)&&isPlainObject(o.bonds[id])?o.bonds[id]:{};
+    var q=num(p.quest,lkFriends[i][2]);
+    k.bonds[id]={quest:q,done:q===lkFriends[i][2]&&p.done===true,xp:num(p.xp,1000),wins:num(p.wins,1000000),loss:num(p.loss,1000000),wear:p.wear===true&&p.done===true&&q===lkFriends[i][2]};
+  });
+  if(Array.isArray(o.traces))o.traces.slice(0,20).forEach(function(t){
+    if(isPlainObject(t)&&typeof t.key==='string'&&/^[avt][0-9-]{1,14}$/.test(t.key)&&num(t.ms,90000)&&
+       Array.isArray(t.points)&&t.points.length<=64&&t.points.every(function(x){return Number.isInteger(x)&&x>=-1&&x<=100;}))
+      k.traces.push({key:t.key,ms:t.ms,points:t.points.slice()});
+  });
+  return k;
+}
+function lkRead(a){return a&&a.kingdom||lkParse(null);}
+function lkEdit(a){return a.kingdom||(a.kingdom=lkParse(null));}
+function lkLevel(p){return 1+[3,10,25,50].filter(function(x){return p.xp>=x;}).length;}
+function lkId(a){
+  var roster=adventurers(),id=lkRead(a).favorite;
+  return roster.some(function(s){return s.id===id;})?id:roster.length?roster[0].id:'ember';
+}
+function lkBond(k,f,won){
+  Object.keys(f.log||{}).forEach(function(id){
+    var p=k.bonds[id],def=lkFriends[wakeIds.indexOf(id)],row=f.log[id];
+    if(!p||!row.casts)return;
+    var old=lkLevel(p);
+    p.xp=Math.min(1000,p.xp+(won?2:1));
+    var stat=won?'wins':'loss';p[stat]=Math.min(1000000,p[stat]+1);
+    var n=def[1]==='cast'?row.casts:def[1]==='wins'?(won?1:0):row.stops||0;
+    p.quest=Math.min(def[2],p.quest+n);
+    if(lkLevel(p)>old)f.lkNews=(f.lkNews||'')+' · '+wakeName(id)+' friendship '+lkLevel(p);
+  });
+}
+function lkBtn(key,id,label,primary){
+  return advButton('lk-'+key,id,label,primary?'adv-primary':'adv-secondary');
+}
+function lkPanel(i,cls,body){
+  return '<div class="lk-map '+cls+'" style="background-position:'+(i%2?100:0)+'% '+Math.floor(i/2)*50+'%">'+body+'</div>';
+}
+function lkStamp(i){return '<span class="lk-medal" style="color:'+wakeTints[i%8]+'">'+['♢','☾','❧','✧','♛','✵'][i]+'</span>';}
+function lkChange(key,id){
+  var detail='',now=adventureDay(),week=adventureWeek();
+  var ok=adventureWrite(function(a){
+    var k=lkEdit(a),i=Math.floor(k.step/3),land=lkLands[i],j=wakeIds.indexOf(id);
+    if(key==='find'&&k.day<now&&/^[01]$/.test(id)){
+      k.glass|=1<<(k.found%7*2+Number(id));
+      detail=lkMeet[k.found%7][4+Number(id)];k.day=now;k.found++;k.last=+id;
+      if(k.week<week){k.marks=0;k.week=week;}
+      if(k.week===week&&k.marks<3){k.marks++;if(k.marks===3)k.nextAnthem=+id;if(k.marks===3&&!k.ticket){k.ticket=week;k.anthem=+id;}}
+    }else if(key==='path'&&land&&k.step%3===1&&new RegExp('^'+i+'[01]$').test(id)){
+      if(+id[1])k.route|=1<<i;
+      detail=land[6+Number(id[1])];k.step++;
+    }else if(key==='seek'&&/^[0-4]$/.test(id)&&+id<=i&&!(k.secrets&(1<<id))){
+      k.secrets|=1<<id;detail=lkLands[+id][10];
+    }else if(j>=0&&adventurers().some(function(s){return s.id===id;})){
+      var p=k.bonds[id];
+      if(key==='favorite')k.favorite=k.favorite===id?'':id;
+      else if(key==='gift'&&p.quest===lkFriends[j][2]&&!p.done){
+        p.done=true;p.wear=true;detail=wakeName(id)+' · '+lkFriends[j][3];
+      }else if(key==='wear'&&p.done)p.wear=!p.wear;
+      else return false;
+    }else return false;
+    return true;
+  });
+  if(!ok){showToast('No change saved. Check the current choice and device storage.');return false;}
+  lkReceipt=key==='find'?'':detail;if(detail)wakeSound(9);
+  refreshAdventures();
+  if(adventurePage)document.getElementById('adv-content').scrollTop=0;
+  return true;
+}
+
+function lkIndex(k){return lkView>=0&&lkView*3<=k.step?lkView:Math.min(4,Math.floor(k.step/3));}
+function lkReady(k){return k.found===0||k.day<adventureDay();}
+function lkWindow(k){
+  var panes='',total=0;
+  for(var i=0;i<14;i++){
+    var angle=2*Math.PI*i/14,x=60+39*Math.cos(angle),y=60+39*Math.sin(angle);
+    var owned=(k.glass>>i)&1;
+    total+=owned;
+    panes+='<path d="M60 60L'+x+' '+y+'L'+(60+39*Math.cos(angle+.44))+' '+(60+39*Math.sin(angle+.44))+'Z" stroke="#958572" stroke-width=".8" fill="'+(owned?wakeTints[Math.floor(i/2)]:'#222941')+'"/>';
+  }
+  return '<div class="lk-say"><svg width="86" height="86" style="flex:none" viewBox="0 0 120 120" aria-hidden="true">'+
+    '<circle cx="60" cy="60" r="44" stroke="#d3ac75" stroke-width="2" fill="#14172d"/>'+panes+
+    '<circle cx="60" cy="60" r="17" stroke="#f6db94" fill="#111631"/><path fill="#ffe5ae" d="M60 45L63 57L75 60L63 63L60 75L57 63L45 60L57 57Z"/></svg>'+
+    '<div><b>Sanctuary window · '+total+' / 14</b><br><small>Each different choice restores a pane. Visitors return in order.</small></div></div>';
+}
+function lkDaily(a){
+  var k=lkRead(a),ready=lkReady(k),event=lkMeet[(k.found+(ready?0:6))%7],id=lkId(a),w=adventureWeek();
+  var marks=k.week===w?k.marks:0,waiting=k.ticket>0;
+  return '<section class="adv-card"><div class="adv-kicker">Rift discovery · '+(ready?'A visitor awaits':'Remembered')+'</div><h3>'+event[0]+'</h3>'+
+    '<div class="lk-say">'+adventurePortrait(id)+'<p>'+event[1]+'</p></div>'+
+    (ready?'<div class="aw-line">'+lkBtn('find',0,event[2]+((k.glass>>(k.found%7*2))&1?' ✓':''),true)+lkBtn('find',1,event[3]+((k.glass>>(k.found%7*2+1))&1?' ✓':''))+'</div><small>Your choice sets the next border attack. The first option exposes the foe. The second raises a shield.</small>':
+      '<p>'+event[4+k.last]+'</p><small>Tomorrow · '+lkMeet[k.found%7][0]+' · midnight UTC</small>')+
+    lkWindow(k)+'</section><section class="adv-card"><div class="adv-kicker">Weekly finale · '+marks+' / 3</div><h3>The Bell Warden</h3>'+
+    goalMeter(marks,3)+'<p>Make three discoveries this UTC week. A completed invitation waits across Monday reset. Your third choice sets the first attack.</p>'+
+    (waiting?wakeGo('chorus','Face the Warden'):marks===3?'This week’s seal is yours.':'Each victory adds a seal to the tower.')+
+    '<p class="adv-note">Tower seals · '+k.finals+' · Cosmetic only</p></section>'+
+    wakeGo('kingdoms','Explore the kingdoms');
+}
+function lkCampaign(a){
+  var k=lkRead(a),i=lkIndex(k),land=lkLands[i],stage=Math.min(3,k.step-3*i),choice=k.route>>i&1,secret=k.secrets&(1<<i);
+  var title=[land[1],'At the crossroads',land[2],'Kingdom restored'][stage];
+  var next=stage===3?(i<4?lkBtn('land',i+1,'Continue to '+lkLands[i+1][0],true):wakeGo('town','Return to Sanctuary')):
+    stage===1?'<p>'+land[3]+'</p><div class="lk-options">'+[0,1].map(function(v){return lkBtn('path',''+i+v,land[4+v]+'<small>'+land[6+v]+'</small>');}).join('')+'</div><small>This choice stays with this save.</small>':
+    lkBtn('battle',k.step,'Challenge '+title,true);
+  var previous=i?lkLands[i-1][8+(k.route>>(i-1)&1)]:'A road of cold ash leads to the last fire in the kingdom.';
+  var text=[previous,'Choose the fate of this crossing.',land[6+choice],land[8+choice]][stage];
+  var path='<svg class="lk-route" viewBox="0 0 100 100" aria-hidden="true"><path d="M22 78 Q23 56 48 52 T77 22" fill="none" stroke="#311d28" stroke-width="2"/><path d="M22 78 Q23 56 48 52 T77 22" fill="none" stroke="#ffe2a0" stroke-dasharray="2 2"/></svg>';
+  return '<div class="lk-head"><small>Kingdom '+(i+1)+' of 5</small><h3>'+land[0]+'</h3></div>'+
+    lkPanel(i,'lk-chart',path+[0,1,2].map(function(j){return '<span class="lk-node lk-pos'+j+(stage===j?' lk-here':'')+'">'+(stage>j?'✓':j+1)+'</span>';}).join('')+
+      (secret?'':'<button class="lk-secret" data-adv="lk-seek" data-id="'+i+'" aria-label="Investigate a glint">✧</button>'))+
+    '<section class="adv-card lk-plot"><div class="adv-kicker">'+(stage===3?'Guardian defeated · '+land[11]:'Chapter '+(stage+1)+' / 3 · '+title)+'</div><p>'+text+'</p>'+next+
+    (secret?'<p class="adv-note">Secret · '+land[10]+'</p>':'')+'</section>'+
+    '<div class="lk-lands">'+lkLands.map(function(row,j){return j*3<=k.step?(i===j?'<b>◆ '+row[0]+'</b>':lkBtn('land',j,(k.step>j*3+2?'✓ ':'')+row[0])):
+    '<small>'+row[0]+' · Defeat '+lkLands[j-1][2]+'</small>';}).join('')+'</div><p>Choices, secrets and medals survive Ascension.</p>';
+}
+function lkBanner(a){
+  var k=lkRead(a),i=Math.min(4,Math.floor(k.step/3)),visit=lkReady(k),l=lkLands[i];
+  return '<div class="lk-leads">'+advButton('visit','kingdoms',lkPanel(i,'lk-thumb','')+'<span><small>Lost Kingdoms</small>'+l[0]+'</span>','lk-jump')+
+    advButton('visit','discovery','<span><small>'+(k.ticket?'Finale ready':visit?'Rift discovery':'Tomorrow')+'</small>'+(k.ticket?'Bell Warden':lkMeet[k.found%7][0])+'</span>','lk-jump')+'</div>';
+}
+function lkTown(k){
+  return lkPanel(5,'lk-village',wakeGo('discovery','Dock')+wakeGo('companions','Belfry')+wakeGo('kingdoms','Sky pier'))+
+    lkWindow(k)+'<div class="adv-note">Tower seals · '+k.finals+' &nbsp; Kingdoms restored · '+Math.floor(k.step/3)+' / 5</div>';
+}
+function lkFriendsPage(a){
+  var k=lkRead(a),roster=adventurers(),id=roster.some(function(s){return s.id===lkCompanion;})?lkCompanion:lkId(a);
+  var p=k.bonds[id],def=lkFriends[wakeIds.indexOf(id)],level=lkLevel(p),limit=[3,10,25,50][level-1],partner=roster.find(function(s){return s.id!==id&&state.activeParty.includes(s.id);});
+  var unit={wins:'victories with a cast',cast:'casts',stop:'interrupts'}[def[1]];
+  var exchange=[
+    ['What if this road turns to ash?','Then we’ll leave tracks for the others.'],
+    ['Remember our first fight?','I remember the moment you turned back for me.'],
+    ['Will the tower still know us?','Let’s ring the bell and find out.'],
+    ['What did you see past the gate?','A village. They left a light on for us.']
+  ][(p.wins+p.loss+k.found)%4];
+  return '<div class="lk-grid">'+roster.map(function(s){return lkBtn('friend',s.id,adventurePortrait(s.id)+'<small>'+s.shortName+'</small>',s.id===id);}).join('')+'</div>'+
+    '<section class="adv-card"><div class="adv-kicker">Friendship '+level+' / 5 · '+(limit?p.xp+' / '+limit+' points':'Soulbound')+'</div>'+
+    '<h3>'+wakeName(id)+' · '+['Stranger','Traveller','Ally','Confidant','Soulbound'][level-1]+'</h3>'+
+    (limit?goalMeter(p.xp,limit):'')+'<p>'+p.wins+' wins · '+p.loss+' defeats together</p>'+
+    '<div class="lk-say">'+adventurePortrait(id)+'<p>“'+(partner?exchange[0]:def[5])+'”</p></div>'+
+    (partner?'<div class="lk-say">'+adventurePortrait(partner.id)+'<p>'+partner.shortName+' · “'+exchange[1]+'”</p></div>':'')+
+    lkBtn('favorite',id,k.favorite===id?'Remove from Rift header':'Show '+wakeName(id)+' in Rift header',true)+'</section>'+
+    '<section class="adv-card"><div class="adv-kicker">Personal quest</div><h3>'+def[0]+'</h3><p>'+p.quest+' / '+def[2]+' '+unit+' · '+def[3]+'</p>'+
+    (p.done?lkBtn('wear',id,p.wear?'Remove '+def[3]:'Wear '+def[3]):p.quest===def[2]?lkBtn('gift',id,'Claim '+def[3],true):goalMeter(p.quest,def[2]))+
+    '<p class="adv-note">Cast in a regular or kingdom battle and finish it. Earn 2 points for a win or 1 for a loss. Practice is excluded. Styles are cosmetic.</p>'+wakeGo('tales','Read Wisp stories')+'</section>';
+}
+var lkMoney=[
+ ['Comets','Replace a daily quest or buy lasting upgrades in the Comet shop.'],['Sigils','Earned from Rift bosses. Ascend to fight them again.'],
+ ['Lumen','Defeat Rift enemies to Empower Wisps.'],['Shards','Clear Rift encounters and spend in the Workshop.'],
+ ['Motes','Eligible Luminous kills pay at most once per 60 seconds, including offline time.'],
+ ['Prisms','Clear Rift 15 and Ascend. Spend on permanent Tree upgrades.'],
+ ['Sparks','Win the Daily Boss or dispatch crews. Evolve a Wisp.'],['Fragments','Win battles or send crews. Craft and temper artifacts.']
+];
+function lkLibrary(a){
+  var k=lkRead(a);
+  function entry(name,body){return '<article class="adv-card lk-entry"><h3>'+name+'</h3>'+body+'</article>';}
+  return '<label class="lk-search">Find a currency, Wisp, artifact or keepsake<input id="lk-search" type="search" maxlength="60" placeholder="Try Ember or Sparks"></label><p id="lk-empty" hidden>No matches. Try a shorter name.</p>'+
+    lkMoney.map(function(r){return entry(r[0],r[1]);}).join('')+
+    wakeIds.map(function(id,i){var p=k.bonds[id];return entry(wakeName(id),lkFriends[i][0]+' · '+lkFriends[i][3]+' · '+(p.done?'Owned':p.quest+' / '+lkFriends[i][2]));}).join('')+
+    lkLands.map(function(l,i){return entry(l[11],l[0]+' · '+(k.step>=3*i+3?'Owned · '+l[8+(k.route>>i&1)]:'Defeat '+l[2])+((k.secrets>>i&1)?'<p>'+l[10]+'</p>':''));}).join('')+
+    adventureArtifacts.map(function(t){return entry(t.name,(a.artifacts.includes(t.id)?'Owned':t.id==='fang'?'Clear Abyss 10':t.cost+' Fragments · Artifacts')+' · '+(t.desc||t.effect||'Equipment'));}).join('')+
+    trailPrizes.map(function(t,i){return entry(t[0],(trailRead(a).owned&(1<<i)?'Owned':'Locked')+' · '+(i<4?'Personal milestone':i<8?'Two-day expedition':i<12?'Moon crossing':'Personal challenge'));}).join('');
+}
+function lkSearch(input){
+  var term=input.value.trim().toLowerCase(),visible=0;
+  document.querySelectorAll('#adv-content .lk-entry').forEach(function(n){
+    n.hidden=n.textContent.toLowerCase().indexOf(term)<0;if(!n.hidden)visible++;
+  });
+  document.getElementById('lk-empty').hidden=!!visible;
+}
+
+// Kingdom battles share the regular cast engine. Route and finale receipts
+// deliberately bypass the currency, leaderboards and repeat-loot paths.
+function lkBattle(f){
+  var k=lkRead(state.adventure),i=Math.min(4,Math.floor(k.step/3)),guard=k.step%3===2;
+  var finale=f.mode==='chorus',drill=f.mode==='range',land=lkLands[i];
+  f.practice=true;f.king=true;f.step=k.step;f.ticket=k.ticket;f.region=finale?4:i;
+  f.label=drill?'Training arena':finale?'Weekly finale':land[0];
+  f.title=drill?['Shield drill','Healing drill','Burst drill'][lkDrill]:finale?'The Bell Warden':land[guard?2:1];
+  f.face=drill?'effigy':finale?'behemoth':(guard?['crystalstag','reefdragon','runegolem','templemoth','revenant']:['warden','abyssmedusa','shade','gargoyle','watcher'])[i];
+  var pick=k.route>>i&1,first=guard?[[2,1],[2,0],[1,2],[2,0],[0,1]][i][pick]:k.found?(k.last?0:2):i%3;
+  f.stances=drill?[lkDrill,lkDrill,lkDrill,lkDrill]:finale?[k.anthem,2,1-k.anthem,2]:[first,(first+1+i%2)%3,(first+2)%3,2];
+  f.boss=f.stances[0];f.limit=60;f.next=10;
+  f.max=f.hp=drill?1000000:finale?940:(guard?765:480)+i*118;
+  f.armor=!drill&&(guard||finale)?2:0;f.armored=false;
+  f.key=f.mode+i;
+  f.condition=(drill?'Practice only · no progression':finale?'Win a tower seal':guard?'Win the '+land[11]:'Open the crossroads')+
+    (f.armor?' · Break two armor plates with casts':'')+'. At 10, 22, 34 and 46s · '+f.stances.map(function(j){return ['shield','heal','expose'][j];}).join(' → ')+'.';
+}
+function lkValid(k,f){
+  if(f.mode==='range')return true;
+  if(f.mode==='chorus')return !!k.ticket&&k.ticket===f.ticket;
+  return f.mode==='crown'&&k.step===f.step&&f.step<15&&f.step%3!==1;
+}
+function lkSettle(f,won){
+  if(f.mode==='range'){f.result='Training complete';f.reward='No rewards spent or earned.';return;}
+  var saved=adventureWrite(function(a){
+    var k=lkEdit(a);
+    if(!lkValid(k,f))return false;
+    lkBond(k,f,won);
+    if(won){
+      if(f.mode==='chorus'){
+        if(k.ticket<k.week&&k.marks===3){k.ticket=k.week;k.anthem=k.nextAnthem;}else k.ticket=0;
+        k.finals++;
+      }else k.step++;
+    }
+    return true;
+  });
+  f.cleared=saved&&won;
+  f.reward=!saved?'Result not saved. Try again.':!won?'Retry for free. Your route is safe.':f.mode==='chorus'?'Tower seal earned':
+    f.step%3===2?lkLands[f.region][11]+' · Kingdom restored':'The road splits. Your choice awaits.';
+}
+function lkGroup(f){
+  var names=[];
+  f.teams.forEach(function(team){
+    worldPairs.forEach(function(pair,i){
+      if(team.includes(pair[0])&&team.includes(pair[1]))names.push(pair[2]+' · '+wakeName(pair[0])+' + '+wakeName(pair[1])+' · '+['bonus hit','4s boost','2s recharge','8s bloom'][i]);
+    });
+  });
+  return '<p class="adv-note lk-team">'+(names.length?names.join('<br>')+'<br>Link within 3s · 8s cooldown':'Try Ember with Gale or Tide with Stone to link casts.')+'</p>';
+}
+function lkKey(f){
+  return f.vault!==undefined?'v'+f.vault:f.mode==='trial'?'t'+f.race:
+    f.mode==='abyss'||(f.mode==='replay'&&!f.modified)?'a'+f.level:'';
+}
+function lkPoint(f){
+  if(!f.track)return;
+  // No extra simulation boundaries. Sample the first tick observed
+  // in each second and leave gaps empty when frames are delayed.
+  var at=Math.floor(f.elapsed);
+  if(at>63||f.track[at]!==undefined)return;
+  while(f.track.length<at)f.track.push(-1);
+  f.track.push(Math.round(100*f.hp/f.max));
+}
+function lkTrace(a,f,ms,old){
+  if(!f.track||!f.track.length||old&&ms>=old)return;
+  var k=lkEdit(a),key=lkKey(f);
+  k.traces=k.traces.filter(function(t){return t.key!==key;});
+  k.traces.unshift({key:key,ms:ms,points:f.track.slice()});k.traces.length=Math.min(20,k.traces.length);
+}
+function lkPace(f){
+  var at=Math.floor(f.elapsed),v=f.ghost.points[at];
+  if(v===undefined||v<0)return 'Record · '+rrTime(f.rival);
+  var gap=v-Math.round(100*f.hp/f.max);
+  return 'Rival pace · '+v+'% HP at '+at+'s · '+(gap===0?'level':Math.abs(gap)+' pts '+(gap>0?'ahead':'behind'));
+}
+function lkAnalysis(f){
+  var perfect=f.perfect||0;
+  var message=perfect?'Perfect timing ×'+perfect:'Cast within 1s of an attack for perfect timing.';
+  var stats=f.practice?'<br>Interrupts · '+f.interrupts+'<br>Missed heals · '+f.missed+'<br>Hits on exposed targets · '+f.burst:'';
+  return '<div class="lk-stat">'+message+stats+(f.reward.indexOf('not saved')===-1?f.lkNews||'':'')+'</div>';
+}
+function lkMenu(page,a){
+  if(page==='kingdoms')return lkCampaign(a);
+  if(page==='discovery')return lkDaily(a);
+  if(page==='companions')return lkFriendsPage(a);
+  if(page==='library')return lkLibrary(a);
+  return '';
+}
+function lkAction(key,id){
+  var k=lkRead(state.adventure);
+  lkReceipt='';
+  if(key==='battle'){
+    if(String(k.step)===id&&k.step<15&&k.step%3!==1)visitAdventure('crown');
+    return;
+  }
+  if(key==='land'&&/^[0-4]$/.test(id)&&k.step>=+id*3)lkView=+id;
+  else if(key==='friend'&&wakeIds.includes(id))lkCompanion=id;
+  else if(key==='drill'&&/^[0-2]$/.test(id)){
+    lkDrill=+id;visitAdventure('range');return;
+  }else if(key==='clock'){lkSaveClock();return;}
+  else return lkChange(key,id);
+  refreshAdventures();document.getElementById('adv-content').scrollTop=0;
+}
+function lkVictory(f){
+  var crown=f.king&&f.cleared;
+  if(!crown&&!(f.hp<=0&&!f.expired&&f.mode!=='dummy'&&f.mode!=='range'))return '';
+  var name=crown?(f.mode==='chorus'?'Tower seal':f.step%3===2?lkLands[f.region][11]:'Crossroads'):'';
+  var medal=crown?lkStamp(f.region):'<span class="lk-medal" style="color:#ffde9e">✦</span>';
+  return lkPanel(crown?f.region:Math.abs(f.boss)%5,'lk-finish','<div class="lk-foe" aria-hidden="true">'+wakeBossIcon(f)+'</div>'+medal+(name?'<b>'+name+'</b>':''));
+}
+function lkMark(a,id){
+  var p=a.kingdom&&a.kingdom.bonds[id],i=wakeIds.indexOf(id);
+  if(!p||!p.wear)return '';
+  return '<path fill="'+wakeTints[i]+'" stroke="#151626" stroke-width="1" d="'+
+    ['M3 42L0 22L17 39L23 56Z','M0 37Q21 27 9 53L3 48Z','M1 22L12 24L19 51L8 49Z','M0 42L14 12L9 39L19 49Z','M2 22Q29 36 11 52Q1 48 2 22Z','M8 16Q0 41 24 53Q-9 49 8 16Z','M2 18L9 33L17 21L11 41L20 50L4 43Z','M2 39L6 12L11 27L16 23L13 48Z'][i]+'"/>';
+}
+function lkPortrait(a,btn){
+  var id=a&&a.kingdom&&a.kingdom.favorite||'',icon=btn._lkIcon;
+  if(!id&&!icon)return;
+  if(!id)btn._lkIcon=null;
+  if(!id){if(icon){icon.remove();btn.classList.remove('lk-favorite');}return;}
+  if(!icon){icon=btn._lkIcon=document.createElement('span');icon.className='lk-fav';icon.setAttribute('aria-hidden','true');btn.insertBefore(icon,btn.firstChild);}
+  btn.classList.add('lk-favorite');
+  var key=[id,a.forms[id],a.kingdom.bonds[id].wear,worldState(a).skin,waking(a).frame,a.equipped[id],a.trail&&a.trail.worn].join('/');
+  if(icon.dataset.id!==key){icon.innerHTML=adventurePortrait(id);icon.dataset.id=key;}
+}
+function lkMotion(){
+  var a=state.adventure;
+  return !document.hidden&&!(a&&a.kingdom&&a.kingdom.saver)&&!worldState(a).still&&waking(a).quality&&
+    !(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+function lkPaint(field,f){
+  var enemy=field.querySelector('.aw-enemy,.aw-fight-art');
+  if(!enemy||!lkMotion())return;
+  if(field.dataset.round!==String(f.windows)){
+    field.dataset.round=f.windows;
+    if(f.windows&&enemy.animate)enemy.animate([{transform:'scale(1)'},{transform:'translateX(-22%) scale(1.14)'},{transform:'scale(1)'}],{duration:540});
+    if(f.windows)wakeSound(f.boss===1?6:f.boss===2?5:2);
+  }
+  setLiveAttribute(field,'data-warn',f.next-f.elapsed<=2&&f.next<f.limit?'yes':'no');
+  setLiveAttribute(field,'data-round',f.windows);
+  if(f.shot){
+    field.setAttribute('data-strike',f.shot.id);
+    field.style.setProperty('--lk-tone',wakeTints[wakeIds.indexOf(f.shot.id)]);
+    var arc=field.querySelector('.lk-arc');
+    if(arc&&arc.animate){
+      var fast=['gale','ember','aurora','void'].includes(f.shot.id);
+      arc.animate([{transform:'translateX(0) scale(.25)',opacity:0},{transform:'translateX(33%) translateY('+(fast?-20:12)+'px) scale(.83)',opacity:.95,offset:.46},{transform:'translateX(70%) scale(1)',opacity:0}],
+        {duration:fast?420:610,easing:'ease-out'});
+    }
+  }
+  if(f.shot&&f.shot.link>=0&&field.animate){
+    var team=field.querySelector('.aw-party');
+    if(team&&team.animate)team.animate([{transform:'translateX(0)'},{transform:'translateX(17%)'},{transform:'translateX(0)'}],{duration:480});
+  }
+}
+function lkClock(){
+  try{
+    var t=JSON.parse(localStorage.getItem('lf_reminder_clock'));
+    if(Array.isArray(t)&&t.length===7&&t.every(function(h){return Number.isInteger(h)&&h>=-1&&h<24;}))return t;
+  }catch(e){}
+  return [-1,-1,-1,-1,-1,-1,-1];
+}
+function lkClockUI(){
+  var t=lkClock();
+  return '<details class="lk-clock"><summary>Schedule & quiet hours</summary><p>Local time. Remind at the next selected hour after an event. Quiet hours delay delivery. Equal hours turn quiet time off.</p>'+
+    ['Quiet from','Quiet until'].concat(Object.keys(reminderNames).map(function(k){return reminderNames[k];})).map(function(name,i){
+      var html='<label>'+name+'<select id="lk-hour-'+i+'"><option value="-1">'+(i<2?'Off':'When ready')+'</option>';
+      for(var h=0;h<24;h++)html+='<option value="'+h+'"'+(t[i]===h?' selected':'')+'>'+('0'+h).slice(-2)+':00</option>';
+      return html+'</select></label>';
+    }).join('')+lkBtn('clock',0,'Save schedule',true)+'</details>';
+}
+function lkSaveClock(){
+  var t=lkClock().map(function(_,i){return Number(document.getElementById('lk-hour-'+i).value);});
+  if((t[0]<0)!==(t[1]<0)){showToast('Choose both quiet hours.');return;}
+  try{localStorage.setItem('lf_reminder_clock',JSON.stringify(t));showToast('Reminder times saved.');}
+  catch(e){showToast('Could not save this schedule.');}
+}
+function lkSchedule(result,t){
+  Object.keys(reminderNames).forEach(function(key,i){
+    if(!result[key]||t[i+2]<0)return;
+    var at=new Date(result[key]);at.setHours(t[i+2],0,0,0);
+    if(at.getTime()<result[key])at.setDate(at.getDate()+1);
+    result[key]=at.getTime();
+  });
+  if(t[0]>=0&&t[1]>=0&&t[0]!==t[1]){result.quietStart=t[0];result.quietEnd=t[1];}
+  return result;
+}
+function lkFade(clip,to){
+  if(clip._lkTimer)clearInterval(clip._lkTimer);
+  var start=clip.volume,n=0;
+  if(start===to)return;
+  clip._lkTimer=setInterval(function(){
+    n++;clip.volume=Math.min(1,Math.max(0,start+(to-start)*n/10));
+    if(n===10){clearInterval(clip._lkTimer);clip._lkTimer=null;if(!to)clip.pause();}
+  },40);
+}
+
+
 var trailPrizes=[
   ['First flame','#fcbb69'],['Bell keeper','#f5e996'],['High tide','#73d8ff'],['Astral','#b3a5ff'],
   ['Rose compass','#ff9ba7'],['Rime feather','#acefff'],['Moss lantern','#80edb7'],['Copper sail','#e89d72'],
@@ -18123,14 +18631,14 @@ function trailHome(a,lead,art,tile,count,ready,season,r){
     tile('goals',count?count+' to claim':'Daily & weekly')+tile('voyages',voyage)+
     tile('daily',a.dailyWin?'Won · Best '+a.dailyBest:adventureDailyBoss())+tile('weekly',a.stage+' / 20 · '+adventureWeeklyRule()),
     tile('abyss','Floor '+(r.floor+1)+' · Permanent')+tile('world','Co-op · Best '+a.worldBest)+
-    tile('dummy','Practice · 30 seconds')+tile('report','Damage & upgrade times'),
+    tile('dummy','Practice & drills')+tile('report','Damage & upgrade times'),
     tile('evolve',adventurers().length+' / 8 · 5 forms')+tile('artifacts',a.artifacts.length+' / '+adventureArtifacts.length+' acquired')+
     tile('collection','Memories & keepsakes')+tile('tales','Wisp friendships'),
     tile('town',worldSites[worldBuild(a)])+tile('event',worldSeasons[season][0]+' · '+r.events[season]+'/6')+
     tile('story',a.mystery?'The bell rings again':'The silent bell tower')+tile('journal','24h · 7d · 30d')
   ];
   var scout=t.trip?(t.trip.at<=adventureNow()?'Scout waiting':'Scout · '+trailTimer(t.trip.at)):'Start a two-day expedition';
-  return trailHero(a,lead,art)+
+  return trailHero(a,lead,art)+lkBanner(a)+
     advButton('visit','trail','<span><b>My journey</b><small>'+scout+'</small></span><strong>'+
       (trailReady(a)?'Ready':c && !c.claimed?c.count+' / '+c.goal:trailSky(adventureDay()).active?'Moon crossing':'Weekly')+' ›</strong>','pj-link')+
     wakeLanding()+(extra?'<details class="pj-pins"><summary>Other pins · '+rrPins(a).filter(function(k){return k.now>=k.goal;}).length+' ready across all goals</summary>'+extra+'</details>':'')+
@@ -18189,6 +18697,7 @@ function trailRival(a,f){
   return 0;
 }
 function trailPace(f){
+  if(f.ghost&&f.elapsed*1000<f.rival)return lkPace(f);
   var ms=Math.round(1000*f.elapsed);
   return ms>=f.rival?'Rival finished · '+rrTime(f.rival):
     'Rival pace · '+Math.floor(100*ms/f.rival)+'% · '+((f.rival-ms)/1000).toFixed(1)+'s left';
@@ -18365,6 +18874,7 @@ function wakeBadge(id,path){
   return '<path d="'+marks[path]+'" fill="'+wakeTints[wakeIds.indexOf(id)]+'" stroke="#ffedc5" stroke-width="1.5"/>';
 }
 function wakeBossTile(f){
+  if(f.face)return -1;
   if(f.vault!==undefined)return [1,5,0,9,2,6,8,3][f.vault];
   if(f.mode==='event')return f.index+4;
   if(f.mode==='world')return 9;
@@ -18425,15 +18935,18 @@ function wakeMix(){
   var w=waking(state.adventure),active=(adventurePage || rrStarted) && !gameMuted && !document.hidden;
   var fight=adventureBattleActive(),deep=fight || ['abyss','map','event','echo','world','beyond','trial','replay'].includes(adventurePage);
   var track=!adventurePage?trailRegion():deep?'depth':'hearth';
+  if(['kingdoms','crown','chorus'].includes(adventurePage))track=lkScores[adventurePage==='chorus'?4:lkIndex(lkRead(state.adventure))];
+  var fading=active&&w.music&&trailTrack&&track!==trailTrack;
   trailTrack=track;
-  ['rift','hearth','depth','grove','pjsea','pjfire','pjstars'].forEach(function(key){
+  ['rift','hearth','depth','grove','pjsea','pjfire','pjstars'].concat(lkScores).forEach(function(key){
     var volume=0;
     if(active && key==='grove' && !fight)volume=w.ambience*(adventurePage ? .052 : .03);
     if(active && key===track)volume=w.music*(adventurePage ? .135 : .095);
     var clip=wakePlaying[key];
-    if(!volume){if(clip && !clip.paused)clip.pause();return;}
+    if(!volume){if(clip&&!clip.paused){if(fading&&key!=='grove')lkFade(clip,0);else{clearInterval(clip._lkTimer);clip.pause();}}return;}
     if(!clip){clip=wakePlaying[key]=new Audio('branding/audio/'+key+'.mp3');clip.loop=true;}
-    clip.volume=volume;
+    if(fading&&key!=='grove'&&clip.paused){clip.volume=0;lkFade(clip,volume);}
+    else{clearInterval(clip._lkTimer);clip.volume=volume;}
     if(clip.paused){var play=clip.play();if(play)play.catch(function(){});}
   });
   if(!active || !w.effects || !adventurePage)wakeFX.forEach(function(c){c.pause();});
@@ -18460,14 +18973,16 @@ function gameMediaSettings(a){
     group('Music','music',levels,w.music)+group('Sound effects','effects',levels,w.effects)+group('Ambience','ambience',levels,w.ambience)+
     '<h3>Visuals</h3>'+group('Scene detail','quality',['Low','Medium','High'],w.quality)+
     group('Scene animations · FPS','fps',['30','60'],w.fps)+
+    group('Battery saver','saver',['Off','On'],a&&a.kingdom&&a.kingdom.saver?1:0)+
     group('Reduce motion','still',['Off','On'],a && worldState(a).still?1:0)+
-    '<p>Low detail removes weather and decorative motion. Your device may use a lower frame rate.</p>';
+    '<p>Battery saver pauses decorative motion without changing combat timing. Low detail removes weather and decorative motion. Your device may use a lower frame rate.</p>';
 }
 function setGameOption(key,value){
-  if(!['music','effects','ambience','quality','fps','still'].includes(key) || !Number.isInteger(value) || value<0)return false;
-  if(key==='fps'?![30,60].includes(value):value>(key==='quality'?2:key==='still'?1:4))return false;
+  if(!['music','effects','ambience','quality','fps','still','saver'].includes(key) || !Number.isInteger(value) || value<0)return false;
+  if(key==='fps'?![30,60].includes(value):value>(key==='quality'?2:(key==='still'||key==='saver')?1:4))return false;
   var ok=adventureWrite(function(a){
-    if(key==='still')worldWrite(a).still=!!value;
+    if(key==='saver')lkEdit(a).saver=!!value;
+    else if(key==='still')worldWrite(a).still=!!value;
     else wakeEdit(a)[key]=value;
     return true;
   });
@@ -18653,14 +19168,19 @@ function wakeMap(a){
 }
 var wakeMapStart=0;
 function wakePracticeReady(f){
+  if(f.king)return lkValid(lkRead(state.adventure),f);
   if(f.mode==='dummy')return true;
   if(f.vault!==undefined && (!rrLands[f.vault] || f.level!==rrWaypoints[f.vault+4][0]))return false;
   return f.level>0 && f.level<=worldState(state.adventure).floor &&
     (f.mode!=='trial'||(adventureWeek()===f.period && rrTrialFloor(state.adventure)===f.level));
 }
 function wakePracticePanel(f){
+  if(f.king)return !wakePracticeReady(f)?'<p>Visit the map for your current encounter.</p>'+wakeGo('kingdoms','Map'):
+    '<section class="adv-card">'+advFightHeader(f)+'<p>'+(f.mode==='range'?'60s':f.hp+' HP · 60s')+' · '+f.condition+'</p></section>';
+  if(f.mode==='dummy')return '<section class="adv-card">'+advFightHeader(f)+'<p>Test your squad for 30 seconds without rewards or progression. Try a 60s timing drill instead.</p><div class="aw-line">'+
+    ['Shield','Heal','Expose'].map(function(name,i){return lkBtn('drill',i,name);}).join('')+'</div></section>';
   if(!wakePracticeReady(f))return '<div class="adv-card">Clear this floor first.</div>';
-  return '<section class="adv-card">'+advFightHeader(f)+(f.rival?'<p class="pj-forecast">Race your best · '+rrTime(f.rival)+' · Follow the target pace.</p>':'')+'<p>'+(f.mode==='dummy'?'Test a squad for 30 seconds. No shields, regeneration, rewards or progression.':
+  return '<section class="adv-card">'+advFightHeader(f)+(f.rival?'<p class="pj-forecast">Race your best · '+rrTime(f.rival)+' · '+(f.ghost?'Recorded HP at each second.':'Follow the target pace.')+'</p>':'')+'<p>'+(f.mode==='dummy'?'Test a squad for 30 seconds. No shields, regeneration, rewards or progression.':
     f.condition+' · '+f.hp+' HP · '+f.limit+'s · '+advBosses[f.boss][2]+(f.armor?' Break '+f.armor+' armor plates.':'')+
     (f.vault!==undefined?' Win for the '+rrLands[f.vault][3]+' portrait frame. Best '+rrTime(waking(state.adventure).vaults[f.vault]):
       f.mode==='trial'?' First win of the week earns 2 Sparks. Record · '+rrTime(waking(state.adventure).times[f.race]):' Practice only. Original rules can improve your floor record.'))+'</p></section>';
@@ -18670,10 +19190,12 @@ function wakeLog(f,id){
 }
 function wakeBest(a,f){
   var w=wakeEdit(a),time=Math.max(1,Math.round(f.elapsed*1000));
+  lkTrace(a,f,time,w.records[f.level]);
   if(!w.records[f.level]||time<w.records[f.level])w.records[f.level]=time;
   if(Object.keys(w.records).length>1000)delete w.records[Object.keys(w.records)[0]];
 }
 function wakeSettle(f,won){
+  if(f.king){lkSettle(f,won);return;}
   if(f.mode==='dummy'){f.result='Training complete';f.reward='No rewards spent or earned.';return;}
   if(!won || (f.mode==='replay' && f.modified && f.vault===undefined)){f.reward='Practice · no progression';return;}
   var prize=false;
@@ -18682,6 +19204,7 @@ function wakeSettle(f,won){
     var w=wakeEdit(a),ms=Math.max(1,Math.round(f.elapsed*1000));
     if(f.vault!==undefined){
       var old=w.vaults[f.vault];
+      lkTrace(a,f,ms,old);
       prize=!old;
       w.vaults[f.vault]=old?Math.min(old,ms):ms;
       return true;
@@ -18690,6 +19213,7 @@ function wakeSettle(f,won){
     if(w.trialWeek>f.period)return false;
     if(w.trialWeek!==f.period){w.weeks++;w.trialFloor=f.level;w.trialWeek=f.period;w.trialTime=ms;a.sparks+=2;prize=true;}
     else w.trialTime=Math.min(w.trialTime,ms);
+    lkTrace(a,f,ms,w.times[f.race]);
     w.times[f.race]=Math.min(w.times[f.race]||60000,w.trialTime);
     return true;
   });
@@ -18723,9 +19247,9 @@ function wakeEnemy(f){
 }
 function wakeField(f){
   var z=f.vault!==undefined?rrLands[f.vault][5]:f.mode==='event'?[5,1,2,4][f.index]:f.level?wakeZone(f.level):f.boss;
-  return '<div id="aw-field" class="aw-view" aria-hidden="true" data-armor="'+(f.armor||0)+'" data-rage="'+!!f.enraged+'">'+wakeLandscape(z,true)+
+  return '<div id="aw-field" class="aw-view" aria-hidden="true" data-armor="'+(f.armor||0)+'" data-rage="'+!!f.enraged+'">'+(f.king?lkPanel(f.region,'lk-bg',''):wakeLandscape(z,true))+
     (f.mode==='event'?wakeWeather():'')+'<div class="aw-party">'+f.units.map(function(u){return adventurePortrait(u.id);}).join('')+'</div>'+
-    wakeEnemy(f)+'<div class="aw-shot"></div></div>';
+    wakeEnemy(f)+'<div class="lk-arc"></div><div class="aw-shot"></div></div>';
 }
 function wakePaint(f){
   var field=document.getElementById('aw-field');
@@ -18738,12 +19262,13 @@ function wakePaint(f){
     field.dataset.team=String(f.team);
     field.querySelector('.aw-party').innerHTML=f.units.map(function(u){return adventurePortrait(u.id);}).join('');
   }
+  lkPaint(field,f);
   if(!f.shot)return;
   var shot=f.shot;f.shot=null;
   var actor=field.querySelector('.aw-shot'),i=wakeIds.indexOf(shot.id);
   wakeSound(i);
   if(shot.link>=0)wakeSound(8);
-  if(worldState(state.adventure).still || !waking(state.adventure).quality || window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(!lkMotion())return;
   actor.style.color=wakeTints[i];actor.className='aw-shot';void actor.offsetWidth;
   actor.className='aw-shot aw-fx'+(shot.link>=0?shot.link:4);
   actor.textContent=shot.link>=0?['🌀','◈','◉','♜'][shot.link]:['✦','◒','◆','➶','❧','◉','✧','⬢'][i];
@@ -18771,6 +19296,8 @@ function wakeTown(a,tier,scene,faces){
     (w.notes.length?'<details><summary>Expedition journal</summary>'+w.notes.map(function(t){return '<p>'+adventureRoutes[t.route].name+' · '+adventureISO(t.day)+'</p>'+wakeQuote(t.wisp,3);}).join('')+'</details>':'');
 }
 function wakePages(page,a){
+  var special=lkMenu(page,a);
+  if(special)return (lkReceipt?'<div role="status" class="lk-prize">'+lkStamp(lkIndex(lkRead(a)))+lkReceipt+'</div>':'')+special;
   if(page==='trail')return trailPage(a);
   if(page==='tales')return rrStories(a);
   if(page==='beyond')return rrAtlas(a);
@@ -18783,10 +19310,10 @@ function wakeCeremony(id){
   if(!id)return '';
   var rank=state.adventure.forms[id];
   return '<section class="adv-card aw-ceremony"><div class="adv-kicker">Form '+(rank+1)+' · Awakened</div>'+
-    wakeFigure(id,rank-1)+wakeFigure(id,rank)+'<h3>'+adventureFormName(id)+'</h3>'+wakeButton('skip','','Continue')+'</section>';
+    lkPanel(Math.min(rank,4),'lk-ritual',wakeFigure(id,rank-1)+wakeFigure(id,rank))+'<h3>'+adventureFormName(id)+'</h3>'+wakeButton('skip','','Continue')+'</section>';
 }
 function wakeLanding(){
-  return '<nav class="aw-line aw-nav" aria-label="Adventure shortcuts">'+wakeGo('map','Map')+wakeGo('milestones','Pins')+wakeGo('profile','Profile')+'</nav>';
+  return '<nav class="aw-line aw-nav" aria-label="Adventure shortcuts">'+wakeGo('map','Map')+wakeGo('milestones','Pins')+wakeGo('profile','Profile')+wakeGo('companions','Bonds')+wakeGo('library','Guide')+'</nav>';
 }
 
 var advFight=null, advFightTimer=null;
@@ -18840,7 +19367,13 @@ function advPreparation(mode){
     regen:weekly?(rule===1?3:1.5):0,shield:false,heal:0,open:0,boost:0,bloom:0,event:''};
   worldEncounter(battle);
   wakePrepare(battle);
+  if(['chorus','crown','range'].includes(mode))lkBattle(battle);
   battle.rival=trailRival(state.adventure,battle);
+  if(lkKey(battle)){
+    battle.track=[];
+    var traces=state.adventure.kingdom&&state.adventure.kingdom.traces;
+    if(traces&&battle.rival)battle.ghost=traces.find(function(t){return t.key===lkKey(battle)&&t.ms===battle.rival;});
+  }
   return battle;
 }
 function advSamePeriod(f){
@@ -18871,6 +19404,7 @@ function advDeploy(f){
     if(set.indexOf('Deep')===0){u.hit*=1.08;u.dps*=1.08;}
   });
   f.dps=f.units.reduce(function(total,u){return total+u.dps;},0);
+  lkPoint(f);
 }
 function advMultiplier(f){
   return (f.boost>f.elapsed?1.5:1)*(f.open>f.elapsed?(f.boss===2?2:1.5):1);
@@ -18932,6 +19466,10 @@ function advCast(f,id){
   f.shot={id:id,link:-1};
   var row=wakeLog(f,id),link=worldLink(f,unit),factor=f.armor ? 0.5 : 1;
   row.casts++;row.ability+=hit*factor;f.linkPower+=link*factor;
+  if(interrupt)row.stops=(row.stops||0)+1;
+  if(f.lkAttack&&f.elapsed-f.lkAttack<=1&&(interrupt||f.open>f.elapsed)){
+    f.perfect=(f.perfect||0)+1;f.lkAttack=0;f.event+=' Perfect timing!';
+  }
   hit+=link;
   advDamage(f,hit);
   if(f.armor){f.armor=id==='stone' && unit.path===3?0:f.armor-1;if(!f.armor)f.event+=' Armor broken!';}
@@ -18962,6 +19500,7 @@ function advAdvance(f,seconds){
     });
     advDamage(f,damage);
     f.elapsed=until;
+    lkPoint(f);
     if(!f.hp || until>=f.limit)break;
     if(until===f.heal){
       f.hp=Math.min(f.max,f.hp+60);
@@ -18974,6 +19513,7 @@ function advAdvance(f,seconds){
         f.next=f.windows===3?Infinity:until+12;
       }else f.next+=15;
       f.windows++;
+      f.lkAttack=until;
       if(f.boss===1){f.heal=until+3;f.event='Healing! Cast to interrupt.';}
       else if(f.boss===2){f.open=until+5;f.event='Wings open! Double damage.';}
       else {f.shield=true;f.event='Shield up! Cast to break it.';}
@@ -19025,13 +19565,13 @@ function advFightSetup(f){
   if(world)html+=adventureWorldPanel();
   if(!f.size)return html+'<div class="adv-card">Recruit a Wisp to start.</div>';
   return html+'<div class="adv-card"><p class="adv-note">Tap to swap Wisps. Squad power is scaled to size. Evolution and artifacts still count.</p>'+
-    f.teams.map(function(ids,i){return advTeamPicker(f,ids,i);}).join('')+
+    f.teams.map(function(ids,i){return advTeamPicker(f,ids,i);}).join('')+lkGroup(f)+
     (ready?advFightButton('start',f.stage?'Start stage '+f.stage:'Start battle',true):
       '<p class="adv-note" role="status">Fill every slot'+(f.rule===3?' using '+Math.min(f.roster.length,6)+' different Wisps across both squads':'')+'.</p>')+
     '<div class="adv-note">Free retries · Tap abilities to attack</div></div>'+worldTeams(f);
 }
 function advFightStatus(f){
-  if(f.mode==='dummy')return 'Training · '+Math.round(f.max-f.hp)+' total damage';
+  if(f.mode==='dummy'||f.mode==='range')return 'Training · '+Math.round(f.max-f.hp)+' total damage';
   var t=f.elapsed,info=[];
   if(f.stances)info.push('Phase '+(f.windows+1)+'/5');
   if(f.armor)info.push('Armor ×'+f.armor);
@@ -19048,7 +19588,7 @@ function advFightStatus(f){
   return info.join(' · ');
 }
 function advFightNumbers(f){
-  if(f.mode==='dummy')return Math.ceil(f.limit-f.elapsed)+'s · '+((f.max-f.hp)/Math.max(.1,f.elapsed)).toFixed(1)+' DPS';
+  if(f.mode==='dummy'||f.mode==='range')return Math.ceil(f.limit-f.elapsed)+'s · '+((f.max-f.hp)/Math.max(.1,f.elapsed)).toFixed(1)+' DPS';
   return Math.ceil(f.limit-f.elapsed)+'s · '+Math.ceil(f.hp)+' HP'+(f.mode==='world'?' · '+advFightScore(f)+' pts':'');
 }
 function worldTimeline(f){
@@ -19079,13 +19619,14 @@ function adventureBattlePage(mode){
   var html='<div class="adv-card realm-boss realm-b'+f.boss+'">'+advFightHeader(f);
   if(f.phase==='done'){
     var advanced=f.stage && f.stage===state.adventure.stage;
+    html+=lkVictory(f);
     var label=f.expired?'New battle':f.deep && f.cleared?(f.mode==='event' && f.level===6?'Chapter complete':'Continue'):advanced?(f.stage===20?'Weekly results':'Next stage'):'Retry free';
     var finale=f.expired || f.mode==='dummy'?'':'<div aria-hidden="true" class="aw-outcome '+(f.hp<=0?'aw-win':'aw-loss')+'">'+
       f.units.map(function(u){return adventurePortrait(u.id);}).join('')+'</div>';
-    return html+finale+'<div class="adv-title" role="status">'+f.result+'</div><p>'+f.reward+'</p>'+trailResult(f)+rrRetry(f)+
+    return html+finale+'<div class="adv-title" role="status">'+f.result+'</div><p>'+f.reward+'</p>'+trailResult(f)+(f.mode==='range'?'':rrRetry(f))+
       (f.vault!==undefined?wakeGo('beyond','Return to Star atlas'):f.mode==='trial'?wakeGo('map','Race records'):'')+
-      (f.expired?'':(f.practice?'':worldRecap(f))+wakeReport(f)+wakeQuote(f.units[0].id,f.hp===0||f.mode==='dummy'?1:2))+'<div class="adv-row">'+
-      advFightButton('retry',label,true)+advFightButton('home','Adventures')+'</div></div>'+
+      (f.expired?'':(f.practice?'':worldRecap(f))+wakeReport(f)+lkAnalysis(f)+wakeQuote(f.units[0].id,f.hp===0||f.mode==='dummy'?1:2))+'<div class="adv-row">'+
+      (f.king&&f.cleared?wakeGo(f.mode==='chorus'?'discovery':'kingdoms','Continue'):advFightButton('retry',label,true))+advFightButton('home','Adventures')+'</div></div>'+
       (mode==='world' && !f.expired?adventureWorldPanel():'');
   }
   var paused=f.phase==='paused';
@@ -19321,12 +19862,12 @@ function refreshAdventures(){
   var back=document.getElementById('adv-back'),previous=trailStack[trailStack.length-1];
   back.hidden=p==='home';
   back.setAttribute('aria-label',advFight && advFight.phase==='running'?'Pause battle':'Back to '+adventureLabels[previous?previous.page:'home']);
-  box.classList.toggle('realm-still',!!worldState(a).still);
-  box.dataset.rate=waking(a).fps;box.dataset.detail=waking(a).quality;
+  box.classList.toggle('realm-still',!!worldState(a).still||!!(a.kingdom&&a.kingdom.saver));
+  box.dataset.rate=waking(a).fps;box.dataset.detail=a.kingdom&&a.kingdom.saver?0:waking(a).quality;
   wakeMix();
   box.innerHTML=wakePages(p,a)||(p==='home'?adventureHome():p==='goals'?journeyPage():p==='report'?teamReport():p==='voyages'?adventureExpeditions():
     ['town','journal','collection'].includes(p)?worldPage(p):
-    ['daily','weekly','world','event','abyss','echo','dummy','trial','replay'].includes(p)?adventureBattlePage(p):adventureForgePage(p));
+    ['daily','weekly','world','event','abyss','echo','dummy','trial','replay','crown','chorus','range'].includes(p)?adventureBattlePage(p):adventureForgePage(p));
   box.scrollTop=advFight && advFight.resetScroll?0:scroll;
   if(advFight)advFight.resetScroll=false;
   if(wasInside){
@@ -19346,6 +19887,8 @@ function visitAdventure(page,returning){
   }
   stopAdventureBattle();
   adventurePage=page;
+  lkReceipt='';
+  if(page==='kingdoms'&&!returning)lkView=-1;
   wakeCelebration='';wakeBook='';wakeMapStart=0;
   var a=ensureAdventureDate();
   if(page==='voyages')adventurePrepare(Math.max(0,adventureRoutes.findIndex(function(r,i){return !a.trips.some(function(t){return t.route===i;});})));
@@ -19373,11 +19916,13 @@ function adventureBadge(){
   var btn=document.getElementById('adventure-btn'),a=state.adventure;
   if(!btn)return;
   var ready=a?adventureReady(a).length:0;
+  lkPortrait(a,btn);
   var reward=a && a.dailyDay===adventureDay() && (journeyObjectives(a,false).ready || journeyObjectives(a,true).ready ||
     starPrizes.some(function(p){return !a.prizes.includes(p.at) && starProgress(a)>=p.at;}));
-  var available=ready || reward || a && trailReady(a) || !a || a.dailyDay!==adventureDay() || !a.dailyWin;
+  var discovery=a&&(!a.kingdom||lkReady(a.kingdom)||a.kingdom.ticket);
+  var available=discovery || ready || reward || a && trailReady(a) || !a || a.dailyDay!==adventureDay() || !a.dailyWin;
   btn.classList.toggle('adv-ready',!!available);
-  btn.setAttribute('aria-label','Adventures'+(ready?', '+ready+' expeditions ready':reward?', reward ready':available?', daily boss available':''));
+  btn.setAttribute('aria-label','Adventures'+(ready?', '+ready+' expeditions ready':reward?', reward ready':discovery?', discovery or finale ready':available?', daily boss available':''));
 }
 function adventureShortcut(id,done){
   var btn=document.getElementById(id);
@@ -19393,6 +19938,7 @@ var refreshAdventureClock=null;
 function setupAdventures(){
   var btn=document.getElementById('adventure-btn'),el=document.getElementById('adventure-overlay');
   if(!btn || !el)return;
+  el.addEventListener('input',function(e){if(e.target.id==='lk-search')lkSearch(e.target);});
   btn.onclick=function(){openAdventures();};
   document.addEventListener('visibilitychange',wakeMix);
   document.addEventListener('click',rrEnable);
@@ -19413,6 +19959,7 @@ function setupAdventures(){
         b.setAttribute('aria-pressed',String(i===trailTab));b.className=i===trailTab?'adv-primary':'adv-secondary';
       });
     }
+    else if(action.indexOf('lk-')===0)lkAction(action.slice(3),id);
     else if(action==='trail-scout'){trailScout=id;refreshAdventures();}
     else if(action.indexOf('trail-')===0)trailChange(action.slice(6),id);
     else if(action.indexOf('wake-')===0)wakeAction(action.slice(5),id);

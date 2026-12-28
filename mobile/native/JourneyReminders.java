@@ -10,6 +10,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
+import java.util.Calendar;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import com.getcapacitor.JSObject;
@@ -106,6 +107,30 @@ public class JourneyReminders extends Plugin {
         report(call, false);
     }
 
+    // Recheck local time on delivery as Android can defer an inexact alarm.
+    static long afterQuiet(long at, int start, int end) {
+        if (start < 0 || end < 0 || start > 23 || end > 23 || start == end) return at;
+        Calendar c = Calendar.getInstance();
+        c.setTimeInMillis(at);
+        int hour = c.get(Calendar.HOUR_OF_DAY);
+        boolean quiet = start < end ? hour >= start && hour < end : hour >= start || hour < end;
+        if (!quiet) return at;
+        if (hour >= end) c.add(Calendar.DATE, 1);
+        c.set(Calendar.HOUR_OF_DAY, end);
+        c.set(Calendar.MINUTE, 0);
+        c.set(Calendar.SECOND, 0);
+        c.set(Calendar.MILLISECOND, 0);
+        return c.getTimeInMillis();
+    }
+
+    private static void enqueue(Context c, int i, long at) {
+        AlarmManager alarms = (AlarmManager)c.getSystemService(Context.ALARM_SERVICE);
+        prefs(c).edit().putLong("at-" + KEYS[i], at).apply();
+        if (Build.VERSION.SDK_INT >= 23)
+            alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, alarm(c, i, at));
+        else alarms.set(AlarmManager.RTC_WAKEUP, at, alarm(c, i, at));
+    }
+
     @PluginMethod
     public void schedule(PluginCall call) {
         Context c = getContext();
@@ -115,16 +140,15 @@ public class JourneyReminders extends Plugin {
                 c.getSystemService(NotificationManager.class).createNotificationChannel(
                     new NotificationChannel(CHANNEL, "Adventure and Lab reminders", NotificationManager.IMPORTANCE_DEFAULT));
             }
-            AlarmManager alarms = (AlarmManager)c.getSystemService(Context.ALARM_SERVICE);
+            int start = call.getInt("quietStart", -1);
+            int end = call.getInt("quietEnd", -1);
+            prefs(c).edit().putInt("quietStart", start).putInt("quietEnd", end).apply();
             long now = System.currentTimeMillis();
             for (int i = 0; i < KEYS.length; i++) {
                 String key = KEYS[i];
                 Long at = call.getLong(key);
                 if (!prefs(c).getBoolean(key, false) || at == null || at <= now) continue;
-                prefs(c).edit().putLong("at-" + key, at).apply();
-                if (Build.VERSION.SDK_INT >= 23)
-                    alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, alarm(c, i, at));
-                else alarms.set(AlarmManager.RTC_WAKEUP, at, alarm(c, i, at));
+                enqueue(c, i, afterQuiet(at, start, end));
             }
         }
         call.resolve();
@@ -137,6 +161,12 @@ public class JourneyReminders extends Plugin {
             if (i < 0 || i >= KEYS.length || at <= 0 || System.currentTimeMillis() < at) return;
             SharedPreferences p = prefs(c);
             if (!p.getBoolean(KEYS[i], false) || p.getLong("at-" + KEYS[i], 0) != at || !allowed(c)) return;
+            long now = System.currentTimeMillis();
+            long permitted = afterQuiet(now, p.getInt("quietStart", -1), p.getInt("quietEnd", -1));
+            if (permitted > now) {
+                enqueue(c, i, permitted);
+                return;
+            }
             p.edit().remove("at-" + KEYS[i]).apply();
             Intent open = new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             PendingIntent tap = PendingIntent.getActivity(c, 2520 + i, open,
