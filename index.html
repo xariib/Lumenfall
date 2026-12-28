@@ -17682,8 +17682,9 @@ function wakeMix(){
   if(!active || !w.effects)wakeFX.forEach(function(c){c.pause();});
 }
 function wakeSound(i){
+  if(typeof Audio==='undefined' || gameMuted || !adventurePage || document.hidden)return;
   var value=waking(state.adventure).effects;
-  if(gameMuted || !adventurePage || !value || typeof Audio==='undefined' || document.hidden)return;
+  if(!value)return;
   if(wakeFX.length>=3)wakeFX.shift().pause();
   var clip=new Audio('branding/audio/cast'+i+'.mp3');
   clip.volume=.12*value;wakeFX.push(clip);
