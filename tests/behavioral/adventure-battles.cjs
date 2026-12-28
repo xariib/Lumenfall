@@ -18,9 +18,13 @@ const q = {
   adventureDay: () => day, adventureWeek: () => week,
   adventurers: () => roster.slice(0, count),
   adventureStats: () => ({ power: 1, passive: 1, charge: 1, ability: 1 }),
-  adventurePortrait: () => '', adventureWorldPanel: () => '[world]',
+  adventurePortrait: () => '', adventureWorldPanel: () => '[world]', advButton: () => '[action]',
   ensureAdventureDate() {}, refreshAdventures() {},
-  finishAdventureBattle(...args) { rewards.push(args); return 'Recorded'; },
+  finishAdventureBattle(mode,score,won,fight) {
+    assert.equal(fight.mode,mode);
+    rewards.push([mode,score,won]);
+    return 'Recorded';
+  },
   document: {hidden: false, getElementById: () => null},
   performance: {now: () => time},
   setInterval(fn) { assert.equal(timer, null); timer = fn; return 1; },
