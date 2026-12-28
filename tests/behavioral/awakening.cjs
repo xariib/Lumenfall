@@ -8,7 +8,8 @@ const engine=app(source.replace(marker,marker+`
   window.qa.aw={
     init:ensureAdventureDate, prep:advPreparation, deploy:advDeploy, finish:advFinishFight,
     cast:advCast, tick:advAdvance, ready:advTeamsReady, action:wakeAction, report:wakeReport,
-    picture:wakePortraitStyle, badge:wakeBadge, roster:wakeIds, zone:wakeZone, map:wakeMap,
+    picture:wakeFigure, portrait:adventurePortrait, original:wispPortrait, settings:gameMediaSettings,
+    option:setGameOption, landing:wakeLanding, badge:wakeBadge, roster:wakeIds, zone:wakeZone, map:wakeMap,
     realm:worldWrite, card:wakeProfileCard, book:wakeBookPage, town:worldBuild, normalize:wakeNormalize,
     replay:l=>{wakeRematch=l;return advPreparation('replay');}
   };`));
@@ -37,11 +38,30 @@ assert(!w.ready(w.prep('trial')));
 assert(!w.ready(w.replay(1)));
 const pictures=new Set(),badges=new Set();
 for(const id of w.roster){
-  for(let i=0;i<5;i++)pictures.add(w.picture(id,i));
+  const sp=q.spiritDefs().find(s=>s.id===id);
+  for(let rank=0;rank<5;rank++){
+    const form=w.picture(id,rank);
+    pictures.add(form);
+    assert(form.includes(w.original(sp,rank)));
+    assert(form.includes('<use href="#wisp-'+id+'"'));
+    data().forms[id]=rank;
+    for(const quality of [0,1,2]){
+      data().awake={quality};
+      assert.equal(w.portrait(id),form,'same portrait at every detail level');
+    }
+    delete data().awake;
+  }
+  delete data().forms[id];
   for(let i=1;i<=3;i++)badges.add(w.badge(id,i));
 }
 assert.equal(pictures.size,40);
 assert.equal(badges.size,24);
+assert.doesNotMatch(w.landing(),/options|Sound|FX/);
+assert.match(w.settings(null),/data-media="music" value="2" aria-pressed="true"/);
+assert.doesNotMatch(source,/Sound &(?:amp;)? FX|data-adv="wake-set"|Reduce Adventure motion/);
+for(const [key,value] of [['fps',59],['quality',3],['still',2],['effects',-1],['music',5],['ambience',2.4],['stars',1]]){
+  assert.equal(w.option(key,value),false);
+}
 assert.deepEqual([1,11,26,51,76,100,101].map(w.zone),[0,1,2,3,4,5,6]);
 const normalized=w.normalize({music:9,fps:90,quality:7,pins:['pair1','pair1','xyz'],notes:[{route:9,wisp:'ember',day:2}],
   records:{1:55},stars:['tide','tide',4,'evil']},data());
@@ -52,8 +72,8 @@ assert.deepEqual(clone(normalized.stars),['tide']);
 assert.equal(normalized.notes.length,0);
 for(const id of ['floor','tower','path','pair0'])w.action('pin',id);
 for(const id of ['ember','tide','stone','gale'])w.action('star',id);
-w.action('set','fps.30');
-w.action('set','music.2');
+w.option('fps',30);
+w.option('music',2);
 q.set(clone(q.get()));
 assert.deepEqual(clone(data().awake.pins),['floor','tower','path']);
 assert.equal(w.card(data()).stars.length,3);
@@ -64,7 +84,7 @@ const levels=w=>[w.music,w.effects,w.ambience];
 assert.deepEqual(levels(w.normalize({},data())),[2,2,1]);
 assert.deepEqual(levels(w.normalize({music:0,effects:0,ambience:0},data())),[2,2,1]);
 assert.deepEqual(levels(w.normalize({music:0,effects:3,ambience:0},data())),[0,3,0]);
-for(const key of ['music','effects','ambience'])w.action('set',key+'.0');
+for(const key of ['music','effects','ambience'])w.option(key,0);
 q.set(clone(q.get()));
 assert.deepEqual(levels(data().awake),[0,0,0],'explicit silence survives a reload');
 const before=clone(data());
@@ -132,17 +152,42 @@ function audioBoot(storage){
     document.getElementById=function(id){
       return id==='sound-switch'?button:id==='sound-state'?label:get(id);
     };
-    window.qa.audio={setup:setupGameSound,button:button,clips:clips,action:wakeAction,
+    window.qa.audio={setup:setupGameSound,button:button,clips:clips,option:setGameOption,
+      start:function(){rrStarted=true;wakeMix();},
       run:function(hidden){
         document.hidden=hidden;adventurePage='home';wakeMix();wakeSound(1);
       }};
   `),storage);
 }
+const fresh=audioBoot(),media=fresh.q.audio;
+media.setup();
+media.start();
+const rift=media.clips.find(c=>c.src.endsWith('rift.mp3'));
+assert(rift && !rift.paused);
+const originalVolume=rift.volume;
+assert(media.option('music',1));
+assert.equal(rift.volume,originalVolume/2);
+assert(media.option('ambience',0));
+assert(media.clips.find(c=>c.src.endsWith('grove.mp3')).paused);
+assert(media.option('effects',3));
+assert(media.clips.some(c=>c.src.endsWith('cast9.mp3')&&!c.paused));
+media.button.onclick();
+assert(media.option('effects',4));
+assert(media.clips.every(c=>c.paused));
+assert(media.option('still',1));
+assert(media.option('quality',0));
+fresh.fail(true,true);
+assert.equal(media.option('quality',2),false);
+fresh.fail(false,false);
+const saved=audioBoot(fresh.storage).q.get().adventure;
+assert.equal(saved.realm.still,true);
+assert.equal(saved.awake.quality,0);
+assert.deepEqual(levels(saved.awake),[1,4,0]);
 const first=audioBoot(),sound=first.q.audio;
 first.q.set(clone(q.get()));
-sound.action('set','music.3');
-sound.action('set','effects.2');
-sound.action('set','ambience.1');
+sound.option('music',3);
+sound.option('effects',2);
+sound.option('ambience',1);
 const savedMix=clone(first.q.get().adventure.awake);
 sound.setup();
 assert.equal(sound.button['aria-checked'],'true');

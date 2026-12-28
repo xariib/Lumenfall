@@ -86,9 +86,9 @@ In Adventures, **Map** shows upcoming floors and your last 1,000 recorded floor 
 
 Visit **Sanctuary** to open buildings, see returning crews or read the five latest expedition memories. The day and night scene follows local time. Collection shows unlocked Wisp forms. Artifacts lets you filter and compare equipment before choosing a recipe.
 
-From 0.2.257, **Settings → Game sound** is on by default. Switch it off to mute all channels on this device. **Adventures → Sound & FX** keeps your individual levels even while muted. Music and effects start at 50%, ambience at 25%. A 0.2.256 save with all three levels at zero receives these defaults once because that version also stored zeroes for untouched settings. Existing mixes with any nonzero channel are preserved. Hiding the game pauses audio.
+From 0.2.257, **Settings → Game sound** is on by default. Switch it off to mute all channels on this device. **Settings → Sound & visuals** controls music, sound effects and ambience across the whole game. You can adjust your mix even while muted. Music and effects start at 50%, ambience at 25%. A 0.2.256 save with all three levels at zero receives these defaults once because that version also stored zeroes for untouched settings. Existing mixes with any nonzero channel are preserved. Hiding the game pauses audio.
 
-The scene rate setting affects decorative animation only. Low detail uses vector art and removes weather and decorative motion. Reduced motion also follows the system setting.
+In 0.2.261, **Settings → Sound & visuals** also contains scene detail, animation rate and reduced motion. All eight Wisps use their original Rift portraits at every detail level, including Evolution and Collection. Crests mark the five forms and equipped relics keep their symbols. The scene rate setting affects decorative animation only. Low detail uses vector art and removes weather and decorative motion. Reduced motion also follows the system setting.
 
 Run `node tests/behavioral/awakening.cjs` for saves, practice, mastery and limits.
 
