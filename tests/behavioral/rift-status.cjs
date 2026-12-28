@@ -153,7 +153,11 @@ async function run(){
    await evaluate(control(order[0])+'.focus({preventScroll:true})');
    for(const selector of order.slice(1)){await key('Tab');assert(await evaluate('document.activeElement==='+control(selector)),'native Tab reaches '+selector);}
    for(const selector of order.slice(0,-1).reverse()){await key('Tab',true);assert(await evaluate('document.activeElement==='+control(selector)),'native Shift+Tab reaches '+selector);}
-   await evaluate(control(order[order.length-1])+'.focus({preventScroll:true})');await key('Tab');if(await evaluate('document.activeElement===document.body'))await key('Tab');assert(await evaluate('document.activeElement.id')==='settings-btn','native Tab returns to Settings after document boundary');
+   await evaluate(control(order[order.length-1])+'.focus({preventScroll:true})');await key('Tab');if(await evaluate('document.activeElement===document.body'))await key('Tab');
+   assert(await evaluate('document.activeElement.id')==='adventure-btn','native Tab reaches Adventures after document boundary');
+   await key('Space');assert(await evaluate('document.querySelector("#adventure-overlay").style.display')==='flex','Adventures opens from the keyboard');
+   await key('Escape');assert(await evaluate('document.activeElement.id')==='adventure-btn','Adventures restores focus');
+   await key('Tab');assert(await evaluate('document.activeElement.id')==='settings-btn','native Tab reaches Settings after Adventures');
    await key('Space');assert(await evaluate('document.querySelector("#settings-overlay").style.display')==='flex','Settings still opens');await key('Escape');assert(await evaluate('document.activeElement.id')==='settings-btn','Settings retains focus return');
    samples[samples.length-1].scroll=scroll;
   }
