@@ -1,6 +1,8 @@
 # Lumenfall — current delivery status
 
-[Android 0.2.255](https://github.com/xariib/Lumenfall/releases/tag/android-1000255) is live through Settings → App updates → Check for updates. This single upgrade from 0.2.252 adds Abyss descent, the Sanctuary, rotating chapters, Wisp paths, paired casts, artifact tempering and new Star Eater battles. Both save slots survived the automated upgrade. [Guide](project/ADVENTURES.md) · [Task](tasks/LIVING_WORLD_001.md) · [Release verification](qa/living-world-001/delivery.json)
+[Android 0.2.256](https://github.com/xariib/Lumenfall/releases/tag/android-1000256) is live through Settings → App updates → Check for updates. The Awakening adds illustrated scenes and Wisp forms, rematches, a weekly trial, training, profiles, extra pins and optional audio. Start in Adventures → Sound & FX to enable it. The automated upgrade from 0.2.255 retained both slots. [Guide](project/ADVENTURES.md) · [Task](tasks/AWAKENING_001.md) · [Release verification](qa/awakening-001/delivery.json)
+
+[Android 0.2.255](https://github.com/xariib/Lumenfall/releases/tag/android-1000255) combined the upgrades from 0.2.252 with Abyss descent, the Sanctuary, rotating chapters, Wisp paths, paired casts, artifact tempering and new Star Eater battles. Both save slots survived the automated upgrade. [Guide](project/ADVENTURES.md) · [Task](tasks/LIVING_WORLD_001.md) · [Release verification](qa/living-world-001/delivery.json)
 
 [Android 0.2.252](https://github.com/xariib/Lumenfall/releases/tag/android-1000252) introduced Goals & rewards. In Adventures → Goals & rewards, pin your next Wisp form or artifact and see when you can afford it. Claim milestones manually, try the weekend route or turn on optional reminders. The upgrade from 0.2.251 retained both save slots in Android automation. [Task](tasks/GOALS_REWARDS_001.md) · [Six-hour return](qa/goals-rewards-001/return.png) · [Release verification](qa/goals-rewards-001/delivery.json)
 
