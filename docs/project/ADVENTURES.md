@@ -86,8 +86,22 @@ In Adventures, **Map** shows upcoming floors and your last 1,000 recorded floor 
 
 Visit **Sanctuary** to open buildings, see returning crews or read the five latest expedition memories. The day and night scene follows local time. Collection shows unlocked Wisp forms. Artifacts lets you filter and compare equipment before choosing a recipe.
 
-From 0.2.257, **Settings → Game sound** is on by default. Switch it off to mute all channels on this device. **Adventures → Sound & FX** keeps your individual levels even while muted. Music and effects start at 50%, ambience at 25%. A 0.2.256 save with all three levels at zero receives these defaults once because that version also stored zeroes for untouched settings. Existing mixes with any nonzero channel are preserved. Leaving Adventures or hiding the game pauses audio.
+From 0.2.257, **Settings → Game sound** is on by default. Switch it off to mute all channels on this device. **Adventures → Sound & FX** keeps your individual levels even while muted. Music and effects start at 50%, ambience at 25%. A 0.2.256 save with all three levels at zero receives these defaults once because that version also stored zeroes for untouched settings. Existing mixes with any nonzero channel are preserved. Hiding the game pauses audio.
 
 The scene rate setting affects decorative animation only. Low detail uses vector art and removes weather and decorative motion. Reduced motion also follows the system setting.
 
 Run `node tests/behavioral/awakening.cjs` for saves, practice, mastery and limits.
+
+## The Return, Living Rift and Challenge · 0.2.260
+
+**Welcome back.** After time away, scroll through your main pin and up to three extra goals. Tap one for its next step or open the map to see the next unlock. You still choose when to collect rewards or spend anything. Finish any pending daily reward prompt or paused battle before following a shortcut.
+
+**Rift.** After your first interaction, music follows you between the Rift, Adventures and battles. The same sound switch controls all scenes. Each region has its own moving sky. Boss arrivals and extra cast effects follow the animation and reduced-motion preferences.
+
+**Sanctuary.** Check the restoration works to see what the next building needs. Each recruited Wisp has a story. Finish three paired casts in regular battles to open the second chapter. Ten paired casts and form 3 unlock the ending. The matching relic symbol appears on equipped Wisp portraits. Select an artifact to compare passive damage, cast damage and recharge bonuses, including tempering.
+
+**Map.** The weekly race rotates among cleared guardian floors 10, 20, 30, 50 and 100. The first victory fixes the course for that week. Race records compare the same floor and modifier. Existing weekly wins keep their floor 10 result. Your first winning week also unlocks the Sunburst frame. Retries can improve records without repeating the weekly payout. After a loss, the report estimates the extra damage per second needed and suggests a change to timing or equipment.
+
+**Star atlas.** Clear floors 125, 150, 175 and 200 to challenge the Index of Tides, Glass Gardener, Last Bellsmith and Meridian respectively. Their separate battles unlock Pearl, Jade, Ember and Zenith portrait frames. Open Collection to wear a frame or remove it. These challenges never consume or grant resources and do not advance the Abyss.
+
+Run `node tests/behavioral/return-rift.cjs` to exercise these features, including all four encounters and save rollback.
