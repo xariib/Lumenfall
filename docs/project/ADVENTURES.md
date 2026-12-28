@@ -6,6 +6,16 @@ Open **Adventures** in the top bar. The Rift continues while you play. Your firs
 
 The welcome screen offers a shortcut to a waiting reward, an affordable upgrade or a challenge. If there is a daily login reward, the shortcut appears on that card. The compass lights up for a new daily encounter or an expedition waiting to be collected.
 
+### Plan your next visit
+
+Open **Goals & rewards** and choose a Wisp form or an unlocked artifact recipe. Tap **Pin as goal**. The compass screen and welcome summary show what you have, what you need and how to get there. With 5 of 8 Sparks for Infernal Ember, a crew carrying 6 Sparks home in six hours makes that evolution possible tonight. Collect its reward and choose Evolve. Purchases and light changes remain manual.
+
+- Finish any two daily activities to claim 1 Spark. Choose a Daily Boss victory, a collected expedition, a Daily Quest claim or a manual Forge purchase or new paid Lab study.
+- Finish three weekly categories to claim 3 Sparks and 2 Fragments. The targets are three daily victories, four collected trips, three Daily Quest claims, two workshop actions or five stage clears.
+- Daily Quests in Deeds reset at local midnight. Adventure goals and bosses reset at UTC midnight. The weekly reset is Monday. Claim completed goals before their countdown ends. Missing a day never removes a form, artifact or pin.
+- In the Android app, **Goals & rewards → Phone reminders** lets you select crew returns, Lab completions and the next Daily Boss. Each category is off by default. Leaving schedules its next event. Returning clears pending reminders. These are local, approximate times. Reopen after restarting the phone to schedule again.
+- **Party damage** shows passive DPS by Wisp with casts and Support listed separately. Next Empower estimates hold current effects fixed. The light controls in Wisps → Upgrades compare both options against the current enemy.
+
 | Activity | Schedule | What carries over |
 | --- | --- | --- |
 | Expeditions | 2, 6, 12 or 24 hours | Shards, Motes, Fragments or Sparks respectively. Finished trips wait for collection without expiring. |
@@ -18,13 +28,17 @@ The welcome screen offers a shortcut to a waiting reward, an affordable upgrade 
 
 The roster follows unlocked Wisp recruitment. Up to three crews can travel at once. Each route accepts one crew and each Wisp can travel with one crew. Guides, crew size, equipment and forms change the displayed yield. Dispatch locks in that yield. Rift formations and Adventure battles can still use those Wisps.
 
+Each route remembers its last crew when those Wisps are free. **Collect & send again** credits the previous reward and sends the same crew at the displayed new yield in one save. Moonlit Isle opens on Saturday and Sunday UTC for four-hour Fragment trips. If it closes during the journey you can still collect.
+
 The Hollow King, Briar Queen and Glass Moth rotate daily. Weekly rules rotate between three Wisps, double enemy regeneration, abilities only and two squads. For smaller rosters, battles scale to available Wisps. Active combat pauses when the app is hidden. Leaving a fight or restarting ends the attempt without a charge. Fights crossing their UTC reset are free to restart.
 
 ## Saves and online play
 
 The optional `adventure` object in `index.html` goes through `normalizeAdventure`, the existing save transaction, recovery slot and backup export. No new login is required. Form and artifact bonuses apply to Adventures. Only expedition Shards and Motes enter the ordinary wallets. Returning to an older client can drop fields it does not recognize. Keep a backup before switching versions.
 
-The Star Eater uses asynchronous co-op. Players who joined the leaderboard can choose to share a hit. The server stores each profile’s best hit for each UTC day. It returns aggregate team progress and the caller’s own score. Sharing again can only raise that day’s result. Removing a profile removes its contributions. Scores come from the client and are capped at 1,000. The group milestone grants no currency.
+The Star Eater uses asynchronous co-op. Players who joined the leaderboard can choose to share a hit. The server stores each profile’s best hit for each UTC day. It returns aggregate team progress and the caller’s own score. Sharing again can only raise that day’s result. Removing a profile removes its contributions. Scores come from the client and are capped at 1,000.
+
+Your best damage each day adds to a personal weekly total. Once you reach 250 personal damage this week, you can also use the higher synced group score. The scores never stack. Check **World Boss → See group progress** to sync. Claim each threshold once per week. At 500 you get 1 Fragment, at 1,750 you get 1 Spark and 1 Fragment, and at 3,500 you get 2 Sparks and 2 Fragments. All three are available solo.
 
 The Android game and the gameplay test Site use separate realms. The leaderboard Worker requires the existing players schema followed by `services/leaderboard/drizzle/0001_world_boss.sql`. Run `node services/leaderboard/build.mjs` to stage the Worker and both migrations.
 
@@ -35,6 +49,7 @@ Run from the repository root with Node 24.
 ```sh
 node scripts/ci/validate_source.cjs
 node tests/behavioral/adventures.cjs
+node tests/behavioral/goals-rewards.cjs
 node tests/behavioral/adventure-battles.cjs
 node tests/behavioral/adventure-forge.cjs
 node tests/behavioral/world-boss.mjs

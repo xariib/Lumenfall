@@ -35,6 +35,7 @@ function configure(root = 'mobile/android') {
   for (const file of files) fs.writeFileSync(path.join(root, file), result[file]);
   fs.writeFileSync(path.join(java,'GameBackNavigation.java'),back);
   fs.writeFileSync(path.join(java,'MainActivity.java'),playActivity);
+  require('./install_journey_reminders.cjs')(main);
 }
 module.exports = {configure};
 if (require.main === module) configure(process.argv[2]);

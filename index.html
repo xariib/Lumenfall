@@ -2929,6 +2929,27 @@
 .adv-witness.is-locked .adv-portrait{opacity:.6}
 .adv-witness.is-locked b{color:var(--ink)}
 .adv-bell-answers button{display:block;width:100%;white-space:normal;margin-top:8px;min-height:44px}
+.goal-banner{background:linear-gradient(112deg,#183840 0%,#132038 62%,#211b35);border-color:#548d97}
+.goal-task{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;background:transparent;color:var(--ink);border:0;border-bottom:1px solid #ffffff19;border-radius:0;gap:12px;padding:10px 0;min-height:44px;font-size:.86rem}
+.goal-task b{white-space:nowrap;color:var(--ink-dim)}
+.goal-task.complete b,.goal-stat b{color:#8ce4cf}
+.goal-prize{border-top:1px solid #ffffff17;padding:6px 0}
+.goal-prize span,.goal-task span{flex:1;min-width:0;overflow-wrap:anywhere}
+.goal-recap{border-left:2px solid #79d6c6;background:#79d6c60c;padding:8px 10px;margin:12px 0;font-size:.82rem}
+.goal-recap b{color:#91ded3}
+.goal-stat{margin:14px 0}
+.goal-stat .adv-meter{margin:5px 0}
+.goal-stat .adv-meter span,.goal-banner .adv-meter span{background:linear-gradient(90deg,#579aa9,#99ead1)}
+.light-preview{font-size:.77rem;line-height:1.4;color:var(--ink-dim);overflow-wrap:anywhere;margin-top:6px}
+.adv-card .goal-prize button{flex:0 1 auto;min-width:76px;width:auto}
+#adv-content .goal-banner .adv-title{font-size:1.2rem}
+#adv-content button[data-adv=pin]{box-shadow:none}
+#adv-content button[data-adv=phone]{margin:0 0 10px}
+#adv-content .adv-grid [data-id=report]{grid-column:1/-1}
+#adv-content .goal-stat .adv-row b{margin-left:auto}
+#adv-content .goal-stat .adv-row{margin-bottom:6px}
+#adv-content .goal-banner .adv-row:first-child{margin-top:0}
+#adv-content .goal-banner .adv-row:last-child{margin-bottom:0}
 </style>
 <link rel="stylesheet" href="branding/art/gallery.css">
 </head>
@@ -9612,6 +9633,7 @@ function buyResearch(node){
     spendShards(plan.cost.shard);
     state.research[node.id]=Amount.add(state.research[node.id],plan.buyCount);
     trackDaily('research',plan.buyCount);
+    recordJourney('work');
   })) return false;
   renderResearch();
   updateBattleFast();
@@ -9789,6 +9811,7 @@ function startStudy(node,preferredSlot){
     }
     // Recalculate work after removing the replaced record. The transaction
     // rolls back the old paid record and wallet together if anything fails.
+    if(!getStudyStartPlan(node,preferredSlot).paused)recordJourney('work');
     if(!commitStudyStart(node,preferredSlot))throw Error('Study could not start');
     if(Number.isInteger(preferredSlot))state.studyQueue[node.id]=true;
   })) return false;
@@ -11256,6 +11279,8 @@ function refreshWispLight(group,id,force){
     });
   }
   setLiveText(group.querySelector('legend'),'Damage light · '+selected+' '+mult+'×');
+  var preview=group.querySelector('.light-preview');
+  if(preview)setLiveText(preview,lightComparison(SPIRITS.find(function(sp){return sp.id===id;}),simulationBuffMult(gameplayNowMs())));
 }
 function renderWispDamage(){
   if(!els['spirit-list']) return;
@@ -11501,7 +11526,7 @@ function arrangeWispCards(){
       group.innerHTML='<legend></legend><div class="wisp-light-options">'+
         WISP_LIGHTS[id].map(function(light){
           return '<label style="--light-color:'+LIGHT_TYPES[light].color+'"><input type="radio" name="wisp-light-'+id+'" data-wisp-light="'+id+'" value="'+light+'">'+lightLabelMarkup(light)+'</label>';
-        }).join('')+'</div>';
+        }).join('')+'</div><div class="light-preview"></div>';
       refreshWispLight(group,id,true);
       group.addEventListener('change',function(event){
         setWispLight(id,event.target.value);
@@ -12726,6 +12751,7 @@ function claimQuest(id,day){
   if(Amount.lt(progress,q.goal)) return false;
   if(!forgeCommitPaidMutation(function(){
     state.questClaimed[id]=true;
+    recordJourney('quest');
     state.comets=creditAmount(state.comets,q.reward.comets||0);
     if(q.reward.prisms) state.prisms=creditAmount(state.prisms,q.reward.prisms);
   }))return false;
@@ -16115,6 +16141,7 @@ function offlineReturnMessage(offline){
   }
   studies(offline.completedStudies,false);
   studies(offline.closedStudies,true);
+  html+=goalRecap();
   html += '<p class="welcome-cap">Up to 12 hours of combat rewards and automation. Lab research continues while resources last.</p>';
   return html;
 }
@@ -16167,16 +16194,324 @@ var adventureRoutes=[
   {name:'Forgotten Ruins',hours:2,item:'Shards',guides:['ember','gale'],art:'workshop/lab-expedition'},
   {name:'Crystal Caverns',hours:6,item:'Motes',guides:['tide','stone'],art:'rift-crystal'},
   {name:'The Abyss',hours:12,item:'Fragments',guides:['void','thorn'],art:'workshop/tree-prism-paths'},
-  {name:'Ancient Sanctuary',hours:24,item:'Sparks',guides:['aurora','titan'],art:'rift-sanctuary'}
+  {name:'Ancient Sanctuary',hours:24,item:'Sparks',guides:['aurora','titan'],art:'rift-sanctuary'},
+  {name:'Moonlit Isle',hours:4,item:'Fragments',guides:['tide','aurora'],art:'rift-crystal'}
 ];
 var adventurePage='', adventureRoute=0, adventureParty=[], adventureBridge=null;
-var adventureLabels={home:'Adventures',voyages:'Expeditions',daily:'Daily Boss',weekly:'Weekly Challenge',
+var adventureLabels={home:'Adventures',goals:'Goals & rewards',report:'Party damage',voyages:'Expeditions',daily:'Daily Boss',weekly:'Weekly Challenge',
   world:'World Boss',evolve:'Wisp Evolution',artifacts:'Artifacts',story:'Story'};
 function adventureNow(){return Math.max(Date.now(),state.offlineClockHighWaterMs||0);}
 function adventureDay(){return Math.floor(adventureNow()/86400000);}
 function adventureWeek(){var d=adventureDay();return d-(d+3)%7;}
 function adventureISO(d){return new Date(d*86400000).toISOString().slice(0,10);}
 function adventurers(){return SPIRITS.filter(function(sp){return wispRecruitmentUnlocked(sp,state);});}
+// Goals use the same UTC periods as Adventures. Only successful player actions
+// update counters. Their receipts live inside the original paid transaction.
+function journeyPeriod(raw){
+  raw=isPlainObject(raw)?raw:{};
+  var p={paid:raw.paid===true};
+  ['quest','trip','work','boss'].forEach(function(k){
+    p[k]=Number.isSafeInteger(raw[k]) && raw[k]>0?Math.min(raw[k],99):0;
+  });
+  return p;
+}
+function journeySave(a,raw){
+  a.today=journeyPeriod(raw.today);
+  a.week=journeyPeriod(raw.week);
+  a.personal=Number.isSafeInteger(raw.personal) && raw.personal>=0?Math.min(raw.personal,7000):0;
+  a.prizes=Array.isArray(raw.prizes)?[500,1750,3500].filter(function(n){return raw.prizes.includes(n);}):[];
+  a.crews={};
+  adventureRoutes.forEach(function(r,i){
+    var crew=raw.crews && raw.crews[i];
+    if(Array.isArray(crew) && crew.length && crew.length<=3 && crew.every(function(id,k){
+      return crew.indexOf(id)===k && SPIRITS.some(function(sp){return sp.id===id;});
+    }))a.crews[i]=crew.slice();
+  });
+  a.pin='';
+  if(typeof raw.pin==='string'){
+    var next=SPIRITS.find(function(sp){return raw.pin==='form-'+sp.id;});
+    var recipe=adventureArtifacts.find(function(item){return raw.pin==='item-'+item.id;});
+    if((next && a.forms[next.id]<4) || (recipe && !a.artifacts.includes(recipe.id) && (recipe.id!=='bell'||a.mystery)))a.pin=raw.pin;
+  }
+}
+function recordJourney(key){
+  var a=ensureAdventureDate();
+  if(a.dailyDay===adventureDay())a.today[key]=Math.min(99,a.today[key]+1);
+  if(a.weeklyWeek===adventureWeek())a.week[key]=Math.min(99,a.week[key]+1);
+}
+function journeyObjectives(a,weekly){
+  var p=weekly?a.week:a.today;
+  var rows=[
+    ['Win the Daily Boss',weekly?p.boss:(a.dailyWin?1:0),weekly?3:1,'daily'],
+    ['Collect expeditions',p.trip,weekly?4:1,'voyages'],
+    ['Claim Daily Quests',p.quest,weekly?3:1,'deeds'],
+    ['Buy a Forge level or begin Lab work',p.work,weekly?2:1,'research']
+  ];
+  if(weekly)rows.push(['Clear Weekly stages',a.stage,5,'weekly']);
+  var done=rows.filter(function(r){return r[1]>=r[2];}).length,need=weekly?3:2;
+  return {rows:rows,done:done,need:need,paid:p.paid,ready:!p.paid && done>=need,
+    reward:weekly?'3 Sparks + 2 Fragments':'1 Spark',key:(weekly?'w'+a.weeklyWeek:'d'+a.dailyDay)};
+}
+function journeyCollect(key){
+  var weekly=key.charAt(0)==='w',note='';
+  if(commitAdventure(function(a){
+    var plan=journeyObjectives(a,weekly);
+    if(!plan.ready || key!==plan.key || key!==(weekly?'w'+adventureWeek():'d'+adventureDay()))return false;
+    (weekly?a.week:a.today).paid=true;
+    a.sparks+=weekly?3:1;
+    if(weekly)a.fragments+=2;
+    note=plan.reward;
+  }))showToast('Collected · '+note);
+}
+var starPrizes=[{at:500,s:0,f:1},{at:1750,s:1,f:1},{at:3500,s:2,f:2}];
+function starProgress(a){
+  // Today's best can be present in both totals. Never add the totals together.
+  var online=adventureOnline;
+  var shared=online && adventureBridge && adventureBridge.joined() &&
+    online.week===adventureISO(adventureWeek()) && online.day===adventureISO(adventureDay())?online.total:0;
+  return a.personal>=250?Math.max(a.personal,shared):a.personal;
+}
+function starClaim(key){
+  var earned;
+  if(commitAdventure(function(a){
+    var prize=starPrizes.find(function(p){return key===a.weeklyWeek+'-'+p.at;});
+    if(!prize || a.weeklyWeek!==adventureWeek() || a.prizes.includes(prize.at) || starProgress(a)<prize.at)return false;
+    a.prizes.push(prize.at);a.sparks+=prize.s;a.fragments+=prize.f;earned=prize;
+  }))showToast('Star Eater · '+starPrizeText(earned));
+}
+function starPrizeText(p){
+  return (p.s?p.s+(p.s===1?' Spark + ':' Sparks + '):'')+p.f+(p.f===1?' Fragment':' Fragments');
+}
+function routeOpen(i){
+  return !!adventureRoutes[i] && (i!==4 || adventureDay()-adventureWeek()>=5);
+}
+function pinPlan(a,pin){
+  if(!pin)return null;
+  var w=adventurers().find(function(sp){return pin==='form-'+sp.id;});
+  var item=adventureArtifacts.find(function(it){return pin==='item-'+it.id;});
+  if(w && a.forms[w.id]<4){
+    var rank=a.forms[w.id];
+    return {name:adventureForms[w.id].names[rank+1],cost:adventureFormCosts[rank],have:a.sparks,unit:'Sparks',page:'evolve',id:w.id};
+  }
+  if(item && !a.artifacts.includes(item.id) && (item.id!=='bell'||a.mystery)){
+    return {name:item.name,cost:item.cost,have:a.fragments,unit:'Fragments',page:'artifacts'};
+  }
+  return null;
+}
+function toggleGoal(key){
+  var removed=false;
+  if(commitAdventure(function(a){
+    removed=a.pin===key;
+    if(!removed && !pinPlan(a,key))return false;
+    a.pin=removed?'':key;
+  }))showToast(removed?'Goal unpinned':'Goal pinned to Adventures');
+}
+function goalStep(a,p){
+  var left=p.cost-p.have,now=adventureNow(),sparks=p.unit==='Sparks';
+  if(left<=0)return [p.page,'Ready now',sparks?'Evolve':'Craft',p.id];
+  var trips=a.trips.filter(function(t){return adventureRoutes[t.route].item===p.unit;})
+    .sort(function(x,y){return adventureTripEnd(x)-adventureTripEnd(y);});
+  var due=left;
+  for(var i=0;i<trips.length;i++){
+    due-=trips[i].reward;
+    if(adventureTripEnd(trips[i])<=now){
+      return ['voyages','Collect your crew’s reward','View expeditions'];
+    }
+  }
+  if((sparks && journeyObjectives(a,false).ready)||journeyObjectives(a,true).ready)return ['goals','A milestone is ready','View reward'];
+  if(a.weeklyWeek===adventureWeek() && starPrizes.some(function(t){return (sparks?t.s:t.f) && !a.prizes.includes(t.at) && starProgress(a)>=t.at;}))
+    return ['world','A Star Eater reward is ready','View rewards'];
+  if(due<=0){
+    var covered=0;
+    for(var j=0;j<trips.length;j++){
+      covered+=trips[j].reward;
+      if(covered>=left)return ['voyages','Enough in '+waitText(adventureTripEnd(trips[j])-now)+' when your crew returns','View expeditions'];
+    }
+  }
+  if(!a.dailyWin)return ['daily','Win today for '+(sparks?'3 Sparks':'2 Fragments'),'Fight '+adventureDailyBoss()];
+  if(sparks && a.worldBest<250)return ['world','Reach 250 damage for 1 Spark','Fight the Star Eater'];
+  if(a.stage<20)return ['weekly','Each first clear gives 1 '+(sparks?'Spark':'Fragment'),'Play stage '+(a.stage+1)];
+  if(trips.length)return ['voyages','Your crew brings back '+(left-due)+' '+p.unit,'View expeditions'];
+  return ['voyages','Send a crew to '+adventureRoutes[sparks?3:2].name,'Plan expedition'];
+}
+function waitText(ms){
+  if(ms<60000)return Math.max(1,Math.ceil(ms/1000))+'s';
+  var mins=Math.max(1,Math.ceil(ms/60000)),h=Math.floor(mins/60);
+  return (h?Math.floor(h/24)?Math.floor(h/24)+'d '+h%24+'h ':h+'h ':'')+mins%60+'m';
+}
+function journeyClock(what){
+  var now=adventureNow(),date=new Date();
+  if(what==='local')return waitText(new Date(date.getFullYear(),date.getMonth(),date.getDate()+1).getTime()-date.getTime());
+  return waitText((what==='week'?adventureWeek()+7:adventureDay()+1)*86400000-now);
+}
+function journeyTimer(what){
+  return '<span data-reset-clock="'+what+'">'+journeyClock(what)+'</span>';
+}
+function goalLead(a){
+  if(!a)return null;
+  var p=pinPlan(a,a.pin);
+  if(!p)return null;
+  var step=goalStep(a,p);
+  return [step[0],p.name+' · '+Math.min(p.have,p.cost)+' / '+p.cost+' '+p.unit,step[1],step[3]];
+}
+
+function goalPinButton(a,key){
+  return advButton('pin',key,a.pin===key?'Unpin goal':a.pin?'Replace pinned goal':'Pin as goal','adv-secondary','aria-pressed="'+(a.pin===key)+'"');
+}
+function goalMeter(value,max){
+  return '<div class="adv-meter"><span style="width:'+Math.min(100,100*value/max)+'%"></span></div>';
+}
+function goalBanner(a){
+  var p=pinPlan(a,a.pin),step=p?goalStep(a,p):null;
+  var target=p?Math.max(0,p.cost-p.have):0;
+  if(!p)return '<div class="adv-card"><div class="adv-title">What are you saving for?</div>'+
+    '<p class="adv-note">Pin a form or artifact to see when you can afford it.</p><div class="adv-row">'+
+    advButton('visit','evolve','Choose a Wisp')+advButton('visit','artifacts','Choose an artifact')+'</div></div>';
+  return '<section class="adv-card goal-banner"><div class="adv-row">'+(p.id?adventurePortrait(p.id):'')+'<div><div class="adv-kicker">Pinned goal</div><div class="adv-title">'+p.name+'</div></div></div>'+
+    '<div class="adv-row"><strong>'+p.have+' / '+p.cost+' '+p.unit+'</strong><span class="adv-chip">'+(target?target+' left':'Ready')+'</span></div>'+
+    goalMeter(p.have,p.cost)+'<p class="adv-note" data-goal-step>'+step[1]+'</p><div class="adv-row">'+
+    advButton('lead','',step[2]+' ›','adv-primary')+goalPinButton(a,a.pin)+'</div></section>';
+}
+function journeyCard(a,weekly){
+  var plan=journeyObjectives(a,weekly);
+  return '<section class="adv-card"><div class="adv-row"><div class="adv-title">'+(weekly?'This week':'Today')+'</div>'+
+    '<span class="adv-chip">'+journeyTimer(weekly?'week':'day')+' left</span></div>'+
+    '<strong>Finish any '+plan.need+' · '+plan.reward+'</strong>'+goalMeter(plan.done,plan.need)+
+    plan.rows.map(function(r){
+      var done=r[1]>=r[2];
+      return advButton('activity',r[3],'<span>'+r[0]+'</span><b>'+(done?'✓ ': '')+Math.min(r[1],r[2])+' / '+r[2]+'</b>',
+        'goal-task'+(done?' complete':''),'');
+    }).join('')+advButton('milestone',plan.key,plan.paid?'Claimed':plan.ready?'Claim '+plan.reward:(plan.need-plan.done)+' more to unlock','adv-primary',plan.ready?'':'disabled')+'</section>';
+}
+function journeyPage(){
+  var a=state.adventure;
+  return (reminderPlugin?advButton('phone','','Phone reminders ↓','adv-secondary'):'')+goalBanner(a)+journeyCard(a,false)+journeyCard(a,true)+
+    '<div class="adv-card"><div class="adv-title">Reset times</div>'+
+    [['Daily Quests · local','local'],['Daily Boss & goals · UTC','day'],['Weekly goals & bosses · UTC','week']].map(function(pair){
+      return '<div class="adv-row">'+pair[0]+'<strong>'+journeyTimer(pair[1])+'</strong></div>';
+    }).join('')+'<p class="adv-note">Claim before reset. Missed days never erase your permanent progress. Workshop goals count manual purchases and new paid studies.</p></div>'+
+    reminderSettings();
+}
+function starRewards(a){
+  var score=starProgress(a);
+  return '<section class="adv-card"><div class="adv-row"><div class="adv-title">Star Eater rewards</div>'+journeyTimer('week')+' left</div>'+
+    '<div class="adv-note">Your daily bests this week · '+a.personal+'. At 250 personal damage, the higher of your total and the synced group total counts. Solo play earns the same prizes.</div>'+
+    goalMeter(score,3500)+'<strong>'+score+' / 3,500 damage</strong>'+
+    starPrizes.map(function(p){
+      var got=a.prizes.includes(p.at),ready=score>=p.at && !got;
+      return '<div class="adv-row goal-prize"><span>'+p.at+' · '+starPrizeText(p)+'</span>'+
+        advButton('prize',a.weeklyWeek+'-'+p.at,got?'Claimed':ready?'Claim':'Locked',ready?'adv-primary':'adv-secondary',ready?'':'disabled')+'</div>';
+    }).join('')+'</section>';
+}
+function goalRecap(){
+  var a=state.adventure?ensureAdventureDate():null,lines=[];
+  var ready=(state.questDay===todayStr()?state.questIds||[]:[]).filter(function(id){
+    var q=QUEST_POOL.find(function(v){return v.id===id;});
+    return q && !state.questClaimed[id] && Amount.ge(state.dailyStats[q.metric]||0,q.goal);
+  }).length;
+  if(ready)lines.push(ready+' Daily Quest reward'+(ready===1?'':'s')+' in Deeds · '+journeyClock('local')+' left');
+  if(a){
+    var n=adventureReady(a).length,lead=goalLead(a);
+    if(lead)lines.push(lead[1]+' · '+lead[2]);
+    if(n)lines.push(n+(n===1?' crew has returned':' crews have returned'));
+    if((a.dailyDay===adventureDay() && journeyObjectives(a,false).ready) ||
+       (a.weeklyWeek===adventureWeek() && journeyObjectives(a,true).ready))lines.push('Claim your milestone in Goals');
+  }
+  if(!lines.length && a && a.trips.length){
+    var first=adventureNextTrip(a);
+    lines.push(adventureRoutes[first.route].name+' returns in '+waitText(adventureTripEnd(first)-adventureNow()));
+  }
+  return lines.length?'<div class="goal-recap"><b>Next up</b><div>'+lines.join('</div><div>')+'</div></div>':'';
+}
+function lightComparison(sp,buff){
+  var level=state.spirits[sp.id]||0;
+  if(!level || state.activeParty.indexOf(sp.id)<0)return 'Add this Wisp to your party to preview damage.';
+  var weak=lightWeakness(state.depth),current=wispMatchup(sp.id,weak),base=Amount.div(chipEffectivePower(sp.id,buff),current);
+  return WISP_LIGHTS[sp.id].map(function(light){
+    var factor=!weak?1:light===weak?LIGHT_WEAK_MULT:light===LIGHT_TYPES[weak].resist?LIGHT_RESIST_MULT:1;
+    return light+' '+formatRiftNumber(Amount.mul(base,factor));
+  }).join(' · ')+' passive DPS';
+}
+function teamReport(){
+  var buff=simulationBuffMult(gameplayNowMs()),total=idleDps(buff);
+  var html=state.activeParty.map(function(id){
+    var sp=SPIRITS.find(function(v){return v.id===id;});
+    if(!sp || !state.spirits[id])return '';
+    var dmg=chipEffectivePower(id,buff),share=Amount.gt(total,0)?Math.min(100,Math.max(0,Amount.ratio(dmg,total)*100)):0;
+    var cast=Amount.mul(abilityBurstDamage(sp,state.depth),currentWispDamageFactor(state.depth));
+    var level=state.spirits[id],next=level<10000?Amount.mul(dmg,Amount.ratio(wispPower(sp,level+1),wispPower(sp,level))):null;
+    var lines=[];
+    if(Amount.gt(cast,0))lines.push(formatRiftNumber(cast)+' damage per cast');
+    if(sp.abilityType==='support'){
+      var effect=supportAbilityProfile(sp);
+      lines.push('Support ×'+Number(effect.strength.toFixed(2))+' for '+(effect.durationMs/1000)+'s');
+    }
+    if(!lines.length)lines.push(sp.abilityName);
+    return '<div class="goal-stat"><div class="adv-row">'+adventurePortrait(id)+'<strong>'+sp.shortName+'</strong><b>'+share.toFixed(1)+'%</b></div>'+
+      goalMeter(share,100)+'<div class="adv-note">'+formatRiftNumber(dmg)+' DPS'+(next!==null?' → '+formatRiftNumber(next)+' with next Empower':' · Max level')+'<br>'+lines.join(' · ')+'</div></div>';
+  }).join('');
+  return '<div class="adv-card"><div class="adv-title">Rift '+formatNum(state.depth)+' · '+formatRiftNumber(total)+' DPS</div>'+
+    '<p class="adv-note">Share of current passive damage. Abilities and Guardian taps are separate. Empower previews keep current effects fixed. Change lights in Wisps → Upgrades.</p>'+html+'</div>';
+}
+
+// Preferences stay on this device. Leaving the game schedules at most the
+// next event in each opted-in category. Returning cancels outstanding alarms.
+var reminderPlugin=null,reminderBusy=false,reminderNote='',reminderPrefs={};
+var reminderNames={trip:'Expedition returns',lab:'Lab project finishes',boss:'New Daily Boss'};
+function reminderDates(now){
+  var result={boss:(adventureDay()+1)*86400000};
+  function consider(key,at){
+    if(Number.isFinite(at) && at>now && (!result[key] || at<result[key]))result[key]=Math.ceil(at);
+  }
+  if(state.adventure)state.adventure.trips.forEach(function(t){consider('trip',adventureTripEnd(t));});
+  state.activeStudies.forEach(function(study){consider('lab',now+studyCompletionSeconds(study,now)*1000);});
+  return result;
+}
+function reminderSettings(){
+  if(!reminderPlugin)return '<p class="adv-note">Optional reminders are available in the Android app.</p>';
+  return '<section class="adv-card"><div class="adv-title">Phone reminders</div>'+
+    '<p class="adv-note">Choose what to hear about while away. One reminder per type until you return. Android may delay delivery.</p>'+
+    Object.keys(reminderNames).map(function(k){
+      return advButton('remind',k,reminderNames[k]+' · '+(reminderPrefs[k]?'On':'Off'),'goal-task',
+        'aria-pressed="'+!!reminderPrefs[k]+'"'+(reminderBusy?' disabled':''));
+    }).join('')+'<div role="status" class="adv-note">'+reminderNote+'</div></section>';
+}
+function reminderSync(method,options){
+  if(!reminderPlugin)return;
+  return Promise.resolve().then(function(){return reminderPlugin[method](options||{});}).then(function(info){
+    if(info && method!=='schedule'){
+      reminderPrefs=info;
+      reminderNote=info.blocked?'Allow notifications in Android settings to receive reminders.':'';
+    }
+  }).catch(function(){reminderNote='Could not update reminders. Open Android notification settings.';});
+}
+function changeReminder(id){
+  if(!reminderPlugin || reminderBusy || !Object.prototype.hasOwnProperty.call(reminderNames,id))return;
+  reminderBusy=true;
+  reminderSync('choose',{key:id,enabled:!reminderPrefs[id]}).then(function(){
+    reminderBusy=false;
+    if(adventurePage==='goals')refreshAdventures();
+  });
+}
+function setupReminders(){
+  var cap=window.Capacitor;
+  if(!cap || !cap.isPluginAvailable || !cap.isPluginAvailable('JourneyReminders'))return;
+  // Some hosts expose only the updater. Optional reminders must never block startup.
+  var plugin=cap.Plugins && cap.Plugins.JourneyReminders;
+  if(!plugin && typeof cap.registerPlugin==='function')plugin=cap.registerPlugin('JourneyReminders');
+  if(!plugin || !['choose','resume','schedule'].every(function(key){return typeof plugin[key]==='function';}))return;
+  reminderPlugin=plugin;
+  function resume(){
+    reminderSync('resume').then(function(){if(adventurePage==='goals' && !document.hidden)refreshAdventures();});
+  }
+  resume();
+  document.addEventListener('visibilitychange',function(){
+    if(!document.hidden)resume();
+    else if(!offlineCatchup && !offlinePending && Object.keys(reminderNames).some(function(k){return reminderPrefs[k];}))
+      reminderSync('schedule',reminderDates(Date.now()));
+  });
+}
+
 function normalizeAdventure(raw){
   function count(n,max){return Number.isSafeInteger(n) && n>=0 ? Math.min(n,max||Number.MAX_SAFE_INTEGER) : 0;}
   function stamp(n){return Number.isSafeInteger(n) && n>=0 && n<100000000 ? n : -1;}
@@ -16205,12 +16540,13 @@ function normalizeAdventure(raw){
     busy=busy.concat(trip.party);
     a.trips.push({start:trip.start,route:trip.route,party:trip.party.slice(),reward:reward});
   });
+  journeySave(a,raw);
   return a;
 }
 function ensureAdventureDate(){
   var a=state.adventure || (state.adventure=normalizeAdventure({})),day=adventureDay(),week=adventureWeek();
-  if(day>a.dailyDay){a.dailyDay=day;a.dailyBest=0;a.dailyWin=false;}
-  if(week>a.weeklyWeek){a.weeklyWeek=week;a.stage=0;}
+  if(day>a.dailyDay){a.dailyDay=day;a.dailyBest=0;a.dailyWin=false;a.today=journeyPeriod();}
+  if(week>a.weeklyWeek){a.weeklyWeek=week;a.stage=0;a.week=journeyPeriod();a.personal=0;a.prizes=[];}
   if(day>a.worldDay){a.worldDay=day;a.worldBest=0;}
   return a;
 }
@@ -16235,6 +16571,7 @@ function finishAdventureBattle(mode,score,won){
       a.dailyBest=Math.max(a.dailyBest,score);
       if(won && !a.dailyWin){
         a.dailyWin=true;a.victories++;a.sparks+=3;a.fragments+=2;
+      recordJourney('boss');
         note='+3 Sparks · +2 Fragments. Spend them in Adventures.';
       }else if(a.dailyWin)note='Daily reward collected. Best score: '+a.dailyBest+'.';
     }else if(mode==='weekly' && prev.weeklyWeek===a.weeklyWeek && prev.stage===a.stage && a.stage<20){
@@ -16245,6 +16582,7 @@ function finishAdventureBattle(mode,score,won){
     }else if(mode==='world' && prev.worldDay===a.worldDay && score<=1000){
       if(score>=250 && a.worldBest<250){a.sparks++;note='+1 Spark for reaching 250.';}
       else note=score<250?'Reach 250 for a Spark.':'Your daily Spark is already collected.';
+      if(a.weeklyWeek===adventureWeek())a.personal=Math.min(7000,a.personal+Math.max(0,score-a.worldBest));
       a.worldBest=Math.max(a.worldBest,score);
     }else return false;
   });
@@ -16271,7 +16609,9 @@ function adventureFree(){
 function adventurePrepare(route){
   var free=adventureFree(),guide=free.find(function(sp){return adventureRoutes[route].guides.includes(sp.id);})||free[0];
   adventureRoute=route;
-  adventureParty=guide?[guide.id]:[];
+  var remembered=state.adventure.crews[route];
+  adventureParty=remembered && remembered.every(function(id){return free.some(function(sp){return sp.id===id;});})?
+    remembered.slice():guide?[guide.id]:[];
 }
 function adventureYield(route,party){
   var r=adventureRoutes[route],bonus=0;
@@ -16280,19 +16620,20 @@ function adventureYield(route,party){
     bonus+=10+(r.guides.includes(id)?25:0)+Math.round((stats.power+stats.passive+stats.ability+stats.charge-4)*20);
   });
   var base=route===0 ? Amount.mul(120,Amount.max(1,shardRewardFor(state.maxDepthEver,false))) :
-    route===1 ? 12*motesDropFor(state.maxDepthEver) : route===2 ? 4 : 5;
+    route===1 ? 12*motesDropFor(state.maxDepthEver) : route===2 ? 4 : route===4 ? 2 : 5;
   return {bonus:bonus,reward:Amount.round(Amount.mul(base,1+bonus/100),'round')};
 }
 function launchAdventure(){
   var party=adventureParty.slice(), route=adventureRoute;
   if(commitAdventure(function(a){
     var free=adventureFree().map(function(sp){return sp.id;});
-    if(!party.length || party.length>3 || !party.every(function(id,i){return free.includes(id) && party.indexOf(id)===i;}) ||
+    if(!routeOpen(route) || !party.length || party.length>3 || !party.every(function(id,i){return free.includes(id) && party.indexOf(id)===i;}) ||
        a.trips.length>=3 || a.trips.some(function(t){return t.route===route;}))return false;
+    a.crews[route]=party.slice();
     a.trips.push({route:route,start:adventureNow(),party:party,reward:adventureYield(route,party).reward});
   }))showToast('Expedition started · '+adventureRoutes[route].name);
 }
-function claimAdventure(id){
+function claimAdventure(id,again){
   var result='';
   if(commitAdventure(function(a){
     var i=a.trips.findIndex(function(t){return String(t.start)+'-'+t.route===id;});
@@ -16300,10 +16641,17 @@ function claimAdventure(id){
     var trip=a.trips.splice(i,1)[0],r=adventureRoutes[trip.route];
     if(trip.route===0)state.shards=creditAmount(state.shards,trip.reward);
     if(trip.route===1)state.motes=creditAmount(state.motes,trip.reward);
-    if(trip.route===2)a.fragments+=trip.reward;
+    if(r.item==='Fragments')a.fragments+=trip.reward;
     if(trip.route===3)a.sparks+=trip.reward;
     a.voyages++;
-    result='+'+formatNum(trip.reward)+' '+r.item+' · '+r.name;
+    a.crews[trip.route]=trip.party.slice();
+    recordJourney('trip');
+    if(again){
+      var free=adventureFree();
+      if(!routeOpen(trip.route) || !trip.party.every(function(id){return free.some(function(sp){return sp.id===id;});}))return false;
+      a.trips.push({start:adventureNow(),route:trip.route,party:trip.party.slice(),reward:adventureYield(trip.route,trip.party).reward});
+    }
+    result='+'+formatNum(trip.reward)+' '+r.item+' · '+r.name+(again?' · Sent again':'');
   }))showToast(result);
 }
 
@@ -16466,7 +16814,7 @@ function adventureEvolutionPanel(sp) {
     '<div class="adv-growth">' + growth('Passive damage', form.passive) +
     growth('Ability damage', form.ability) + growth('Recharge speed', form.charge) + '</div>' +
     (cost ? '<div class="adv-row">' + adventureForgePrice(a.sparks, cost, 'Sparks') +
-      adventureForgeButton('evolve',id + '.' + rank,'Evolve ' + sp.shortName, a.sparks < cost) + '</div>' : '') +
+      adventureForgeButton('evolve',id + '.' + rank,'Evolve ' + sp.shortName, a.sparks < cost) + '</div>' + goalPinButton(a,'form-'+id) : '') +
     '<div class="adv-note">Form bonuses apply in Adventures and survive Ascension. Earn Sparks from bosses and expeditions.</div>' +
     (rank ? '<details class="adv-memories"><summary>Earlier memories (' + rank + ')</summary>' + memories + '</details>' : '') +
     '</section>';
@@ -16486,7 +16834,7 @@ function adventureArtifactPanel(sp) {
         adventureForgeButton('story','','See clues',false,true);
     } else if(!owned) {
       action = adventureForgePrice(a.fragments,item.cost,'Fragments') +
-        adventureForgeButton('make',item.id,'Craft ' + item.name,a.fragments < item.cost);
+        adventureForgeButton('make',item.id,'Craft ' + item.name,a.fragments < item.cost) + goalPinButton(a,'item-'+item.id);
     } else if(holder && holder.id === sp.id) {
       action = adventureForgeButton('remove',pair,'Unequip from ' + sp.shortName,false,true);
     } else {
@@ -16574,6 +16922,7 @@ function adventureForgeAction(action, id) {
       if(a.artifacts.indexOf(item.id) >= 0 || a.fragments < item.cost || (item.id === 'bell' && !a.mystery)) return false;
       a.fragments -= item.cost;
       a.artifacts.push(item.id);
+      if(a.pin==='item-'+item.id)a.pin='';
       return true;
     });
     return;
@@ -16585,6 +16934,7 @@ function adventureForgeAction(action, id) {
       if(pair[1] !== String(rank) || !cost || a.sparks < cost) return false;
       a.sparks -= cost;
       a.forms[target] = rank + 1;
+      if(a.pin==='form-'+target)a.pin='';
       return true;
     });
   } else if(item && (action === 'craft-equip' || action === 'craft-remove')) {
@@ -16921,8 +17271,10 @@ function adventureNextTrip(a){
   return a.trips.slice().sort(function(x,y){return adventureTripEnd(x)-adventureTripEnd(y);})[0];
 }
 function adventureLead(){
-  var a=state.adventure, now=adventureNow();
+  var a=state.adventure?ensureAdventureDate():null, now=adventureNow();
   if(a){
+    var pinned=goalLead(a);
+    if(pinned)return pinned;
     var ready=adventureReady(a);
     if(ready.length)return ['voyages',adventureRoutes[ready[0].route].name,'Collect '+formatNum(ready[0].reward)+' '+adventureRoutes[ready[0].route].item];
     var next=adventurers().find(function(sp){var n=adventureFormCost(sp.id);return n && a.sparks>=n;});
@@ -16936,7 +17288,7 @@ function adventureLead(){
       if(a.worldDay!==adventureDay() || a.worldBest<250)return ['world','The Star Eater','Earn a Spark at 250 points'];
       if(a.trips.length){
         var t=adventureNextTrip(a);
-        return ['voyages',adventureRoutes[t.route].name,'Returns in '+fmtDuration((adventureTripEnd(t)-now)/1000)];
+        return ['voyages',adventureRoutes[t.route].name,'Returns in '+waitText(adventureTripEnd(t)-now)];
       }
       return ['story','The bell tower','Read the clues'];
     }
@@ -16945,41 +17297,44 @@ function adventureLead(){
 }
 function adventureHome(){
   var a=state.adventure, lead=adventureLead(),ready=adventureReady(a).length;
-  var art={daily:'workshop/forge-boss-craft',weekly:'workshop/tree-prism-paths',world:'workshop/forge-resonance',
+  var art={goals:'deeds',report:'formation',daily:'workshop/forge-boss-craft',weekly:'workshop/tree-prism-paths',world:'workshop/forge-resonance',
     voyages:'workshop/lab-expedition',evolve:'workshop/lab-wisp-fundamentals',artifacts:'relics',story:'journal'};
   function tile(id,info){
     return advButton('visit',id,'<img alt="" src="branding/art/'+art[id]+'.webp"><span><strong>'+adventureLabels[id]+'</strong><small>'+info+'</small></span>','adv-tile');
   }
-  return '<div class="adv-feature" style="background-image:linear-gradient(90deg,#0c1024 0%,rgba(12,16,36,.87) 38%,rgba(12,16,36,.12)),url(branding/art/'+art[lead[0]]+'.webp)">'+
-    '<div class="adv-kicker">'+adventureLabels[lead[0]]+'</div><h3>'+lead[1]+'</h3>'+advButton('lead','',lead[2]+' ›','adv-primary')+'</div>'+
-    '<div class="adv-grid">'+tile('voyages',ready?ready+' ready to collect':a.trips.length?
-      a.trips.length+' away · '+fmtDuration((adventureTripEnd(adventureNextTrip(a))-adventureNow())/1000)+' left':'0 / 3 away · 2–24h')+
+  var count=Number(journeyObjectives(a,false).ready)+Number(journeyObjectives(a,true).ready);
+  return (pinPlan(a,a.pin)?goalBanner(a):'<div class="adv-feature" style="background-image:linear-gradient(90deg,#0c1024 0%,rgba(12,16,36,.87) 38%,rgba(12,16,36,.12)),url(branding/art/'+art[lead[0]]+'.webp)">'+
+    '<div class="adv-kicker">'+adventureLabels[lead[0]]+'</div><h3>'+lead[1]+'</h3>'+advButton('lead','',lead[2]+' ›','adv-primary')+'</div>')+
+    '<div class="adv-grid">'+tile('goals',count?count+' to claim':'Pin a goal · Daily & weekly')+tile('voyages',ready?ready+' ready to collect':a.trips.length?
+      a.trips.length+' away · '+waitText(adventureTripEnd(adventureNextTrip(a))-adventureNow())+' left':'0 / 3 away · 2–24h')+
     tile('daily',a.dailyWin?'Won · Best '+a.dailyBest:adventureDailyBoss())+
     tile('weekly',a.stage+' / 20 · '+adventureWeeklyRule())+tile('world','Co-op · Best '+a.worldBest)+
     tile('evolve',adventurers().length+(adventurers().length===1?' Wisp':' Wisps')+' · 5 forms')+tile('artifacts',a.artifacts.length+' / 4 forged')+
-    tile('story',a.mystery?'The bell rings again':'The silent bell tower')+'</div>'+
-    '<p class="adv-note">The Rift keeps running during Adventures. New bosses at 00:00 UTC. Weekly challenges change on Mondays.</p>';
+    tile('story',a.mystery?'The bell rings again':'The silent bell tower')+tile('report','Live Rift DPS by Wisp')+'</div>'+
+    '<p class="adv-note">The Rift keeps running. Daily reset in '+journeyTimer('day')+' · Weekly in '+journeyTimer('week')+'.</p>';
 }
 function adventureTripCard(t){
   var r=adventureRoutes[t.route],left=adventureTripEnd(t)-adventureNow();
   return '<div class="adv-card"><div class="adv-title">'+r.name+'</div><div class="adv-row">'+
     t.party.map(adventurePortrait).join('')+'<strong>+'+formatNum(t.reward)+' '+r.item+'</strong></div>'+
-    (left<=0?advButton('claim',t.start+'-'+t.route,'Collect reward','adv-primary'):
-      '<div class="adv-meter"><span style="width:'+Math.max(0,100-left/(36000*r.hours))+'%"></span></div><div class="adv-note" data-adv-until="'+adventureTripEnd(t)+'">Returns in '+fmtDuration(Math.ceil(left/1000))+'</div>')+'</div>';
+    (left<=0?advButton('claim',t.start+'-'+t.route,'Collect reward','adv-primary')+
+      (routeOpen(t.route)?'<div class="adv-row">'+advButton('again',t.start+'-'+t.route,'Collect & send again')+
+        '<small>'+r.hours+'h · Next +'+formatNum(adventureYield(t.route,t.party).reward)+' '+r.item+'</small></div>':''):
+      '<div class="adv-meter"><span style="width:'+Math.max(0,100-left/(36000*r.hours))+'%"></span></div><div class="adv-note" data-adv-until="'+adventureTripEnd(t)+'">Returns in '+waitText(left)+'</div>')+'</div>';
 }
 function adventureExpeditions(){
   var a=state.adventure,free=adventureFree();
   var html=a.trips.slice().sort(function(x,y){return adventureTripEnd(x)-adventureTripEnd(y);}).map(adventureTripCard).join('');
   if(!free.length || a.trips.length>=3)return html+'<div class="adv-note">All '+(!free.length?'available Wisps':'three teams')+' are out exploring. Rewards wait until collected. You can still fight with these Wisps.</div>';
   function taken(i){return a.trips.some(function(t){return t.route===i;});}
-  if(taken(adventureRoute)||!adventureParty.every(function(id){return free.some(function(sp){return sp.id===id;});})){
-    adventurePrepare(adventureRoutes.findIndex(function(r,i){return !taken(i);}));
+  if(!routeOpen(adventureRoute)||taken(adventureRoute)||!adventureParty.every(function(id){return free.some(function(sp){return sp.id===id;});})){
+    adventurePrepare(adventureRoutes.findIndex(function(r,i){return routeOpen(i) && !taken(i);}));
   }
   var route=adventureRoutes[adventureRoute];
   var gain=adventureYield(adventureRoute,adventureParty);
-  return html+'<div class="adv-card"><div class="adv-title">Choose a route</div><div class="adv-routes">'+
+  return html+'<div class="adv-card"><div class="adv-title">Choose a route</div><div class="adv-note">Moonlit Isle opens on weekends (UTC) · 4h for Fragments</div><div class="adv-routes">'+
     adventureRoutes.map(function(r,i){
-      return taken(i)?'':advButton('route',i,'<strong>'+r.name+'</strong><small>'+r.hours+'h · '+r.item+'</small>',
+      return taken(i) || !routeOpen(i)?'':advButton('route',i,'<strong>'+r.name+'</strong><small>'+r.hours+'h · '+r.item+'</small>',
         'adv-route','aria-pressed="'+(i===adventureRoute)+'" style="background-image:linear-gradient(0deg,#0a1023 0%,rgba(7,13,30,.4)),url(branding/art/'+r.art+'.webp)"');
     }).join('')+'</div><div class="adv-title">Crew · '+adventureParty.length+' / 3</div>'+
     '<p class="adv-note">Each Wisp adds 10%. Guides add another 25%. Forms and artifacts improve the haul.</p>'+
@@ -16992,7 +17347,8 @@ function adventureExpeditions(){
     '<p class="adv-note">Rewards lock in at departure and wait until you collect them. Your crew can still fight in the Rift and Adventures.</p></div>';
 }
 var adventureOnline=null,adventureOnlineMessage='',adventureSending=false;
-function adventureWorldPanel(){
+function adventureWorldPanel(){return adventureSharingPanel()+starRewards(state.adventure);}
+function adventureSharingPanel(){
   var a=state.adventure;
   if(!adventureBridge)return '<p class="adv-note">Practice solo here. To contribute, open the Android game or the gameplay test site.</p>';
   if(!adventureBridge.joined())return '<p class="adv-note">Play solo or join the leaderboard to share your best daily damage with the group.</p>'+advButton('join','','View sharing options');
@@ -17013,7 +17369,7 @@ async function adventureWorldRequest(send){
   adventureSending=true;adventureOnlineMessage='Connecting…';refreshAdventures();
   try{
     var data=await adventureBridge.load(send?{day:day,week:adventureISO(adventureWeek()),damage:a.worldBest}:null);
-    if(!data || data.day!==day || ![data.total,data.damage,data.players,data.goal].every(Number.isSafeInteger) || data.goal<=0)throw Error();
+    if(!data || data.day!==day || data.week!==adventureISO(adventureWeek()) || ![data.total,data.damage,data.players,data.goal].every(Number.isSafeInteger) || data.total<0 || data.goal!==3500 || !adventureBridge.joined())throw Error();
     adventureOnline=data;adventureOnlineMessage=send?'Your best hit is counted.':'';
   }catch(e){adventureOnlineMessage='Could not sync. Your personal score is safe. Retry online and check your clock.';}
   finally{
@@ -17028,7 +17384,7 @@ function refreshAdventures(){
   document.getElementById('adv-heading').textContent=adventureLabels[p];
   document.getElementById('adv-balance').textContent=a.sparks+(a.sparks===1?' Spark':' Sparks')+'  ·  '+a.fragments+(a.fragments===1?' Fragment':' Fragments');
   document.getElementById('adv-back').hidden=p==='home';
-  box.innerHTML=p==='home'?adventureHome():p==='voyages'?adventureExpeditions():
+  box.innerHTML=p==='home'?adventureHome():p==='goals'?journeyPage():p==='report'?teamReport():p==='voyages'?adventureExpeditions():
     ['daily','weekly','world'].includes(p)?adventureBattlePage(p):adventureForgePage(p);
   box.scrollTop=scroll;
   if(wasInside){
@@ -17067,9 +17423,11 @@ function adventureBadge(){
   var btn=document.getElementById('adventure-btn'),a=state.adventure;
   if(!btn)return;
   var ready=a?adventureReady(a).length:0;
-  var available=ready || !a || a.dailyDay!==adventureDay() || !a.dailyWin;
+  var reward=a && a.dailyDay===adventureDay() && (journeyObjectives(a,false).ready || journeyObjectives(a,true).ready ||
+    starPrizes.some(function(p){return !a.prizes.includes(p.at) && starProgress(a)>=p.at;}));
+  var available=ready || reward || !a || a.dailyDay!==adventureDay() || !a.dailyWin;
   btn.classList.toggle('adv-ready',!!available);
-  btn.setAttribute('aria-label','Adventures'+(ready?', '+ready+' expeditions ready':available?', daily boss available':''));
+  btn.setAttribute('aria-label','Adventures'+(ready?', '+ready+' expeditions ready':reward?', reward ready':available?', daily boss available':''));
 }
 function adventureShortcut(id,done){
   var btn=document.getElementById(id);
@@ -17086,6 +17444,7 @@ function setupAdventures(){
   var btn=document.getElementById('adventure-btn'),el=document.getElementById('adventure-overlay');
   if(!btn || !el)return;
   btn.onclick=function(){openAdventures();};
+  setupReminders();
   adventureBadge();
   el.addEventListener('click',function(e){
     var button=e.target.closest('button[data-adv]');
@@ -17097,6 +17456,10 @@ function setupAdventures(){
       var lead=adventureLead();
       if(lead[3])adventureForgeWisp=lead[3];
       visitAdventure(lead[0]);
+      if(lead[0]==='goals'){
+        var claim=el.querySelector('[data-adv=milestone]:not(:disabled)');
+        if(claim){claim.focus();claim.scrollIntoView({block:'center'});}
+      }
     }else if(action==='crew'){
       var i=adventureParty.indexOf(id);
       if(i>=0)adventureParty.splice(i,1);
@@ -17104,7 +17467,19 @@ function setupAdventures(){
       refreshAdventures();
     }else if(action==='route'){adventurePrepare(Number(id));refreshAdventures();}
     else if(action==='send'){launchAdventure();document.getElementById('adv-content').scrollTop=0;}
-    else if(action==='claim')claimAdventure(id);
+    else if(action==='claim' || action==='again')claimAdventure(id,action==='again');
+    else if(action==='pin')toggleGoal(id);
+    else if(action==='milestone')journeyCollect(id);
+    else if(action==='prize')starClaim(id);
+    else if(action==='remind')changeReminder(id);
+    else if(action==='phone'){
+      var phone=el.querySelector('[data-adv=remind]');
+      if(phone){phone.focus();phone.scrollIntoView({block:'center'});}
+    }
+    else if(action==='activity'){
+      if(id==='deeds' || id==='research'){closeAdventures();activateTab(id);}
+      else visitAdventure(id);
+    }
     else if(action==='scores' || action==='submit')adventureWorldRequest(action==='submit');
     else if(action==='join'){
       closeAdventures();activateTab('deeds');
@@ -17122,15 +17497,31 @@ function setupAdventures(){
     nextAt=now+1000;
     var a=state.adventure;
     var key=adventureDay()+'-'+(a?adventureReady(a).length+'-'+a.dailyWin:'');
-    if(a && a.trips.length && adventurePage==='home')key+='-'+Math.floor(adventureNow()/60000);
+    if(adventurePage)el.querySelectorAll('[data-reset-clock]').forEach(function(n){setLiveText(n,journeyClock(n.dataset.resetClock));});
+    if(adventurePage==='report'){
+      var panel=document.getElementById('adv-content'),report=teamReport();
+      if(panel.dataset.report!==report){panel.innerHTML=report;panel.dataset.report=report;}
+    }
+    if(a && a.trips.length && (adventurePage==='home'||adventurePage==='goals') && previous===key){
+      // Only replace the timer text. Preserve scroll, focus and pending touch targets.
+      var step=el.querySelector('[data-goal-step]'),lead=adventureLead();
+      if(step)setLiveText(step,lead[2]);
+      if(adventurePage==='home' && !adventureReady(a).length){
+        var tile=el.querySelector('[data-adv=visit][data-id=voyages] small');
+        if(tile)setLiveText(tile,a.trips.length+' away · '+waitText(adventureTripEnd(adventureNextTrip(a))-adventureNow())+' left');
+        var action=el.querySelector('[data-adv=lead]');
+        if(action && !step && lead[0]==='voyages')setLiveText(action,lead[2]+' ›');
+      }
+    }
     if(previous!==key){
+      if(a)ensureAdventureDate();
       previous=key;adventureBadge();
       if(adventurePage && !adventureBattleActive())refreshAdventures();
     }
     if(adventurePage==='voyages'){
       el.querySelectorAll('[data-adv-until]').forEach(function(node){
         var left=Number(node.dataset.advUntil)-adventureNow(),card=node.parentElement;
-        setLiveText(node,'Returns in '+fmtDuration(Math.ceil(left/1000)));
+        setLiveText(node,'Returns in '+waitText(left));
         var t=a.trips.find(function(t){return adventureTripEnd(t)===Number(node.dataset.advUntil);});
         if(t)card.querySelector('.adv-meter span').style.width=Math.max(0,100-left/(36000*adventureRoutes[t.route].hours))+'%';
       });

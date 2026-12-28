@@ -486,6 +486,11 @@ jobs:
       - name: Complete game audit and stationary Auto-Empower targets
         run: |
           node scripts/codex/check_context.cjs --task docs/tasks/FULL_GAME_WORKSHOP_AUDIT_001.md
+          node tests/behavioral/adventures.cjs
+          node tests/behavioral/adventure-battles.cjs
+          node tests/behavioral/adventure-forge.cjs
+          node tests/behavioral/world-boss.mjs
+          node tests/behavioral/goals-rewards.cjs
           mkdir -p validation-evidence/full-game-audit
           node tests/behavioral/full-game-audit.cjs index.html --negative > validation-evidence/full-game-audit/core.json
           node scripts/qa/workshop-cap-audit.cjs index.html > validation-evidence/full-game-audit/caps.json
