@@ -11,6 +11,14 @@ const integer = (n,max) => Number.isInteger(n) && n>=0 && n<=max;
 
 function validBuild(b) {
   if (!b || !['push','farm','boss','custom'].includes(b.preset) || !Array.isArray(b.party) || b.party.length>5) return false;
+  if (b.showcase !== undefined) {
+    const c=b.showcase;
+    if (!c || !integer(c.title,4) || !integer(c.floor,100000000) || !integer(c.skin,7) ||
+        !Array.isArray(c.stars) || c.stars.length>3 ||
+        !c.stars.every(pair=>Array.isArray(pair) && pair.length===2 &&
+          typeof pair[0]==='string' && Object.hasOwn(lights,pair[0]) && integer(pair[1],4)) ||
+        new Set(c.stars.map(pair=>pair[0])).size!==c.stars.length) return false;
+  }
   const seen = new Set();
   for (const w of b.party) {
     if (!w || typeof w.id!=='string' || !Object.hasOwn(lights,w.id) || seen.has(w.id) || !lights[w.id].includes(w.light) ||
@@ -24,7 +32,9 @@ function validBuild(b) {
 }
 
 function publicBuild(b) {
-  return {preset:b.preset,party:b.party.map(({id,light,level,ability,rarity,mastery,ultimate})=>
+  const c=b.showcase;
+  return {...(c?{showcase:{title:c.title,floor:c.floor,skin:c.skin,stars:c.stars}}:{}),
+    preset:b.preset,party:b.party.map(({id,light,level,ability,rarity,mastery,ultimate})=>
     ({id,light,level,ability,rarity,mastery,ultimate})),forge:b.forge,tree:b.tree,lab:b.lab};
 }
 

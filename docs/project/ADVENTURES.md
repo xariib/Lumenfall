@@ -77,3 +77,15 @@ node tests/behavioral/leaderboard.mjs
 **Living world** rotates every 28 UTC days. Each of four chapters has six battles, three story passages and a crest. Each clear awards 2 Sparks and 3 Fragments. On a chapter’s return, incomplete progress resumes and a completed chapter can be played again. Earned crests and stories stay in Collection. Progress compares recorded snapshots for the last day, week and month when enough history exists.
 
 Run the additional regression with Node 24 using `node tests/behavioral/living-world.cjs`.
+
+## The Awakening · 0.2.256
+
+In Adventures, **Map** shows upcoming floors and your last 1,000 recorded floor times. Clear floor 10 to enter the weekly guardian race. The first victory each UTC week pays 2 Sparks. A faster win updates the time. Replays with original rules can improve your floor time. Modified rematches and the 30-second training dummy give no rewards or progress. The battle report shows damage before regeneration and overkill. In regular battles, each pair pays 2 Fragments once on reaching ten combinations, or on its next link if you already reached ten before this update.
+
+**Pins** tracks three goals alongside the existing journey pin. **Profile** combines Rift, collection and achievement progress. Choose a title and up to three Wisps. Sharing these, your crest and Abyss floor requires leaderboard membership and a separate opt-in on this device. The public build updates on sync. Other settings, journal entries and practice statistics stay local.
+
+Visit **Sanctuary** to open buildings, see returning crews or read the five latest expedition memories. The day and night scene follows local time. Collection shows unlocked Wisp forms. Artifacts lets you filter and compare equipment before choosing a recipe.
+
+**Sound & FX** starts muted. Music, ambience and effects use bundled MP3s. Leaving Adventures or hiding the game pauses audio. The scene rate setting affects decorative animation only. Low detail uses vector art and removes weather and decorative motion. Reduced motion also follows the system setting.
+
+Run `node tests/behavioral/awakening.cjs` for saves, practice, mastery and limits.
