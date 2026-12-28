@@ -59,7 +59,14 @@ assert.deepEqual(clone(data().awake.pins),['floor','tower','path']);
 assert.equal(w.card(data()).stars.length,3);
 assert.equal(data().awake.fps,30);
 assert.equal(data().awake.music,2);
-assert.equal(data().awake.effects,0);
+assert.equal(data().awake.effects,2);
+const levels=w=>[w.music,w.effects,w.ambience];
+assert.deepEqual(levels(w.normalize({},data())),[2,2,1]);
+assert.deepEqual(levels(w.normalize({music:0,effects:0,ambience:0},data())),[2,2,1]);
+assert.deepEqual(levels(w.normalize({music:0,effects:3,ambience:0},data())),[0,3,0]);
+for(const key of ['music','effects','ambience'])w.action('set',key+'.0');
+q.set(clone(q.get()));
+assert.deepEqual(levels(data().awake),[0,0,0],'explicit silence survives a reload');
 const before=clone(data());
 let f=deploy(w.prep('dummy'));
 w.cast(f,'tide');w.cast(f,'stone');
@@ -111,4 +118,50 @@ assert.equal(data().fragments,4);
 assert.equal(realm().floor,101);
 f=w.prep('trial');f.period-=7;
 assert(!w.ready(f));
-console.log('PASS Awakening portraits, saves, goals, practice, mastery, rematches, trial rollback and weekly limits');
+// Exercise the real Settings switch and mixer against a silent player and the
+// same device storage over separate boots, without browser autoplay policy.
+function audioBoot(storage){
+  return app(source.replace(marker,marker+`
+    var clips=[],button={setAttribute:function(k,v){this[k]=v;}},label={};
+    var Audio=function(src){
+      this.src=src;this.paused=true;clips.push(this);
+      this.pause=function(){this.paused=true;};
+      this.play=function(){this.paused=false;};
+    };
+    var get=document.getElementById;
+    document.getElementById=function(id){
+      return id==='sound-switch'?button:id==='sound-state'?label:get(id);
+    };
+    window.qa.audio={setup:setupGameSound,button:button,clips:clips,action:wakeAction,
+      run:function(hidden){
+        document.hidden=hidden;adventurePage='home';wakeMix();wakeSound(1);
+      }};
+  `),storage);
+}
+const first=audioBoot(),sound=first.q.audio;
+first.q.set(clone(q.get()));
+sound.action('set','music.3');
+sound.action('set','effects.2');
+sound.action('set','ambience.1');
+const savedMix=clone(first.q.get().adventure.awake);
+sound.setup();
+assert.equal(sound.button['aria-checked'],'true');
+sound.run(false);
+assert.equal(sound.clips.length,3);
+sound.run(true);
+assert(sound.clips.every(c=>c.paused));
+sound.run(false);
+assert(sound.clips.slice(0,2).every(c=>!c.paused));
+sound.button.onclick();
+assert(sound.clips.every(c=>c.paused));
+assert.deepEqual(clone(first.q.get().adventure.awake),savedMix);
+const boot=audioBoot(first.storage),restarted=boot.q.audio;
+restarted.setup();
+assert.equal(restarted.button['aria-checked'],'false');
+assert.deepEqual(clone(boot.q.get().adventure.awake),savedMix);
+restarted.run(false);
+assert.equal(restarted.clips.length,0);
+restarted.button.onclick();
+assert.equal(restarted.clips.length,2);
+assert(restarted.clips.every(c=>!c.paused));
+console.log('PASS Awakening portraits, saves, goals, practice, mastery, rematches, trial limits, sound migration and device mute');
