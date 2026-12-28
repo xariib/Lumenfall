@@ -1,0 +1,142 @@
+{
+  "commit": "ae9ef1052e56a26a90d3222f789a9fb92d581c5a",
+  "pullRequest": 123,
+  "head": "ccbee834776f9903c27f970e758c2f9adf14d833",
+  "sourceSha256": "50bfcf6f608c6985f2d13936366cb74db6e8cf75cc60d6ee64633b62d05f84a3",
+  "pullRequestChecks": {
+    "Permanent progression and direct cards validation": "https://github.com/xariib/Lumenfall/actions/runs/52247073150",
+    "Wisp scroll validation": "https://github.com/xariib/Lumenfall/actions/runs/52247073135",
+    "Build Google Play candidate (unsigned)": "https://github.com/xariib/Lumenfall/actions/runs/52247073103",
+    "Comet shop and Deeds validation": "https://github.com/xariib/Lumenfall/actions/runs/52247073105",
+    "Research Lab expansion validation": "https://github.com/xariib/Lumenfall/actions/runs/52247073255",
+    "Ascension Tree focused validation": "https://github.com/xariib/Lumenfall/actions/runs/52247073177",
+    "Rift Forge expansion validation": "https://github.com/xariib/Lumenfall/actions/runs/52247073099",
+    "Pre-merge validation": "https://github.com/xariib/Lumenfall/actions/runs/52247073111",
+    "Shared UI layout validation": "https://github.com/xariib/Lumenfall/actions/runs/52247073120"
+  },
+  "site": {
+    "version": 48,
+    "source": "fc653c0dad3425f5b487de43ab0a7c70051bbc28",
+    "path": "/adventures/",
+    "deployment": "succeeded",
+    "method": "Touch input on the deployed package served locally in isolated browser contexts. No attached browser session for direct interaction on the private URL."
+  },
+  "browser": "Edg/159.0.4402.78",
+  "node": "v24.24.0",
+  "touch": [
+    {
+      "width": 320,
+      "height": 568,
+      "reducedMotion": true,
+      "initialPush": "Pearl",
+      "initialFarm": "Pearl",
+      "displayedBeforeClaim": 20,
+      "afterClaim": 30,
+      "after65SecondsOffline": 30,
+      "questReceipts": {
+        "q_kill_small": true
+      },
+      "availableAfterReload": "q_kill_big",
+      "push": "Frost",
+      "farm": "Pearl",
+      "actions": [
+        "#startup-skip",
+        "[data-tab=deeds]",
+        "[data-quest-claim=q_kill_small]",
+        "[data-tab=spirits]",
+        "[data-wisp-details=tide]",
+        "label:has([data-wisp-light=tide][value=Frost])",
+        "[data-tab=spirits]",
+        "[data-wisp-details=tide]",
+        "[data-tab=deeds]",
+        "#adventure-btn",
+        "[data-adv=\"lead\"]"
+      ],
+      "layoutIssues": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "reducedMotion": false,
+      "initialPush": "Pearl",
+      "initialFarm": "Pearl",
+      "displayedBeforeClaim": 20,
+      "afterClaim": 30,
+      "after65SecondsOffline": 30,
+      "questReceipts": {
+        "q_kill_small": true
+      },
+      "availableAfterReload": "q_kill_big",
+      "push": "Frost",
+      "farm": "Pearl",
+      "actions": [
+        "#startup-skip",
+        "[data-tab=deeds]",
+        "[data-quest-claim=q_kill_small]",
+        "[data-tab=spirits]",
+        "[data-wisp-details=tide]",
+        "label:has([data-wisp-light=tide][value=Frost])",
+        "[data-tab=spirits]",
+        "[data-wisp-details=tide]",
+        "[data-tab=deeds]",
+        "#adventure-btn",
+        "[data-adv=\"lead\"]"
+      ],
+      "layoutIssues": [],
+      "errors": []
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "reducedMotion": false,
+      "initialPush": "Pearl",
+      "initialFarm": "Pearl",
+      "displayedBeforeClaim": 20,
+      "afterClaim": 30,
+      "after65SecondsOffline": 30,
+      "questReceipts": {
+        "q_kill_small": true
+      },
+      "availableAfterReload": "q_kill_big",
+      "push": "Frost",
+      "farm": "Pearl",
+      "actions": [
+        "#startup-skip",
+        "[data-tab=deeds]",
+        "[data-quest-claim=q_kill_small]",
+        "[data-tab=spirits]",
+        "[data-wisp-details=tide]",
+        "label:has([data-wisp-light=tide][value=Frost])",
+        "[data-tab=spirits]",
+        "[data-wisp-details=tide]",
+        "[data-tab=deeds]",
+        "#adventure-btn",
+        "[data-adv=\"lead\"]"
+      ],
+      "layoutIssues": [],
+      "errors": []
+    }
+  ],
+  "layout": {
+    "checks": 8077,
+    "profiles": 12
+  },
+  "power": {
+    "checks": 59,
+    "hiddenTimerWakes": 0
+  },
+  "audit": {
+    "checks": 427,
+    "negativeControls": 3,
+    "claims": 32
+  },
+  "lightChecks": 11414,
+  "worldBoss": {
+    "preflight": {
+      "test": 204,
+      "live": 204
+    },
+    "liveTest": "Android HTTPS origin and PUT method accepted. No public leaderboard profile created."
+  }
+}
