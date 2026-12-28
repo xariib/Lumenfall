@@ -488,6 +488,7 @@ jobs:
           node scripts/codex/check_context.cjs --task docs/tasks/FULL_GAME_WORKSHOP_AUDIT_001.md
           node tests/behavioral/adventures.cjs
           node tests/behavioral/adventure-battles.cjs
+          node tests/behavioral/living-world.cjs
           node tests/behavioral/adventure-forge.cjs
           node tests/behavioral/world-boss.mjs
           node tests/behavioral/goals-rewards.cjs

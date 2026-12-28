@@ -23,8 +23,8 @@ Open **Goals & rewards** and choose a Wisp form or an unlocked artifact recipe. 
 | Weekly Challenge | 20 stages per UTC week | A first clear pays 1 Spark and 1 Fragment per stage. The current stage resets on Monday. |
 | World Boss | 60 seconds per attempt | Reach 250 to earn 1 Spark per UTC day. Optionally submit your best daily result toward a weekly group goal of 3,500. |
 | Wisp Evolution | Permanent | Five forms and memories per Wisp. Form three adds a combat trait. |
-| Artifacts | Permanent | Four unique recipes. An artifact can move freely between Wisps. |
-| Story | Permanent | Eight clues open as you win, collect and craft. Solving the puzzle opens the final recipe. |
+| Artifacts | Permanent | Five recipes and an Abyss reward. An artifact can move freely between Wisps. |
+| Story | Permanent | Eight clues open as you win, collect and craft. Solving the puzzle opens the Bell recipe. |
 
 The roster follows unlocked Wisp recruitment. Up to three crews can travel at once. Each route accepts one crew and each Wisp can travel with one crew. Guides, crew size, equipment and forms change the displayed yield. Dispatch locks in that yield. Rift formations and Adventure battles can still use those Wisps.
 
@@ -55,3 +55,25 @@ node tests/behavioral/adventure-forge.cjs
 node tests/behavioral/world-boss.mjs
 node tests/behavioral/leaderboard.mjs
 ```
+
+## Living world
+
+**Abyss descent** is separate from the 12-hour expedition. Resume the next undefeated floor whenever you like. A floor gives 1 Fragment or 5 on a guardian floor. Every fifth floor has two armor plates. Cast twice to remove them. At half health these foes enrage and recover another 4 HP per second. Every tenth floor is a guardian.
+
+| Clear | Permanent unlock |
+| --- | --- |
+| 10 | Night Fang, a unique ability artifact |
+| 25 | Corrupted crest and the last combat requirement for the Sanctuary |
+| 50 | Choose and freely change one of three paths for each final-form Wisp in Wisp Evolution |
+| 100 | Legendary crest and 10-Spark mastery ranks for +1% power in Abyss and ascendant battles |
+| Beyond 100 | 1 Spark and +0.5% Abyss power per new clear |
+
+**Artifacts** include the Tidal Lens for 18 Fragments. Each owned artifact has ten temper levels. Pay 4 times the next level in Fragments to add two percentage points to the main effect. Levels 5 and 10 also multiply passive and ability damage respectively by 1.08. Equip both pieces of a set on the active squad for Dawn (Anchor + Bell), Orbit (Star + Sandglass) or Deep (Fang + Lens).
+
+**Compare & save squads** on the battle screen keeps A and B per encounter family for single-squad battles. A starts selected if it fits. Link two consecutive casts within three seconds with Ember and Gale, Tide and Stone, Void and Aurora, or Thorn and Titan. The combination needs eight seconds to recharge. Finish the battle to keep the memory. At ten links the combination deals 25% more damage.
+
+**Sanctuary** grows when you craft, send crews, solve the Bell puzzle and progress through the Abyss. The last restoration requires the puzzle, ten collected trips and floor 25. The three weekly Star Eater thresholds light the sky and the last one unlocks the Star mantle. Beat the Star Eater with 1,000 to challenge its ascendant forms. These extra fights award 3 Sparks and 5 Fragments per win and never change shared damage.
+
+**Living world** rotates every 28 UTC days. Each of four chapters has six battles, three story passages and a crest. Each clear awards 2 Sparks and 3 Fragments. On a chapter’s return, incomplete progress resumes and a completed chapter can be played again. Earned crests and stories stay in Collection. Progress compares recorded snapshots for the last day, week and month when enough history exists.
+
+Run the additional regression with Node 24 using `node tests/behavioral/living-world.cjs`.
