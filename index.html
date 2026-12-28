@@ -16477,7 +16477,7 @@ function reminderSettings(){
 }
 function reminderSync(method,options){
   if(!reminderPlugin)return;
-  return reminderPlugin[method](options||{}).then(function(info){
+  return Promise.resolve().then(function(){return reminderPlugin[method](options||{});}).then(function(info){
     if(info && method!=='schedule'){
       reminderPrefs=info;
       reminderNote=info.blocked?'Allow notifications in Android settings to receive reminders.':'';
@@ -16495,7 +16495,11 @@ function changeReminder(id){
 function setupReminders(){
   var cap=window.Capacitor;
   if(!cap || !cap.isPluginAvailable || !cap.isPluginAvailable('JourneyReminders'))return;
-  reminderPlugin=(cap.Plugins && cap.Plugins.JourneyReminders) || cap.registerPlugin('JourneyReminders');
+  // Some hosts expose only the updater. Optional reminders must never block startup.
+  var plugin=cap.Plugins && cap.Plugins.JourneyReminders;
+  if(!plugin && typeof cap.registerPlugin==='function')plugin=cap.registerPlugin('JourneyReminders');
+  if(!plugin || !['choose','resume','schedule'].every(function(key){return typeof plugin[key]==='function';}))return;
+  reminderPlugin=plugin;
   function resume(){
     reminderSync('resume').then(function(){if(adventurePage==='goals' && !document.hidden)refreshAdventures();});
   }

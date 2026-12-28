@@ -23,7 +23,7 @@ const engine=app(source.replace(marker,marker+`
       window.Capacitor={isPluginAvailable:function(name){return name==='JourneyReminders';},Plugins:{JourneyReminders:plugin}};
       document.addEventListener=function(name,fn){if(name==='visibilitychange')change=fn;};
       setupReminders();
-      return function(hidden){document.hidden=hidden;change();};
+      return change && function(hidden){document.hidden=hidden;change();};
     },
     toggle:changeReminder,settings:reminderSettings,
     compare:function(id){return lightComparison(SPIRITS.find(function(sp){return sp.id===id;}),1);}
@@ -136,6 +136,8 @@ assert.deepEqual(data().prizes,[500]);assert.equal(data().personal,0);
 async function reminders(){
   fresh();
   assert.match(g.settings(),/Android app/);
+  assert.equal(g.setup(undefined),undefined,'An updater-only bridge still starts the game');
+  assert.equal(g.setup({}),undefined,'Ignore a partially installed optional plugin');
   g.launch(0,['ember']);g.launch(1,['tide']);
   const prefs={},calls=[];
   let blocked=true;

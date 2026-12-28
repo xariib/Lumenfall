@@ -22,4 +22,8 @@ Android local reminders use a Capacitor plugin, a non-exported receiver and an o
 
 Node 24.24.0 passed source validation, Adventures, battles, forging, World Boss, leaderboard, game audit, Rift light types, Android recap and updater tests. The new goals test covers payouts, backup, failed writes, clock changes, stale claims, weekend payouts, manual previews and a simulated reminder bridge. It caught an uncredited weekend reward, now corrected. All four eight-hour reference states were unchanged after regeneration. Native trust and build configuration passed with JDK 21, as did Android manifest and Play controls. Added the goals and Adventure suites to pre-merge validation.
 
-Next verify the private Site and PR, run the exact-commit main workflows, then publish the verified Android build. Physical notification timing and phone feedback remain open.
+[PR #124](https://github.com/xariib/Lumenfall/pull/124) first ran at 2913d38. The Play candidate compiled. The updater-only browser timed out on startup because the new plugin lookup assumed a complete native bridge. Added guards for absent and partial reminder APIs. The original updater browser test passed unchanged at 320px with enlarged text and 390px, including install, cancellation and retry.
+
+The private Site package passed touch tests at 320, 390 and 430px. A player pinned Blazing Ember, earned the final Spark, evolved, collected Star Eater rewards, sent the same crew again and reloaded. A separate fresh run won the Daily Boss and retained the evolution. The in-memory test realm verified opted-in submissions.
+
+Next verify the corrected private Site package and PR, run the exact-commit main workflows, then publish the verified Android build. Physical notification timing and phone feedback remain open.
