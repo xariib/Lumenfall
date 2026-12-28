@@ -27,11 +27,13 @@ import com.getcapacitor.annotation.PermissionCallback;
 })
 public class JourneyReminders extends Plugin {
     private static final String CHANNEL = "journey";
-    private static final String[] KEYS = {"trip", "lab", "boss"};
+    private static final String[] KEYS = {"trip", "lab", "boss", "scout", "moon"};
     private static final String[] TEXT = {
         "An expedition has returned. Collect its reward in Adventures.",
         "Check the progress of your Lab research.",
-        "A new Daily Boss is waiting in Adventures."
+        "A new Daily Boss is waiting in Adventures.",
+        "Your scout is waiting in My journey. There is no deadline.",
+        "Moon crossing is open for 48 hours. Win a regular Adventure battle to earn a seasonal keepsake."
     };
 
     private static SharedPreferences prefs(Context context) {
