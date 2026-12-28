@@ -105,3 +105,15 @@ Run `node tests/behavioral/awakening.cjs` for saves, practice, mastery and limit
 **Star atlas.** Clear floors 125, 150, 175 and 200 to challenge the Index of Tides, Glass Gardener, Last Bellsmith and Meridian respectively. Their separate battles unlock Pearl, Jade, Ember and Zenith portrait frames. Open Collection to wear a frame or remove it. These challenges never consume or grant resources and do not advance the Abyss.
 
 Run `node tests/behavioral/return-rift.cjs` to exercise these features, including all four encounters and save rollback.
+
+## Personal journey (combined 0.2.264 update)
+
+Open **Adventures → My journey**. Start the personal challenge to lock this week's Wisp and target. Finish regular battles to record that Wisp's casts, including losses. Practice is excluded. The target is 6 casts below Abyss 25, 12 from 25 and 18 from 100. A completed challenge waits for manual collection across Monday UTC. Collect it to free the slot for a new week. Earn permanent ornaments at 1, 3 and 6 completed weeks.
+
+- Send an echo down one of two routes. Return after 24 hours to choose its next path and again after 24 more hours to collect its story and ornament. Neither stop expires. Try all four endings without tying up an expedition crew.
+- Moon crossing runs for 48 hours every other Friday from midnight UTC. Win a regular battle during the window. Collect the matching seasonal ornament any time after earning it. Seasons repeat and each ornament is unique. Four more ornaments come from personal milestones. Wear or remove them in Collection.
+- Check **Today** for a pinned target, costs, possible sources and time estimates. **Combat** includes Party damage. Empower times assume repeated kills at the current Rift and no spending. **Wisps** shows the five forms and power changes. Portraits use the original Wisp art. Damage lights, quest claims and evolution stay manual.
+- Visit **World → Sanctuary** after the last repair. Abyss clears 50, 100 and 200 open Quiet port, Hall of rivals and Sky pier. The Star atlas now continues at 225, 250, 275 and 300. Follow the attack order at 10, 22, 34 and 46 seconds to win four more frames. Rival pace compares elapsed time with your own record at constant speed. It does not replay inputs. Matching rematches, weekly trials and atlas challenges track separate records.
+- Weather, daylight, constellations, individual Wisp reactions and six regional music selections follow game-wide controls under **Settings → Sound & visuals**. Scout and Moon crossing reminders are optional on Android.
+
+Run `node tests/behavioral/personal-journey.cjs` for the new mechanics and save handling.

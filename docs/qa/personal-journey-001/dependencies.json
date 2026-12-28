@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-28",
+  "base": "22e78bd",
+  "source": "GitHub Dependabot open alerts, paginated",
+  "total": 160,
+  "uniqueAdvisories": 32,
+  "byManifest": {
+    "docs/handoffs/02_08/2026-10-07/SOURCE/mobile/package-lock.json": 32,
+    "docs/handoffs/01_06/2026-10-07/latest-review/RUNTIME_SOURCES/package-lock.json": 32,
+    "docs/recovery/2026-10-07/runtime/CORE_01_06/RUNTIME_SOURCES/package-lock.json": 32,
+    "docs/recovery/2026-10-07/runtime/RUNTIME/QA_04_05/BASE_SOURCES/mobile/package-lock.json": 32,
+    "docs/handoffs/02_08/2026-10-07/RUNTIME_BASELINE/package-lock.json": 32
+  },
+  "severity": {
+    "high": 110,
+    "medium": 40,
+    "critical": 10
+  },
+  "packages": {
+    "domutils": 10,
+    "css-what": 5,
+    "tar": 90,
+    "cross-spawn": 15,
+    "minimatch": 10,
+    "sharp": 15,
+    "@capacitor/android": 5,
+    "brace-expansion": 5,
+    "uuid": 5
+  },
+  "scope": {
+    "development": 155,
+    "runtime": 5
+  },
+  "live": {
+    "lock": "mobile/package-lock.json",
+    "sha256": "6e697bb521da861aaa0b67b417fe74c5270587e6bfd18b1f0ec223968eacc503",
+    "command": "npm 10.9.4 audit --ignore-scripts --no-fund --json",
+    "result": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "dependencies": {
+        "prod": 5,
+        "dev": 167,
+        "optional": 27,
+        "peer": 0,
+        "peerOptional": 0,
+        "total": 171
+      }
+    }
+  }
+}
