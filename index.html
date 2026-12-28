@@ -518,6 +518,10 @@
   .settings-row .settings-row-title{font-size:.82rem;font-weight:800;}
   .settings-row .settings-row-sub{font-size:.68rem;color:var(--ink-dim);margin-top:2px;line-height:1.35;}
   .settings-row .settings-chevron{font-size:1rem;color:var(--ink-dim);}
+  #sound-switch .sound-state{display:flex;align-items:center;font-size:.8rem;font-weight:800;color:var(--ink-dim);}
+  #sound-switch .sound-state:after{content:'';margin-left:8px;width:36px;height:20px;border-radius:12px;background:radial-gradient(circle at 10px 10px,#fff 6px,transparent 7px),#505973;}
+  #sound-switch[aria-checked=true] .sound-state{color:#8cebd3;}
+  #sound-switch[aria-checked=true] .sound-state:after{background:radial-gradient(circle at 26px 10px,#142538 6px,transparent 7px),#8cebd3;}
   .settings-section-title{
     font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-dim);
     font-weight:800;margin:16px 2px 8px;
@@ -3962,6 +3966,13 @@
               <div class="settings-row-sub">Replay the short tutorial without resetting progress.</div>
             </div>
             <span class="settings-chevron">›</span>
+          </button>
+          <button type="button" class="settings-row" id="sound-switch" role="switch" aria-checked="true" aria-labelledby="sound-label" aria-describedby="sound-description">
+            <span class="settings-row-main">
+              <span class="settings-row-title" id="sound-label">Game sound</span>
+              <span class="settings-row-sub" style="display:block" id="sound-description">Adjust levels in Adventures → Sound &amp; FX.</span>
+            </span>
+            <span class="sound-state" id="sound-state" aria-hidden="true">On</span>
           </button>
         </div>
 
@@ -17532,7 +17543,11 @@ function wakeNormalize(v,a){
   v=v||{};
   function n(x,limit,d){return Number.isSafeInteger(x)&&x>=0 && x<=limit?x:d||0;}
   function id(x){return wakeIds.indexOf(x)>=0;}
-  var w={music:n(v.music,4),effects:n(v.effects,4),ambience:n(v.ambience,4),quality:n(v.quality,2,1),fps:v.fps===30?30:60,
+  // 0.2.256 wrote three zeroes even for unrelated changes such as pinning a goal.
+  var oldDefault=v.mixVersion!==1 && v.music===0 && v.effects===0 && v.ambience===0;
+  function level(value,fallback){return oldDefault || value===undefined?fallback:n(value,4);}
+  var w={mixVersion:1,music:level(v.music,2),effects:level(v.effects,2),ambience:level(v.ambience,1),
+    quality:n(v.quality,2,1),fps:v.fps===30?30:60,
     title:n(v.title,4),links:n(v.links,15),pins:[],records:{},notes:[],stars:[],trialWeek:n(v.trialWeek,99999999),trialTime:n(v.trialTime,60000)};
   if(Array.isArray(v.stars))w.stars=v.stars.filter(function(s,i){return id(s)&&v.stars.indexOf(s)===i;}).slice(0,3);
   if(Array.isArray(v.pins))w.pins=v.pins.filter(function(k,i){return typeof k==='string' && /^(floor|tower|path|pair[0-3]|gear-(anvil|star|hourglass|bell|lens|fang)|evo-(ember|tide|stone|gale|thorn|void|aurora|titan))$/.test(k)&&v.pins.indexOf(k)===i;}).slice(0,3);
@@ -17634,9 +17649,27 @@ function wakeLandscape(z,night){
 
 // Consent to show additional fields belongs to this installation, never a backup.
 var wakeShare=false,wakePlaying={},wakeFX=[],wakeBook='';
+// The master switch belongs to the device. It never rewrites a save's mixer.
+var gameMuted=false;
+function setupGameSound(){
+  var button=document.getElementById('sound-switch');
+  function paint(){
+    button.setAttribute('aria-checked',String(!gameMuted));
+    document.getElementById('sound-state').textContent=gameMuted?'Off':'On';
+  }
+  try{gameMuted=localStorage.getItem('lf_sound_muted')==='1';}catch(e){}
+  paint();
+  button.onclick=function(){
+    gameMuted=!gameMuted;
+    paint();
+    wakeMix();
+    try{localStorage.setItem('lf_sound_muted',gameMuted?'1':'0');}
+    catch(e){showToast('Sound changed for this session only. Storage unavailable.');}
+  };
+}
 function wakeMix(){
   if(typeof Audio==='undefined')return;
-  var w=waking(state.adventure),active=adventurePage && !document.hidden;
+  var w=waking(state.adventure),active=adventurePage && !gameMuted && !document.hidden;
   var fight=adventureBattleActive(),track=fight || ['abyss','map','event','echo','world'].includes(adventurePage)?'depth':'hearth';
   ['hearth','depth','grove'].forEach(function(key){
     var volume=!active?0:key==='grove'?(!fight?w.ambience*.052:0):key===track?w.music*.135:0;
@@ -17650,7 +17683,7 @@ function wakeMix(){
 }
 function wakeSound(i){
   var value=waking(state.adventure).effects;
-  if(!value||typeof Audio==='undefined'||document.hidden)return;
+  if(gameMuted || !adventurePage || !value || typeof Audio==='undefined' || document.hidden)return;
   if(wakeFX.length>=3)wakeFX.shift().pause();
   var clip=new Audio('branding/audio/cast'+i+'.mp3');
   clip.volume=.12*value;wakeFX.push(clip);
@@ -17664,7 +17697,9 @@ function wakeSettings(a){
       return wakeButton('set',key+'.'+val,text,w[key]===val);
     }).join('')+'</div></div>';
   }
-  return '<section class="adv-card"><h3>Adventure sound</h3><p>Music changes in battle. Sound pauses when Adventures closes or the game is hidden.</p>'+
+  return '<section class="adv-card"><h3>Adventure sound</h3><p>'+
+    (gameMuted?'Muted on this device. Turn on Game sound in Settings to hear your mix.':
+      'Music changes in battle. Sound pauses when you leave Adventures. Mute all sound in Settings.')+'</p>'+
     ['music','effects','ambience'].map(function(key){return options(wakeName(key),key,['Off','25','50','75','100'],0);}).join('')+'</section>'+
     '<section class="adv-card"><h3>Visuals</h3>'+options('Detail','quality',['Low','Medium','High'],0)+
     options('Scene animations · FPS','fps',['30','60'],0)+
@@ -19035,6 +19070,7 @@ function init(){
   document.getElementById('ascend-btn').addEventListener('click', function(){ doAscend(false); });
 
   document.getElementById('settings-btn').addEventListener('click', openSettings);
+  setupGameSound();
   document.getElementById('settings-close').addEventListener('click', closeSettings);
   document.getElementById('settings-back').addEventListener('click', function(){ showSettingsView('home'); });
   document.getElementById('encyclopedia-btn').addEventListener('click', function(){ showSettingsView('encyclopedia'); });
