@@ -16335,6 +16335,7 @@ function goalStep(a,p){
   return ['voyages','Send a crew to '+adventureRoutes[sparks?3:2].name,'Plan expedition'];
 }
 function waitText(ms){
+  if(ms<60000)return Math.max(1,Math.ceil(ms/1000))+'s';
   var mins=Math.max(1,Math.ceil(ms/60000)),h=Math.floor(mins/60);
   return (h?Math.floor(h/24)?Math.floor(h/24)+'d '+h%24+'h ':h+'h ':'')+mins%60+'m';
 }
@@ -16368,7 +16369,7 @@ function goalBanner(a){
     advButton('visit','evolve','Choose a Wisp')+advButton('visit','artifacts','Choose an artifact')+'</div></div>';
   return '<section class="adv-card goal-banner"><div class="adv-row">'+(p.id?adventurePortrait(p.id):'')+'<div><div class="adv-kicker">Pinned goal</div><div class="adv-title">'+p.name+'</div></div></div>'+
     '<div class="adv-row"><strong>'+p.have+' / '+p.cost+' '+p.unit+'</strong><span class="adv-chip">'+(target?target+' left':'Ready')+'</span></div>'+
-    goalMeter(p.have,p.cost)+'<p class="adv-note">'+step[1]+'</p><div class="adv-row">'+
+    goalMeter(p.have,p.cost)+'<p class="adv-note" data-goal-step>'+step[1]+'</p><div class="adv-row">'+
     advButton('lead','',step[2]+' ›','adv-primary')+goalPinButton(a,a.pin)+'</div></section>';
 }
 function journeyCard(a,weekly){
@@ -17287,7 +17288,7 @@ function adventureLead(){
       if(a.worldDay!==adventureDay() || a.worldBest<250)return ['world','The Star Eater','Earn a Spark at 250 points'];
       if(a.trips.length){
         var t=adventureNextTrip(a);
-        return ['voyages',adventureRoutes[t.route].name,'Returns in '+fmtDuration((adventureTripEnd(t)-now)/1000)];
+        return ['voyages',adventureRoutes[t.route].name,'Returns in '+waitText(adventureTripEnd(t)-now)];
       }
       return ['story','The bell tower','Read the clues'];
     }
@@ -17305,7 +17306,7 @@ function adventureHome(){
   return (pinPlan(a,a.pin)?goalBanner(a):'<div class="adv-feature" style="background-image:linear-gradient(90deg,#0c1024 0%,rgba(12,16,36,.87) 38%,rgba(12,16,36,.12)),url(branding/art/'+art[lead[0]]+'.webp)">'+
     '<div class="adv-kicker">'+adventureLabels[lead[0]]+'</div><h3>'+lead[1]+'</h3>'+advButton('lead','',lead[2]+' ›','adv-primary')+'</div>')+
     '<div class="adv-grid">'+tile('goals',count?count+' to claim':'Pin a goal · Daily & weekly')+tile('voyages',ready?ready+' ready to collect':a.trips.length?
-      a.trips.length+' away · '+fmtDuration((adventureTripEnd(adventureNextTrip(a))-adventureNow())/1000)+' left':'0 / 3 away · 2–24h')+
+      a.trips.length+' away · '+waitText(adventureTripEnd(adventureNextTrip(a))-adventureNow())+' left':'0 / 3 away · 2–24h')+
     tile('daily',a.dailyWin?'Won · Best '+a.dailyBest:adventureDailyBoss())+
     tile('weekly',a.stage+' / 20 · '+adventureWeeklyRule())+tile('world','Co-op · Best '+a.worldBest)+
     tile('evolve',adventurers().length+(adventurers().length===1?' Wisp':' Wisps')+' · 5 forms')+tile('artifacts',a.artifacts.length+' / 4 forged')+
@@ -17319,7 +17320,7 @@ function adventureTripCard(t){
     (left<=0?advButton('claim',t.start+'-'+t.route,'Collect reward','adv-primary')+
       (routeOpen(t.route)?'<div class="adv-row">'+advButton('again',t.start+'-'+t.route,'Collect & send again')+
         '<small>'+r.hours+'h · Next +'+formatNum(adventureYield(t.route,t.party).reward)+' '+r.item+'</small></div>':''):
-      '<div class="adv-meter"><span style="width:'+Math.max(0,100-left/(36000*r.hours))+'%"></span></div><div class="adv-note" data-adv-until="'+adventureTripEnd(t)+'">Returns in '+fmtDuration(Math.ceil(left/1000))+'</div>')+'</div>';
+      '<div class="adv-meter"><span style="width:'+Math.max(0,100-left/(36000*r.hours))+'%"></span></div><div class="adv-note" data-adv-until="'+adventureTripEnd(t)+'">Returns in '+waitText(left)+'</div>')+'</div>';
 }
 function adventureExpeditions(){
   var a=state.adventure,free=adventureFree();
@@ -17501,7 +17502,17 @@ function setupAdventures(){
       var panel=document.getElementById('adv-content'),report=teamReport();
       if(panel.dataset.report!==report){panel.innerHTML=report;panel.dataset.report=report;}
     }
-    if(a && a.trips.length && (adventurePage==='home'||adventurePage==='goals'))key+='-'+Math.floor(adventureNow()/60000);
+    if(a && a.trips.length && (adventurePage==='home'||adventurePage==='goals') && previous===key){
+      // Only replace the timer text. Preserve scroll, focus and pending touch targets.
+      var step=el.querySelector('[data-goal-step]'),lead=adventureLead();
+      if(step)setLiveText(step,lead[2]);
+      if(adventurePage==='home' && !adventureReady(a).length){
+        var tile=el.querySelector('[data-adv=visit][data-id=voyages] small');
+        if(tile)setLiveText(tile,a.trips.length+' away · '+waitText(adventureTripEnd(adventureNextTrip(a))-adventureNow())+' left');
+        var action=el.querySelector('[data-adv=lead]');
+        if(action && !step && lead[0]==='voyages')setLiveText(action,lead[2]+' ›');
+      }
+    }
     if(previous!==key){
       if(a)ensureAdventureDate();
       previous=key;adventureBadge();
@@ -17510,7 +17521,7 @@ function setupAdventures(){
     if(adventurePage==='voyages'){
       el.querySelectorAll('[data-adv-until]').forEach(function(node){
         var left=Number(node.dataset.advUntil)-adventureNow(),card=node.parentElement;
-        setLiveText(node,'Returns in '+fmtDuration(Math.ceil(left/1000)));
+        setLiveText(node,'Returns in '+waitText(left));
         var t=a.trips.find(function(t){return adventureTripEnd(t)===Number(node.dataset.advUntil);});
         if(t)card.querySelector('.adv-meter span').style.width=Math.max(0,100-left/(36000*adventureRoutes[t.route].hours))+'%';
       });

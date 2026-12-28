@@ -26,4 +26,6 @@ Node 24.24.0 passed source validation, Adventures, battles, forging, World Boss,
 
 The private Site package passed touch tests at 320, 390 and 430px. A player pinned Blazing Ember, earned the final Spark, evolved, collected Star Eater rewards, sent the same crew again and reloaded. A separate fresh run won the Daily Boss and retained the evolution. The in-memory test realm verified opted-in submissions.
 
+At 88420311 the original updater browser test passed on GitHub. Lab ran into a Chrome connection timeout before any assertions. A six-hour simulated return secured Infernal Ember and retained the purchase after reload. It revealed a one-minute rounding difference between the pinned forecast and route tile. Unified expedition countdowns, including the final seconds, and added coverage. The updated guide is [Adventures](../project/ADVENTURES.md).
+
 Next verify the corrected private Site package and PR, run the exact-commit main workflows, then publish the verified Android build. Physical notification timing and phone feedback remain open.

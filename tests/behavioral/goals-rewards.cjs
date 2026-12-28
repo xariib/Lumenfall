@@ -9,7 +9,7 @@ const engine=app(source.replace(marker,marker+`
   window.qa.goals={
     init:ensureAdventureDate,day:adventureDay,week:adventureWeek,finish:finishAdventureBattle,
     write:adventureWrite,claim:journeyCollect,record:recordJourney,plan:journeyObjectives,
-    pin:toggleGoal,lead:adventureLead,page:journeyPage,craft:adventureForgeAction,quest:claimQuest,
+    pin:toggleGoal,lead:adventureLead,home:adventureHome,page:journeyPage,craft:adventureForgeAction,quest:claimQuest,
     trip:claimAdventure,end:adventureTripEnd,prepare:adventurePrepare,crew:function(){return adventureParty;},
     launch:function(i,ids){adventureRoute=i;adventureParty=ids;launchAdventure();},
     prizes:starRewards,collect:starClaim,score:starProgress,report:teamReport,
@@ -114,6 +114,9 @@ g.pin('form-ember');g.launch(3,['ember','tide']);
 assert.match(g.lead()[2],/Enough in/);
 const first=clone(data().trips[0]),end=g.end(first);
 assert.equal(g.dates(monday).trip,end);assert.equal(g.dates(monday).boss,monday+day-hr);
+engine.clock(end-6*hr+5000);
+assert.match(g.home(),/Enough in 6h 0m[\s\S]*1 away · 6h 0m left/);
+engine.clock(end-8000);assert.match(g.home(),/Enough in 8s[\s\S]*1 away · 8s left/);
 engine.clock(end);assert.match(g.recap(),/crew has returned/);
 engine.fail(true,false);g.trip(tripKey(first),true);engine.fail(false,false);
 assert.equal(data().voyages,0);assert.equal(data().trips[0].start,first.start);
