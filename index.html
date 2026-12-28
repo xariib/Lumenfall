@@ -518,6 +518,17 @@
   .settings-row .settings-row-title{font-size:.82rem;font-weight:800;}
   .settings-row .settings-row-sub{font-size:.68rem;color:var(--ink-dim);margin-top:2px;line-height:1.35;}
   .settings-row .settings-chevron{font-size:1rem;color:var(--ink-dim);}
+  .media-group{margin:0 0 15px}
+  .media-group strong{display:block;font-size:.84rem;margin-bottom:6px}
+  .media-levels{display:flex;margin:0 -2px}
+  .media-levels button{
+    flex:1 1 0;min-width:0;min-height:44px;margin:0 2px;padding:6px 0;
+    font:inherit;font-size:.8rem;font-weight:700;overflow-wrap:anywhere;cursor:pointer;
+    border-radius:10px;border:1px solid var(--line);background:var(--bg-elev-2);color:var(--ink);
+  }
+  .media-levels button[aria-pressed=true]{color:#1b192a;background:var(--lumen);border-color:#ffe6ae}
+  #settings-media p{margin:0 0 14px;color:var(--ink-dim);font-size:.8rem;line-height:1.45}
+  #settings-media h3{margin:18px 0 12px;border-top:1px solid var(--line);padding-top:14px;font-size:.95rem}
   #sound-switch .sound-state{display:flex;align-items:center;font-size:.8rem;font-weight:800;color:var(--ink-dim);}
   #sound-switch .sound-state:after{content:'';margin-left:8px;width:36px;height:20px;border-radius:12px;background:radial-gradient(circle at 10px 10px,#fff 6px,transparent 7px),#505973;}
   #sound-switch[aria-checked=true] .sound-state{color:#8cebd3;}
@@ -2830,15 +2841,13 @@
 .aw-step>button{flex:0 0 84px}
 .aw-step>span{flex:1}
 .aw-step:nth-child(even){padding-left:12%}
-.aw-option{padding:10px 0;border-top:1px solid #495070}
-#adv-content .aw-nav>button,#adv-content .aw-option button{font-size:13px;padding:8px 6px}
+#adv-content .aw-nav>button{font-size:13px;padding:8px 6px}
 .aw-grid,.aw-pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:7px;margin:12px 0}
 .aw-grid button,.aw-pages button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;white-space:normal;overflow-wrap:anywhere}
 .aw-grid .adv-portrait{height:32px;width:32px}
 .aw-grid small,.aw-pages small{color:#e2e8ff;font-size:12px}
 .aw-grid .adv-primary small{color:#1e1632}
 .aw-pages{grid-template-columns:repeat(3,minmax(0,1fr))}
-.aw-pages .aw-figure{width:62px;max-width:100%}
 .aw-quote{font-family:Georgia,serif;color:#ffe4ad;font-size:16px;line-height:1.45}
 .aw-relic{width:52px;padding:7px;fill:#553774;stroke:#ffdd91;stroke-width:1.3;border-radius:20%;background:radial-gradient(#655487,#1a1832);border:2px solid #a68eac;margin:4px}
 #adv-content .aw-identity{background:linear-gradient(100deg,#18162ae8,#1c2438bd),url(branding/art/formation.webp) center/cover}
@@ -2879,8 +2888,6 @@
 .aw-fx2{background:#110722;border:2px solid #d5abfc;border-radius:50%;animation-name:aw-eclipse}
 .aw-fx3{color:#94ed7b!important;animation-name:aw-root}
 .aw-ceremony{text-align:center;background:radial-gradient(#553564,#181933)}
-.aw-ceremony svg{width:35%;animation:aw-rise 1.4s both}
-.aw-ceremony svg:first-of-type{animation-direction:reverse}
 .aw-report{padding:10px;margin-bottom:8px;background:#10152b;border-radius:10px}
 .aw-report p{font-size:13px}
 @keyframes aw-rise{from{transform:translateY(12px) scale(.5);opacity:.25}to{transform:translateY(-5px) scale(1);opacity:1}}
@@ -2902,15 +2909,12 @@
 @media(prefers-reduced-motion:reduce){#adv-content *,#adv-content *:before{animation:none!important;transition:none!important}}
 @media(max-height:620px){#aw-field{height:64px}#adv-content .aw-party{width:42%}#adv-content .aw-nav button{padding:6px 4px}}
 
-.aw-option .aw-line,.aw-line,.aw-gates,.aw-nav,.aw-step,.aw-caravan{margin:7px 0}
+.aw-line,.aw-gates,.aw-nav,.aw-step,.aw-caravan{margin:7px 0}
 #adv-content .aw-foe{display:block;width:60px;height:60px;flex-shrink:0;border-radius:20%;margin-right:10px;border:1px solid #dcb571}
-.aw-image,.aw-figure{display:inline-block;width:64px;height:64px;border-radius:16px;flex-shrink:0}
-.aw-portrait{background-clip:padding-box}
-.aw-portrait svg{filter:none!important}
 .aw-pages button{padding:7px 1px}
-.aw-pages .aw-image{width:64px;height:64px;max-width:100%}
-.aw-ceremony .aw-image{animation:aw-rise 1.4s both;width:90px;height:90px}
-.aw-ceremony .aw-image:first-child{animation-direction:reverse}
+.aw-pages .adv-portrait{width:64px;height:64px;max-width:100%}
+.aw-ceremony .adv-portrait{animation:aw-rise 1.4s both;width:90px;height:90px}
+.aw-ceremony .adv-portrait:first-of-type{animation-direction:reverse}
 .aw-backdrop{width:100%;height:100%;position:absolute;left:0;top:0;background-repeat:no-repeat}
 .aw-mural{width:100%;position:relative;height:146px;overflow:hidden}
 .aw-outcome{display:flex;align-items:center;justify-content:center;min-height:54px;margin-bottom:8px}
@@ -2933,9 +2937,8 @@
 [data-heal=true] .aw-fight-art{border-color:#81e7ba}
 .aw-fight-art svg{width:100%;height:100%}
 .aw-backdrop+.aw-party,.aw-weather+.aw-party{filter:drop-shadow(0 2px 6px #000)}
-.aw-ceremony .aw-image:first-of-type{animation-direction:reverse}
 @media(max-height:620px){.aw-fight-art{width:60px;height:60px;top:2px}}
-@media(max-width:350px){.aw-pages .aw-image{height:51px;width:51px}#adv-content .aw-nav>button{padding:7px 3px;font-size:12px}}
+@media(max-width:350px){.aw-pages .adv-portrait{height:51px;width:51px}#adv-content .aw-nav>button{padding:7px 3px;font-size:12px}}
 
 
 .rr-home{border-top:1px solid #444d6d;padding-top:6px;margin-top:12px}
@@ -3004,12 +3007,7 @@
 .adv-card>.adv-primary{width:100%;margin-top:5px}
 .adv-chip{padding:3px 8px;border-radius:15px;color:#a6f2d5;background:#1a3b41;font-size:12px;font-weight:700}
 .adv-portrait{position:relative;display:inline-flex;flex-shrink:0;width:48px;height:48px;border-radius:50%;background:#14162e;border:1px solid #635a75;box-sizing:border-box}
-.adv-portrait img{display:block;width:100%;height:100%;border-radius:inherit;object-fit:cover;opacity:.38}
-.adv-portrait svg{position:absolute;top:3%;left:3%;width:94%;height:94%;filter:drop-shadow(0 1px 3px #070914)}
-.adv-portrait.adv-form-1 svg{filter:drop-shadow(0 0 3px #ffae67) saturate(1.3)}
-.adv-portrait.adv-form-2 svg{filter:drop-shadow(0 0 4px #c46aff) hue-rotate(-19deg)}
-.adv-portrait.adv-form-3 svg{filter:drop-shadow(0 0 4px #71ddff) hue-rotate(29deg)}
-.adv-portrait.adv-form-4 svg{filter:drop-shadow(0 0 5px #ffe2a5) brightness(1.2)}
+.adv-portrait .wisp-portrait{position:absolute;top:3%;left:3%;width:94%;height:94%;filter:none}
 .adv-evolution-hero .adv-portrait svg{animation:adv-awaken .6s ease-out both}
 @keyframes adv-awaken{0%{transform:scale(.7);opacity:.2}65%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){.adv-evolution-hero .adv-portrait svg{animation:none}}
@@ -3062,10 +3060,6 @@
 #af-units button[aria-disabled=true] b{color:var(--ink-dim)}
 .af-picks button:focus,#af-units button:focus{outline:2px solid var(--lumen);outline-offset:1px}
 /* Form art also appears on the Wisp upgrade portraits. */
-.adv-form-1 img{filter:saturate(1.38) brightness(1.08)}
-.adv-form-2 img{filter:saturate(1.5) hue-rotate(-19deg) contrast(1.12)}
-.adv-form-3 img{filter:saturate(1.4) hue-rotate(29deg) brightness(1.15)}
-.adv-form-4 img{filter:sepia(.4) saturate(1.65) brightness(1.17)}
 .adv-portrait.adv-form-1{border:2px solid #e8ad85}
 .adv-portrait.adv-form-2{border:2px solid #cf98fd}
 .adv-portrait.adv-form-3{border:3px double #8ce2ff}
@@ -4032,9 +4026,16 @@
           <button type="button" class="settings-row" id="sound-switch" role="switch" aria-checked="true" aria-labelledby="sound-label" aria-describedby="sound-description">
             <span class="settings-row-main">
               <span class="settings-row-title" id="sound-label">Game sound</span>
-              <span class="settings-row-sub" style="display:block" id="sound-description">Adjust levels in Adventures → Sound &amp; FX.</span>
+              <span class="settings-row-sub" style="display:block" id="sound-description">Mute or restore all sound on this device.</span>
             </span>
             <span class="sound-state" id="sound-state" aria-hidden="true">On</span>
+          </button>
+          <button type="button" class="settings-row" id="sound-visuals-btn">
+            <span class="settings-row-main">
+              <span class="settings-row-title">Sound &amp; visuals</span>
+              <span class="settings-row-sub" style="display:block">Volume levels, scene detail and motion.</span>
+            </span>
+            <span class="settings-chevron" aria-hidden="true">›</span>
           </button>
         </div>
 
@@ -4086,6 +4087,7 @@
         <div class="fine-print">Lumenfall is an original idle RPG by xaribapps. Settings and Encyclopedia do not pause combat — your Wisps keep fighting behind this window.</div>
       </div>
 
+      <div id="settings-media" style="display:none;"></div>
       <div id="settings-encyclopedia" style="display:none;">
         <div id="encyclopedia-content"></div>
       </div>
@@ -11457,8 +11459,9 @@ function renderFormationBonds(){
   renderBondSummary();
 }
 
-function wispPortrait(sp){
-  var crest=state && state.adventure ? adventureCrest(state.adventure.forms[sp.id]) : '';
+function wispPortrait(sp,rank,marks){
+  if(rank===undefined)rank=state && state.adventure && state.adventure.forms[sp.id];
+  var crest=adventureCrest(rank)+(marks||'');
   return '<svg class="wisp-portrait" data-wisp-design="default" viewBox="0 0 64 64" style="--wisp-color:'+sp.color+'" aria-hidden="true"><use href="#wisp-'+sp.id+'"/>'+crest+'</svg>';
 }
 
@@ -13101,18 +13104,21 @@ function showSettingsView(view){
   var isHome = view==='home';
   home.style.display = isHome ? 'block' : 'none';
   document.getElementById('settings-history').style.display=view==='history'?'block':'none';
+  var media=document.getElementById('settings-media');
+  media.style.display=view==='media'?'block':'none';
+  if(view==='media')media.innerHTML=gameMediaSettings(state.adventure);
   if(isHome)renderSaveTimes();
   if(view==='history')renderProgressHistory(true);
   encyclopedia.style.display = view==='encyclopedia' ? 'block' : 'none';
   backup.style.display = view==='backup' ? 'block' : 'none';
-  title.textContent = view==='encyclopedia' ? 'Encyclopedia' : (view==='backup' ? 'Save Backup' : view==='history'?'Progression history':'Settings');
+  title.textContent = view==='media' ? 'Sound & visuals' : view==='encyclopedia' ? 'Encyclopedia' : (view==='backup' ? 'Save Backup' : view==='history'?'Progression history':'Settings');
   back.hidden=isHome;back.parentNode.classList.toggle('settings-subview',!isHome);
   if(view==='encyclopedia') renderEncyclopedia();
   if(view==='backup') document.getElementById('save-backup-code').value = currentSaveBackup();
   if(document.getElementById('settings-overlay').style.display!=='none'){
-    (isHome ? document.getElementById(previousView==='backup' ? 'save-backup-btn' : previousView==='history'?'save-history-btn':'encyclopedia-btn') : back).focus();
+    (isHome ? document.getElementById(previousView==='media' ? 'sound-visuals-btn' : previousView==='backup' ? 'save-backup-btn' : previousView==='history'?'save-history-btn':'encyclopedia-btn') : back).focus();
   }
-  if(view==='history')home.parentNode.scrollTop=0;
+  if(view==='history'||view==='media')home.parentNode.scrollTop=0;
 }
 function openSettings(){
   showSettingsView('home');
@@ -16421,7 +16427,7 @@ var adventureRoutes=[
   {name:'Moonlit Isle',hours:4,item:'Fragments',guides:['tide','aurora'],art:'rift-crystal'}
 ];
 var adventurePage='', adventureRoute=0, adventureParty=[], adventureBridge=null;
-var adventureLabels={tales:'Wisp stories',beyond:'Star atlas',map:'Abyss map',dummy:'Training dummy',trial:'Time trial',replay:'Rematch',profile:'Player profile',options:'Sound & visuals',milestones:'Next milestones',town:'Sanctuary',collection:'Collection',journal:'Progress',event:'Living world',abyss:'Abyss descent',echo:'Star Eater',home:'Adventures',goals:'Goals & rewards',report:'Party damage',voyages:'Expeditions',daily:'Daily Boss',weekly:'Weekly Challenge',
+var adventureLabels={tales:'Wisp stories',beyond:'Star atlas',map:'Abyss map',dummy:'Training dummy',trial:'Time trial',replay:'Rematch',profile:'Player profile',milestones:'Next milestones',town:'Sanctuary',collection:'Collection',journal:'Progress',event:'Living world',abyss:'Abyss descent',echo:'Star Eater',home:'Adventures',goals:'Goals & rewards',report:'Party damage',voyages:'Expeditions',daily:'Daily Boss',weekly:'Weekly Challenge',
   world:'World Boss',evolve:'Wisp Evolution',artifacts:'Artifacts',story:'Story'};
 function adventureNow(){return Math.max(Date.now(),state.offlineClockHighWaterMs||0);}
 function adventureDay(){return Math.floor(adventureNow()/86400000);}
@@ -16847,9 +16853,7 @@ function adventurePortrait(id){
   var crest=r.skin?'<path d="'+crests[r.skin]+'" fill="none" stroke="'+worldColors[r.skin]+'" stroke-width="3"/>':'';
   crest+=rrFrame(waking(state.adventure));
   if(item)crest+=rrRelic(item,level);
-  if(waking(state.adventure).quality)return '<span class="adv-portrait aw-portrait '+adventureFormClass(id)+'" style="'+wakePortraitStyle(id,state.adventure.forms[id]||0)+'"><svg viewBox="0 0 64 64" aria-hidden="true">'+wakeBadge(id,r.paths[id])+crest+'</svg></span>';
-  return '<span class="adv-portrait '+adventureFormClass(id)+'"><img alt="" src="branding/art/'+id+'.webp">'+
-    '<svg viewBox="0 0 64 64" aria-hidden="true">'+wakeArt(id,state.adventure.forms[id]||0,r.paths[id])+crest+'</svg></span>';
+  return wakeFigure(id,state.adventure.forms[id]||0,wakeBadge(id,r.paths[id])+crest);
 }
 function advButton(action,id,label,cls,attrs){
   return '<button type="button" class="'+(cls||'adv-secondary')+'" data-adv="'+action+'" data-id="'+id+'" '+(attrs||'')+'>'+label+'</button>';
@@ -17018,9 +17022,6 @@ function adventureFormName(id) {
 }
 function adventureFormCost(id) {
   return adventureFormCosts[state.adventure.forms[id] || 0] || 0;
-}
-function adventureFormClass(id) {
-  return 'adv-form-' + (state.adventure.forms[id] || 0);
 }
 function adventureArtifact(id) {
   return adventureArtifacts.find(function(item){return item.id === id;});
@@ -17306,7 +17307,6 @@ function worldAction(action,id){
   }
   commitAdventure(function(a){
     var r=worldWrite(a);
-    if(action==='realm-still'){r.still=!r.still;return true;}
     if(action==='realm-skin' && worldSkinOpen(r,+id)){r.skin=+id;return true;}
     if(action==='realm-path' && [1,2,3].includes(value) && r.floor>=50 && a.forms[key]===4){
       r.paths[key]=value;return true;
@@ -17534,7 +17534,7 @@ function worldSanctuary(a,r){
         ['65 damage','30 damage and 4s Blessing','40 damage and recharge 2s sooner','35 damage and 8s Bloom'][i]+'</p>'+
         (r.bonds[i]?'<p class="adv-memory">'+p[3]+'</p>':'<p>First link unlocks a memory</p>')+
         (r.bonds[i]>=10?'<p>'+p[4]+' · +25% link damage</p>':'<small>10 links · +25% link damage and 2 Fragments once</small>')+'</div>';
-    }).join('')+'</section>'+advButton('realm-still','','Reduce Adventure motion · '+(r.still?'On':'Off'));
+    }).join('')+'</section>';
 }
 function worldCollection(a,r){
   var roster=adventurers();
@@ -17866,15 +17866,9 @@ function wakeButton(key,id,label,on,disabled){
 }
 function wakeGo(page,label){return advButton('visit',page,label);}
 function wakeQuote(id,k){return '<p class="aw-quote"><b>'+wakeName(id)+'</b> “'+wakeLines[wakeIds.indexOf(id)][k]+'”</p>';}
-// Layered, mirrored silhouettes keep faces readable down to 36px.
-// Full sheets are decoded only on screens that use them. Low detail uses inline vectors.
 function wakeSheet(page,cols,rows,cell){
   return 'background-image:url(branding/art/awakening-'+page+'.webp);background-size:'+cols*100+'% '+rows*100+
     '%;background-position:'+(cell%cols)*100/Math.max(1,cols-1)+'% '+Math.floor(cell/cols)*100/Math.max(1,rows-1)+'%';
-}
-function wakePortraitStyle(id,rank){
-  var i=wakeIds.indexOf(id);
-  return wakeSheet(i<4?0:1,5,4,(i%4)*5+rank);
 }
 function wakeBadge(id,path){
   if(!path)return '';
@@ -17897,41 +17891,10 @@ function wakeBossIcon(f){
     '<svg viewBox="0 0 160 160" aria-hidden="true"><use href="#creature-'+(f.mode==='dummy'?'effigy':worldEnemy(f))+'"/></svg>';
 }
 
-function wakeArt(id,rank,path){
-  var i=wakeIds.indexOf(id),ink=wakeTints[i],pale=['#fff1a1','#c4faff','#fff1d2','#ffffff','#e2ffac','#eadcff','#fffbd3','#fff6af'][i];
-  var dark=['#9d283c','#07568b','#654153','#317fb1','#126957','#49327a','#943e87','#984521'][i];
-  function shape(d,fill,edge){return '<path d="'+d+'" fill="'+fill+'" stroke="'+(edge||'#160f2c')+'" stroke-width="1.25" stroke-linejoin="round"/>';}
-  function mirror(s){return s+'<g transform="translate(64 0) scale(-1 1)">'+s+'</g>';}
-  var wings=[
-    'M27 40Q8 38 3 12L15 22 12 9Q28 19 27 40Z',
-    'M28 42Q-3 40 6 16Q12 30 17 20Q11 36 28 30Z',
-    'M30 43L5 38 3 24 11 15 21 21Z',
-    'M28 45Q6 42 1 11L23 24 7 22 21 31 9 29 24 38Z',
-    'M29 43Q5 48 2 17L11 21 13 9Q25 23 29 43Z',
-    'M24 50Q-6 34 8 9Q5 32 26 26L12 34Z',
-    'M29 42C-12 40 5 1 17 16L26 28Q2 54 21 51Z',
-    'M22 48L1 33 4 14 12 24 18 12 25 37Z'
-  ];
-  var heads=['M13 30Q8 22 14 12Q18 22 23 15L24 25Z','M12 34Q0 24 8 20L19 26 11 28 20 34Z',
-    'M13 36L9 19 24 14 24 30Z','M14 34L4 13 23 21 11 19 22 27Z','M17 29L6 18 10 7 13 17 23 16Z',
-    'M18 29Q2 23 14 6Q10 19 25 17Z','M19 30L7 18 16 19 12 8 24 18Z','M17 30L5 20 7 9 15 19 23 19Z'];
-  var body=['M32 55Q7 46 20 23L24 29Q28 24 32 10Q50 29 46 43Z','M32 12C25 24 5 41 24 51Q33 57 43 48Q55 40 32 12Z',
-    'M12 26L30 15 49 23 52 39 40 52 22 50 12 40Z','M32 51Q4 38 24 21L44 14 40 22Q57 39 32 51Z',
-    'M32 55Q10 49 16 29L24 13 32 20 41 12 49 31Q51 46 32 55Z','M33 10Q47 15 49 34Q52 53 24 54L29 48Q3 35 33 10Z',
-    'M32 9L40 21 51 24 46 40 32 53 17 41 13 25 25 21Z','M32 11L50 22 48 43 32 55 16 43 14 22Z'];
-  var art=rank===4?'<circle cx="32" cy="29" r="26" fill="'+dark+'" stroke="'+pale+'" stroke-width="2"/>'+mirror(shape('M3 16L8 4 15 8 10 11 5 27Z',pale)):'';
-  if(rank>=3)art+=mirror(shape(wings[i],ink)+shape('M22 36L7 23 19 30 13 30Z',pale,dark)+shape('M20 41L5 39 12 49 9 46 21 51Z',dark,ink));
-  if(rank>=1)art+=mirror(shape(heads[i],ink)+shape('M19 24L13 18 20 21Z',pale,ink));
-  art+=shape(body[i],dark)+shape('M17 31Q25 15 40 23L46 32 35 27 23 32Z',ink,dark);
-  art+=mirror(shape('M18 31L29 35 27 40Q21 40 18 31Z',pale)+shape('M23 33L26 35 25 38Z','#1d1b3c'));
-  if(rank>=2)art+=mirror(shape('M32 51L14 38 11 45 21 46 19 49 32 57Z',ink)+shape('M32 18L18 13 24 24 32 29Z',pale,dark));
-  if(rank===4)art+=shape('M32 2L38 12 32 21 26 12Z',pale,dark)+'<circle cx="32" cy="12" r="3" fill="'+ink+'"/>';
-  if(path)art+=mirror(shape(['','M17 48L2 40 8 55 21 58Z','M21 57L3 52 10 49 3 44 14 47Z','M22 51Q2 56 3 37Q-4 60 22 60Z'][path],['',pale,'#ffb294','#98efff'][path],dark));
-  return '<g transform="translate(32 32) scale('+(0.76+rank*.06)+') translate(-32 -32)">'+art+'</g>';
-}
-function wakeFigure(id,rank,path){
-  if(waking(state.adventure).quality)return '<span class="aw-image" style="'+wakePortraitStyle(id,rank)+'"></span>';
-  return '<svg class="aw-figure" viewBox="0 0 64 64" aria-hidden="true">'+wakeArt(id,rank,path)+'</svg>';
+// Forms and equipment decorate the same Wisp seen in the Rift and roster.
+function wakeFigure(id,rank,marks){
+  var sp=SPIRITS.find(function(s){return s.id===id;});
+  return '<span class="adv-portrait adv-form-'+rank+'">'+wispPortrait(sp,rank,marks)+'</span>';
 }
 function wakeLandscape(z,night){
   if(waking(state.adventure).quality)return '<div class="aw-backdrop" style="'+wakeSheet(2,2,4,z)+'"></div>';
@@ -17994,22 +17957,34 @@ function wakeSound(i,rift){
   clip.volume=(rift ? .052 : .12)*value;wakeFX.push(clip);
   var play=clip.play();if(play)play.catch(function(){});
 }
-function wakeSettings(a){
-  var w=waking(a);
-  function options(label,key,values,offset){
-    return '<div class="aw-option"><b>'+label+'</b><div class="aw-line">'+values.map(function(text,i){
-      var val=key==='fps'?+text:i+offset;
-      return wakeButton('set',key+'.'+val,text,w[key]===val);
-    }).join('')+'</div></div>';
+function gameMediaSettings(a){
+  var w=waking(a),levels=['Off','25%','50%','75%','100%'];
+  function group(label,key,values,selected){
+    return '<div class="media-group" role="group" aria-label="'+label+'"><strong>'+label+'</strong><div class="media-levels">'+
+      values.map(function(text,i){
+        var value=key==='fps'?+text:i;
+        return '<button type="button" data-media="'+key+'" value="'+value+'" aria-pressed="'+(value===selected)+'">'+text+'</button>';
+      }).join('')+'</div></div>';
   }
-  return '<section class="adv-card"><h3>Adventure sound</h3><p>'+
-    (gameMuted?'Muted on this device. Turn on Game sound in Settings to hear your mix.':
-      'Music follows you between the Rift and Adventures. Mute all sound in Settings.')+'</p>'+
-    ['music','effects','ambience'].map(function(key){return options(wakeName(key),key,['Off','25','50','75','100'],0);}).join('')+'</section>'+
-    '<section class="adv-card"><h3>Visuals</h3>'+options('Detail','quality',['Low','Medium','High'],0)+
-    options('Scene animations · FPS','fps',['30','60'],0)+
-    '<p class="adv-note">Low detail removes weather and decorative motion. Your device may use a lower frame rate.</p>'+
-    advButton('realm-still','','Reduce motion · '+(worldState(a).still?'On':'Off'))+'</section>';
+  return '<p>'+(gameMuted?'Game sound is off. Your levels are saved while muted.':'These levels apply throughout the game.')+'</p>'+
+    group('Music','music',levels,w.music)+group('Sound effects','effects',levels,w.effects)+group('Ambience','ambience',levels,w.ambience)+
+    '<h3>Visuals</h3>'+group('Scene detail','quality',['Low','Medium','High'],w.quality)+
+    group('Scene animations · FPS','fps',['30','60'],w.fps)+
+    group('Reduce motion','still',['Off','On'],a && worldState(a).still?1:0)+
+    '<p>Low detail removes weather and decorative motion. Your device may use a lower frame rate.</p>';
+}
+function setGameOption(key,value){
+  if(!['music','effects','ambience','quality','fps','still'].includes(key) || !Number.isInteger(value) || value<0)return false;
+  if(key==='fps'?![30,60].includes(value):value>(key==='quality'?2:key==='still'?1:4))return false;
+  var ok=adventureWrite(function(a){
+    if(key==='still')worldWrite(a).still=!!value;
+    else wakeEdit(a)[key]=value;
+    return true;
+  });
+  if(!ok){showToast('No change saved. Check storage and try again.');return false;}
+  wakeMix();
+  if(key==='effects' && rrStarted)wakeSound(9,true);
+  return true;
 }
 function wakeProfileCard(a){
   var w=waking(a),r=worldState(a);
@@ -18081,7 +18056,7 @@ function wakeBookPage(a){
   var r=worldState(a);
   return '<section class="adv-card"><div class="adv-kicker">Book of Wisps</div>'+adventurers().map(function(sp){
     return '<h3>'+sp.shortName+'</h3><div class="aw-pages">'+adventureForms[sp.id].names.map(function(name,i){
-      return i<=a.forms[sp.id]?wakeButton('memory',sp.id+'.'+i,wakeFigure(sp.id,i,0)+'<small>'+name+'</small>'):'<span>◇ '+(i+1)+'</span>';
+      return i<=a.forms[sp.id]?wakeButton('memory',sp.id+'.'+i,wakeFigure(sp.id,i)+'<small>'+name+'</small>'):'<span>◇ '+(i+1)+'</span>';
     }).join('')+'</div>';
   }).join('')+'</section>';
 }
@@ -18120,16 +18095,13 @@ function wakeAction(key,id){
   if(key==='range' && /^[1-9][0-9]*$/.test(id)){
     wakeMapStart=+id;refreshAdventures();return;
   }
-  var ok=commitAdventure(function(next){
+  commitAdventure(function(next){
     var w=wakeEdit(next);
     if(key==='frame' && /^[0-5]$/.test(id) && rrOpen(w,+id))w.frame=+id;
     else if(key==='title' && wakeTitles[+id])w.title=+id;
     else if(key==='star' && adventurers().some(function(s){return s.id===id;})){
       if(w.stars.includes(id))w.stars.splice(w.stars.indexOf(id),1);
       else if(w.stars.length<3)w.stars.push(id);else return false;
-    }else if(key==='set' && ['music','ambience','effects','quality','fps'].includes(k)){
-      if(!Number.isInteger(n) || n<0 || (k==='fps'?![30,60].includes(n):n>(k==='quality'?2:4)))return false;
-      w[k]=n;
     }else if(key==='pin'){
       var active=wakeGoals(next).map(function(x){return x.id;});
       w.pins=w.pins.filter(function(p){return active.includes(p);});
@@ -18138,7 +18110,6 @@ function wakeAction(key,id){
     }else return false;
     return true;
   });
-  if(ok && k==='effects')wakeSound(9);
 }
 
 // Drills and rematches use the real cast engine, with separate settlement.
@@ -18309,7 +18280,6 @@ function wakePages(page,a){
   if(page==='tales')return rrStories(a);
   if(page==='beyond')return rrAtlas(a);
   if(page==='profile')return wakeProfile(a);
-  if(page==='options')return wakeSettings(a);
   if(page==='map')return wakeMap(a);
   if(page==='milestones')return '<p>Track up to three goals alongside your main pin.</p>'+wakeMilestones(a,false);
   return '';
@@ -18318,10 +18288,10 @@ function wakeCeremony(id){
   if(!id)return '';
   var rank=state.adventure.forms[id];
   return '<section class="adv-card aw-ceremony"><div class="adv-kicker">Form '+(rank+1)+' · Awakened</div>'+
-    wakeFigure(id,rank-1,0)+wakeFigure(id,rank,0)+'<h3>'+adventureFormName(id)+'</h3>'+wakeButton('skip','','Continue')+'</section>';
+    wakeFigure(id,rank-1)+wakeFigure(id,rank)+'<h3>'+adventureFormName(id)+'</h3>'+wakeButton('skip','','Continue')+'</section>';
 }
 function wakeLanding(){
-  return '<nav class="aw-line aw-nav" aria-label="Adventure shortcuts">'+wakeGo('map','Map')+wakeGo('milestones','Pins')+wakeGo('profile','Profile')+wakeGo('options','Sound & FX')+'</nav>';
+  return '<nav class="aw-line aw-nav" aria-label="Adventure shortcuts">'+wakeGo('map','Map')+wakeGo('milestones','Pins')+wakeGo('profile','Profile')+'</nav>';
 }
 
 var advFight=null, advFightTimer=null;
@@ -19405,6 +19375,14 @@ function init(){
 
   document.getElementById('settings-btn').addEventListener('click', openSettings);
   setupGameSound();
+  document.getElementById('sound-visuals-btn').onclick=function(){showSettingsView('media');};
+  document.getElementById('settings-media').onclick=function(e){
+    var button=e.target.closest('button[data-media]');
+    if(!button || button.getAttribute('aria-pressed')==='true')return;
+    if(!setGameOption(button.dataset.media,Number(button.value)))return;
+    var group=button.parentNode.children;
+    for(var i=0;i<group.length;i++)group[i].setAttribute('aria-pressed',String(group[i]===button));
+  };
   document.getElementById('settings-close').addEventListener('click', closeSettings);
   document.getElementById('settings-back').addEventListener('click', function(){ showSettingsView('home'); });
   document.getElementById('encyclopedia-btn').addEventListener('click', function(){ showSettingsView('encyclopedia'); });
