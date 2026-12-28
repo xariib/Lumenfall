@@ -11561,8 +11561,8 @@ function renderFormationPresets(){
   if(capacityNote) capacityNote.textContent=String(treeFormationCapacity());
   var activeName=FORMATION_PRESET_IDS.find(formationPresetIsActive);
   var html='<div class="card formation-preset-card">' +
-    '<div class="formation-preset-head"><div class="formation-preset-title">Current Formation · '+state.activeParty.length+'/'+treeFormationCapacity()+'</div>' +
-    (activeName?'':'<div class="formation-preset-state">Custom</div>')+'</div>' +
+    '<div class="formation-preset-head"><div class="formation-preset-title">Current Formation</div>' +
+    '<div class="formation-preset-state">'+(activeName?'':'Custom · ')+state.activeParty.length+'/'+treeFormationCapacity()+'</div></div>' +
     '<div class="formation-lineup">'+state.activeParty.map(function(id){
       var sp=SPIRITS.find(function(item){return item.id===id;});
       return sp ? '<span class="formation-member" role="img" aria-label="'+sp.name+'" title="'+sp.name+'">'+wispPortrait(sp)+'<span>'+sp.shortName+'</span></span>' : '';
