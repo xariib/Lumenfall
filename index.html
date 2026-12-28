@@ -2803,6 +2803,13 @@
 .realm-faces .adv-portrait{animation:realm-float 4s ease-in-out infinite}
 .realm-faces .adv-portrait:nth-child(even){animation-delay:-2s}
 @keyframes realm-float{50%{transform:translateY(-5px)}}
+.realm-thread{display:flex;align-items:center;margin:10px 0;font-weight:700;color:#ffde9e}
+.realm-thread i{height:2px;width:24px;background:linear-gradient(90deg,#ffbe7b,#9befff)}
+.realm-thread b{margin-left:10px}
+.realm-timeline{display:flex;align-items:center;margin-top:8px;color:#c4cce1;font-size:12px}
+.realm-timeline span{display:block;background:#34405d;height:4px;flex:1;margin:0 6px;border-radius:4px}
+.realm-timeline i{display:block;height:100%;border-radius:4px;background:#ffc580}
+#af-event[data-linked="true"]{font-weight:700;color:#a6f1ff}
 .realm-still *,.realm-still *:before{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){.realm-faces .adv-portrait{animation:none}}
 #adv-content .realm-boss{background:linear-gradient(100deg,#10162df5 10%,#10162dd9),var(--realm-image) center/cover}
@@ -16640,7 +16647,11 @@ function adventureCrest(rank){
 }
 function adventurePortrait(id){
   var r=worldState(state.adventure),item=state.adventure.equipped[id],level=r.levels[item]||0;
-  var crest=r.skin?'<path d="M3 19L6 4l10 9 16-11 16 11 10-9 3 15" fill="none" stroke="'+worldColors[r.skin]+'" stroke-width="3"/>':'';
+  var crests=['','M3 20L14 0 11 14 22 9M61 20L50 0 53 14 42 9','M3 19L6 4l10 9 16-11 16 11 10-9 3 15',
+    'M8 16L16 3 19 14 32 2 45 14 48 3 56 16','M3 10Q32-4 61 10Q32 24 3 10',
+    'M5 22Q1 2 21 5Q17 16 5 22M59 22Q63 2 43 5Q47 16 59 22',
+    'M4 23Q19-12 60 14Q20 5 4 23','M5 16L21 12 32 2 43 12 59 16M32 2V18'];
+  var crest=r.skin?'<path d="'+crests[r.skin]+'" fill="none" stroke="'+worldColors[r.skin]+'" stroke-width="3"/>':'';
   if(item)crest+='<path d="M51 40l9 9-9 10-9-10z" fill="'+(level>=10?'#ffd379':level>=5?'#bc97ff':'#8de1ff')+'" stroke="#14142a"/>';
   return '<span class="adv-portrait '+adventureFormClass(id)+'"><img alt="" src="branding/art/'+id+'.webp">'+
     '<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#wisp-'+id+'"/>'+adventureCrest(state.adventure.forms[id])+crest+'</svg></span>';
@@ -17180,12 +17191,17 @@ function worldEncounter(f){
       l===10?'Abyss Guardian':l===25?'Corrupted Wisp':l===50?'The Forgotten King':l===100?'The Eternal Hunger':
       guardian?'Keeper of the Deep':['Drowned Knight','Briar Shade','Lantern Moth'][f.boss];
     f.label=(mode==='event'?worldSeasons[i][0]+' · '+l+'/6':mode==='echo'?'Ascendant form '+l:'Abyss · Floor '+l);
-    f.scale=mode==='abyss'?1+r.mastery*.01+Math.max(0,r.floor-100)*.005:mode==='echo'?1+r.mastery*.01:1;
   }
   f.key=mode+f.boss;
   f.links=[0,0,0,0];f.casts=0;f.windows=0;f.interrupts=0;f.missed=0;f.burst=0;
   var saved=r.teams[f.key+'A'];
   if(f.rule!==3 && worldCanLoad(f,saved))f.teams[0]=saved.slice();
+}
+// Mastery can be bought without leaving the squad picker.
+function worldScale(f){
+  var r=worldState(state.adventure);
+  if(f.mode==='abyss')return 1+r.mastery*.01+Math.max(0,r.floor-100)*.005;
+  return f.mode==='echo'?1+r.mastery*.01:1;
 }
 function worldCurrent(f){
   var r=worldState(state.adventure);
@@ -17205,7 +17221,7 @@ function worldSetup(f){
     '<b>'+f.hp+' HP · 60s · '+worldLoot(f)+'</b><p>'+advBosses[f.boss][2]+'</p>'+
     (f.armored?'<p>Break 2 plates with casts · half damage until broken. At half HP the boss enrages and gains 4 HP/s.'+(f.regen?' Also heals 3 HP/s throughout.':'')+'</p>':'')+
     (f.mode==='abyss'?'<p class="adv-note">10 · Night Fang &nbsp; 25 · Corrupted &nbsp; 50 · Paths &nbsp; 100 · Legendary & mastery</p>':'')+'</section>'+
-    (f.mode==='abyss'&&r.floor>=100?'<div class="adv-card"><b>Abyss power +'+Math.round((f.scale-1)*1000)/10+'%</b><p>+0.5% each clear beyond 100</p>'+
+    (f.mode==='abyss'&&r.floor>=100?'<div class="adv-card"><b>Abyss power +'+Math.round((worldScale(f)-1)*1000)/10+'%</b><p>+0.5% each clear beyond 100</p>'+
       adventureForgePrice(state.adventure.sparks,10,'Sparks')+advButton('realm-mastery',r.mastery,'Mastery +1% · Abyss & ascendant forms','adv-primary',state.adventure.sparks<10?'disabled':'')+'</div>':'');
 }
 function worldLoot(f){
@@ -17252,7 +17268,7 @@ function worldLink(f,unit){
   if(i<0 || (f.linkReady||0)>f.elapsed)return 0;
   f.linkReady=f.elapsed+8;f.links[i]++;
   var deep=worldState(state.adventure).bonds[i]>=10;
-  var extra=[65,30,40,35][i]*(deep?1.25:1)*(f.scale||1);
+  var extra=[65,30,40,35][i]*(deep?1.25:1)*worldScale(f);
   if(i===1)f.boost=Math.max(f.boost,f.elapsed+4);
   if(i===2)f.units.forEach(function(u){u.ready-=2;});
   if(i===3)f.bloom=Math.max(f.bloom,f.elapsed+8);
@@ -17304,7 +17320,7 @@ function worldSanctuary(a,r){
     advButton('visit','voyages','Send a crew')+advButton('visit','collection','Open collection')+'</section>'+
     '<section class="adv-card"><b>Shared memories</b><p>Cast both Wisps within 3s of each other. Each combination recharges in 8s. Finish the battle to keep the memory.</p>'+
     worldPairs.map(function(p,i){
-      return '<div class="realm-up">'+faces(p.slice(0,2))+'<b>'+p[2]+' · '+r.bonds[i]+'</b><p>'+
+      return '<div class="realm-up"><div class="realm-thread">'+adventurePortrait(p[0])+'<i></i>'+adventurePortrait(p[1])+'<b>'+p[2]+' · '+r.bonds[i]+'</b></div><p>'+
         ['65 damage','30 damage and 4s Blessing','40 damage and recharge 2s sooner','35 damage and 8s Bloom'][i]+'</p>'+
         (r.bonds[i]?'<p class="adv-memory">'+p[3]+'</p>':'<p>First link unlocks a memory</p>')+
         (r.bonds[i]>=10?'<p>'+p[4]+' · +25% link damage</p>':'<small>10 links · +25% link damage</small>')+'</div>';
@@ -17425,7 +17441,7 @@ function advTeamsReady(f){
   return f.rule!==3 || new Set(f.teams[0].concat(f.teams[1])).size===Math.min(6,f.roster.length);
 }
 function advUnit(f,id){
-  var stats=adventureStats(id),scale=3/f.size*stats.power*(f.scale||1),path=worldState(state.adventure).paths[id]||0;
+  var stats=adventureStats(id),scale=3/f.size*stats.power*worldScale(f),path=worldState(state.adventure).paths[id]||0;
   var passive={ember:1.4,tide:1.65,stone:1.55,aurora:1.6,void:1.5,titan:1.5};
   if(id==='gale' && path===1)stats.charge*=1.25;
   return {id:id,path:path,ready:0,awakened:stats.awakened,first:true,cooldown:advSpells[id][1]/stats.charge,
@@ -17601,6 +17617,13 @@ function advFightStatus(f){
 function advFightNumbers(f){
   return Math.ceil(f.limit-f.elapsed)+'s · '+Math.ceil(f.hp)+' HP'+(f.mode==='world'?' · '+advFightScore(f)+' pts':'');
 }
+function worldTimeline(f){
+  var pieces=[];
+  for(var t=0;t<f.limit;t+=15){
+    pieces.push('<span><i style="width:'+Math.min(100,Math.max(0,(f.elapsed-t)*100/15))+'%"></i></span>'+(t+15));
+  }
+  return '<div class="realm-timeline" aria-hidden="true">0'+pieces.join('')+'s</div>';
+}
 function advFightUnits(f){
   return (f.rule===3?'<strong>Squad '+(f.team?'B':'A')+'</strong>':'')+f.units.map(function(u){
     var s=advSpirit(f,u.id);
@@ -17627,7 +17650,7 @@ function adventureBattlePage(mode){
   }
   var paused=f.phase==='paused';
   return html+'<div id="af-score">'+advFightNumbers(f)+'</div><div class="adv-meter"><span id="af-hp" style="width:'+100*f.hp/f.max+'%"></span></div>'+
-    '<strong id="af-status">'+advFightStatus(f)+'</strong><div id="af-event" class="adv-note" role="status">'+f.event+'</div>'+
+    worldTimeline(f)+'<strong id="af-status">'+advFightStatus(f)+'</strong><div id="af-event" class="adv-note" role="status">'+f.event+'</div>'+
     (paused?'<p>Battle paused</p>':'<div id="af-units" data-team="'+f.team+'">'+advFightUnits(f)+'</div>')+
     '<div class="adv-row">'+advFightButton(paused?'resume':'pause',paused?'Resume':'Pause',paused)+advFightButton('retry','Leave battle')+'</div></div>';
 }
@@ -17639,6 +17662,10 @@ function advPaintFight(f){
   document.getElementById('af-hp').style.width=100*f.hp/f.max+'%';
   setLiveText(document.getElementById('af-status'),advFightStatus(f));
   setLiveText(document.getElementById('af-event'),f.event);
+  setLiveAttribute(document.getElementById('af-event'),'data-linked',f.event.indexOf('✧')>=0);
+  document.querySelectorAll('.realm-timeline i').forEach(function(bar,i){
+    bar.style.width=Math.max(0,Math.min(100,(f.elapsed/15-i)*100))+'%';
+  });
   if(el.getAttribute('data-team')!==String(f.team)){
     el.setAttribute('data-team',f.team);
     el.innerHTML=advFightUnits(f);

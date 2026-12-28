@@ -98,7 +98,12 @@ for(let floor=2;floor<=101;floor++){
   }
 }
 assert.equal(data().artifacts.filter(x=>x==='fang').length,1);
+const openPicker=fight('abyss');
+const priorHit=openPicker.units[0].hit;
 act('mastery',0);act('mastery',0);
+assert.match(w.setup(openPicker),/Abyss power \+1.5%/);
+w.deploy(openPicker);
+assert(Math.abs(openPicker.units[0].hit/priorHit-1.015/1.005)<1e-10);
 assert.equal(realm().mastery,1);
 assert.equal(data().sparks,16);
 assert.equal(q.power('ember'),power);
