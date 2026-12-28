@@ -1,0 +1,18 @@
+# COPY_REVIEW_001 · 0.2.265 text and duplicate review
+
+User asked for recommended updates and a check for duplicate writing throughout Lumenfall. Baseline 7d448c8, live Android 0.2.265 at b42e0bb, feature/copy-review-001. PR 95 shares index.html in Swift Recovery, unrelated to the reviewed text. PRs 63 and 92 unrelated. Use disposable profiles in private Sites staging and check source and native strings. Separate repeated labels with different targets from duplicated information or identical actions. Preserve navigation, prices, accessibility, original Wisp names, save behavior, signing and existing mechanics. No new binding rules. No screenshots supplied by the user enter Git.
+
+## Evidence and proposal
+
+Compared the Android source against the private Sites v61 checkout. The baseline HTML hashes match. Source search for adjacent repeated words in index.html and all five mobile/native Java files found markup, style and type names only. [Rendered review](../qa/copy-review-001/review.json) compares 68 views per profile on each revision. The second profile had eight Wisps, Abyss 300, three equipped artifacts and a matching Ember evolution in two pin lists. The disposable browser harness opened details and included generated fight and loss states. It did not enumerate every event, time or save combination.
+
+- In index.html, consolidate Formation labels, Empower comparisons, story and Sanctuary navigation, pair instructions, artifact stats, Journal placeholders and collection entries. Keep the current form portrait and mark it in the book. Use Artifacts consistently. Fix singular counts, repeated fight titles, drill instructions and overlapping retry advice.
+- Show a matching evolution once in Adventures and on return. Preserve both pin records and manage secondary pins in Next milestones. Retain the live crew countdown, cost and named next action.
+- Repeated visible enabled Adventure buttons with identical text, action and target in a view fell from 10 to zero across the samples. Adjacent identical lines of three or more characters fell from 18 to one. The remaining pair was the two time labels on a new history chart. Keep repeated costs, unlock conditions, paired progress, quest periods and per-card actions that provide local context.
+- Separate recommendation for a later gameplay decision. A daily draw included two tap goals at 200 and 600. Consider offering more objective types per day. Quest generation, manual claim, damage selection, audio, saves and economy stay unchanged here.
+
+## Checks and delivery
+
+Node 24.24.0. Baseline source, Adventures, Living Kingdoms, updater and startup checks passed. Added tests/behavioral/copy-review.cjs to pre-merge validation. The first proposed change missed an equipment dependency and used a global in isolated encounters. Corrected both before rerunning. The final source, new test, full-game audit with negative controls (427 checks), startup (72 checks, 209 save boots), Adventures, adventure battles, adventure forge, goals, Living World, Awakening, Return, Personal Journey, Living Kingdoms, World Boss and app updates passed locally. Regenerated the offline Swift golden and checked equality apart from source SHA-256. No numeric changes.
+
+Local browser gameplay using the private Sites assets and proposal HTML passed at 320×568, 390×844 and 430×932 with 38 layout samples, no reported issues or browser errors. No Android emulator, device acceptance or deployment. Self-reviewed as an audit proposal. Follow the linked branch's PR checks for remote results. Next action after checks is to decide whether to include the cleanup in the next update. Main and the signed feed remain on 0.2.265.
