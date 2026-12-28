@@ -1,6 +1,8 @@
 # Lumenfall — current delivery status
 
-[Android 0.2.257](https://github.com/xariib/Lumenfall/releases/tag/android-1000257) is live through Settings → App updates → Check for updates. Sound starts on in Adventures. Use Settings → Game sound to mute or restore the mix on this device. Both save slots survived the automated upgrade from 0.2.256. [Guide and migration](project/ADVENTURES.md) · [Task](tasks/SOUND_SETTINGS_001.md) · [Verification](qa/sound-settings-001/delivery.json)
+[Android 0.2.260](https://github.com/xariib/Lumenfall/releases/tag/android-1000260) is live through Settings → App updates → Check for updates. The Return, Living Rift and Challenge add a personalized recap, music throughout the game, animated regions, Wisp stories, restoration, gear comparisons, rotating guardians and four Star atlas encounters beyond floor 100. Both save slots survived the automated upgrade from 0.2.257. [Guide](project/ADVENTURES.md) · [Task](tasks/RETURN_RIFT_001.md) · [Verification](qa/return-rift-001/delivery.json)
+
+[Android 0.2.257](https://github.com/xariib/Lumenfall/releases/tag/android-1000257) enabled sound by default in Adventures. Use Settings → Game sound to mute or restore the mix on this device. Both save slots survived the automated upgrade from 0.2.256. [Guide and migration](project/ADVENTURES.md) · [Task](tasks/SOUND_SETTINGS_001.md) · [Verification](qa/sound-settings-001/delivery.json)
 
 [Android 0.2.256](https://github.com/xariib/Lumenfall/releases/tag/android-1000256) introduced The Awakening with illustrated scenes and Wisp forms, rematches, a weekly trial, training, profiles, extra pins and audio. The automated upgrade from 0.2.255 retained both slots. [Guide](project/ADVENTURES.md) · [Task](tasks/AWAKENING_001.md) · [Release verification](qa/awakening-001/delivery.json)
 
