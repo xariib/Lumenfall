@@ -2962,7 +2962,8 @@
 .rr-compare b,.rr-retry strong{color:#ffdc95}
 .rr-retry button{margin-bottom:5px}
 .rr-sky,.rr-gate{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;pointer-events:none;display:block}
-.rr-gate{opacity:0;z-index:3;color:var(--zone-accent,#ffd687)}
+.rr-gate{z-index:3;color:var(--zone-accent,#ffd687)}
+.rr-gate>g{opacity:0;transform-origin:64px 64px}
 .rr-sky{color:var(--zone-accent,#ffeac0);opacity:.64}
 .rr-sky:before,.rr-sky:after{content:'';position:absolute;top:-8%;left:0;height:108%;width:100%;background:radial-gradient(circle at 8% 30%,currentColor 1.2px,transparent 2px),radial-gradient(circle at 32% 75%,currentColor 1px,transparent 2px),radial-gradient(circle at 92% 61%,currentColor 1.3px,transparent 2px),radial-gradient(circle at 81% 34%,currentColor 1px,transparent 2px),radial-gradient(circle at 17% 69%,currentColor 1px,transparent 2px)}
 .rr-sky:after{transform:rotate(180deg);opacity:.5}
@@ -17694,7 +17695,7 @@ function rrSky(stage,boss){
   if(stage._arrival!==key && (!key || motion)){
     stage._arrival=key;
     if(boss && motion && stage.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-      var ring=stage.querySelector('.rr-gate');
+      var ring=stage.querySelector('.rr-gate>g');
       if(ring && ring.animate)ring.animate([{opacity:0,transform:'scale(.42) rotate(-35deg)'},{opacity:.83,offset:.46},{opacity:0,transform:'scale(1.22) rotate(25deg)'}],{duration:1250,easing:'ease-out'});
     }
   }
