@@ -27,7 +27,10 @@ function inspect(nodes,config,entryNames,channel='sideload') {
   check(!nodes.some(n=>n.name==='instrumentation'),'Test instrumentation packaged in production');
   const permissions=nodes.filter(n=>/^uses-permission(?:-sdk-?\d+)?$/.test(n.name)).map(n=>n.attributes['android:name']);
   check(permissions.length>0,'Permissions could not be read');
-  for(const permission of permissions)check(allowedPermissions.has(permission),'Unexpected permission: '+permission);
+  const reminders=nodes.filter(n=>n.name==='receiver' && n.attributes['android:name']==='com.lumenfall.app.JourneyReminders$Receiver');
+  const localReminders=reminders.length===1 && reminders[0].attributes['android:exported']===0;
+  for(const permission of permissions)check(allowedPermissions.has(permission) ||
+    (permission==='android.permission.POST_NOTIFICATIONS' && localReminders),'Unexpected permission: '+permission);
   if(channel==='play') {
     check(!permissions.includes('android.permission.REQUEST_INSTALL_PACKAGES'),'Play must not request APK installation');
     check(!nodes.some(n=>/UpdateFileProvider|\.updates$/.test(n.attributes['android:name']||'')||/\.updates$/.test(n.attributes['android:authorities']||'')),'APK updater provider in Play build');

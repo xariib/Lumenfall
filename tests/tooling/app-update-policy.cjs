@@ -9,10 +9,16 @@ try {
   fs.writeFileSync(path.join(main,'AndroidManifest.xml'),'<manifest><application><provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.fileprovider" /></application></manifest>');
   install(temp);
   assert(fs.readFileSync(path.join(java,'MainActivity.java'),'utf8').includes('registerPlugin(AppUpdaterPlugin.class);'));
+  assert(fs.readFileSync(path.join(java,'MainActivity.java'),'utf8').includes('registerPlugin(JourneyReminders.class);'));
+  assert(fs.existsSync(path.join(java,'JourneyReminders.java')));
+  assert(fs.existsSync(path.join(main,'res/drawable/ic_journey.xml')));
   assert(fs.readFileSync(path.join(java,'MainActivity.java'),'utf8').includes('GameBackNavigation.install(this);'));
   assert(fs.existsSync(path.join(java,'GameBackNavigation.java')),'generated activity has its native Back implementation');
   assert(fs.readFileSync(path.join(main,'AndroidManifest.xml'),'utf8').includes('REQUEST_INSTALL_PACKAGES'));
   const manifest=fs.readFileSync(path.join(main,'AndroidManifest.xml'),'utf8');
+  assert(manifest.includes('android.permission.POST_NOTIFICATIONS'));
+  assert(manifest.includes('JourneyReminders$Receiver" android:exported="false"'));
+  assert(!manifest.includes('SCHEDULE_EXACT_ALARM'));
   assert.equal((manifest.match(/android:name="androidx.core.content.FileProvider"/g)||[]).length,1,'Preserve exactly one original Capacitor provider');
   assert.equal((manifest.match(/android:name="com.lumenfall.app.UpdateFileProvider"/g)||[]).length,1,'Updater uses its own component class and authority');
   assert(fs.readFileSync(path.join(java,'UpdateFileProvider.java'),'utf8').includes('extends androidx.core.content.FileProvider'));

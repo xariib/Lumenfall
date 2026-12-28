@@ -25,6 +25,7 @@ function install(root = 'mobile/android') {
         </provider>
     </application>`).replace('</manifest>', '    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n</manifest>');
   fs.writeFileSync(manifest, xml);
+  require('./install_journey_reminders.cjs')(main);
   fs.mkdirSync(path.join(main, 'res/xml'), {recursive: true});
   fs.writeFileSync(path.join(main, 'res/xml/update_paths.xml'), '<?xml version="1.0" encoding="utf-8"?>\n<paths xmlns:android="http://schemas.android.com/apk/res/android"><cache-path name="updates" path="updates/" /></paths>\n');
 }
