@@ -1,6 +1,8 @@
 # Lumenfall — current delivery status
 
-[Android 0.2.251](https://github.com/xariib/Lumenfall/releases/tag/android-1000251) is live through Settings → App updates → Check for updates. Open the compass for [Adventures](project/ADVENTURES.md). Collect earned Daily Quests in Deeds before the daily reset. From Rift 11 choose damage lights in Wisps → Upgrades. Each formation remembers its choices. All nine integrated workflows and the signed Android release checks passed. [Task](tasks/ADVENTURES_MANUAL_001.md) · [Gameplay](qa/adventures-manual-001/gameplay.json) · [Release verification](qa/adventures-manual-001/delivery.json)
+[Android 0.2.252](https://github.com/xariib/Lumenfall/releases/tag/android-1000252) is live through Settings → App updates → Check for updates. In Adventures → Goals & rewards, pin your next Wisp form or artifact and see when you can afford it. Claim milestones manually, try the weekend route or turn on optional reminders. The upgrade from 0.2.251 retained both save slots in Android automation. [Task](tasks/GOALS_REWARDS_001.md) · [Six-hour return](qa/goals-rewards-001/return.png) · [Release verification](qa/goals-rewards-001/delivery.json)
+
+[Android 0.2.251](https://github.com/xariib/Lumenfall/releases/tag/android-1000251) introduced [Adventures](project/ADVENTURES.md). Collect earned Daily Quests in Deeds before the daily reset. From Rift 11 choose damage lights in Wisps → Upgrades. Each formation remembers its choices. All nine integrated workflows and the signed Android release checks passed. [Task](tasks/ADVENTURES_MANUAL_001.md) · [Gameplay](qa/adventures-manual-001/gameplay.json) · [Release verification](qa/adventures-manual-001/delivery.json)
 
 For continuation in Claude, start with [CLAUDE.md](../CLAUDE.md). The [repository handoff](tasks/CLAUDE_HANDOFF_001.md) records the December baseline, open work and preserved Git history.
 

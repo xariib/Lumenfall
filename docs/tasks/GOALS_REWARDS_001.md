@@ -30,4 +30,12 @@ At 88420311 the original updater browser test passed on GitHub. Lab ran into a C
 
 At 6f5a1072 the browser protected-state check for quest claims expected no Adventure record on an untouched save. The new requirement credits one daily and one weekly action. The regression now specifies the complete initial record independently and checks exactly those two increments alongside all original protected fields and both save slots. All 1,273 local checks passed, and both deliberately broken controls failed for the expected reasons.
 
-Next verify the corrected PR, run the exact-commit main workflows, then publish the verified Android build. Physical notification timing and phone feedback remain open.
+## Publication
+
+[PR #124](https://github.com/xariib/Lumenfall/pull/124) passed all nine applicable workflows on eb0a3ec2. Both Prism workflows were inapplicable. GitHub integrated the identical tree at [79091d3e](https://github.com/xariib/Lumenfall/commit/79091d3e8c084ae2e6dc4e3e130b11a4100920e3). All nine main workflows and the signed Android release checks passed. The first release attempt passed the legacy save upgrade. The test image then resolved api.github.com to loopback and could not reach the public feed, while the host returned HTTP 200. The same release was retried without changes to the commit or checks. [Evidence and run links](../qa/goals-rewards-001/delivery.json).
+
+[Private Site version 51](https://lumenfall-gameplay-test.xarib.chatgpt.site/adventures/?v=2a8f5f02) deployed successfully. Local touch input on the published files covered three phone widths, consent controls with a simulated native bridge and a six-hour offline return. The [pinned goal](../qa/goals-rewards-001/plan.png) and expedition now agree on the time. The [welcome shortcut](../qa/goals-rewards-001/return.png) led to collection. Infernal Ember and the remaining 3 Sparks persisted after reload. [Gameplay evidence](../qa/goals-rewards-001/gameplay.json).
+
+[Android 0.2.252](https://github.com/xariib/Lumenfall/releases/tag/android-1000252) is available via Settings → App updates → Check for updates. Downloaded through the public feed and checked the package, established certificate receipt, version, SHA-256, notification permission and 48 exact assets. The automated upgrade from 0.2.251 retained both save slots. [Signed workflow](https://github.com/xariib/Lumenfall/actions/runs/52276920848).
+
+Published for phone testing. Physical delivery timing remains open. On Android enable a single reminder in Goals & rewards, leave the game with an active expedition or Lab project and check for the notification after it finishes.
