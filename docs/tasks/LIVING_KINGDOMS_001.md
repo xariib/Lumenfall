@@ -14,4 +14,10 @@ Index c334f92d6c8bae167dee0039f8e1c626a8891a7e0f0fb39b9b04acb23b8e498f. Both rou
 
 Reviewed .261 SIGSEGV evidence again. Only one native backtrace frame at PC 0x2148bbd in Trichrome 447211487. The .264 signed upgrade receipt passes cold restart, five-Wisp migration and enemy portraits. No confirmed cause. Retain the same native checks, capture symbolized native evidence if it recurs.
 
-Next PR, integrated validation and signed official update.
+## Signed delivery on 28 December 2026
+
+[PR 131](https://github.com/xariib/Lumenfall/pull/131) at 16c1a21 passed 21 checks with two conditional Prism skips. The first Forge runner stalled in checkout. Cancelled and repeated the same workflow and revision. Merged as b42e0bb047aff7edb73e032b11a937e785b907b2 with identical tree and reran source, local behavioral and Java checks. All nine integrated workflows passed. Shared UI attempt one reported a Browser.getVersion deadline before any page checks ran. The same menu test passed 101 checks locally and the unchanged workflow passed on retry. No gates changed.
+
+[Build 265](https://github.com/xariib/Lumenfall/actions/runs/52391448601) passed signed identity, package contents, upgrade, cold restart, five-Wisp migration, enemy portraits and retail launch checks on its first attempt. The earlier native crash did not recur. [Production release](https://github.com/xariib/Lumenfall/releases/tag/android-1000265) was independently downloaded through the feed. Matched commit, package, certificate record, version, SHA-256, 76 assets and both saved slots across the automated 0.2.264 → 0.2.265 upgrade. See [delivery receipts](../qa/living-kingdoms-001/delivery.json).
+
+Physical phone acceptance remains open as described above. Next compare active combat and idle Rift with and without battery saver, check speaker levels and background reminder behavior, and retain native logs if the WebView issue returns.
