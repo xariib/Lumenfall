@@ -2821,6 +2821,119 @@
 #adv-content .adv-card p{overflow-wrap:break-word}
 #adv-content details.adv-card summary{padding:10px 0;cursor:pointer}
 
+.aw-line,.aw-gates,.aw-nav,.aw-step,.aw-caravan{display:flex;align-items:center;flex-wrap:wrap;margin:7px -3px}
+.aw-line>button,.aw-step>button,.aw-gates>button{margin:3px;flex:auto;min-height:44px}
+.aw-step>button{flex:0 0 84px}
+.aw-step>span{flex:1}
+.aw-step:nth-child(even){padding-left:12%}
+.aw-option{padding:10px 0;border-top:1px solid #495070}
+#adv-content .aw-nav>button,#adv-content .aw-option button{font-size:13px;padding:8px 6px}
+.aw-grid,.aw-pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:7px;margin:12px 0}
+.aw-grid button,.aw-pages button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.aw-grid .adv-portrait{height:32px;width:32px}
+.aw-grid small,.aw-pages small{color:#e2e8ff;font-size:12px}
+.aw-grid .adv-primary small{color:#1e1632}
+.aw-pages{grid-template-columns:repeat(3,minmax(0,1fr))}
+.aw-pages .aw-figure{width:62px;max-width:100%}
+.aw-quote{font-family:Georgia,serif;color:#ffe4ad;font-size:16px;line-height:1.45}
+.aw-relic{width:52px;padding:7px;fill:#553774;stroke:#ffdd91;stroke-width:1.3;border-radius:20%;background:radial-gradient(#655487,#1a1832);border:2px solid #a68eac;margin:4px}
+#adv-content .aw-identity{background:linear-gradient(100deg,#18162ae8,#1c2438bd),url(branding/art/formation.webp) center/cover}
+.aw-view,.aw-town{position:relative;overflow:hidden;border-radius:13px;background:#1f233d;isolation:isolate}
+.aw-view{height:114px;margin:5px 0}
+.aw-view>b{position:absolute;bottom:0;left:0;right:0;color:#ffdfad;font:700 18px Georgia,serif;padding:14px;background:linear-gradient(transparent,#101529)}
+.aw-sky,.aw-weather{width:100%;height:100%;position:absolute;top:0;left:0;pointer-events:none}
+.aw-town{min-height:212px}
+.aw-town .aw-sky{height:74%}
+.aw-town .aw-model{position:relative;padding-top:20px;filter:drop-shadow(0 3px 4px #061426)}
+.aw-model svg{display:block;width:100%}
+.aw-town .realm-faces{position:relative;justify-content:space-evenly}
+.aw-town .realm-faces .adv-portrait{width:42px;height:42px;animation:aw-roam 6s ease-in-out infinite alternate}
+.aw-town .realm-faces .adv-portrait:nth-child(even){animation-delay:-4s}
+.aw-gates{margin:6px;position:relative}
+.aw-night .aw-model{filter:drop-shadow(0 0 5px #ffae4859) saturate(1.35)}
+.aw-smoke,.aw-falls{position:absolute;top:21%;left:16%;width:13px;height:30px;background:linear-gradient(#fff0,#ffdeb9ab);border-radius:50%;animation:aw-smoke 2.4s infinite}
+.aw-falls{left:69%;top:32%;height:42px;background:repeating-linear-gradient(45deg,#7aebff,#ebfeff 4px,#43b5ef 7px);animation:aw-river 2s linear infinite}
+.aw-caravan>div{display:flex;align-items:center;margin:5px 14px;animation:aw-trip 1s both}
+.aw-caravan .aw-depart{animation-direction:reverse}
+.aw-weather i{position:absolute;top:-20px;animation:aw-rain 9s linear infinite;color:#ffcc87}
+.aw-s1 i{color:#d8f6ff}.aw-s2 i{color:#b3ef9b}.aw-s3 i{color:#dfacff}
+.aw-s0{background:linear-gradient(15deg,#ff743744,transparent)}.aw-s1{background:#b6ecff31}.aw-s2{background:#3ede932e}.aw-s3{background:#a850ea31}
+#aw-field{height:96px}
+.aw-party{display:flex;position:absolute;left:3%;bottom:16%;width:50%;align-items:center}
+.aw-party .adv-portrait{width:25%;height:auto;padding-bottom:24%;background:#172439}
+.aw-party img{display:none!important}
+.aw-enemy{position:absolute;right:1%;top:0;height:100%;width:38%;filter:drop-shadow(0 3px 3px #000)}
+.aw-plate,.aw-crack{display:none}
+[data-armor="2"] .aw-plate,[data-armor="1"] .aw-plate,[data-armor="1"] .aw-crack{display:block}
+[data-rage=true] .aw-enemy{filter:sepia(.7) saturate(3) drop-shadow(0 0 4px #e75248);transform:scale(1.13)}
+[data-heal=true] .aw-enemy{filter:drop-shadow(0 0 7px #8cffae)}
+.aw-shot{position:absolute;left:24%;bottom:28%;font-size:23px;opacity:0;text-shadow:0 0 4px currentColor}
+.aw-fx4{animation:aw-cast .44s ease-in both}
+.aw-fx0,.aw-fx1,.aw-fx2,.aw-fx3{font-size:42px;animation:aw-cast .8s both}
+.aw-fx0{filter:hue-rotate(155deg);animation-name:aw-storm}
+.aw-fx1{border-left:6px double #bdf5ff;border-right:6px double #bdf5ff;animation-name:aw-wall}
+.aw-fx2{background:#110722;border:2px solid #d5abfc;border-radius:50%;animation-name:aw-eclipse}
+.aw-fx3{color:#94ed7b!important;animation-name:aw-root}
+.aw-ceremony{text-align:center;background:radial-gradient(#553564,#181933)}
+.aw-ceremony svg{width:35%;animation:aw-rise 1.4s both}
+.aw-ceremony svg:first-of-type{animation-direction:reverse}
+.aw-report{padding:10px;margin-bottom:8px;background:#10152b;border-radius:10px}
+.aw-report p{font-size:13px}
+@keyframes aw-rise{from{transform:translateY(12px) scale(.5);opacity:.25}to{transform:translateY(-5px) scale(1);opacity:1}}
+@keyframes aw-trip{from{transform:translateX(-22px)}to{transform:translateX(0)}}
+@keyframes aw-roam{0%{transform:translate(-9px,0)}45%{transform:translate(1px,-10px)}100%{transform:translate(8px,2px)}}
+@keyframes aw-rain{to{transform:translate(12px,360px) rotate(140deg)}}
+@keyframes aw-smoke{0%{transform:translateY(0)}to{transform:translate(-9px,-32px) scale(2);opacity:0}}
+@keyframes aw-river{to{background-position:0 42px}}
+@keyframes aw-cast{0%{opacity:1}50%{bottom:49%}84%{opacity:1}100%{left:78%;opacity:0}}
+@keyframes aw-storm{0%{opacity:1}80%{opacity:1}100%{left:78%;transform:rotate(640deg) scale(1.4);opacity:0}}
+@keyframes aw-wall{from{transform:scaleY(.1);opacity:1}75%{transform:scaleY(1.4);opacity:1}to{opacity:0}}
+@keyframes aw-eclipse{0%{left:66%;opacity:1;transform:scale(.3)}80%{left:66%;opacity:1;transform:scale(1.6)}to{left:66%;opacity:0}}
+@keyframes aw-root{0%{bottom:-55%;opacity:1}80%{bottom:20%;transform:scale(1.8);opacity:1}to{bottom:16%;opacity:0}}
+#adv-content[data-detail="0"] .aw-weather,#adv-content[data-detail="0"] .aw-smoke,#adv-content[data-detail="1"] .aw-weather i:nth-child(even){display:none}
+#adv-content[data-detail="0"] *{animation:none!important;filter:none!important}
+#adv-content[data-rate="30"] .aw-weather i{animation-timing-function:steps(270)}
+#adv-content[data-rate="30"] .realm-faces .adv-portrait{animation-timing-function:steps(180)}
+#adv-content[data-rate="30"] .aw-shot{animation-timing-function:steps(12)}
+@media(prefers-reduced-motion:reduce){#adv-content *,#adv-content *:before{animation:none!important;transition:none!important}}
+@media(max-height:620px){#aw-field{height:64px}#adv-content .aw-party{width:42%}#adv-content .aw-nav button{padding:6px 4px}}
+
+.aw-option .aw-line,.aw-line,.aw-gates,.aw-nav,.aw-step,.aw-caravan{margin:7px 0}
+#adv-content .aw-foe{display:block;width:60px;height:60px;flex-shrink:0;border-radius:20%;margin-right:10px;border:1px solid #dcb571}
+.aw-image,.aw-figure{display:inline-block;width:64px;height:64px;border-radius:16px;flex-shrink:0}
+.aw-portrait{background-clip:padding-box}
+.aw-portrait svg{filter:none!important}
+.aw-pages button{padding:7px 1px}
+.aw-pages .aw-image{width:64px;height:64px;max-width:100%}
+.aw-ceremony .aw-image{animation:aw-rise 1.4s both;width:90px;height:90px}
+.aw-ceremony .aw-image:first-child{animation-direction:reverse}
+.aw-backdrop{width:100%;height:100%;position:absolute;left:0;top:0;background-repeat:no-repeat}
+.aw-mural{width:100%;position:relative;height:146px;overflow:hidden}
+.aw-outcome{display:flex;align-items:center;justify-content:center;min-height:54px;margin-bottom:8px}
+.aw-win .adv-portrait{animation:aw-cheer .65s both}
+.aw-win .adv-portrait:nth-child(2){animation-delay:.11s}
+.aw-win .adv-portrait:nth-child(3){animation-delay:.22s}
+.aw-loss .adv-portrait{animation:aw-rest .65s both}
+@keyframes aw-cheer{0%,100%{transform:translateY(0)}40%{transform:translateY(-9px) rotate(7deg)}}
+@keyframes aw-rest{to{transform:translateY(5px) rotate(-8deg);filter:saturate(.6)}}
+.aw-night .aw-mural{filter:brightness(.72) hue-rotate(15deg)}
+.aw-mural strong{position:absolute;right:6px;top:5px;border-radius:12px;padding:2px 6px;background:#0b0e1aba;color:#ffdd85}
+.aw-town .aw-hot{position:absolute;top:0;bottom:0;background:transparent;border:none;width:33%;height:100%}
+.aw-hot:focus-visible{outline:2px solid #ffdc80;outline-offset:-3px}
+#adv-content .aw-town .realm-faces{margin-top:-15px}
+.aw-gear{width:64px;height:64px;display:block;margin:4px;border-radius:13px;border:2px solid #7e7999}
+.aw-gear[data-tier="1"]{border:3px double #c2aaff}
+.aw-gear[data-tier="2"]{border:3px double gold}
+.aw-fight-art{width:84px;right:4%;height:84px;top:6px;position:absolute;border-radius:50%;border:2px solid #eedcaa}
+[data-rage=true] .aw-fight-art{transform:scale(1.08);filter:sepia(.4) saturate(2);border-color:#ff7045}
+[data-heal=true] .aw-fight-art{border-color:#81e7ba}
+.aw-fight-art svg{width:100%;height:100%}
+.aw-backdrop+.aw-party,.aw-weather+.aw-party{filter:drop-shadow(0 2px 6px #000)}
+.aw-ceremony .aw-image:first-of-type{animation-direction:reverse}
+@media(max-height:620px){.aw-fight-art{width:60px;height:60px;top:2px}}
+@media(max-width:350px){.aw-pages .aw-image{height:51px;width:51px}#adv-content .aw-nav>button{padding:7px 3px;font-size:12px}}
+
+
 .adv-card{border:1px solid #3b4463;border-radius:15px;background:linear-gradient(140deg,rgba(36,45,77,.86),rgba(17,23,45,.85));padding:12px;margin-bottom:10px;min-width:0}
 .adv-card .adv-card{margin:12px 0 0}
 .adv-card p{margin:6px 0 10px}
@@ -16229,7 +16342,7 @@ var adventureRoutes=[
   {name:'Moonlit Isle',hours:4,item:'Fragments',guides:['tide','aurora'],art:'rift-crystal'}
 ];
 var adventurePage='', adventureRoute=0, adventureParty=[], adventureBridge=null;
-var adventureLabels={town:'Sanctuary',collection:'Collection',journal:'Progress',event:'Living world',abyss:'Abyss descent',echo:'Star Eater',home:'Adventures',goals:'Goals & rewards',report:'Party damage',voyages:'Expeditions',daily:'Daily Boss',weekly:'Weekly Challenge',
+var adventureLabels={map:'Abyss map',dummy:'Training dummy',trial:'Time trial',replay:'Rematch',profile:'Player profile',options:'Sound & visuals',milestones:'Next milestones',town:'Sanctuary',collection:'Collection',journal:'Progress',event:'Living world',abyss:'Abyss descent',echo:'Star Eater',home:'Adventures',goals:'Goals & rewards',report:'Party damage',voyages:'Expeditions',daily:'Daily Boss',weekly:'Weekly Challenge',
   world:'World Boss',evolve:'Wisp Evolution',artifacts:'Artifacts',story:'Story'};
 function adventureNow(){return Math.max(Date.now(),state.offlineClockHighWaterMs||0);}
 function adventureDay(){return Math.floor(adventureNow()/86400000);}
@@ -16575,6 +16688,7 @@ function normalizeAdventure(raw){
   });
   journeySave(a,raw);
   if(isPlainObject(raw.realm))a.realm=normalizeRealm(raw.realm,a);
+  if(isPlainObject(raw.awake))a.awake=wakeNormalize(raw.awake,a);
   if(a.prizes.length || a.worldBest===1000){
     var r=worldWrite(a);
     if(a.worldBest===1000 && !r.seen.includes('world3'))r.seen.push('world3');
@@ -16653,8 +16767,9 @@ function adventurePortrait(id){
     'M4 23Q19-12 60 14Q20 5 4 23','M5 16L21 12 32 2 43 12 59 16M32 2V18'];
   var crest=r.skin?'<path d="'+crests[r.skin]+'" fill="none" stroke="'+worldColors[r.skin]+'" stroke-width="3"/>':'';
   if(item)crest+='<path d="M51 40l9 9-9 10-9-10z" fill="'+(level>=10?'#ffd379':level>=5?'#bc97ff':'#8de1ff')+'" stroke="#14142a"/>';
+  if(waking(state.adventure).quality)return '<span class="adv-portrait aw-portrait '+adventureFormClass(id)+'" style="'+wakePortraitStyle(id,state.adventure.forms[id]||0)+'"><svg viewBox="0 0 64 64" aria-hidden="true">'+wakeBadge(id,r.paths[id])+crest+'</svg></span>';
   return '<span class="adv-portrait '+adventureFormClass(id)+'"><img alt="" src="branding/art/'+id+'.webp">'+
-    '<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#wisp-'+id+'"/>'+adventureCrest(state.adventure.forms[id])+crest+'</svg></span>';
+    '<svg viewBox="0 0 64 64" aria-hidden="true">'+wakeArt(id,state.adventure.forms[id]||0,r.paths[id])+crest+'</svg></span>';
 }
 function advButton(action,id,label,cls,attrs){
   return '<button type="button" class="'+(cls||'adv-secondary')+'" data-adv="'+action+'" data-id="'+id+'" '+(attrs||'')+'>'+label+'</button>';
@@ -16696,6 +16811,9 @@ function claimAdventure(id,again){
     var i=a.trips.findIndex(function(t){return String(t.start)+'-'+t.route===id;});
     if(i<0 || adventureTripEnd(a.trips[i])>adventureNow())return false;
     var trip=a.trips.splice(i,1)[0],r=adventureRoutes[trip.route];
+    var journal=wakeEdit(a).notes;
+    journal.unshift({wisp:trip.party[0],route:trip.route,day:adventureDay()});
+    if(journal.length>5)journal.pop();
     if(trip.route===0)state.shards=creditAmount(state.shards,trip.reward);
     if(trip.route===1)state.motes=creditAmount(state.motes,trip.reward);
     if(r.item==='Fragments')a.fragments+=trip.reward;
@@ -16889,7 +17007,7 @@ function adventureArtifactPanel(sp) {
     (equipped ? equipped.name : 'Empty slot') + '</div>' +
     '<div class="adv-note">Five recipes and one Abyss reward. ' +
     'Equip one per Wisp. Move freely between Wisps. Squad sets · Anchor + Bell give 12% passive, Star + Sandglass give 12% casts, Fang + Lens give 8% power.</div></div>';
-  return html + adventureArtifacts.map(function(item){
+  return wakeInventory(a,sp)+html + adventureArtifacts.filter(function(item){return !wakeBook||wakeBook===item.id;}).map(function(item){
     var owned = a.artifacts.indexOf(item.id) >= 0;
     var holder = SPIRITS.find(function(owner){return a.equipped[owner.id] === item.id;});
     var pair = sp.id + '.' + item.id, action;
@@ -16961,7 +17079,7 @@ function adventureForgePage(page) {
   if(!roster.length) return '<div class="adv-card">Recruit a Wisp in the Rift to get started.</div>';
   var sp = roster.find(function(candidate){return candidate.id === adventureForgeWisp;}) || roster[0];
   adventureForgeWisp = sp.id;
-  return adventureForgeRoster(roster) + (page === 'evolve' ? adventureEvolutionPanel(sp)+worldPathPanel(sp) : adventureArtifactPanel(sp));
+  return (page==='evolve'?wakeCeremony(wakeCelebration):'')+adventureForgeRoster(roster) + (page === 'evolve' ? adventureEvolutionPanel(sp)+worldPathPanel(sp) : adventureArtifactPanel(sp));
 }
 function adventureForgeAction(action, id) {
   if(action === 'craft-story' || action === 'craft-artifacts') {
@@ -16995,14 +17113,19 @@ function adventureForgeAction(action, id) {
   }
   if(!sp || target !== adventureForgeWisp || pair.length !== 2) return;
   if(action === 'craft-evolve') {
-    commitAdventure(function(a){
+    if(commitAdventure(function(a){
       var rank = a.forms[target] || 0, cost = adventureFormCosts[rank];
       if(pair[1] !== String(rank) || !cost || a.sparks < cost) return false;
       a.sparks -= cost;
       a.forms[target] = rank + 1;
       if(a.pin==='form-'+target)a.pin='';
       return true;
-    });
+    }) && adventurePage==='evolve'){
+      wakeCelebration=target;wakeSound(9);refreshAdventures();
+      document.getElementById('adv-content').scrollTop=0;
+      clearTimeout(wakeTimer);
+      wakeTimer=setTimeout(function(){if(wakeCelebration && adventurePage==='evolve'){wakeCelebration='';refreshAdventures();}},2600);
+    }
   } else if(item && (action === 'craft-equip' || action === 'craft-remove')) {
     commitAdventure(function(a){
       if(a.artifacts.indexOf(item.id) < 0) return false;
@@ -17043,7 +17166,7 @@ var worldSeasons=[
 function worldEnemy(f){
   if(f.mode==='event')return ['crystalstag','templemoth','runegolem','arachnid'][f.index];
   if(f.mode==='echo')return ['husk','abyssmedusa','watcher'][(f.level-1)%3];
-  if(f.mode!=='abyss')return advBosses[f.boss][1];
+  if(!['abyss','trial','replay'].includes(f.mode))return advBosses[f.boss][1];
   return {10:'runegolem',25:'wisp',50:'revenant',100:'abyssmedusa'}[f.level] ||
     (f.level%10===0?['gargoyle','reefdragon','behemoth'][f.level/10%3]:['warden','shade','templemoth'][f.boss]);
 }
@@ -17172,12 +17295,12 @@ function worldTeams(f){
         advButton('realm-load',slot,'Use '+slot,'',valid?'':'disabled')+'</div><p>'+(valid?worldLineup(f,ids):ids?'Different squad size or roster':'Empty')+'</p>';
     }).join('')+'</details>';
 }
-function worldEncounter(f){
+function worldEncounter(f,level){
   var r=worldState(state.adventure),season=worldSeason(),i=seasonIndex(season),mode=f.mode;
   f.deep=['abyss','event','echo'].includes(mode);
   if(f.deep){
     f.index=i;
-    f.level=mode==='abyss'?r.floor+1:mode==='echo'?r.echo+1:r.events[i]+1;
+    f.level=mode==='abyss'?level||r.floor+1:mode==='echo'?r.echo+1:r.events[i]+1;
     var l=f.level,guardian=l%10===0;
     f.period=mode==='event'?season:0;
     f.limit=60;
@@ -17200,7 +17323,7 @@ function worldEncounter(f){
 // Mastery can be bought without leaving the squad picker.
 function worldScale(f){
   var r=worldState(state.adventure);
-  if(f.mode==='abyss')return 1+r.mastery*.01+Math.max(0,r.floor-100)*.005;
+  if(['abyss','trial','replay'].includes(f.mode))return 1+r.mastery*.01+Math.max(0,r.floor-100)*.005;
   return f.mode==='echo'?1+r.mastery*.01:1;
 }
 function worldCurrent(f){
@@ -17233,7 +17356,12 @@ function worldResult(f,next,won){
   if(f.deep && !worldCurrent(f))return false;
   var r=worldWrite(next);
   if(f.mode==='abyss')r.near=won?0:Math.ceil(f.hp/f.max*100);
-  f.links.forEach(function(v,i){r.bonds[i]+=v;});
+  f.links.forEach(function(v,i){
+    r.bonds[i]+=v;
+    if(v && r.bonds[i]>=10 && !(waking(next).links & (1<<i))){
+      wakeEdit(next).links|=1<<i;next.fragments+=2;f.linkPrize=(f.linkPrize||0)+2;
+    }
+  });
   if(!won)return true;
   if(!r.seen.includes(f.key))r.seen.push(f.key);
   var ms=Math.max(1,Math.round(f.elapsed*1000));
@@ -17241,6 +17369,7 @@ function worldResult(f,next,won){
   if(f.deep){
     if(f.mode==='abyss'){
       r.floor++;
+      wakeBest(next,f);
       next.fragments+=r.floor%10===0?5:1;
       if(r.floor===10 && !next.artifacts.includes('fang'))next.artifacts.push('fang');
       if(r.floor>100)next.sparks++;
@@ -17268,6 +17397,7 @@ function worldLink(f,unit){
   if(i<0 || (f.linkReady||0)>f.elapsed)return 0;
   f.linkReady=f.elapsed+8;f.links[i]++;
   var deep=worldState(state.adventure).bonds[i]>=10;
+  f.shot.link=i;
   var extra=[65,30,40,35][i]*(deep?1.25:1)*worldScale(f);
   if(i===1)f.boost=Math.max(f.boost,f.elapsed+4);
   if(i===2)f.units.forEach(function(u){u.ready-=2;});
@@ -17312,8 +17442,7 @@ function worldSanctuary(a,r){
       '<path d="M223 66Q224 41 249 45Q247 26 268 27L259 40 270 45 248 58Z M280 28Q310 14 319 49L305 42 310 51 292 46Z" fill="url(#town-leaves)"/>'+
       '<path d="M248 70v13m52-20v17m-36-54v14" stroke="#ffe597"/><path d="M248 78l4 5-4 5-4-5zm52-4 4 5-4 5-4-5zm-36-38 4 5-4 5-4-5z" fill="#ffed99"/>':'')+
     '<path d="M0 137Q109 129 209 138T320 134M104 146H240" stroke="#6289a5" fill="none"/>'+lights+'</svg>';
-  return '<section class="realm-town"><div class="adv-kicker">Sanctuary · '+(tier+1)+' / 5</div><h3>'+worldSites[tier]+'</h3>'+scene+
-    '<div class="realm-faces">'+(faces(home)||'Your Wisps are away')+'</div></section>'+
+  return '<section class="realm-town"><div class="adv-kicker">Sanctuary · '+(tier+1)+' / 5</div><h3>'+worldSites[tier]+'</h3>'+wakeTown(a,tier,scene,faces(home)||'Your Wisps are away')+'</section>'+
     '<section class="adv-card"><b>'+['Craft an artifact to light the Forge','Collect three voyages to grow the garden','Solve The Missing Bell to restore the tower','Collect 10 voyages and clear Abyss 25','All buildings restored'][tier]+'</b>'+
     '<p class="adv-note">◆ '+a.victories+' daily victories · ⚑ '+a.voyages+' voyages · ✦ Abyss '+r.floor+'</p>'+
     a.trips.map(function(t){return '<div class="adv-row">'+faces(t.party)+advButton('visit','voyages',ready.includes(t)?'Arrived · Collect':adventureRoutes[t.route].name+' · Away')+'</div>';}).join('')+
@@ -17323,12 +17452,12 @@ function worldSanctuary(a,r){
       return '<div class="realm-up"><div class="realm-thread">'+adventurePortrait(p[0])+'<i></i>'+adventurePortrait(p[1])+'<b>'+p[2]+' · '+r.bonds[i]+'</b></div><p>'+
         ['65 damage','30 damage and 4s Blessing','40 damage and recharge 2s sooner','35 damage and 8s Bloom'][i]+'</p>'+
         (r.bonds[i]?'<p class="adv-memory">'+p[3]+'</p>':'<p>First link unlocks a memory</p>')+
-        (r.bonds[i]>=10?'<p>'+p[4]+' · +25% link damage</p>':'<small>10 links · +25% link damage</small>')+'</div>';
+        (r.bonds[i]>=10?'<p>'+p[4]+' · +25% link damage</p>':'<small>10 links · +25% link damage and 2 Fragments once</small>')+'</div>';
     }).join('')+'</section>'+advButton('realm-still','','Reduce Adventure motion · '+(r.still?'On':'Off'));
 }
 function worldCollection(a,r){
   var roster=adventurers();
-  return '<section class="adv-card"><b>Wardrobe · '+worldSkins[r.skin]+'</b><p>Choose a crest for your Wisps.</p>'+
+  return wakeBookPage(a)+'<section class="adv-card"><b>Wardrobe · '+worldSkins[r.skin]+'</b><p>Choose a crest for your Wisps.</p>'+
     worldSkins.map(function(name,i){
       var open=worldSkinOpen(r,i);
       return advButton('realm-skin',i,name+(open?'':' · '+['','Floor 25','Floor 100','Emberfall','Frozen Eclipse','Ancients','Void','3,500 stars'][i]),r.skin===i?'adv-primary':'',open?'':'disabled');
@@ -17372,11 +17501,462 @@ function worldReturn(offline){
     if(Amount.gt(now.dps,before.dps))lines.push(historyStatChange('Base DPS',before.dps,now.dps));
   }
   if(offline.bossKills)lines.push(formatNum(offline.bossKills)+' bosses defeated');
+  if(offline.elapsedSec>=86400 && adventurers().length){
+    var friend=adventurers()[adventureDay()%adventurers().length].id;
+    lines.push(wakeName(friend)+' · '+wakeLines[wakeIds.indexOf(friend)][0]);
+  }
   if(ready)lines.push(ready+' expeditions home');
   if(r.near)lines.push('Abyss '+(r.floor+1)+' · '+r.near+'% HP left last time');
   var p=pinPlan(a,a.pin);
   if(p && p.have>=p.cost)lines.push(p.name+' ready');
   return lines.length?'<p>'+lines.join(' · ')+'</p>':'';
+}
+
+// The Awakening. All persistent values are optional and bounded on import.
+var wakeIds=['ember','tide','stone','gale','thorn','void','aurora','titan'];
+var wakeTints=['#ff9042','#5edafa','#deba80','#adecfa','#88ec95','#bd91ff','#ff9add','#ffdb71'];
+var wakeTitles=['Wayfarer','Keeper of sparks','Bell keeper','Deep walker','Star shepherd'];
+var wakeRealms=['Forgotten Catacombs','Crystal Depths','Sunken Kingdom','Corrupted Cathedral','The Shattered Void','The Eternal Hunger','The Infinite Abyss'];
+var wakeLines=[
+ ['I banked the coals for you.','Now that was a spark!','I’ll keep the embers hot.','We found a copper key wedged in the rock.'],
+ ['The river remembered your step.','Clear water all the way home.','Even the tide draws back.','I drew our route in blue on a shell.'],
+ ['I left your seat by the fire.','Solid work.','That crack is deeper than it looks.','I counted seven pillars under the arch.'],
+ ['You’re back! Race you to the gate.','We flew through that one.','Let’s try a new angle.','I followed a paper bird past the ridge.'],
+ ['Your little seed has leaves now.','Room to grow again.','Every root finds a way.','We planted a lantern seed by the trail.'],
+ ['I kept the quiet for you.','A small hole in the dark.','Listen before the next cast.','A shadow came home a step ahead of us.'],
+ ['Dawn saved you a colour.','A sky full of light!','I can still see the path.','I caught the northern lights in a jar.'],
+ ['I held the gate. Welcome home.','The mountain bows.','I’ll brace the next blow.','We carried the broken bridge home.']
+];
+function wakeZone(l){return l<=10?0:l<=25?1:l<=50?2:l<=75?3:l<100?4:l===100?5:6;}
+function wakeNormalize(v,a){
+  v=v||{};
+  function n(x,limit,d){return Number.isSafeInteger(x)&&x>=0 && x<=limit?x:d||0;}
+  function id(x){return wakeIds.indexOf(x)>=0;}
+  var w={music:n(v.music,4),effects:n(v.effects,4),ambience:n(v.ambience,4),quality:n(v.quality,2,1),fps:v.fps===30?30:60,
+    title:n(v.title,4),links:n(v.links,15),pins:[],records:{},notes:[],stars:[],trialWeek:n(v.trialWeek,99999999),trialTime:n(v.trialTime,60000)};
+  if(Array.isArray(v.stars))w.stars=v.stars.filter(function(s,i){return id(s)&&v.stars.indexOf(s)===i;}).slice(0,3);
+  if(Array.isArray(v.pins))w.pins=v.pins.filter(function(k,i){return typeof k==='string' && /^(floor|tower|path|pair[0-3]|gear-(anvil|star|hourglass|bell|lens|fang)|evo-(ember|tide|stone|gale|thorn|void|aurora|titan))$/.test(k)&&v.pins.indexOf(k)===i;}).slice(0,3);
+  if(Array.isArray(v.notes))w.notes=v.notes.filter(function(t){return t && id(t.wisp)&&n(t.route,adventureRoutes.length-1)===t.route&&n(t.day,99999999)===t.day;}).slice(0,5).map(function(t){return {wisp:t.wisp,route:t.route,day:t.day};});
+  if(v.records && typeof v.records==='object')Object.keys(v.records).filter(function(k){
+    return /^[1-9][0-9]{0,8}$/.test(k) && +k<=worldState(a).floor && n(v.records[k],60000);
+  }).sort(function(x,y){return y-x;}).slice(0,1000).forEach(function(k){w.records[k]=v.records[k];});
+  return w;
+}
+var wakeDefault=wakeNormalize({},null),wakeFilter='all',wakeSort='order',wakeRematch=0,wakeMod=0,wakeCelebration='',wakeTimer;
+function waking(a){return a && a.awake || wakeDefault;}
+function wakeEdit(a){return a.awake || (a.awake=wakeNormalize({},a));}
+function wakeName(id){return id.charAt(0).toUpperCase()+id.slice(1);}
+function wakeButton(key,id,label,on,disabled){
+  return advButton('wake-'+key,id,label,on?'adv-primary':'adv-secondary',(disabled?'disabled ':'')+(typeof on==='boolean'?'aria-pressed="'+on+'"':''));
+}
+function wakeGo(page,label){return advButton('visit',page,label);}
+function wakeQuote(id,k){return '<p class="aw-quote"><b>'+wakeName(id)+'</b> “'+wakeLines[wakeIds.indexOf(id)][k]+'”</p>';}
+// Layered, mirrored silhouettes keep faces readable down to 36px.
+// Full sheets are decoded only on screens that use them. Low detail uses inline vectors.
+function wakeSheet(page,cols,rows,cell){
+  return 'background-image:url(branding/art/awakening-'+page+'.webp);background-size:'+cols*100+'% '+rows*100+
+    '%;background-position:'+(cell%cols)*100/Math.max(1,cols-1)+'% '+Math.floor(cell/cols)*100/Math.max(1,rows-1)+'%';
+}
+function wakePortraitStyle(id,rank){
+  var i=wakeIds.indexOf(id);
+  return wakeSheet(i<4?0:1,5,4,(i%4)*5+rank);
+}
+function wakeBadge(id,path){
+  if(!path)return '';
+  var marks=['','M3 42L9 52 21 55 14 60 6 57Z','M10 40L16 47 11 50 19 61 4 51 9 47Z','M4 42Q4 57 23 54Q3 67 4 42Z'];
+  return '<path d="'+marks[path]+'" fill="'+wakeTints[wakeIds.indexOf(id)]+'" stroke="#ffedc5" stroke-width="1.5"/>';
+}
+function wakeBossTile(f){
+  if(f.mode==='event')return f.index+4;
+  if(f.mode==='world')return 9;
+  if(f.mode==='echo')return [8,3,9][(f.level-1)%3];
+  if(f.level===25)return 1;
+  if(f.level===50)return 2;
+  if(f.level===100)return 3;
+  return f.level && f.level%10===0?[8,0,2][f.level/10%3]:-1;
+}
+function wakeBossIcon(f){
+  var tile=wakeBossTile(f);
+  return tile>=0 && waking(state.adventure).quality?'<span class="aw-foe" style="'+wakeSheet(4,4,4,tile)+'"></span>':
+    '<svg viewBox="0 0 160 160" aria-hidden="true"><use href="#creature-'+(f.mode==='dummy'?'effigy':worldEnemy(f))+'"/></svg>';
+}
+
+function wakeArt(id,rank,path){
+  var i=wakeIds.indexOf(id),ink=wakeTints[i],pale=['#fff1a1','#c4faff','#fff1d2','#ffffff','#e2ffac','#eadcff','#fffbd3','#fff6af'][i];
+  var dark=['#9d283c','#07568b','#654153','#317fb1','#126957','#49327a','#943e87','#984521'][i];
+  function shape(d,fill,edge){return '<path d="'+d+'" fill="'+fill+'" stroke="'+(edge||'#160f2c')+'" stroke-width="1.25" stroke-linejoin="round"/>';}
+  function mirror(s){return s+'<g transform="translate(64 0) scale(-1 1)">'+s+'</g>';}
+  var wings=[
+    'M27 40Q8 38 3 12L15 22 12 9Q28 19 27 40Z',
+    'M28 42Q-3 40 6 16Q12 30 17 20Q11 36 28 30Z',
+    'M30 43L5 38 3 24 11 15 21 21Z',
+    'M28 45Q6 42 1 11L23 24 7 22 21 31 9 29 24 38Z',
+    'M29 43Q5 48 2 17L11 21 13 9Q25 23 29 43Z',
+    'M24 50Q-6 34 8 9Q5 32 26 26L12 34Z',
+    'M29 42C-12 40 5 1 17 16L26 28Q2 54 21 51Z',
+    'M22 48L1 33 4 14 12 24 18 12 25 37Z'
+  ];
+  var heads=['M13 30Q8 22 14 12Q18 22 23 15L24 25Z','M12 34Q0 24 8 20L19 26 11 28 20 34Z',
+    'M13 36L9 19 24 14 24 30Z','M14 34L4 13 23 21 11 19 22 27Z','M17 29L6 18 10 7 13 17 23 16Z',
+    'M18 29Q2 23 14 6Q10 19 25 17Z','M19 30L7 18 16 19 12 8 24 18Z','M17 30L5 20 7 9 15 19 23 19Z'];
+  var body=['M32 55Q7 46 20 23L24 29Q28 24 32 10Q50 29 46 43Z','M32 12C25 24 5 41 24 51Q33 57 43 48Q55 40 32 12Z',
+    'M12 26L30 15 49 23 52 39 40 52 22 50 12 40Z','M32 51Q4 38 24 21L44 14 40 22Q57 39 32 51Z',
+    'M32 55Q10 49 16 29L24 13 32 20 41 12 49 31Q51 46 32 55Z','M33 10Q47 15 49 34Q52 53 24 54L29 48Q3 35 33 10Z',
+    'M32 9L40 21 51 24 46 40 32 53 17 41 13 25 25 21Z','M32 11L50 22 48 43 32 55 16 43 14 22Z'];
+  var art=rank===4?'<circle cx="32" cy="29" r="26" fill="'+dark+'" stroke="'+pale+'" stroke-width="2"/>'+mirror(shape('M3 16L8 4 15 8 10 11 5 27Z',pale)):'';
+  if(rank>=3)art+=mirror(shape(wings[i],ink)+shape('M22 36L7 23 19 30 13 30Z',pale,dark)+shape('M20 41L5 39 12 49 9 46 21 51Z',dark,ink));
+  if(rank>=1)art+=mirror(shape(heads[i],ink)+shape('M19 24L13 18 20 21Z',pale,ink));
+  art+=shape(body[i],dark)+shape('M17 31Q25 15 40 23L46 32 35 27 23 32Z',ink,dark);
+  art+=mirror(shape('M18 31L29 35 27 40Q21 40 18 31Z',pale)+shape('M23 33L26 35 25 38Z','#1d1b3c'));
+  if(rank>=2)art+=mirror(shape('M32 51L14 38 11 45 21 46 19 49 32 57Z',ink)+shape('M32 18L18 13 24 24 32 29Z',pale,dark));
+  if(rank===4)art+=shape('M32 2L38 12 32 21 26 12Z',pale,dark)+'<circle cx="32" cy="12" r="3" fill="'+ink+'"/>';
+  if(path)art+=mirror(shape(['','M17 48L2 40 8 55 21 58Z','M21 57L3 52 10 49 3 44 14 47Z','M22 51Q2 56 3 37Q-4 60 22 60Z'][path],['',pale,'#ffb294','#98efff'][path],dark));
+  return '<g transform="translate(32 32) scale('+(0.76+rank*.06)+') translate(-32 -32)">'+art+'</g>';
+}
+function wakeFigure(id,rank,path){
+  if(waking(state.adventure).quality)return '<span class="aw-image" style="'+wakePortraitStyle(id,rank)+'"></span>';
+  return '<svg class="aw-figure" viewBox="0 0 64 64" aria-hidden="true">'+wakeArt(id,rank,path)+'</svg>';
+}
+function wakeLandscape(z,night){
+  if(waking(state.adventure).quality)return '<div class="aw-backdrop" style="'+wakeSheet(2,2,4,z)+'"></div>';
+  var tone=['#b07751','#47b4cd','#398f9e','#b26294','#8455b7','#e36d42','#736edb'][z],s='';
+  var spire=['M0 80V22Q12 0 24 22V80H17V25Q12 13 7 25V80','M2 80L-5 30 10 3 23 35 16 80 10 35Z','M0 80V40H6V14H14V34H23V80Z','M0 80V34L6 25 12 0 18 25 25 34V80Z','M1 34L14 24 24 31 12 55Z','M0 80Q17 51 5 16Q35 41 22 80Z','M0 80L11 11 23 80 12 40Z'][z];
+  for(var i=0;i<17;i++){
+    var h=i*23%39;
+    s+='<g transform="translate('+(i*24-8)+' '+(32+h)+') scale('+(.55+(i%5)*.12)+')"><path d="'+spire+'" fill="#131635" stroke="'+tone+'"/><path d="M10 40V29L13 24 16 29V40" fill="'+tone+'"/></g>';
+  }
+  return '<svg class="aw-sky" viewBox="0 0 384 144" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="384" height="144" fill="'+(night?'#192044':tone)+'"/>'+
+    '<circle cx="262" cy="44" r="42" fill="#ffffde" opacity=".14"/><circle cx="262" cy="44" r="27" fill="#ffefbb"/>'+
+    (z>=4?'<circle cx="254" cy="39" r="24" fill="#201936"/>':'')+
+    '<path d="M0 67L51 25 93 58 128 37 170 69 210 47 272 72 345 29 384 66V144H0" fill="#1e2048" opacity=".7"/>'+s+
+    '<path d="M0 88Q120 129 205 105T384 90V144H0Z" fill="#0c1631"/><path d="M40 104Q155 139 303 101L254 118 360 114 242 123 280 128 113 128 150 122Z" fill="'+tone+'" opacity=".65"/></svg>';
+}
+
+// Consent to show additional fields belongs to this installation, never a backup.
+var wakeShare=false,wakePlaying={},wakeFX=[],wakeBook='';
+function wakeMix(){
+  if(typeof Audio==='undefined')return;
+  var w=waking(state.adventure),active=adventurePage && !document.hidden;
+  var fight=adventureBattleActive(),track=fight || ['abyss','map','event','echo','world'].includes(adventurePage)?'depth':'hearth';
+  ['hearth','depth','grove'].forEach(function(key){
+    var volume=!active?0:key==='grove'?(!fight?w.ambience*.052:0):key===track?w.music*.135:0;
+    var clip=wakePlaying[key];
+    if(!volume){if(clip && !clip.paused)clip.pause();return;}
+    if(!clip){clip=wakePlaying[key]=new Audio('branding/audio/'+key+'.mp3');clip.loop=true;}
+    clip.volume=volume;
+    if(clip.paused){var play=clip.play();if(play)play.catch(function(){});}
+  });
+  if(!active || !w.effects)wakeFX.forEach(function(c){c.pause();});
+}
+function wakeSound(i){
+  var value=waking(state.adventure).effects;
+  if(!value||typeof Audio==='undefined'||document.hidden)return;
+  if(wakeFX.length>=3)wakeFX.shift().pause();
+  var clip=new Audio('branding/audio/cast'+i+'.mp3');
+  clip.volume=.12*value;wakeFX.push(clip);
+  var play=clip.play();if(play)play.catch(function(){});
+}
+function wakeSettings(a){
+  var w=waking(a);
+  function options(label,key,values,offset){
+    return '<div class="aw-option"><b>'+label+'</b><div class="aw-line">'+values.map(function(text,i){
+      var val=key==='fps'?+text:i+offset;
+      return wakeButton('set',key+'.'+val,text,w[key]===val);
+    }).join('')+'</div></div>';
+  }
+  return '<section class="adv-card"><h3>Adventure sound</h3><p>Music changes in battle. Sound pauses when Adventures closes or the game is hidden.</p>'+
+    ['music','effects','ambience'].map(function(key){return options(wakeName(key),key,['Off','25','50','75','100'],0);}).join('')+'</section>'+
+    '<section class="adv-card"><h3>Visuals</h3>'+options('Detail','quality',['Low','Medium','High'],0)+
+    options('Scene animations · FPS','fps',['30','60'],0)+
+    '<p class="adv-note">Low detail removes weather and decorative motion. Your device may use a lower frame rate.</p>'+
+    advButton('realm-still','','Reduce motion · '+(worldState(a).still?'On':'Off'))+'</section>';
+}
+function wakeProfileCard(a){
+  var w=waking(a),r=worldState(a);
+  return {title:w.title,stars:w.stars.map(function(id){return [id,a.forms[id]||0];}),skin:r.skin,floor:r.floor};
+}
+function wakeProfile(a){
+  var w=waking(a),r=worldState(a),card=wakeProfileCard(a),roster=adventurers();
+  var count=roster.reduce(function(n,sp){return n+a.forms[sp.id]+1;},0);
+  var best=roster.slice().sort(function(x,y){return Amount.gt(chipEffectivePower(y.id,1),chipEffectivePower(x.id,1))?1:-1;})[0];
+  var badges=Object.keys(state.achieved||{}).filter(function(k){return state.achieved[k];}).length;
+  var points=r.floor+count+a.artifacts.length*3+badges+Math.floor(Math.sqrt(Math.max(0,+state.maxDepthEver||0)));
+  var member=adventureBridge && adventureBridge.joined();
+  return '<section class="adv-card aw-identity"><div class="adv-kicker">Level '+(1+Math.floor(points/10))+' · '+worldSkins[r.skin]+'</div><h3>'+wakeTitles[card.title]+'</h3>'+
+    '<div class="aw-line">'+(w.stars.map(function(id){return adventurePortrait(id);}).join('')||'Choose your showcase below')+'</div>'+
+    '<p>Highest Rift '+formatRiftNumber(state.maxDepthEver)+' · Abyss '+r.floor+'</p><p>'+historyDuration(state.saveHistory?state.saveHistory.activeMs:0)+' active · '+badges+' achievements</p>'+
+    '<p>Highest passive power · '+(best?best.shortName:'Recruit a Wisp')+'</p>'+
+    '<p>'+count+'/40 forms · '+a.artifacts.length+'/6 relics · '+r.events.filter(function(n,i){return n===6||r.cycles[i];}).length+'/4 stories</p>'+
+    '<small>Profile levels track progress through Rifts, the Abyss, collections and achievements.</small></section>'+
+    '<section class="adv-card"><b>Showcase · up to three</b><div class="aw-line">'+roster.map(function(sp){return wakeButton('star',sp.id,sp.shortName,w.stars.includes(sp.id),w.stars.length===3&&!w.stars.includes(sp.id));}).join('')+
+    '</div><p>Title</p><div class="aw-line">'+wakeTitles.map(function(t,i){return wakeButton('title',i,t,w.title===i);}).join('')+'</div>'+
+    '<p class="adv-note">Optional sharing adds your title, selected Wisp forms, crest and Abyss record to your public leaderboard build. Changes appear on the next sync. Stop sharing in Deeds to remove the whole profile.</p>'+
+    (member?wakeButton('share','',wakeShare?'Hide showcase':'Share showcase on leaderboard',wakeShare):'Join the leaderboard in Deeds to enable sharing.')+'</section>';
+}
+function wakeGoals(a){
+  var w=waking(a),r=worldState(a),rows=[];
+  function add(id,name,now,goal,page,detail,who){rows.push({id:id,name:name,now:now,goal:goal,page:page,detail:detail,who:who});}
+  var floor=[10,25,50,100].find(function(n){return r.floor<n;})||10*(1+Math.floor(r.floor/10));
+  add('floor','Abyss guardian',r.floor,floor,'abyss','Defeat the next guardian');
+  if(!a.mystery)add('tower','Restore the Bell Tower',adventureBellClues(a).filter(function(c){return c[1]>=c[2];}).length,8,'story','Gather eight clues and solve the puzzle');
+  if(r.floor<50)add('path','Specializations',r.floor,50,'abyss','Clear floor 50 and reach final form');
+  adventurers().forEach(function(sp){
+    var id=sp.id,p=pinPlan(a,'form-'+id);
+    if(p)add('evo-'+id,p.name,p.have,p.cost,'evolve','Sparks · '+goalStep(a,p)[1],id);
+  });
+  adventureArtifacts.forEach(function(item){
+    var l=r.levels[item.id]||0;
+    if(a.artifacts.includes(item.id)&&l<10)add('gear-'+item.id,item.name+' · '+(l+1),a.fragments,(l+1)*4,'artifacts','Fragments · Weekly Challenge or Abyss');
+  });
+  worldPairs.forEach(function(p,i){if(r.bonds[i]<10)add('pair'+i,p[2],r.bonds[i],10,'town','Link both casts within 3s');});
+  return rows.sort(function(x,y){return Number(w.pins.includes(y.id))-Number(w.pins.includes(x.id));});
+}
+function wakeMilestones(a,short){
+  var w=waking(a),list=wakeGoals(a);
+  if(short)list=list.filter(function(k){return w.pins.includes(k.id);});
+  return list.map(function(k){
+    var on=w.pins.includes(k.id);
+    return '<div class="adv-card"><b>'+k.name+' · '+Math.min(k.now,k.goal)+' / '+k.goal+'</b>'+goalMeter(k.now,k.goal)+
+      '<p class="adv-note">'+k.detail+'</p><div class="adv-row">'+wakeButton('goal',k.id,'Open')+
+      wakeButton('pin',k.id,on?'Unpin':'Pin',on,!on && w.pins.filter(function(id){return list.some(function(x){return x.id===id;});}).length>=3)+'</div></div>';
+  }).join('');
+}
+function wakeInventory(a,sp){
+  var gear=adventureArtifact(a.equipped[sp.id]),r=worldState(a);
+  function value(t){return t.bonus+2*(r.levels[t.id]||0);}
+  var list=adventureArtifacts.filter(function(t){return wakeFilter==='all'||(wakeFilter==='owned'?a.artifacts.includes(t.id):Object.values(a.equipped).includes(t.id));});
+  if(wakeSort==='level')list.sort(function(x,y){return (r.levels[y.id]||0)-(r.levels[x.id]||0);});
+  return '<section class="adv-card"><b>'+sp.shortName+' · '+(gear?gear.name+' +'+value(gear)+'% '+gear.effect:'Empty slot')+'</b>'+
+    '<div class="aw-line">'+['all','owned','equipped'].map(function(k){return wakeButton('filter',k,wakeName(k),wakeFilter===k);}).join('')+
+    wakeButton('sort','','Level ↓',wakeSort==='level')+'</div><div class="aw-grid">'+list.map(function(t){
+      var owner=SPIRITS.find(function(s){return a.equipped[s.id]===t.id;}),l=r.levels[t.id]||0;
+      var symbol='<svg viewBox="0 0 24 24" class="aw-relic" aria-hidden="true"><path d="'+t.art+'"/></svg>';
+      if(waking(a).quality)symbol='<span class="aw-gear" data-tier="'+Math.floor(l/5)+'" style="'+wakeSheet(4,4,4,10+adventureArtifacts.indexOf(t))+'"></span>';
+      return wakeButton('item',t.id,symbol+'<b>'+t.name+' · '+l+'</b><small>+'+value(t)+'% '+t.effect+'</small>'+
+        (owner?adventurePortrait(owner.id)+owner.shortName:a.artifacts.includes(t.id)?'Free':'Unowned'),wakeBook===t.id);
+    }).join('')+'</div>'+
+    (wakeBook?'<p>'+adventureArtifact(wakeBook).name+' · +'+value(adventureArtifact(wakeBook))+'% '+adventureArtifact(wakeBook).effect+
+    ' vs '+(gear?'+'+value(gear)+'% '+gear.effect:'empty slot')+'</p>'+wakeButton('item','','Show all recipes'):'')+'</section>';
+}
+function wakeBookPage(a){
+  var r=worldState(a);
+  return '<section class="adv-card"><div class="adv-kicker">Book of Wisps</div>'+adventurers().map(function(sp){
+    return '<h3>'+sp.shortName+'</h3><div class="aw-pages">'+adventureForms[sp.id].names.map(function(name,i){
+      return i<=a.forms[sp.id]?wakeButton('memory',sp.id+'.'+i,wakeFigure(sp.id,i,0)+'<small>'+name+'</small>'):'<span>◇ '+(i+1)+'</span>';
+    }).join('')+'</div>';
+  }).join('')+'</section>';
+}
+function wakeAction(key,id){
+  var a=state.adventure,parts=id.split('.'),k=parts[0],n=Number(parts[1]);
+  if(key==='goal'){
+    var row=wakeGoals(a).find(function(t){return t.id===id;});
+    if(row){if(row.who)adventureForgeWisp=row.who;visitAdventure(row.page);}return;
+  }
+  if(key==='memory'){
+    adventureForgeWisp=k;visitAdventure('evolve');
+    var earlier=document.querySelector('#adv-content .adv-memories');
+    if(earlier && n<a.forms[k]){earlier.open=true;earlier.scrollIntoView({block:'center'});}
+    return;
+  }
+  if(key==='skip'){wakeCelebration='';refreshAdventures();return;}
+  if(key==='filter'||key==='sort'||key==='item'){
+    if(key==='filter'){wakeFilter=id;wakeBook='';}
+    if(key==='sort')wakeSort=wakeSort==='order'?'level':'order';
+    if(key==='item')wakeBook=id;
+    refreshAdventures();return;
+  }
+  if(key==='share'){
+    if(!adventureBridge || !adventureBridge.joined())return;
+    wakeShare=!wakeShare;
+    try{localStorage.setItem('lf_showcase',wakeShare?'1':'0');}catch(e){wakeShare=false;}
+    refreshAdventures();adventureBridge.showcase();return;
+  }
+  if(key==='replay'){wakeRematch=+id;visitAdventure('replay');return;}
+  if(key==='rule' && /^[0-3]$/.test(id)){wakeMod=+id;refreshAdventures();return;}
+  if(key==='range' && /^[1-9][0-9]*$/.test(id)){
+    wakeMapStart=+id;refreshAdventures();return;
+  }
+  var ok=commitAdventure(function(next){
+    var w=wakeEdit(next);
+    if(key==='title' && wakeTitles[+id])w.title=+id;
+    else if(key==='star' && adventurers().some(function(s){return s.id===id;})){
+      if(w.stars.includes(id))w.stars.splice(w.stars.indexOf(id),1);
+      else if(w.stars.length<3)w.stars.push(id);else return false;
+    }else if(key==='set' && ['music','ambience','effects','quality','fps'].includes(k)){
+      if(!Number.isInteger(n) || n<0 || (k==='fps'?![30,60].includes(n):n>(k==='quality'?2:4)))return false;
+      w[k]=n;
+    }else if(key==='pin'){
+      var active=wakeGoals(next).map(function(x){return x.id;});
+      w.pins=w.pins.filter(function(p){return active.includes(p);});
+      if(w.pins.includes(id))w.pins.splice(w.pins.indexOf(id),1);
+      else if(active.includes(id)&&w.pins.length<3)w.pins.push(id);else return false;
+    }else return false;
+    return true;
+  });
+  if(ok && k==='effects')wakeSound(9);
+}
+
+// Drills and rematches use the real cast engine, with separate settlement.
+var wakeMutators=['Stone skin · +20% HP','Rising tide · +4 HP/s','Nightfall · 40 seconds'];
+function wakeTrial(){return advRotation(Math.floor(adventureWeek()/7),3);}
+function wakePrepare(f){
+  f.log={};f.linkPower=0;
+  if(f.mode==='dummy'){
+    f.practice=true;f.title='Training dummy';f.label='Practice · 30s';f.limit=30;f.next=Infinity;
+    f.hp=f.max=1000000000;f.boss=0;f.key='dummy';
+  }
+  if(f.mode==='replay'||f.mode==='trial'){
+    var mode=f.mode;
+    f.mode='abyss';
+    worldEncounter(f,mode==='replay'?wakeRematch:10);
+    f.deep=false;f.practice=true;f.mode=mode;f.period=adventureWeek();
+    var m=mode==='trial'?wakeTrial():wakeMod-1;
+    f.label=(mode==='trial'?'Time trial':'Rematch')+' · Floor '+f.level;
+    f.condition=wakeMutators[m]||'Original rules';
+    if(m===0)f.hp=f.max=Math.ceil(f.max*1.2);
+    if(m===1)f.regen+=4;
+    if(m===2)f.limit=40;
+    f.modified=m>=0;
+  }
+}
+function wakeMap(a){
+  var w=waking(a),r=worldState(a),floor=r.floor+1,z=wakeZone(floor);
+  var html='<section class="adv-card"><div class="aw-view">'+wakeLandscape(z,true)+'<b>'+wakeRealms[z]+'</b></div>'+
+    '<h3>Floor '+floor+'</h3>'+wakeGo('abyss','Continue descent')+
+    '<p class="adv-note">◆ Cleared · ⬡ Guardian · tap a conquered floor to replay. Recent best times stay in the map.</p></section>';
+  html+='<div class="adv-card"><b>Rematch rules</b><div class="aw-line">'+['Original'].concat(wakeMutators).map(function(name,i){return wakeButton('rule',i,name,wakeMod===i);}).join('')+
+    '</div><p>Weekly trial · Floor 10 · '+wakeMutators[wakeTrial()]+'</p><p>'+
+    (w.trialWeek===adventureWeek()?'Best '+(w.trialTime/1000).toFixed(2)+'s · reward earned':'First win this week · 2 Sparks')+'</p>'+
+    (r.floor>=10?wakeGo('trial','Race the guardian'):'Clear floor 10 first')+'</div>';
+  var end=Math.ceil(floor/10)*10;
+  var start=1+Math.floor((floor-1)/20)*20;
+  if(wakeMapStart>0 && wakeMapStart<=end)start=wakeMapStart;
+  html+='<div class="adv-card"><div class="adv-row">'+wakeButton('range',Math.max(1,start-20),'Earlier',false,start===1)+wakeButton('range',start+20,'Deeper',false,start+20>end)+'</div>';
+  for(var l=start;l<=Math.min(start+19,end);l++){
+    if(l===start||wakeZone(l)!==wakeZone(l-1))html+='<h3>'+wakeRealms[wakeZone(l)]+'</h3>';
+    var reward={10:'Night Fang',25:'Corrupted crest',50:'Paths',100:'Legendary crest'}[l];
+    html+='<div class="aw-step">'+(l===floor?wakeGo('abyss','Enter '+l):wakeButton('replay',l,(l%10===0?'⬡ ':l<floor?'◆ ':'')+l,false,l>floor))+
+      '<span>'+(reward||((l%10===0?'Guardian · 5 Fragments':'1 Fragment')+(l>100?' + 1 Spark':'')))+(w.records[l]?' · '+(w.records[l]/1000).toFixed(2)+'s':'')+'</span></div>';
+  }
+  return html+'</div>';
+}
+var wakeMapStart=0;
+function wakePracticeReady(f){
+  if(f.mode==='dummy')return true;
+  return f.level>0 && f.level<=worldState(state.adventure).floor && (f.mode!=='trial'||adventureWeek()===f.period);
+}
+function wakePracticePanel(f){
+  if(!wakePracticeReady(f))return '<div class="adv-card">Clear this floor first.</div>';
+  return '<section class="adv-card">'+advFightHeader(f)+'<p>'+(f.mode==='dummy'?'Test a squad for 30 seconds. No shields, regeneration, rewards or progression.':
+    f.condition+' · '+f.hp+' HP · '+f.limit+'s · '+advBosses[f.boss][2]+(f.armor?' Break two armor plates.':'')+
+    (f.mode==='trial'?' First win of the week earns 2 Sparks.':' Practice only. Original rules can improve your floor record.'))+'</p></section>';
+}
+function wakeLog(f,id){
+  return f.log[id]||(f.log[id]={casts:0,ability:0,passive:0});
+}
+function wakeBest(a,f){
+  var w=wakeEdit(a),time=Math.max(1,Math.round(f.elapsed*1000));
+  if(!w.records[f.level]||time<w.records[f.level])w.records[f.level]=time;
+  if(Object.keys(w.records).length>1000)delete w.records[Object.keys(w.records)[0]];
+}
+function wakeSettle(f,won){
+  if(f.mode==='dummy'){f.result='Training complete';f.reward='No rewards spent or earned.';return;}
+  if(!won || (f.mode==='replay' && f.modified)){f.reward='Practice · no progression';return;}
+  var prize=false;
+  var saved=adventureWrite(function(a){
+    if(!wakePracticeReady(f))return false;
+    if(f.mode==='replay'){wakeBest(a,f);return true;}
+    var w=wakeEdit(a),ms=Math.max(1,Math.round(f.elapsed*1000));
+    if(w.trialWeek>f.period)return false;
+    if(w.trialWeek!==f.period){w.trialWeek=f.period;w.trialTime=ms;a.sparks+=2;prize=true;}
+    else w.trialTime=Math.min(w.trialTime,ms);
+    return true;
+  });
+  f.reward=!saved?'Record not saved. Try again.':prize?'Weekly trial · +2 Sparks':'Time recorded · '+f.elapsed.toFixed(2)+'s';
+}
+function wakeReport(f){
+  var rows=Object.keys(f.log),total=f.linkPower;
+  var body=rows.map(function(id){
+    var row=f.log[id];total+=row.passive+row.ability;
+    return '<p><b>'+wakeName(id)+'</b> · '+row.casts+' casts · '+Math.round(row.ability)+' active · '+Math.round(row.passive)+' passive</p>';
+  }).join('');
+  return '<div class="aw-report"><b>'+Math.round(total)+' damage · '+(total/Math.max(.1,f.elapsed)).toFixed(1)+' DPS</b>'+
+    body+'<small>Links · '+Math.round(f.linkPower)+' damage. Before regeneration and overkill.</small></div>';
+}
+function wakeWeather(){
+  var season=seasonIndex(worldSeason()),s='';
+  for(var i=0;i<14;i++)s+='<i style="left:'+(i*29%100)+'%;animation-delay:-'+(i*.6)+'s">'+['✦','❄','❧','◇'][season]+'</i>';
+  return '<div class="aw-weather aw-s'+season+'" aria-hidden="true">'+s+'</div>';
+}
+function wakeEnemy(f){
+  var tile=wakeBossTile(f);
+  if(tile>=0&&waking(state.adventure).quality)return '<span class="aw-fight-art" style="'+wakeSheet(4,4,4,tile)+'"><svg viewBox="0 0 100 100"><path class="aw-plate" d="M12 52L50 64 88 52 72 87 50 97 28 87Z" fill="#262b52" stroke="#ffe0a6" stroke-width="3"/><path class="aw-crack" d="M51 64L43 76H56L48 97" fill="none" stroke="#ffd99e" stroke-width="3"/></svg></span>';
+  var face=f.mode==='dummy'?'effigy':worldEnemy(f),horns=f.enraged||f.mode==='echo'||(f.level&&f.level%10===0);
+  return '<svg class="aw-enemy" viewBox="0 0 180 180" aria-hidden="true">'+
+    (horns?'<path d="M75 85Q14 71 5 9Q32 47 64 34L88 67 119 35Q146 48 175 9Q164 76 105 85" fill="#72385c" stroke="#ffd681" stroke-width="4"/>':'')+
+    '<use href="#creature-'+face+'" x="10" y="12" width="160" height="160"/>'+
+    '<path class="aw-plate" d="M50 86L90 99 130 86 122 131 90 155 58 131Z" fill="#37446b" stroke="#ffe0a6" stroke-width="4"/>'+
+    '<path class="aw-crack" d="M89 98L80 116 96 114 87 152" stroke="#10162f" stroke-width="6" fill="none"/></svg>';
+}
+function wakeField(f){
+  var z=f.mode==='event'?[5,1,2,4][f.index]:f.level?wakeZone(f.level):f.boss;
+  return '<div id="aw-field" class="aw-view" aria-hidden="true" data-armor="'+(f.armor||0)+'" data-rage="'+!!f.enraged+'">'+wakeLandscape(z,true)+
+    (f.mode==='event'?wakeWeather():'')+'<div class="aw-party">'+f.units.map(function(u){return adventurePortrait(u.id);}).join('')+'</div>'+
+    wakeEnemy(f)+'<div class="aw-shot"></div></div>';
+}
+function wakePaint(f){
+  var field=document.getElementById('aw-field');
+  if(!field)return;
+  setLiveAttribute(field,'data-armor',f.armor||0);
+  setLiveAttribute(field,'data-rage',!!f.enraged);
+  setLiveAttribute(field,'data-heal',!!f.heal);
+  if(field.dataset.team!==String(f.team)){
+    field.dataset.team=String(f.team);
+    field.querySelector('.aw-party').innerHTML=f.units.map(function(u){return adventurePortrait(u.id);}).join('');
+  }
+  if(!f.shot)return;
+  var shot=f.shot;f.shot=null;
+  var actor=field.querySelector('.aw-shot'),i=wakeIds.indexOf(shot.id);
+  wakeSound(i);
+  if(worldState(state.adventure).still || !waking(state.adventure).quality || window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  actor.style.color=wakeTints[i];actor.className='aw-shot';void actor.offsetWidth;
+  actor.className='aw-shot aw-fx'+(shot.link>=0?shot.link:4);
+  actor.textContent=shot.link>=0?['🌀','◈','◉','♜'][shot.link]:['✦','◒','◆','➶','❧','◉','✧','⬢'][i];
+  var enemy=field.querySelector('.aw-enemy,.aw-fight-art');
+  var rate=waking(state.adventure).fps;
+  if(enemy.animate)enemy.animate([{marginRight:'0px'},{marginRight:'-6px'},{marginRight:'0px'}],{duration:280,delay:260,easing:'steps('+Math.floor(rate*.28)+')'});
+}
+function wakeTown(a,tier,scene,faces){
+  var hour=new Date().getHours(),night=hour<7||hour>=19;
+  var w=waking(a),lead=adventurers()[adventureDay()%Math.max(1,adventurers().length)];
+  return '<div class="aw-town '+(night?'aw-night':'')+'">'+(w.quality?
+    '<div class="aw-mural"><div class="aw-backdrop" style="'+wakeSheet(3,1,5,tier)+'"></div><strong>'+['','✦','✦ ✦','✦ ✦ ✦'][worldState(a).stars]+'</strong>'+
+    [tier?'artifacts':'voyages','story','evolve'].map(function(page,i){return '<button class="aw-hot" type="button" aria-label="'+adventureLabels[page]+'" data-adv="visit" data-id="'+page+'" style="left:'+(33*i)+'%"></button>';}).join('')+'</div>':
+    '<div class="aw-model">'+scene+'</div>')+wakeWeather()+
+    (tier>=1?'<span class="aw-smoke"></span>':'')+(!w.quality && tier>=4?'<span class="aw-falls"></span>':'')+
+    '<div class="realm-faces">'+faces+'</div><div class="aw-gates">'+
+    wakeGo(tier?'artifacts':'voyages',tier?'Forge':'Ruins')+wakeGo('story','Tower')+wakeGo('evolve','Garden')+'</div></div>'+
+    '<p>'+worldSeasons[seasonIndex(worldSeason())][0]+' · '+(night?'Moonrise':'Daylight')+'</p>'+
+    (lead?wakeQuote(lead.id,0):'')+
+    (a.trips.length?'<div class="aw-caravan">'+a.trips.map(function(t){return '<div class="'+(adventureTripEnd(t)<=adventureNow()?'aw-arrive':'aw-depart')+'">'+adventurePortrait(t.party[0])+' '+(adventureTripEnd(t)<=adventureNow()?'Home':'On the road')+'</div>';}).join('')+'</div>':'')+
+    '<div class="aw-line">'+wakeGo('map','Guardian trophies · '+Math.floor(worldState(a).floor/10))+wakeGo('profile','Profile')+'</div>'+
+    (w.notes.length?'<details><summary>Expedition journal</summary>'+w.notes.map(function(t){return '<p>'+adventureRoutes[t.route].name+' · '+adventureISO(t.day)+'</p>'+wakeQuote(t.wisp,3);}).join('')+'</details>':'');
+}
+function wakePages(page,a){
+  if(page==='profile')return wakeProfile(a);
+  if(page==='options')return wakeSettings(a);
+  if(page==='map')return wakeMap(a);
+  if(page==='milestones')return '<p>Track up to three goals alongside your main pin.</p>'+wakeMilestones(a,false);
+  return '';
+}
+function wakeCeremony(id){
+  if(!id)return '';
+  var rank=state.adventure.forms[id];
+  return '<section class="adv-card aw-ceremony"><div class="adv-kicker">Form '+(rank+1)+' · Awakened</div>'+
+    wakeFigure(id,rank-1,0)+wakeFigure(id,rank,0)+'<h3>'+adventureFormName(id)+'</h3>'+wakeButton('skip','','Continue')+'</section>';
+}
+function wakeLanding(){
+  return '<nav class="aw-line aw-nav" aria-label="Adventure shortcuts">'+wakeGo('map','Map')+wakeGo('milestones','Pins')+wakeGo('profile','Profile')+wakeGo('options','Sound & FX')+'</nav>';
 }
 
 var advFight=null, advFightTimer=null;
@@ -17429,13 +18009,16 @@ function advPreparation(mode){
     phase:'prep',limit:weekly?30:world?60:90,max:hp,hp:hp,elapsed:0,next:15,team:0,
     regen:weekly?(rule===1?3:1.5):0,shield:false,heal:0,open:0,boost:0,bloom:0,event:''};
   worldEncounter(battle);
+  wakePrepare(battle);
   return battle;
 }
 function advSamePeriod(f){
+  if(f.practice)return wakePracticeReady(f);
   if(f.deep)return worldCurrent(f);
   return f.mode==='weekly'?f.period===adventureWeek() && f.stage===state.adventure.stage+1:f.period===adventureDay();
 }
 function advTeamsReady(f){
+  if(f.practice && !wakePracticeReady(f))return false;
   if(f.deep && !worldCurrent(f))return false;
   if(!f.size || f.stage>20 || f.teams.some(function(ids){return ids.length!==f.size;}))return false;
   return f.rule!==3 || new Set(f.teams[0].concat(f.teams[1])).size===Math.min(6,f.roster.length);
@@ -17515,7 +18098,10 @@ function advCast(f,id){
     f.open=f.elapsed+windowSeconds;
     f.event+=' Interrupted! +50% for '+windowSeconds+'s.';
   }
-  hit+=worldLink(f,unit);
+  f.shot={id:id,link:-1};
+  var row=wakeLog(f,id),link=worldLink(f,unit),factor=f.armor ? 0.5 : 1;
+  row.casts++;row.ability+=hit*factor;f.linkPower+=link*factor;
+  hit+=link;
   advDamage(f,hit);
   if(f.armor){f.armor=id==='stone' && unit.path===3?0:f.armor-1;if(!f.armor)f.event+=' Armor broken!';}
 }
@@ -17539,6 +18125,10 @@ function advAdvance(f,seconds){
       until=endPhase;
       damage=(f.hp-f.max/2)*(f.armor?2:1);
     }
+    if(!f.shield)f.units.forEach(function(u){
+      var growth=growsWithTime(u)?1+.005*(Math.min(t,60)+Math.min(until,60)):1;
+      wakeLog(f,u.id).passive+=u.dps*growth*advMultiplier(f)*(f.bloom>t?f.bloomRate||2:1)*(until-t)*(f.armor ? 0.5 : 1);
+    });
     advDamage(f,damage);
     f.elapsed=until;
     if(!f.hp || until>=f.limit)break;
@@ -17568,7 +18158,7 @@ function advBossState(f){
 }
 function advFightHeader(f){
   var b=advBosses[f.boss],label=f.stage?'Stage '+f.stage+' / 20 · '+advRules[f.rule]:f.mode==='world'?'World boss':'Daily boss';
-  return '<div class="af-head" id="af-head" data-state="'+advBossState(f)+'"><svg viewBox="0 0 160 160" aria-hidden="true"><use href="#creature-'+worldEnemy(f)+'"/></svg>'+
+  return '<div class="af-head" id="af-head" data-state="'+advBossState(f)+'">'+wakeBossIcon(f)+
     '<div><div class="adv-note">'+(f.label||label)+'</div><div class="adv-title">'+(f.title||b[0])+'</div></div></div>';
 }
 function advTeamPicker(f,ids,team){
@@ -17592,6 +18182,11 @@ function advFightSetup(f){
     html=worldSetup(f);
     if(!worldCurrent(f))return html;
   }
+  if(f.practice){
+    html=wakePracticePanel(f);
+    if(!wakePracticeReady(f))return html;
+  }
+  if(f.mode==='abyss')html='<div class="aw-view">'+wakeLandscape(wakeZone(f.level),true)+'<b>'+wakeRealms[wakeZone(f.level)]+'</b></div>'+html+wakeGo('map','Map & rematches');
   if(world)html+=adventureWorldPanel();
   if(!f.size)return html+'<div class="adv-card">Recruit a Wisp to start.</div>';
   return html+'<div class="adv-card"><p class="adv-note">Tap to swap Wisps. Squad power is scaled to size. Evolution and artifacts still count.</p>'+
@@ -17601,6 +18196,7 @@ function advFightSetup(f){
     '<div class="adv-note">Free retries · Tap abilities to attack</div></div>'+worldTeams(f);
 }
 function advFightStatus(f){
+  if(f.mode==='dummy')return 'Training · '+Math.round(f.max-f.hp)+' total damage';
   var t=f.elapsed,info=[];
   if(f.armor)info.push('Armor ×'+f.armor);
   if(f.enraged)info.push('Enraged +'+f.regen+' HP/s');
@@ -17615,6 +18211,7 @@ function advFightStatus(f){
   return info.join(' · ');
 }
 function advFightNumbers(f){
+  if(f.mode==='dummy')return Math.ceil(f.limit-f.elapsed)+'s · '+((f.max-f.hp)/Math.max(.1,f.elapsed)).toFixed(1)+' DPS';
   return Math.ceil(f.limit-f.elapsed)+'s · '+Math.ceil(f.hp)+' HP'+(f.mode==='world'?' · '+advFightScore(f)+' pts':'');
 }
 function worldTimeline(f){
@@ -17644,12 +18241,15 @@ function adventureBattlePage(mode){
   if(f.phase==='done'){
     var advanced=f.stage && f.stage===state.adventure.stage;
     var label=f.expired?'New battle':f.deep && f.cleared?(f.mode==='event' && f.level===6?'Chapter complete':'Continue'):advanced?(f.stage===20?'Weekly results':'Next stage'):'Retry free';
-    return html+'<div class="adv-title" role="status">'+f.result+'</div><p>'+f.reward+'</p>'+(f.expired?'':worldRecap(f))+'<div class="adv-row">'+
+    var finale=f.expired || f.mode==='dummy'?'':'<div aria-hidden="true" class="aw-outcome '+(f.hp<=0?'aw-win':'aw-loss')+'">'+
+      f.units.map(function(u){return adventurePortrait(u.id);}).join('')+'</div>';
+    return html+finale+'<div class="adv-title" role="status">'+f.result+'</div><p>'+f.reward+'</p>'+
+      (f.expired?'':(f.practice?'':worldRecap(f))+wakeReport(f)+wakeQuote(f.units[0].id,f.hp===0||f.mode==='dummy'?1:2))+'<div class="adv-row">'+
       advFightButton('retry',label,true)+advFightButton('home','Adventures')+'</div></div>'+
       (mode==='world' && !f.expired?adventureWorldPanel():'');
   }
   var paused=f.phase==='paused';
-  return html+'<div id="af-score">'+advFightNumbers(f)+'</div><div class="adv-meter"><span id="af-hp" style="width:'+100*f.hp/f.max+'%"></span></div>'+
+  return html+wakeField(f)+'<div id="af-score">'+advFightNumbers(f)+'</div><div class="adv-meter"><span id="af-hp" style="width:'+100*f.hp/f.max+'%"></span></div>'+
     worldTimeline(f)+'<strong id="af-status">'+advFightStatus(f)+'</strong><div id="af-event" class="adv-note" role="status">'+f.event+'</div>'+
     (paused?'<p>Battle paused</p>':'<div id="af-units" data-team="'+f.team+'">'+advFightUnits(f)+'</div>')+
     '<div class="adv-row">'+advFightButton(paused?'resume':'pause',paused?'Resume':'Pause',paused)+advFightButton('retry','Leave battle')+'</div></div>';
@@ -17657,6 +18257,7 @@ function adventureBattlePage(mode){
 function advPaintFight(f){
   var el=document.getElementById('af-units');
   if(!el)return;
+  wakePaint(f);
   setLiveAttribute(document.getElementById('af-head'),'data-state',advBossState(f));
   setLiveText(document.getElementById('af-score'),advFightNumbers(f));
   document.getElementById('af-hp').style.width=100*f.hp/f.max+'%';
@@ -17701,7 +18302,12 @@ function advFinishFight(f){
   }else{
     f.result=f.mode==='world'?score+' / 1,000 points':won?'Victory!':'Time up · '+Math.ceil(f.hp)+' HP left';
     if(f.mode==='daily')f.result+=' · '+score+' pts';
-    f.reward=finishAdventureBattle(f.mode,score,won,f);
+    if(f.practice)wakeSettle(f,won);
+    else{
+      f.reward=finishAdventureBattle(f.mode,score,won,f);
+      if(f.linkPrize && f.reward.indexOf('not saved')===-1)f.reward+=' Link mastery · +'+f.linkPrize+' Fragments';
+    }
+    wakeSound(won?9:7);
   }
   refreshAdventures();
 }
@@ -17743,7 +18349,7 @@ function adventureBattleAction(action,id){
   if((action==='fight-start' && f.phase==='prep' && advTeamsReady(f)) || (action==='fight-resume' && f.phase==='paused')){
     ensureAdventureDate();
     if(!advSamePeriod(f)){advFinishFight(f);return;}
-    if(f.phase==='prep')advDeploy(f);
+    if(f.phase==='prep'){advDeploy(f);wakeSound(8);}
     f.last=performance.now();
     f.phase='running';
     f.resetScroll=true;
@@ -17787,19 +18393,20 @@ function adventureLead(){
 }
 function adventureHome(){
   var a=state.adventure, lead=adventureLead(),ready=adventureReady(a).length;
-  var art={town:'rift-sanctuary',collection:'collection',event:'rift-crystal',abyss:'workshop/tree-prism-paths',journal:'journal',goals:'deeds',report:'formation',daily:'workshop/forge-boss-craft',weekly:'workshop/tree-prism-paths',world:'workshop/forge-resonance',
+  var art={dummy:'formation',town:'rift-sanctuary',collection:'collection',event:'rift-crystal',abyss:'workshop/tree-prism-paths',journal:'journal',goals:'deeds',report:'formation',daily:'workshop/forge-boss-craft',weekly:'workshop/tree-prism-paths',world:'workshop/forge-resonance',
     voyages:'workshop/lab-expedition',evolve:'workshop/lab-wisp-fundamentals',artifacts:'relics',story:'journal'};
   function tile(id,info){
     return advButton('visit',id,'<img alt="" src="branding/art/'+art[id]+'.webp"><span><strong>'+adventureLabels[id]+'</strong><small>'+info+'</small></span>','adv-tile');
   }
   var r=worldState(a),season=seasonIndex(worldSeason());
   var count=Number(journeyObjectives(a,false).ready)+Number(journeyObjectives(a,true).ready);
-  return (pinPlan(a,a.pin)?goalBanner(a):'<div class="adv-feature" style="background-image:linear-gradient(90deg,#0c1024 0%,rgba(12,16,36,.87) 38%,rgba(12,16,36,.12)),url(branding/art/'+art[lead[0]]+'.webp)">'+
+  return wakeLanding()+wakeMilestones(a,true)+(pinPlan(a,a.pin)?goalBanner(a):'<div class="adv-feature" style="background-image:linear-gradient(90deg,#0c1024 0%,rgba(12,16,36,.87) 38%,rgba(12,16,36,.12)),url(branding/art/'+art[lead[0]]+'.webp)">'+
     '<div class="adv-kicker">'+adventureLabels[lead[0]]+'</div><h3>'+lead[1]+'</h3>'+advButton('lead','',lead[2]+' ›','adv-primary')+'</div>')+
     '<div class="adv-grid">'+tile('goals',count?count+' to claim':'Pin a goal · Daily & weekly')+tile('voyages',ready?ready+' ready to collect':a.trips.length?
       a.trips.length+' away · '+waitText(adventureTripEnd(adventureNextTrip(a))-adventureNow())+' left':'0 / 3 away · 2–24h')+
     tile('abyss','Floor '+(r.floor+1)+' · Permanent')+tile('event',worldSeasons[season][0]+' · '+r.events[season]+'/6')+
     tile('town',worldSites[worldBuild(a)])+tile('collection','Memories & crests')+
+    tile('dummy','Practice · 30 seconds')+
     tile('daily',a.dailyWin?'Won · Best '+a.dailyBest:adventureDailyBoss())+
     tile('weekly',a.stage+' / 20 · '+adventureWeeklyRule())+tile('world','Co-op · Best '+a.worldBest)+
     tile('evolve',adventurers().length+(adventurers().length===1?' Wisp':' Wisps')+' · 5 forms')+tile('artifacts',a.artifacts.length+' / '+adventureArtifacts.length+' acquired')+
@@ -17882,9 +18489,11 @@ function refreshAdventures(){
   document.getElementById('adv-balance').textContent=a.sparks+(a.sparks===1?' Spark':' Sparks')+'  ·  '+a.fragments+(a.fragments===1?' Fragment':' Fragments');
   document.getElementById('adv-back').hidden=p==='home';
   box.classList.toggle('realm-still',!!worldState(a).still);
-  box.innerHTML=p==='home'?adventureHome():p==='goals'?journeyPage():p==='report'?teamReport():p==='voyages'?adventureExpeditions():
+  box.dataset.rate=waking(a).fps;box.dataset.detail=waking(a).quality;
+  wakeMix();
+  box.innerHTML=wakePages(p,a)||(p==='home'?adventureHome():p==='goals'?journeyPage():p==='report'?teamReport():p==='voyages'?adventureExpeditions():
     ['town','journal','collection'].includes(p)?worldPage(p):
-    ['daily','weekly','world','event','abyss','echo'].includes(p)?adventureBattlePage(p):adventureForgePage(p);
+    ['daily','weekly','world','event','abyss','echo','dummy','trial','replay'].includes(p)?adventureBattlePage(p):adventureForgePage(p));
   box.scrollTop=advFight && advFight.resetScroll?0:scroll;
   if(advFight)advFight.resetScroll=false;
   if(wasInside){
@@ -17899,6 +18508,7 @@ function visitAdventure(page){
   if(!Object.prototype.hasOwnProperty.call(adventureLabels,page))return;
   stopAdventureBattle();
   adventurePage=page;
+  wakeCelebration='';wakeBook='';wakeMapStart=0;
   var a=ensureAdventureDate();
   if(page==='voyages')adventurePrepare(Math.max(0,adventureRoutes.findIndex(function(r,i){return !a.trips.some(function(t){return t.route===i;});})));
   refreshAdventures();
@@ -17910,6 +18520,7 @@ function closeAdventures(){
   stopAdventureBattle();
   adventurePage='';
   closeOverlay(document.getElementById('adventure-overlay'));
+  wakeMix();
   renderAll();
   presentForegroundDailyReward();
 }
@@ -17944,6 +18555,8 @@ function setupAdventures(){
   var btn=document.getElementById('adventure-btn'),el=document.getElementById('adventure-overlay');
   if(!btn || !el)return;
   btn.onclick=function(){openAdventures();};
+  document.addEventListener('visibilitychange',wakeMix);
+  try{wakeShare=localStorage.getItem('lf_showcase')==='1';}catch(e){wakeShare=false;}
   setupReminders();
   adventureBadge();
   el.addEventListener('click',function(e){
@@ -17951,6 +18564,7 @@ function setupAdventures(){
     if(!button || button.disabled || !cometMutationOpen())return;
     var action=button.dataset.adv,id=button.dataset.id||'';
     if(action==='close')closeAdventures();
+    else if(action.indexOf('wake-')===0)wakeAction(action.slice(5),id);
     else if(action.indexOf('realm-')===0)worldAction(action,id);
     else if(action==='visit')visitAdventure(id);
     else if(action==='lead'){
@@ -18044,6 +18658,7 @@ function leaderboardSnapshot(){
     tree:invested(NODES,function(n){return nodeLevel(n.id)/(n.rankStep||1);}),
     lab:invested(LONG_STUDIES,function(n){return longStudyLevel(n.id);})
   };
+  if(wakeShare && state.adventure)build.showcase=wakeProfileCard(state.adventure);
   return {score:Math.max(0,previousRift(state.maxDepthEver),state.ascendRewardedDepth||0,clearedProgressionRift()),build:build};
 }
 
@@ -18237,6 +18852,13 @@ function setupLeaderboard(){
     }
     node(panel,'h3','Current build');
     var build=p.build,ids=build.party.map(function(w){return w.id;});
+    if(build.showcase){
+      var card=build.showcase;
+      node(panel,'p',wakeTitles[card.title]+' · Abyss '+card.floor+' · '+worldSkins[card.skin]);
+      card.stars.forEach(function(pair){
+        if(wakeIds.includes(pair[0]))node(panel,'p',adventureForms[pair[0]].names[pair[1]],'board-note');
+      });
+    }
     var bonds=FORMATION_BONDS.filter(function(b){return b.ids.every(function(id){return ids.indexOf(id)!==-1;});});
     node(panel,'p',build.preset.charAt(0).toUpperCase()+build.preset.slice(1)+' formation · Updated '+new Date(p.updated).toLocaleString(),'board-note');
     if(!ids.length)node(panel,'p','No Wisps fielded.','board-note');
@@ -18261,6 +18883,7 @@ function setupLeaderboard(){
   async function leaveBoard(){
     if(busy||!token)return;
     busy=removing=true;
+    wakeShare=false;try{localStorage.removeItem('lf_showcase');}catch(e){}
     showChoice('removing');
     var pending='removing:'+token,recorded=false;
     try{
@@ -18323,6 +18946,7 @@ function setupLeaderboard(){
   };
   if(isAndroid||isTest){
     adventureBridge={
+      showcase:function(){Promise.resolve(syncing).catch(function(){}).then(sync).catch(function(){showToast('Showcase sync pending. Reconnect to update.');});},
       joined:function(){
         try{return readIdentity()==='joined' && sharingAllowed();}catch(e){return false;}
       },
