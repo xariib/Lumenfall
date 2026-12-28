@@ -1,7 +1,7 @@
 'use strict';
 module.exports = async function checkRiftPartyLights({send,ev,ok,colors,marks}) {
-  const boss={ember:['Cinder','Neutral'],tide:['Frost','Strong'],stone:['Pearl','Neutral'],void:['Pearl','Neutral'],aurora:['Pearl','Neutral']};
-  const leech={ember:['Cinder','Neutral'],tide:['Pearl','Strong'],stone:['Pearl','Strong'],void:['Pearl','Strong'],aurora:['Pearl','Strong']};
+  const boss={ember:['Cinder','Neutral'],tide:['Frost','Strong'],stone:['Amber','Weak'],void:['Pearl','Neutral'],aurora:['Pearl','Neutral']};
+  const leech={ember:['Cinder','Neutral'],tide:['Frost','Weak'],stone:['Amber','Neutral'],void:['Pearl','Strong'],aurora:['Pearl','Strong']};
   const factors={Strong:'1.4×',Weak:'0.8×',Neutral:'1×'};
   async function checkParty(expected,scenario) {
     const cards=await ev(`Array.from(document.querySelectorAll('[data-rift-wisp]'),card=>{
@@ -27,7 +27,7 @@ module.exports = async function checkRiftPartyLights({send,ev,ok,colors,marks}) 
     await ev(`(()=>{
       const s=roleQa.fresh(),ids=['ember','tide','stone','void','aurora'];s.depth=20;s.maxDepthEver=201;
       ids.forEach(id=>s.spirits[id]=2);s.activeParty=s.formationPresets.push=s.formationPresets.farm=ids;
-      s.activeFormationPreset='push';s.lightPresets.farm.manual={tide:true};roleQa.set(s);roleQa.render();
+      s.activeFormationPreset='push';s.lightPresets.farm.tide='Pearl';roleQa.set(s);roleQa.render();
       document.documentElement.style.fontSize='${scale}%';document.querySelector('[data-tab=battle]').click();
       window.partyLightCard=document.querySelector('[data-rift-wisp=tide]');
     })()`);
@@ -35,14 +35,14 @@ module.exports = async function checkRiftPartyLights({send,ev,ok,colors,marks}) 
     ok(await ev("roleQa.evaluate('selectFarmDepth(14)')"),'enter cleared Rift 14');
     await checkParty(leech,'Rift 14 Leech');
     ok(await ev("roleQa.evaluate(\"applyFormationPreset('farm')\")"),'select Farm loadout');
-    const farm={...leech,tide:['Frost','Weak']};
+    const farm={...leech,tide:['Pearl','Strong']};
     await checkParty(farm,'Farm preset with the same five Wisps');
     ok(await ev("partyLightCard===document.querySelector('[data-rift-wisp=tide]')"),'enemy and light changes retain the combat card');
     ok(await ev(`(()=>{const mark=partyLightCard.querySelector('.light-mark'),bar=partyLightCard.querySelector('.rift-charge'),before=JSON.stringify(roleQa.get());
       roleQa.rift();return mark===partyLightCard.querySelector('.light-mark')&&bar===partyLightCard.querySelector('.rift-charge')&&JSON.stringify(roleQa.get())===before;})()`),'steady observation retains the mark, charge bar and game state');
     await ev(`document.querySelector('[data-tab=spirits]').click();roleQa.open('stone');
-      document.querySelector('[data-wisp-light=stone][value=Amber]').click();roleQa.close();document.querySelector('[data-tab=battle]').click();`);
-    const changed={...farm,stone:['Amber','Neutral']};
+      document.querySelector('[data-wisp-light=stone][value=Pearl]').click();roleQa.close();document.querySelector('[data-tab=battle]').click();`);
+    const changed={...farm,stone:['Pearl','Strong']};
     await checkParty(changed,'new Stone light');
     await ev('roleQa.load()');await checkParty(changed,'saved loadout');
     await ev("roleQa.evaluate(\"toggleActive('stone')\")");
@@ -53,7 +53,7 @@ module.exports = async function checkRiftPartyLights({send,ev,ok,colors,marks}) 
     await checkParty(neutral,'early Rift after unlock');
     await ev('roleQa.evaluate("state.spirits.tide=0");roleQa.rift()');
     ok(await ev(`(()=>{const card=document.querySelector('[data-rift-wisp=tide]'),slot=card.querySelector('.rift-wisp-light');
-      return card.querySelector('.rift-wisp-state').textContent==='Lv 0'&&slot.textContent==='✦ —Frost'&&slot.getAttribute('aria-label')==='Frost light, unpowered';})()`),'zero-power Wisp retains its light without claiming damage');
+      return card.querySelector('.rift-wisp-state').textContent==='Lv 0'&&slot.textContent==='● —Pearl'&&slot.getAttribute('aria-label')==='Pearl light, unpowered';})()`),'zero-power Wisp retains its light without claiming damage');
     await ev('roleQa.set(roleQa.fresh());roleQa.render()');
     ok(await ev("!Array.from(document.querySelectorAll('.rift-wisp-light')).some(n=>n.getClientRects().length)"),'fresh game hides party lights');
   }
