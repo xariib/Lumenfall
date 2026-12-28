@@ -4,6 +4,7 @@ const lights = {
 };
 const pageSize = 25;
 const scoreLimit = 2 ** 53;
+const worldGoal = 3500;
 const publicId = /^[a-f0-9]{24}$/;
 const json = (body,status=200) => Response.json(body,{status});
 const integer = (n,max) => Number.isInteger(n) && n>=0 && n<=max;
@@ -34,20 +35,24 @@ async function playerId(request,realm) {
   return Array.from(new Uint8Array(bytes).slice(0,12),b=>b.toString(16).padStart(2,'0')).join('');
 }
 
-async function updatePlayer(request,db,id,realm) {
+async function readJson(request,label,limit) {
   // Read at most the allowed payload, including chunked requests.
   const reader=request.body?.getReader();
-  if (!reader) return json({error:'Missing build'},400);
+  if (!reader) return json({error:'Missing '+label.toLowerCase()},400);
   let bytes=0,raw='',decoder=new TextDecoder();
   for (;;) {
     const {value,done}=await reader.read();
     if (done) break;
     bytes+=value.byteLength;
-    if (bytes>16384) {await reader.cancel();return json({error:'Build too large'},413);}
+    if (bytes>limit) {await reader.cancel();return json({error:label+' too large'},413);}
     raw+=decoder.decode(value,{stream:true});
   }
-  let data;
-  try {data=JSON.parse(raw+decoder.decode());} catch {return json({error:'Invalid JSON'},400);}
+  try {return JSON.parse(raw+decoder.decode());} catch {return json({error:'Invalid JSON'},400);}
+}
+
+async function updatePlayer(request,db,id,realm) {
+  const data=await readJson(request,'Build',16384);
+  if (data instanceof Response) return data;
   if (!data || !integer(data.score,scoreLimit) || !integer(data.revision,Number.MAX_SAFE_INTEGER) || !validBuild(data.build))
     return json({error:'Invalid score or build'},400);
   const build=JSON.stringify(publicBuild(data.build)),now=Date.now();
@@ -58,6 +63,43 @@ async function updatePlayer(request,db,id,realm) {
       .bind(data.score,build,now,id,data.revision);
   const [write,read]=await db.batch([query,db.prepare('SELECT revision FROM players WHERE id=?').bind(id)]);
   return json({id,revision:read.results[0]?.revision || 0},write.meta.changes ? 200 : 409);
+}
+
+async function worldBoss(request,db,id,realm) {
+  const submitting=request.method==='PUT';
+  const data=submitting ? await readJson(request,'Contribution',512) : null;
+  if (data instanceof Response) return data;
+  const date=new Date(Date.now());
+  const day=date.toISOString().slice(0,10);
+  date.setUTCDate(date.getUTCDate()-(date.getUTCDay()+6)%7);
+  const week=date.toISOString().slice(0,10);
+  const summary=db.prepare(`
+    SELECT COALESCE(MAX(CASE WHEN w.player=? AND w.day=? THEN w.damage END),0) AS damage,
+           COALESCE(SUM(w.damage),0) AS total, COUNT(DISTINCT w.player) AS players
+      FROM world_boss_damage w JOIN players p ON p.id=w.player
+     WHERE p.realm=? AND w.day BETWEEN ? AND ?
+    HAVING EXISTS (SELECT 1 FROM players WHERE id=? AND realm=?)
+  `).bind(id,day,realm,week,day,id,realm);
+  let result;
+  if (submitting) {
+    if (!data || !integer(data.damage,1000) || data.damage<1 ||
+        typeof data.day!=='string' || typeof data.week!=='string') return json({error:'Invalid contribution'},400);
+    if (data.day!==day || data.week!==week) return json({error:'World Boss period changed'},409);
+    // Recheck membership in the transaction. A delayed submission cannot
+    // recreate a deleted profile or overwrite a better attempt on retry.
+    const record=db.prepare(`
+      INSERT INTO world_boss_damage(player,day,damage)
+      SELECT id,?,? FROM players WHERE id=? AND realm=?
+      ON CONFLICT(player,day) DO UPDATE SET damage=excluded.damage
+      WHERE excluded.damage>world_boss_damage.damage
+    `).bind(day,data.damage,id,realm);
+    const [,read]=await db.batch([record,summary]);
+    result=read.results[0];
+  } else {
+    result=await summary.first();
+  }
+  if (!result) return json({error:'Player unavailable'},404);
+  return json({week,day,damage:result.damage,total:result.total,players:result.players,goal:worldGoal});
 }
 
 async function listPlayers(url,db,realm,id) {
@@ -99,6 +141,9 @@ async function route(request,env,url,realm,resource,target) {
     await db.prepare('DELETE FROM players WHERE id=?').bind(id).run();
     return json({removed:true});
   }
+  if (resource==='world' && !target && (request.method==='GET' || request.method==='PUT')) {
+    return worldBoss(request,db,id,realm);
+  }
   if (resource==='players' && request.method==='GET') {
     if (!target) return listPlayers(url,db,realm,id);
     if (publicId.test(target)) return profile(db,realm,id,target);
@@ -122,7 +167,7 @@ async function route(request,env,url,realm,resource,target) {
 export default {
   async fetch(request,env) {
     const url=new URL(request.url);
-    const path=/^\/v1\/(live|test)\/(me|players|friends)(?:\/([a-f0-9]{24}))?$/.exec(url.pathname);
+    const path=/^\/v1\/(live|test)\/(me|players|friends|world)(?:\/([a-f0-9]{24}))?$/.exec(url.pathname);
     if (!path) return new Response(url.pathname==='/'?'Lumenfall Leaderboard · Open Deeds in the game to view players and builds.':'Not found',{status:url.pathname==='/'?200:404});
     const origin=request.headers.get('Origin');
     const allowed=path[1]==='test'
