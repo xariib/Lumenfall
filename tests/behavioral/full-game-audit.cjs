@@ -16,7 +16,7 @@ const marker="if(document.readyState==='loading'){";
 assert.equal(raw.split(marker).length,2);
 const source=product.replace(marker,`window.endlessQa={module:buyModule,moduleCost:moduleCost,
   modulePlan:typeof getWispModulePlan==='function'?getWispModulePlan:null,
-  settle:awardDailyQuests,ensure:ensureDaily,track:trackDaily,quests:QUEST_POOL,rarity:buyRarity,ultimate:buyUltimate,
+  claim:claimQuest,ensure:ensureDaily,track:trackDaily,quests:QUEST_POOL,rarity:buyRarity,ultimate:buyUltimate,
   nodes:function(){return NODES;},buyNode:buyNode,nodePlan:getNodeBuyPlan,
   studyCost:studyCost,studyDuration:studyDuration,studyPlan:getStudyStartPlan,
   toggle:toggleActive,preset:applyFormationPreset};`+marker);
@@ -51,17 +51,22 @@ test('quest-claim-durable-and-once',()=>{
   for(const fault of ['none','primary','recovery']){
     const x=game(),{q,b}=x,s=seed(q),quest=b.quests.find(a=>a.id==='q_empower');
     s.questIds=[quest.id];s.dailyStats.empowers=quest.goal-1;s.questClaimed={};q.set(s);q.achievements();ok(q.save(),'quest seed persists');
+    const wallet=q.get().comets;
+    ok(q.empower('ember'),'complete a goal with a purchase');
+    eq(q.get().comets,wallet,'no payment on completion');
+    eq(q.get().questClaimed,{},'claim remains available');
+    q.load();
     const before=F.clone(q.get());x.fail(fault==='primary',fault==='recovery');
-    const result=q.empower('ember');
+    const result=b.claim(quest.id);
     if(fault==='primary'){
-      eq(result,false,'failed primary must reject purchase and claim');eq(q.get(),before,'failed claim rolls back');
-      x.fail(false,false);ok(q.empower('ember'),'claim retry succeeds');
-    }else ok(result,'accepted purchase');
+      eq(result,false,'failed primary must reject payment');eq(q.get(),before,'failed claim rolls back');
+      x.fail(false,false);ok(b.claim(quest.id),'claim retry succeeds');
+    }else ok(result,'accepted claim');
     const paid=F.clone(q.get());eq(paid.comets,before.comets+quest.reward.comets,'exact quest reward');
     const cold=F.app(source,x.storage,{clockDate:true}).q;
     eq(cold.get().questClaimed[quest.id],true,'claim survives immediate cold reload');
     eq(cold.get().comets,paid.comets,'reward survives immediate cold reload');
-    b.settle();eq(q.get(),paid,'repeat awards nothing');
+    eq(b.claim(quest.id),false,'duplicate rejected');eq(q.get(),paid,'repeat awards nothing');
   }
 });
 test('all daily goals, shared metrics and unpaid old saves',()=>{
@@ -70,18 +75,29 @@ test('all daily goals, shared metrics and unpaid old saves',()=>{
     const s=seed(q);s.questIds=[quest.id];q.set(s);
     b.track(quest.metric,quest.goal-1||0.5);
     eq(q.get().comets,s.comets,'incomplete quest');
+    eq(b.claim(quest.id),false,'incomplete claim rejected');
     b.track(quest.metric,1000);b.track(quest.metric,1000);b.ensure();
+    eq(q.get().comets,s.comets,'no automatic payment '+quest.id);
+    eq(b.claim(quest.id,'1999-01-01'),false,'stale day button rejected');
+    ok(b.claim(quest.id),'manually collect '+quest.id);
+    eq(b.claim(quest.id),false,'repeat rejected');
     eq(q.get().comets,s.comets+quest.reward.comets,'once per earned goal '+quest.id);
     eq(q.get().questClaimed,{[quest.id]:true},'no other claims');
   }
   const s=seed(q);s.questIds=['q_kill_small','q_kill_big','q_luminous'];s.dailyStats.kills=120;
   s.questClaimed.q_kill_small=true;s.questDay='2020-01-01';q.set(s);
-  b.ensure();b.ensure();eq(q.get().comets,s.comets+18+5,'finish old day before new day login');
+  b.ensure();b.ensure();eq(q.get().comets,s.comets+5,'only the login reward pays at reset');
   eq(q.get().questClaimed,{},'fresh day has no inherited receipts');
   for(const kind of ['live','offline']){
     const s=seed(q);s.questIds=['q_kill_small','q_kill_big','q_luminous'];s.dailyStats.kills=119;
     s.dailyStats.luminousKills=0;q.set(s);q.spawn(false);q.get().enemyIsLuminous=true;q.achievements();
-    const wallet=q.get().comets;q.kill(kind);eq(q.get().comets,wallet+10+18+15,kind+' pays all matching quests exactly once');
+    const wallet=q.get().comets;q.kill(kind);
+    eq(q.get().comets,wallet,kind+' records progress without paying');
+    eq(q.get().questClaimed,{},'no automatic receipts');
+    ok(b.claim('q_kill_big'),'one quest at a time');
+    eq(q.get().comets,wallet+18,'only the chosen quest paid');
+    ok(b.claim('q_luminous') && b.claim('q_kill_small'),'collect other goals');
+    eq(q.get().comets,wallet+10+18+15,kind+' pays all claimed quests exactly once');
   }
 });
 test('0.2.242 saves retain daily progress and receipts without puzzle scores',()=>{
@@ -96,7 +112,7 @@ test('0.2.242 saves retain daily progress and receipts without puzzle scores',()
     ok(q.save(),'upgraded save persists');q.load();b.ensure();
     eq(q.get().comets,s.comets,'a paid quest stays paid');
     eq(q.get().dailyStats,expected.dailyStats,'daily goals survive reload');
-    b.track('kills',1);b.settle();
+    b.track('kills',1);eq(q.get().comets,s.comets,'no auto-claim after upgrade');ok(b.claim('q_kill_big'),'collect remaining kill');
     eq(q.get().comets,s.comets+18,'remaining kill pays exactly once');
     eq(q.get().questClaimed,{q_luminous:true,q_kill_big:true},'partial Empower remains unclaimed');
   }

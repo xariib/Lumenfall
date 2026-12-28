@@ -1834,7 +1834,8 @@
 
           var burstBase=cleanFormulaState(['ember']);
           var emberBurst=formulaSnapshotFor(burstBase,'ember',19,1);
-          parityApprox(emberBurst.abilityDamage,emberBurst.wispPower*5*watcherWeakness,'Ember keeps its 5x coefficient and switches to Amber against the Watcher');
+          var watcherResistance=burstBase.lightPresets ? 0.8 : 1;
+          parityApprox(emberBurst.abilityDamage,emberBurst.wispPower*5*watcherResistance,'Ember keeps its 5x coefficient against the Watcher’s Cinder resistance');
           assert(emberRole.coefficient>stoneRole.coefficient,'Burst and Breaker must remain mechanically distinguishable without inventing defense');
 
           var shardState=cleanFormulaState(['gale']);

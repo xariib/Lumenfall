@@ -6,7 +6,7 @@ const html = fs.readFileSync(process.argv[2] || 'index.html', 'utf8');
 const marker = "if(document.readyState==='loading'){";
 assert.equal(html.split(marker).length, 2);
 const source = html.replace(marker, `window.endlessQa={
-  setLight:setWispLight,selected:selectedWispLight,auto:automaticLight,match:wispMatchup,weak:lightWeakness,species:enemySpecies,
+  setLight:setWispLight,selected:selectedWispLight,match:wispMatchup,weak:lightWeakness,species:enemySpecies,
   preset:applyFormationPreset,phase:currentEnemyPhase,idle:idleDps,recap:offlineReturnMessage,roles:wispRoleSnapshot
 };` + marker);
 const rosters = {
@@ -46,7 +46,7 @@ function cold(world) {
 // Each species recurs across both ordinary and boss encounters. Exercise both
 // legal choices of every Wisp against the independently specified table.
 {
-  const {q}=game(241); const l=q.endless,auto=game(241).q.endless;
+  const {q}=game(241); const l=q.endless,defaults=game(241).q.endless;
   const seen=new Set(), bosses=new Set();
   for(let d=11;d<=240;d++){
     const species=l.species(d), weak=Object.keys(families).find(k=>families[k][1].split(' ').includes(species));
@@ -55,9 +55,8 @@ function cold(world) {
     eq(l.weak(d),weak,'species weakness '+d);
     for(const [id,pair] of Object.entries(rosters)){
       const factor=light=>light===weak ? 1.4 : light===families[weak][0] ? .8 : 1;
-      const best=factor(pair[1])>factor(pair[0]) ? pair[1] : pair[0];
-      eq(auto.selected(id,weak),best,'best legal light '+d+'/'+id);
-      eq(auto.match(id,weak),factor(best),'predicted damage '+d+'/'+id);
+      eq(defaults.selected(id,weak),pair[0],'default light fixed across targets '+d+'/'+id);
+      eq(defaults.match(id,weak),factor(pair[0]),'predicted damage '+d+'/'+id);
       for(const light of pair){
         q.get().spirits[id]=1;
         eq(l.setLight(id,light),true,'legal selection '+id);
@@ -83,21 +82,21 @@ function cold(world) {
 {
   const w=game(14),q=w.q,l=q.endless;
   const existing=clone(q.get());existing.lightPresets.push.tide='Pearl';q.set(existing);
-  eq(l.auto('tide'),true,'existing saves default to automatic');
-  eq(l.selected('tide','Amber'),'Pearl','saved alternate breaks a tie');
-  eq(l.selected('tide','Frost'),'Frost','automatic beats saved preference');
-  eq(l.selected('tide','Cinder'),'Frost','avoids resistance without a matching weakness');
+  eq(l.selected('tide','Amber'),'Pearl','retained alternate');
+  eq(l.selected('tide','Frost'),'Pearl','no automatic matching');
+  eq(l.selected('tide','Cinder'),'Pearl','no automatic resistance avoidance');
   eq(q.get().lightPresets,existing.lightPresets,'forecasts preserve old choices');
-  eq(l.setLight('tide','Frost'),true,'manual override');
-  eq(l.selected('tide'),'Frost','override applies to current enemy');
+  existing.lightPresets.push.manual={tide:true};existing.lightPresets.farm.manual={tide:true};
+  q.set(existing);
+  eq(l.setLight('tide','auto'),false,'retired command rejected');
   const restored=cold(w).q;
-  eq(restored.endless.auto('tide'),false,'manual mode survives recovery');
+  eq(restored.endless.selected('tide'),'Pearl','saved manual alternate survives upgrade');
   restored.endless.preset('farm');
-  eq(restored.endless.selected('tide'),'Pearl','other presets stay automatic');
+  eq(restored.endless.selected('tide'),'Frost','saved manual signature survives upgrade');
   restored.endless.preset('push');
-  eq(restored.endless.selected('tide'),'Frost','manual mode scoped to preset');
-  eq(restored.endless.setLight('tide','auto'),true,'return to automatic');
-  eq(restored.endless.selected('tide'),'Pearl','automatic applies immediately');
+  eq(restored.endless.selected('tide'),'Pearl','manual choice scoped to preset');
+  eq(restored.endless.setLight('tide','Frost'),true,'switch to signature');
+  eq(restored.endless.selected('tide'),'Frost','switch applies immediately');
 }
 for(const kind of ['live','offline']){
   const {q}=game(13),presets=clone(q.get().lightPresets);
@@ -105,8 +104,8 @@ for(const kind of ['live','offline']){
   q.get().enemyHp=.01;
   advance(q,.1,kind);
   eq(q.get().depth,14,'new Leech encounter '+kind);
-  eq(q.endless.selected('tide'),'Pearl','switches on defeat '+kind);
-  eq(q.get().lightPresets,presets,'automatic change does not edit saved choices');
+  eq(q.endless.selected('tide'),'Frost','stays fixed on defeat '+kind);
+  eq(q.get().lightPresets,presets,'encounter transition preserves saved choices');
 }
 const matchup=[];
 for(const kind of ['live','offline']){
@@ -114,7 +113,7 @@ for(const kind of ['live','offline']){
   const q=frost.q, p=pearl.q;
   eq(q.endless.setLight('tide','Frost'),true,'pin resisted manual control');
   const before=clone(p.get()),tap=p.tap(),support=clone(p.supportProfile('tide'));
-  eq(p.endless.selected('tide'),'Pearl','automatically exploits Leech weakness');
+  eq(p.endless.setLight('tide','Pearl'),true,'manually exploit Leech weakness');
   eq([p.get().enemyHp,p.get().enemyMove,p.get().heroResource,p.get().lumen],[before.enemyHp,before.enemyMove,before.heroResource,before.lumen],'retune preserves encounter, resources and wallet');
   near(p.passive(14)/q.passive(14),1.4/.8,'same Tide with alternate');
   near(p.tap(),tap,'Guardian neutral'); eq(p.supportProfile('tide'),support,'Support strength and duration independent');
@@ -137,7 +136,7 @@ for(const kind of ['live','offline']){
 }
 {
   const {q}=game(20,'titan');const sp=q.sp('titan'),raw=q.burst('titan');
-  eq(q.endless.selected('titan'),'Frost','automatic boss switch');near(q.abilityDamage('titan'),raw*1.75*1.4,'Fractured Core multiplies Frost');
+  eq(q.endless.selected('titan'),'Amber','boss keeps signature');eq(q.endless.setLight('titan','Frost'),true,'manual boss switch');near(q.abilityDamage('titan'),raw*1.75*1.4,'Fractured Core multiplies Frost');
   const hp=q.get().enemyHp;q.cast(sp.id);near(hp-q.get().enemyHp,raw*2.45,'real boss cast');
   eq(q.get().enemyMove,null,'boss retains existing trait');
 }
@@ -193,9 +192,9 @@ for(const mode of ['push','farm']){
 {
   const w=game(14);w.q.save();
   w.fail(true,true);
-  eq(w.q.endless.setLight('tide','Frost'),false,'failed save rejects light edit');
-  eq(w.q.endless.auto('tide'),true,'failed save retains automatic mode');
-  eq(w.q.endless.selected('tide'),'Pearl','failed edit restores the preceding light');
+  eq(w.q.endless.setLight('tide','Pearl'),false,'failed save rejects light edit');
+  eq(w.q.endless.setLight('tide','auto'),false,'automatic mode stays unavailable');
+  eq(w.q.endless.selected('tide'),'Frost','failed edit restores the preceding light');
 }
 for(const kind of ['live','offline']){
   const q=game(14,'stone',25,'farm').q;

@@ -376,8 +376,7 @@
   .quest-progress-text{font-size:.68rem;color:var(--ink-dim);}
   .quest-claim-btn{flex:none;border-radius:8px;border:1px solid var(--good);background:var(--good);color:#08210f;font-weight:700;font-size:.68rem;padding:6px 14px;cursor:pointer;}
   .quest-claim-btn:disabled{opacity:1;cursor:not-allowed;background:var(--bg-elev);color:var(--ink-dim);border-color:var(--line);}
-  .quest-status{color:var(--ink-dim);font-size:.7rem;font-weight:600;}
-  .quest-status[data-state="completed"]{color:var(--good);}
+  .quest-claim-btn.done{background:var(--bg-elev);color:var(--good);border-color:var(--good);opacity:1;}
   .daily-head,.quest-row-head{flex-wrap:wrap;}
 
   /* ---------- Achievements ---------- */
@@ -2476,7 +2475,6 @@
   .light-mark,.enemy-matchup .damage-light{color:var(--light-color);}
   .wisp-light-choice{min-width:0;margin:6px 0 12px;padding:0;border:0;color:var(--ink);}
   .wisp-light-choice legend{padding:0;font-weight:700;}
-  .wisp-light-auto{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;}
   .wisp-light-choice input{width:18px;height:18px;margin:0 6px 0 0;accent-color:var(--lumen);}
   .wisp-light-options{display:flex;flex-wrap:wrap;}
   .wisp-light-options label{display:inline-flex;align-items:center;justify-content:center;flex:1 0 auto;min-height:44px;margin:0 3px 4px;padding:4px 6px;border:2px solid var(--line);border-radius:8px;background:var(--bg-elev);cursor:pointer;}
@@ -2753,9 +2751,32 @@
 #adventure-btn{position:relative;display:flex;align-items:center;justify-content:center;flex:none;min-height:40px;padding:4px 10px;color:#ffe1a3;background:linear-gradient(115deg,#34263a,#212239);font-size:13px;font-weight:700;border-radius:12px;border:1px solid #977655;cursor:pointer}
 #adventure-btn svg{width:20px;height:20px;margin-right:5px}
 #adventure-btn.adv-ready:after{position:absolute;content:"";height:8px;width:8px;border-radius:50%;background:#ffcf74;box-shadow:0 0 8px #ffaa59;right:-2px;top:-2px;border:1px solid #2e2131}
-@media(max-width:375px){.hud .brand{gap:4px;font-size:14px;letter-spacing:0}.hud-title-row{gap:5px}#adventure-btn{padding:4px 6px;font-size:12px}#adventure-btn svg{width:16px;margin-right:3px}}
-@media(max-width:319px),(orientation:landscape) and (max-height:480px){#adventure-btn span,.hud .brand-sigil{display:none}#adventure-btn svg{margin:0}#adventure-btn{width:39px;padding:3px}.hud .brand{letter-spacing:0;font-size:13px}}
-@media(orientation:landscape) and (min-width:480px) and (max-width:560px) and (max-height:480px){.hud .brand{font-size:0}.hud .brand-sigil{display:block}}
+.hud-title-row{position:relative;container-type:inline-size}
+#adventure-btn{min-height:44px}
+@media(max-width:365px),(orientation:landscape) and (max-height:480px){
+  #adventure-btn span{display:none}
+  #adventure-btn svg{margin:0}
+  #adventure-btn{width:44px;padding:3px}
+}
+@container (max-width:calc(8rem + 210px)){
+  #adventure-btn span{display:none}
+  #adventure-btn svg{margin:0}
+  #adventure-btn{width:44px;padding:3px}
+}
+@container (max-width:calc(8rem + 146px)){
+  #adventure-btn{position:absolute;left:-7px;top:0;background:transparent;border-color:transparent;width:44px}
+  #adventure-btn svg{display:none}
+  #adventure-btn.adv-ready:after{right:4px;top:3px}
+}
+@media (orientation:landscape) and (max-height:480px){
+  #adventure-btn{position:absolute;left:-7px;top:0;background:transparent;border-color:transparent}
+  #adventure-btn svg{display:none}
+  .hud .brand{letter-spacing:0;font-size:13px}
+}
+@media(orientation:landscape) and (min-width:480px) and (max-width:560px) and (max-height:480px){
+  .hud .brand{font-size:12px}
+  #adventure-btn{left:15px}
+}
 .adv-shortcut{display:block;flex-shrink:0;width:100%;margin:12px 0 6px;border:1px solid #9a7a5e;border-radius:12px;background:#2c2639;color:#ffe1ae;font:inherit;font-weight:700;line-height:1.35;font-size:13px;min-height:44px;padding:8px;cursor:pointer}
 #adventure-overlay{padding:calc(10px + var(--safe-top)) 9px calc(10px + var(--safe-bottom));background:rgba(4,6,19,.86);box-sizing:border-box}
 #adv-window{position:relative;display:flex;flex-direction:column;box-sizing:border-box;width:100%;max-width:510px;max-height:100%;height:800px;min-width:0;min-height:0;overflow:hidden;border:1px solid #535876;border-radius:21px;background:radial-gradient(ellipse at 85% 0%,#292542,transparent 58%),linear-gradient(152deg,#141b34,#090d1c);text-align:left;color:var(--ink);font-size:14px;line-height:1.45;box-shadow:0 14px 70px #030516}
@@ -3506,7 +3527,7 @@
     <header class="hud">
       <div class="hud-title-row">
         <span class="brand"><img class="brand-sigil" src="branding/lumenfall-mark.svg" alt="" aria-hidden="true">Lumenfall</span>
-        <button id="adventure-btn" aria-label="Adventures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M17 7l-3 7-7 3 3-7zM10 10l4 4" stroke-linejoin="round"/></svg><span>Adventures</span></button>
+        <button id="adventure-btn" aria-label="Adventures" title="Adventures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M17 7l-3 7-7 3 3-7zM10 10l4 4" stroke-linejoin="round"/></svg><span>Adventures</span></button>
       <button class="settings-btn" id="settings-btn" aria-label="Open settings" title="Settings">⚙</button>
       </div>
       <div class="chip"><span class="shape shape-triangle glyph-icon" style="background:var(--lumen)"></span><span class="lbl">Lumen</span><span class="val mono" id="hud-lumen">0</span></div>
@@ -5782,10 +5803,6 @@ function normalizeLightPresets(source){
     if(!isPlainObject(saved))return;
     SPIRITS.forEach(function(sp){
       if(saved[sp.id]===WISP_LIGHTS[sp.id][1])presets[name][sp.id]=saved[sp.id];
-      if(isPlainObject(saved.manual) && saved.manual[sp.id]===true){
-        if(!presets[name].manual)presets[name].manual={};
-        presets[name].manual[sp.id]=true;
-      }
     });
   });
   return presets;
@@ -5793,33 +5810,16 @@ function normalizeLightPresets(source){
 function currentLightPreset(){
   return state.lightPresets && state.lightPresets[state.activeFormationPreset || 'custom'];
 }
-function automaticLight(id){
+function selectedWispLight(id){
   var choices=currentLightPreset();
-  return !(choices && choices.manual && choices.manual[id]);
-}
-// Resolve for the target being evaluated, which can be a future Push encounter.
-// Automatic matches never overwrite the player's saved tie-breaker.
-function selectedWispLight(id,weak){
-  var choices=currentLightPreset(),pair=WISP_LIGHTS[id],preferred=choices && choices[id] || pair[0];
-  if(weak===undefined)weak=lightWeakness(state.depth);
-  if(!weak || !automaticLight(id))return preferred;
-  if(pair.indexOf(weak)>=0)return weak;
-  if(preferred===LIGHT_TYPES[weak].resist)return preferred===pair[0] ? pair[1] : pair[0];
-  return preferred;
+  return choices && choices[id] || WISP_LIGHTS[id][0];
 }
 function setWispLight(id,light){
   if(!flushLiveProgress() || !lightSystemOpen(state) || !state.spirits[id] ||
-     !WISP_LIGHTS[id] || (light!=='auto' && WISP_LIGHTS[id].indexOf(light)<0))return false;
-  if(automaticLight(id) ? light==='auto' : light===selectedWispLight(id))return true;
+     !WISP_LIGHTS[id] || WISP_LIGHTS[id].indexOf(light)<0)return false;
+  if(light===selectedWispLight(id))return true;
   if(!cometCommitMutation(function(){
     var choices=currentLightPreset();
-    if(light==='auto'){
-      delete choices.manual[id];
-      if(!Object.keys(choices.manual).length)delete choices.manual;
-      return;
-    }
-    if(!choices.manual)choices.manual={};
-    choices.manual[id]=true;
     if(light===WISP_LIGHTS[id][0])delete choices[id];
     else choices[id]=light;
   }))return false;
@@ -5829,7 +5829,7 @@ function setWispLight(id,light){
 }
 function wispMatchup(id,weak){
   if(!weak)return 1;
-  var light=selectedWispLight(id,weak);
+  var light=selectedWispLight(id);
   return light===weak ? LIGHT_WEAK_MULT : light===LIGHT_TYPES[weak].resist ? LIGHT_RESIST_MULT : 1;
 }
 function enemyMoveFor(depth,snapshot){
@@ -6001,40 +6001,19 @@ function refreshDailyQuest(id){
     state.comets=cometDebitValue(state.comets,plan.cost);
     state.dailyQuestRefreshes=Amount.add(plan.count,1);
     state.questIds[plan.index]=plan.replacement.id;
-    awardDailyQuests();
   })) return false;
   renderDaily(true);renderHud();
   cometRestoreQuestView(view,plan.index);
   showToast(('Daily Quest refreshed — ' + plan.replacement.name + '.'));
   return true;
 }
-// Settle in the same working state as the progress. Purchases, live ticks
-// and offline catch-up each own their save boundary and any rollback.
-function claimQuest(id,metric){
-  if(state.questClaimed[id] || state.questIds.indexOf(id)<0)return false;
-  var q=QUEST_POOL.find(function(item){return item.id===id;});
-  if(!q || (metric && q.metric!==metric) || Amount.lt(state.dailyStats[q.metric]||0,q.goal))return false;
-  state.questClaimed[id]=true;
-  state.comets=creditAmount(state.comets,q.reward.comets||0);
-  if(q.reward.prisms)state.prisms=creditAmount(state.prisms,q.reward.prisms);
-  return true;
-}
-function awardDailyQuests(metric){
-  state.questIds.forEach(function(id){claimQuest(id,metric);});
-}
-var dailyGoalLimits={};
-QUEST_POOL.forEach(function(q){dailyGoalLimits[q.metric]=Math.max(dailyGoalLimits[q.metric]||0,q.goal);});
 function trackDaily(metric, n){
   if(!state.dailyStats) state.dailyStats = {};
-  var prior=state.dailyStats[metric]||0;
-  state.dailyStats[metric]=creditAmount(prior,n||1);
-  if(prior<dailyGoalLimits[metric])awardDailyQuests(metric);
+  state.dailyStats[metric] = creditAmount(state.dailyStats[metric]||0,n||1);
 }
 var pendingDailyReward = null;
 var pendingDailyRewardQueue = [];
 function ensureDaily(){
-  // Pay finished quests on older saves before a new date clears the receipts.
-  awardDailyQuests();
   var today = todayStr();
   // questDay is also the last rewarded calendar date. Clock corrections must
   // not reset earned quests or reopen an already rewarded day.
@@ -9097,7 +9076,6 @@ function selectCometCosmetic(slot,enabled){
 }
 function doTap(stageEl){
   if(!flushLiveProgress())return false;
-  var claims=Object.keys(state.questClaimed).length;
   var dmg = tapDamage();
   recordCometManualAttack();
   state.totalTaps=Amount.add(state.totalTaps,1);
@@ -9108,7 +9086,6 @@ function doTap(stageEl){
   stageEl.classList.add('hit');
   setTimeout(function(){ stageEl.classList.remove('hit'); }, 90);
   dealDamage(dmg);
-  if(Object.keys(state.questClaimed).length!==claims)saveState();
   updateBattleFast();
   renderDaily();
 }
@@ -10422,6 +10399,11 @@ function presentControlStates(root){
       }
       if(kind==='unaffordable') reason='';
     }
+    if(btn.hasAttribute('data-quest-claim')){
+      var id=btn.getAttribute('data-quest-claim');
+      kind=state.questClaimed[id]?'completed':btn.disabled?'unavailable':'available';
+      if(kind==='unavailable') reason='In progress';
+    }
     if(kind==='locked'){
       var riftGate=null;
       if(btn.hasAttribute('data-rarity'))riftGate=getWispRarityPlan(sp).requirements.find(function(r){return r.key==='depth'&&!r.met;});
@@ -11106,7 +11088,7 @@ function renderBondSummary(){
   els['bond-summary'].setAttribute('aria-label',active.length ? 'Active Bonds: '+active.map(function(b){return b.name;}).join(', ') : 'No Formation Bond active.');
 }
 function renderRiftWispLight(slot,id,weak,powered){
-  var light=selectedWispLight(id,weak),factor=wispMatchup(id,weak);
+  var light=selectedWispLight(id),factor=wispMatchup(id,weak);
   var matchup=factor>1 ? 'Strong' : factor<1 ? 'Weak' : 'Neutral';
   var description=light+' light, '+(powered ? matchup.toLowerCase()+' against this enemy, '+factor+'× damage' : 'unpowered');
   if(slot.getAttribute('aria-label')===description)return;
@@ -11263,7 +11245,7 @@ function wispDamageMarkup(sp){
     '</section></div>';
 }
 function refreshWispLight(group,id,force){
-  var weak=lightWeakness(state.depth),selected=selectedWispLight(id,weak),mult=wispMatchup(id,weak);
+  var weak=lightWeakness(state.depth),selected=selectedWispLight(id),mult=wispMatchup(id,weak);
   // Trusted input settles live time before the change handler. Leave the
   // browser's pending choice intact while the game selection is unchanged.
   if(force || group.dataset.light!==selected){
@@ -11273,7 +11255,6 @@ function refreshWispLight(group,id,force){
       input.parentNode.classList.toggle('selected',input.checked);
     });
   }
-  if(force)group.querySelector('[data-light-auto]').checked=automaticLight(id);
   setLiveText(group.querySelector('legend'),'Damage light · '+selected+' '+mult+'×');
 }
 function renderWispDamage(){
@@ -11355,7 +11336,7 @@ function renderWispRoles(){
 }
 // Purchases can disable their own control. Keep the same Wisp and exact scroll
 // instead of moving focus and the viewport to another enabled action.
-var WISP_ACTION_KEYS=['empower','rarity','module','ultimate','mastery','sigil-resonate','empower-queue','toggle','wisp-details','damage-details','ability-details','wisp-back','wisp-light','light-auto'];
+var WISP_ACTION_KEYS=['empower','rarity','module','ultimate','mastery','sigil-resonate','empower-queue','toggle','wisp-details','damage-details','ability-details','wisp-back','wisp-light'];
 function wispActionLayoutTop(el){
   // Layout offsets exclude the temporary transforms used by reward pulses.
   var top=0;
@@ -11517,14 +11498,13 @@ function arrangeWispCards(){
       var group=document.createElement('fieldset');
       group.className='wisp-light-choice';
       group.dataset.lightFor=id;
-      group.innerHTML='<legend></legend><label class="wisp-light-auto"><input type="checkbox" data-light-auto="'+id+'">Auto-match enemy</label><div class="wisp-light-options">'+
+      group.innerHTML='<legend></legend><div class="wisp-light-options">'+
         WISP_LIGHTS[id].map(function(light){
           return '<label style="--light-color:'+LIGHT_TYPES[light].color+'"><input type="radio" name="wisp-light-'+id+'" data-wisp-light="'+id+'" value="'+light+'">'+lightLabelMarkup(light)+'</label>';
         }).join('')+'</div>';
       refreshWispLight(group,id,true);
       group.addEventListener('change',function(event){
-        var target=event.target;
-        setWispLight(id,target.type==='checkbox' ? (target.checked ? 'auto' : selectedWispLight(id)) : target.value);
+        setWispLight(id,event.target.value);
         refreshWispLight(group,id,true);
       });
       management.appendChild(group);
@@ -12585,7 +12565,7 @@ var ENCYCLOPEDIA_MECHANICS = [
   {name:'Luminous Enemies', meta:'Mote encounters', desc:'Only non-boss enemies can be Luminous. Natural appearance chance rises with depth and Luminous Tracking; Motes per kill depend on Rift depth, Luminous Sense, Dawnpriest and Active Amplifier Modules. Eligible Mote payouts are fixed for those bonuses. They require a Luminous kill and share a 60-second cooldown across Rifts; no Motes accrue just by waiting.'},
   {name:'Boss Traits', meta:'Boss mechanic', desc:'A boss appears every tenth Rift. Base traits rotate: Regrowth regenerates 0.9% max HP/s; Fractured Core regenerates 0.5%/s and takes +75% ability damage; Guardian’s Mark regenerates 0.6%/s and multiplies taps by 3. Those hit bonuses do not multiply passive Wisp damage. Vanguard reduces regeneration; Forge upgrades can reduce it further or strengthen the trait’s ability/tap multiplier.'},
   {name:'Astral Upgrades',meta:'Permanent Comet investments',desc:'Astral Core multiplies Wisp Power. Astral Echo multiplies automatic ability damage and resource rewards. Astral Convergence strengthens unlocked Ultimates. Each has ten permanent levels and a Rift gate; costs rise by 20% per level. No charges, consumables or manual activation. Former command purchases are refunded once in Comets; earned history remains.'},
-  {name:'Deeds & Daily Quests',meta:'Comet rewards',desc:'Deeds are one-time milestones and unlocks. Daily Quests automatically pay the displayed Comets on completion, including while away. Login rewards cycle through seven days, with Prisms on the seventh reward. Comets buy permanent Astral upgrades.'},
+  {name:'Deeds & Daily Quests',meta:'Comet rewards',desc:'Deeds are one-time milestones and unlocks. Daily Quests progress while away. Press Claim in Deeds before the daily reset to collect each completed quest. Login rewards cycle through seven days, with Prisms on the seventh reward. Comets buy permanent Astral upgrades.'},
   {name:'Collection & Journal', meta:'Deeds → Comets', desc:'Choose a Rift theme in Collection. Deeds unlock additional themes; each colors the shared Rift landscape and frames the original enemies with its own circular design. Wisp and enemy identities stay the same. Themes never change damage, rewards or boss traits. Earlier Comet Trials, Rift Trail and Starfall Crest purchases remain available in Journal or Collection. Trials must be queued for a later Ascend and never restart automatically; starts and retries are free and marks are cosmetic.'},
   {name:'Wisp Power & effects', meta:'Wisp cards', desc:'Rift and Wisp cards show the same current passive DPS, including the current Rift’s damage Bonds and Support. Base DPS excludes temporary Support. Damage details show own Power, modifiers and separate ability damage per cast. Active Wisp cards show their Support or resource effects and enabled Bonds where relevant. Open Formation Bonds & guidance for the Bond pairs and their effects.'},
   {name:'Offline Progress', meta:'Idle system', desc:'Combat, abilities, unlocked Auto-Tap/Auto-Empower, and Forge queues run for up to 12 hours per absence. Ascension requires your manual choice and never runs offline. Lab research continues for the full absence, including queued levels while Lumen and Shards last and queued speed boosts while Motes last. Lumen/Shard reward rate starts at 70%; Echoing Rest can reach 100%, with preserved Rift Attunement bonuses added separately. The rate never extends the time cap. Offline combat can retreat from an unwinnable boss and retry when automated upgrades make it beatable; a timing-sensitive fight may keep its current mode.'},
@@ -12661,7 +12641,15 @@ var dailyRenderTimer = null;
 function renderDaily(force){
   if(!els['daily-quest-list']) return;
   if(document.hidden) return;
-  if(!force && !liveTabVisible('deeds'))return;
+  if(!force && !liveTabVisible('deeds')){
+    var ready=(state.questIds||[]).some(function(id){
+      var q=QUEST_POOL.find(function(item){return item.id===id;});
+      return q && !(state.questClaimed && state.questClaimed[id]) && ((state.dailyStats && state.dailyStats[q.metric])||0)>=q.goal;
+    });
+    var tab=document.querySelector('.tab-btn[data-tab="deeds"]');
+    if(tab)tab.classList.toggle('has-attention',ready);
+    return;
+  }
   var now = Date.now();
   var elapsed = now-lastDailyRenderAt;
   if(!force && elapsed>=0 && elapsed<DAILY_RENDER_INTERVAL_MS){
@@ -12677,10 +12665,11 @@ function renderDaily(force){
   lastDailyRenderAt = now;
   els['daily-streak-badge'].textContent = 'Day ' + (state.loginStreak||1) + ' streak';
   var html = '';
+  var hasReadyQuest = false;
   var questViewport=captureControlViewport(els['daily-quest-list']);
   var previousQuest=document.activeElement && document.activeElement.closest ? document.activeElement.closest('[data-quest-slot]') : null;
   var refreshSlot=previousQuest && document.activeElement.hasAttribute('data-quest-refresh') ? Number(previousQuest.getAttribute('data-quest-slot')) : -1;
-  var claimSlot=previousQuest && document.activeElement.classList.contains('quest-name') ? Number(previousQuest.getAttribute('data-quest-slot')) : -1;
+  var claimSlot=previousQuest && (document.activeElement.hasAttribute('data-quest-claim') || document.activeElement.classList.contains('quest-name')) ? Number(previousQuest.getAttribute('data-quest-slot')) : -1;
   var questMain=claimSlot>=0 ? document.querySelector('main') : null;
   var claimScroll=questMain ? questMain.scrollTop : 0;
   (state.questIds||[]).forEach(function(id,slot){
@@ -12689,6 +12678,8 @@ function renderDaily(force){
     var progress = Math.min((state.dailyStats && state.dailyStats[q.metric])||0, q.goal);
     var pct = Math.round(progress/q.goal*100);
     var claimed = !!(state.questClaimed && state.questClaimed[id]);
+    var ready = progress>=q.goal && !claimed;
+    if(ready) hasReadyQuest = true;
     var rewardText = '+'+formatNum(q.reward.comets||0)+' '+costIcon('comet')+(q.reward.prisms ? ' +'+q.reward.prisms+' '+costIcon('prism') : '');
     var refreshPlan=getDailyQuestRefreshPlan(id);
     var refreshHtml=!claimed && restStopComplete() ?
@@ -12699,7 +12690,7 @@ function renderDaily(force){
       '<div class="quest-foot">' +
         '<span class="quest-progress-text">'+q.desc+' ('+formatNum(progress)+' / '+formatNum(q.goal)+')</span>' +
         '<span class="quest-actions">'+refreshHtml+
-          '<span class="quest-status" data-state="'+(claimed?'completed':'pending')+'">'+(claimed?'Auto-claimed':'Auto-claims on completion')+'</span>' +
+          '<button class="quest-claim-btn '+(claimed?'done':'')+'" data-quest-claim="'+id+'" '+(ready?'':'disabled')+'>'+(claimed?'Claimed':'Claim')+'</button>' +
         '</span>' +
       '</div>' +
     '</div>';
@@ -12709,13 +12700,39 @@ function renderDaily(force){
   if(refreshSlot>=0) cometRestoreQuestView({viewport:questViewport},refreshSlot);
   else if(claimSlot>=0){
     var claimRow=els['daily-quest-list'].querySelector('[data-quest-slot="'+claimSlot+'"]');
-    var claimFocus=claimRow && claimRow.querySelector('.quest-name');
+    var claimButton=claimRow && claimRow.querySelector('[data-quest-claim]');
+    var claimFocus=claimButton && !claimButton.disabled ? claimButton : claimRow && claimRow.querySelector('.quest-name');
     if(claimFocus) claimFocus.focus({preventScroll:true});
     if(questMain) questMain.scrollTop=claimScroll;
   } else restoreControlViewport(questViewport);
+  var deedsTab = document.querySelector('.tab-btn[data-tab="deeds"]');
+  if(deedsTab) deedsTab.classList.toggle('has-attention',hasReadyQuest);
+  var claimDay=state.questDay;
+  els['daily-quest-list'].querySelectorAll('[data-quest-claim]').forEach(function(btn){
+    btn.addEventListener('click', function(){ claimQuest(btn.getAttribute('data-quest-claim'),claimDay); });
+  });
   els['daily-quest-list'].querySelectorAll('[data-quest-refresh]').forEach(function(btn){
     btn.addEventListener('click', function(){ refreshDailyQuest(btn.getAttribute('data-quest-refresh')); });
   });
+}
+
+function claimQuest(id,day){
+  // A tap on yesterday's card must never spend today's claim for the same ID.
+  if(!cometMutationOpen() || !flushLiveProgress() || (day && day!==state.questDay) || state.questDay<todayStr())return false;
+  var q = QUEST_POOL.find(function(x){ return x.id===id; });
+  if(!q || (state.questIds||[]).indexOf(id)===-1) return false;
+  if(state.questClaimed[id]) return false;
+  var progress = (state.dailyStats && state.dailyStats[q.metric])||0;
+  if(Amount.lt(progress,q.goal)) return false;
+  if(!forgeCommitPaidMutation(function(){
+    state.questClaimed[id]=true;
+    state.comets=creditAmount(state.comets,q.reward.comets||0);
+    if(q.reward.prisms) state.prisms=creditAmount(state.prisms,q.reward.prisms);
+  }))return false;
+  showToast('Quest claimed · +'+formatNum(q.reward.comets||0)+' Comets'+(q.reward.prisms?' · +'+q.reward.prisms+' Prisms':''));
+  renderDaily(true);
+  renderHud();
+  return true;
 }
 
 function renderSideStats(force){
@@ -15540,7 +15557,6 @@ function advanceLiveTick(visual){
   }
   var historyStart=historyBefore(true);
   var dailyRolled=dailyDue && ensureDaily();
-  var claims=Object.keys(state.questClaimed).length;
   var sim=advanceAuthoritativeTime(elapsedMs/1000,{kind:'live',visual:visual!==false,clockStartMs:clockStartMs,continuousStudyClock:true});
   if(state.saveHistory){
     state.saveHistory.activeMs+=elapsedMs;
@@ -15551,7 +15567,6 @@ function advanceLiveTick(visual){
     }else addHistoryPoint(at,false);
   }
   liveClockMemo={state:state,monoMs:mono,epochMs:clockStartMs+elapsedMs};
-  var questsPaid=Object.keys(state.questClaimed).length!==claims;
   if(sim.studySpeedPurchases>0 || dailyRolled){
     var working=state,saved=saveState();
     if(!saved && state===working){
@@ -15561,7 +15576,6 @@ function advanceLiveTick(visual){
       studyClockMemo={state:null,endMs:null,anchors:{}};return null;
     }
   }
-  else if(questsPaid)saveState(); // Ordinary combat retains progress in memory on a write failure.
   if(dailyRolled)sim.dailyRolled=true;
   return sim;
 }
@@ -17067,6 +17081,7 @@ function adventureShortcut(id,done){
     if(!overlayFocus || (overlayFocus.el.id==='adventure-overlay' && !adventureBattleActive()))openAdventures(lead);
   };
 }
+var refreshAdventureClock=null;
 function setupAdventures(){
   var btn=document.getElementById('adventure-btn'),el=document.getElementById('adventure-overlay');
   if(!btn || !el)return;
@@ -17100,9 +17115,11 @@ function setupAdventures(){
     }else if(action.indexOf('craft-')===0)adventureForgeAction(action,id);
   });
   document.addEventListener('visibilitychange',function(){if(document.hidden)pauseAdventureBattle();});
-  var previous='';
-  setInterval(function(){
-    if(!cometMutationOpen())return;
+  var previous='',nextAt=0;
+  refreshAdventureClock=function(){
+    var now=performance.now();
+    if(now<nextAt || !cometMutationOpen())return;
+    nextAt=now+1000;
     var a=state.adventure;
     var key=adventureDay()+'-'+(a?adventureReady(a).length+'-'+a.dailyWin:'');
     if(a && a.trips.length && adventurePage==='home')key+='-'+Math.floor(adventureNow()/60000);
@@ -17118,7 +17135,7 @@ function setupAdventures(){
         if(t)card.querySelector('.adv-meter span').style.width=Math.max(0,100-left/(36000*adventureRoutes[t.route].hours))+'%';
       });
     }
-  },1000);
+  };
 }
 
 function leaderboardSnapshot(){
@@ -17685,6 +17702,7 @@ function init(){
       return;
     }
     if(liveTickTimer===null)liveTickTimer=setInterval(function(){
+      if(refreshAdventureClock)refreshAdventureClock();
       if(tick()===true && autosaveDue){autosaveDue=false;saveState();}
     },TICK_MS);
     // The next ordinary tick settles time AND presents its committed events
