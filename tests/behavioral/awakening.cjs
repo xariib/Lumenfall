@@ -132,13 +132,18 @@ function audioBoot(storage){
     document.getElementById=function(id){
       return id==='sound-switch'?button:id==='sound-state'?label:get(id);
     };
-    window.qa.audio={setup:setupGameSound,button:button,clips:clips,
+    window.qa.audio={setup:setupGameSound,button:button,clips:clips,action:wakeAction,
       run:function(hidden){
         document.hidden=hidden;adventurePage='home';wakeMix();wakeSound(1);
       }};
   `),storage);
 }
 const first=audioBoot(),sound=first.q.audio;
+first.q.set(clone(q.get()));
+sound.action('set','music.3');
+sound.action('set','effects.2');
+sound.action('set','ambience.1');
+const savedMix=clone(first.q.get().adventure.awake);
 sound.setup();
 assert.equal(sound.button['aria-checked'],'true');
 sound.run(false);
@@ -149,12 +154,14 @@ sound.run(false);
 assert(sound.clips.slice(0,2).every(c=>!c.paused));
 sound.button.onclick();
 assert(sound.clips.every(c=>c.paused));
-const restarted=audioBoot(first.storage).q.audio;
+assert.deepEqual(clone(first.q.get().adventure.awake),savedMix);
+const boot=audioBoot(first.storage),restarted=boot.q.audio;
 restarted.setup();
 assert.equal(restarted.button['aria-checked'],'false');
+assert.deepEqual(clone(boot.q.get().adventure.awake),savedMix);
 restarted.run(false);
 assert.equal(restarted.clips.length,0);
 restarted.button.onclick();
 assert.equal(restarted.clips.length,2);
 assert(restarted.clips.every(c=>!c.paused));
-console.log('PASS Awakening portraits, saves, goals, practice, mastery, rematches, trial rollback and weekly limits');
+console.log('PASS Awakening portraits, saves, goals, practice, mastery, rematches, trial limits, sound migration and device mute');
