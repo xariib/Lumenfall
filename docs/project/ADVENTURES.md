@@ -143,3 +143,11 @@ Run `node tests/behavioral/living-kingdoms.cjs` and `node tests/tooling/app-upda
 **Coming back.** Your chosen companion reacts to time away, earned stars and approaching battles. The recap includes offline gains, available rewards and recent progress. Opening it does not claim quests or spend stars.
 
 **Combat.** Watch the action bar above your squad. Amber warns you to hold a cast, red indicates a shield or heal and green marks an opening. The text names an available Wisp or gives the next cooldown. Attack patterns, timers and damage calculations are unchanged. Test a pattern in Training before retrying.
+
+## Your first victory
+
+Open **Adventures** and choose **Meet the boss** when the first fight appears. A ready reward, pinned goal or special event may take priority. You can always find **Daily Boss** in **Today**. The first win pays 3 Sparks and 2 Fragments. Choose a Wisp to see what the first evolution changes. Opening this screen costs nothing. Confirm the evolution yourself to spend 3 Sparks.
+
+**Squads.** The picker suggests pairs you have recruited. Cast Tide followed by Stone within three seconds to trigger Tidal Fortress. When a partner is ready, the battle shows their name and the time left. Warnings and interrupt instructions take priority. Links recharge in eight seconds. Save squad A or B in training, drills, kingdom battles and the weekly finale. A compatible squad A starts selected next time.
+
+**Small screens.** The compact row shows each Wisp, damage or recharge time. Check the picker for the full ability description. During a battle, assistive technology can read the spell and effect from the cast button. The battle log appears below the controls so new events do not move the cast buttons.
