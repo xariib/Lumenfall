@@ -166,6 +166,20 @@ const measured=await page.evaluate(`(async()=>{
    await pause(50);
  }
  assert(back.roster&&Math.abs(back.top-rosterBackOffset)<=2&&back.focused==='ember','System Back returns to the focused Wisp without leaving the app: '+JSON.stringify(back));
+ // Verify the installed dispatcher does not skip a parent or exit behind a dialog.
+ const nestedBack=[];
+ await page.evaluate("document.getElementById('settings-btn').click();document.getElementById('sound-visuals-btn').click()");
+ assert(await page.evaluate("document.getElementById('settings-media').offsetHeight>0"),'Open Sound & visuals');
+ for(const [name,selector] of [['Settings','#settings-home'],['Wisps','#tab-spirits.active']]){
+   adb('shell','input','keyevent','KEYCODE_BACK');
+   for(let i=0;i<40;i++){
+     const step=await page.evaluate(`!document.hidden && document.querySelector('${selector}')?.offsetHeight>0 &&
+       (document.getElementById('settings-overlay').style.display!=='none')===${name==='Settings'}`);
+     if(step){nestedBack.push(name);break;}
+     await pause(50);
+   }
+   assert.equal(nestedBack.at(-1),name,'System Back should return one level to '+name);
+ }
  const selection=await page.evaluate(`(()=>{
    const label=document.querySelector('[data-wisp-card=ember] .name');
    label.scrollIntoView({block:'center'});
@@ -178,7 +192,7 @@ const measured=await page.evaluate(`(async()=>{
  const held=nativePoint(transform,selection);
  adb('shell','input','swipe',String(held.x),String(held.y),String(held.x),String(held.y),'1000');
  assert.equal(await page.evaluate('String(window.getSelection())'),'','Native long press does not select game text');
- report.installedAndroidBack={status:'PASS',systemBack:back,gameSelection:selection.game,backupSelection:selection.backup};
+ report.installedAndroidBack={status:'PASS',systemBack:back,nestedBack,gameSelection:selection.game,backupSelection:selection.backup};
  const ui={viewport:await page.evaluate('innerWidth'),viewportFit:await page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),tabVisible:true,count:observations.length,observations};
  fs.writeFileSync('release-evidence/installed-wisp-diagnostic.json',JSON.stringify(ui,null,2)+'\n');
  await nativeNavigate('ember',false);
