@@ -16478,10 +16478,12 @@ function playStartupIntro(done){
     document.getElementById('startup-skip').onclick = null;
     clearStartupIntroTimers();
     markStartupIntroShown();
-    intro.setAttribute('aria-hidden','true');
     function closeIntro(){
+      // The covered game may still be unable to receive focus during startup.
+      if(intro.contains(document.activeElement))document.activeElement.blur();
       intro.className = 'startup-intro';
       closeOverlay(intro);
+      intro.setAttribute('aria-hidden','true');
       if(done) done();
     }
     if(isNewGame){
@@ -17036,7 +17038,7 @@ function finishAdventureBattle(mode,score,won,f){
       a.worldBest=Math.max(a.worldBest,score);
     }else return false;
   });
-  if(f){f.cleared=saved && won;if(!saved)f.record=false;}
+  if(f){f.settled=saved;f.cleared=saved && won;if(!saved)f.record=false;}
   return saved?note+(f && f.trailNote?' · '+f.trailNote:''):'Result not saved. Check the reset time and device storage, then retry for free.';
 }
 function adventureCrest(rank){
@@ -17480,13 +17482,21 @@ function normalizeRealm(raw,a){
     var best=n(raw.times && raw.times[key]);
     if(best)r.times[key]=best;
     if(Array.isArray(raw.seen) && raw.seen.includes(key))r.seen.push(key);
+    readSquads(key);
+  });
+  // These encounters have squad slots, but no entry in the defeated boss list.
+  readSquads('dummy');
+  ['crown','chorus','range'].forEach(function(mode){
+    for(var i=0;i<5;i++)readSquads(mode+i);
+  });
+  function readSquads(key){
     ['A','B'].forEach(function(slot){
       var team=raw.teams && raw.teams[key+slot];
       if(Array.isArray(team) && team.length && team.length<=4 && team.every(function(id,i){
         return typeof id==='string' && team.indexOf(id)===i && SPIRITS.some(function(s){return s.id===id;});
       }))r.teams[key+slot]=team.slice();
     });
-  });
+  }
   if(!worldSkinOpen(r,r.skin))r.skin=0;
   return r;
 }
@@ -17552,7 +17562,9 @@ function worldPathPanel(sp){
     }).join('')+'</section>';
 }
 function worldCanLoad(f,team){
-  return team && team.length===f.size && team.every(function(id){return !!advSpirit(f,id);});
+  return Array.isArray(team) && team.length===f.size && team.every(function(id,i){
+    return team.indexOf(id)===i && !!advSpirit(f,id);
+  });
 }
 function worldLineup(f,team){
   var units=team.map(function(id){return advUnit(f,id);});
@@ -17601,8 +17613,6 @@ function worldEncounter(f,level){
   }
   f.key=mode+f.boss;
   f.links=[0,0,0,0];f.casts=0;f.windows=0;f.interrupts=0;f.missed=0;f.burst=0;
-  var saved=r.teams[f.key+'A'];
-  if(f.rule!==3 && worldCanLoad(f,saved))f.teams[0]=saved.slice();
 }
 // Mastery can be bought without leaving the squad picker.
 function worldScale(f){
@@ -18230,7 +18240,7 @@ function lkSettle(f,won){
     }
     return true;
   });
-  f.cleared=saved&&won;
+  f.settled=saved;f.cleared=saved&&won;
   f.reward=!saved?'Result not saved. Try again.':!won?'Retry for free. Your route is safe.':f.mode==='chorus'?'Tower seal earned':
     f.step%3===2?lkLands[f.region][11]+' · Kingdom restored':'The road splits. Your choice awaits.';
 }
@@ -19370,7 +19380,7 @@ function wakePracticePanel(f){
     ['Shield','Heal','Expose'].map(function(name,i){return lkBtn('drill',i,name);}).join('')+'</div></section>';
   if(!wakePracticeReady(f))return '<div class="adv-card">Clear this floor first.</div>';
   return '<section class="adv-card">'+advFightHeader(f)+(f.rival?'<p class="pj-forecast">Race your best · '+rrTime(f.rival)+' · '+(f.ghost?'Recorded HP at each second.':'Follow the target pace.')+'</p>':'')+'<p>'+
-    f.condition+' · '+f.hp+' HP · '+f.limit+'s · '+advBosses[f.boss][2]+(f.armor?' Break '+f.armor+' armor plates.':'')+
+    f.condition+' · '+f.hp+' HP · '+f.limit+'s'+(f.stances?'':' · '+advBosses[f.boss][2])+(f.armor?' Break '+f.armor+' armor plates.':'')+
     (f.vault!==undefined?' Win for the '+rrLands[f.vault][3]+' portrait frame. Best '+rrTime(waking(state.adventure).vaults[f.vault]):
       f.mode==='trial'?' First win of the week earns 2 Sparks. Record · '+rrTime(waking(state.adventure).times[f.race]):' Practice only. Original rules can improve your floor record.')+'</p></section>';
 }
@@ -19558,6 +19568,9 @@ function advPreparation(mode){
   worldEncounter(battle);
   wakePrepare(battle);
   if(['chorus','crown','range'].includes(mode))lkBattle(battle);
+  // Training and kingdom modes finalize the encounter key after setup.
+  var saved=worldState(state.adventure).teams[battle.key+'A'];
+  if(rule!==3 && worldCanLoad(battle,saved))battle.teams[0]=saved.slice();
   battle.rival=trailRival(state.adventure,battle);
   if(lkKey(battle)){
     battle.track=[];
@@ -19574,7 +19587,7 @@ function advSamePeriod(f){
 function advTeamsReady(f){
   if(f.practice && !wakePracticeReady(f))return false;
   if(f.deep && !worldCurrent(f))return false;
-  if(!f.size || f.stage>20 || f.teams.some(function(ids){return ids.length!==f.size;}))return false;
+  if(!f.size || f.stage>20 || f.teams.length!==(f.rule===3?2:1) || f.teams.some(function(ids){return !worldCanLoad(f,ids);}))return false;
   return f.rule!==3 || new Set(f.teams[0].concat(f.teams[1])).size===Math.min(6,f.roster.length);
 }
 function advUnit(f,id){
@@ -19672,17 +19685,23 @@ function advAdvance(f,seconds){
       f.boost>t?f.boost:Infinity,f.bloom>t?f.bloom:Infinity,f.open>t?f.open:Infinity);
     until=t<60?Math.min(until,60):until;
     var rate=f.shield?0:worldPassive(f,until)*advMultiplier(f)*(f.bloom>t?f.bloomRate||2:1);
-    // Split a long frame at enrage so regeneration starts at half health.
+    // Hand the remainder of a slow frame to the next squad or enrage phase.
+    // Stop the score clock at the actual kill. Growth makes DPS time-dependent.
     var damage=(rate-f.regen)*(until-t);
-    if(f.armored && !f.enraged && damage*(f.armor ? 0.5:1)>=f.hp-f.max/2){
-      var start=t,endPhase=until;
-      for(var j=0;j<36;j++){
-        var mid=(start+endPhase)/2;
-        var dealt=(worldPassive(f,mid)*advMultiplier(f)*(f.bloom>t?f.bloomRate||2:1)-f.regen)*(mid-t);
-        if(dealt*(f.armor ? 0.5:1)>=f.hp-f.max/2)endPhase=mid;else start=mid;
+    var half=(f.armored && !f.enraged) || (f.rule===3 && !f.team);
+    var needed=(f.hp-(half?f.max/2:0))*(f.armor?2:1);
+    if(needed>0 && damage>=needed){
+      if(!f.units.some(growsWithTime))until=t+needed/(rate-f.regen);
+      else{
+        var start=t,endPhase=until;
+        for(var j=0;j<42;j++){
+          var mid=(start+endPhase)/2;
+          var dealt=(worldPassive(f,mid)*advMultiplier(f)*(f.bloom>t?f.bloomRate||2:1)-f.regen)*(mid-t);
+          if(dealt>=needed)endPhase=mid;else start=mid;
+        }
+        until=endPhase;
       }
-      until=endPhase;
-      damage=(f.hp-f.max/2)*(f.armor?2:1);
+      damage=needed;
     }
     if(!f.shield)f.units.forEach(function(u){
       var growth=growsWithTime(u)?1+.005*(Math.min(t,60)+Math.min(until,60)):1;
@@ -19900,6 +19919,9 @@ function pauseAdventureBattle(){
   refreshAdventures();
 }
 function advFinishFight(f){
+  // The same completed attempt must not credit bonds or casts twice.
+  // An unsuccessful write leaves it eligible for a real retry.
+  if(f.settled){f.expired=!advSamePeriod(f);return;}
   advStopTimer();
   f.phase='done';
   f.resetScroll=true;
