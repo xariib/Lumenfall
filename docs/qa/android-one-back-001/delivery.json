@@ -1,0 +1,180 @@
+{
+  "pr": 133,
+  "prHead": "64730ad0732b5306e02ba4554b8f8ef967ba98b5",
+  "pullRequest": [
+    {
+      "workflow": "prism-closeout.yml",
+      "id": 52422083972,
+      "status": "skipped",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/52422083972"
+    },
+    {
+      "workflow": "prism-earning-validation.yml",
+      "id": 52422084011,
+      "status": "skipped",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/52422084011"
+    },
+    {
+      "workflow": "build-google-play-candidate.yml",
+      "id": 52422084062,
+      "status": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/52422084062"
+    },
+    {
+      "workflow": "wisp-scroll-validation.yml",
+      "id": 52422084058,
+      "status": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/52422084058"
+    },
+    {
+      "workflow": "permanent-progression-validation.yml",
+      "id": 52422084019,
+      "status": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/52422084019"
+    },
+    {
+      "workflow": "lab-expansion-validation.yml",
+      "id": 52422084051,
+      "status": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/52422084051"
+    },
+    {
+      "workflow": "comet-expansion-validation.yml",
+      "id": 52422084078,
+      "status": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/52422084078"
+    },
+    {
+      "workflow": "tree-focused-qa.yml",
+      "id": 52422083967,
+      "status": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/52422083967"
+    },
+    {
+      "workflow": "forge-expansion-validation.yml",
+      "id": 52422084052,
+      "status": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/52422084052"
+    },
+    {
+      "workflow": "pre-merge-validation.yml",
+      "id": 52422084129,
+      "status": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/52422084129"
+    },
+    {
+      "workflow": "shared-ui-validation.yml",
+      "id": 52422084055,
+      "status": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/52422084055"
+    }
+  ],
+  "integrated": [
+    {
+      "workflow": "wisp-scroll-validation.yml",
+      "id": 52423826852,
+      "status": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/52423826852"
+    },
+    {
+      "workflow": "permanent-progression-validation.yml",
+      "id": 52423822881,
+      "status": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/52423822881"
+    },
+    {
+      "workflow": "migration-focused-validation.yml",
+      "id": 52423819350,
+      "status": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/52423819350"
+    },
+    {
+      "workflow": "tree-focused-qa.yml",
+      "id": 52423815321,
+      "status": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/52423815321"
+    },
+    {
+      "workflow": "shared-ui-validation.yml",
+      "id": 52423811156,
+      "status": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/52423811156"
+    },
+    {
+      "workflow": "lab-expansion-validation.yml",
+      "id": 52423807615,
+      "status": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/52423807615"
+    },
+    {
+      "workflow": "forge-expansion-validation.yml",
+      "id": 52423804148,
+      "status": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/52423804148"
+    },
+    {
+      "workflow": "comet-expansion-validation.yml",
+      "id": 52423800635,
+      "status": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/52423800635"
+    },
+    {
+      "workflow": "pre-merge-validation.yml",
+      "id": 52423797245,
+      "status": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/52423797245"
+    }
+  ],
+  "android": [
+    {
+      "workflow": "build-android.yml",
+      "id": 52426479294,
+      "status": "success",
+      "url": "https://github.com/xariib/Lumenfall/actions/runs/52426479294"
+    }
+  ],
+  "upgrade": {
+    "from": 1000266,
+    "to": 1000267,
+    "slots": 2,
+    "physicalDevice": false
+  },
+  "installedAndroidBack": {
+    "status": "PASS",
+    "systemBack": {
+      "roster": true,
+      "top": 103,
+      "focused": "ember"
+    },
+    "nestedBack": [
+      "Settings",
+      "Wisps"
+    ],
+    "gameSelection": "none",
+    "backupSelection": "text"
+  },
+  "regressions": {
+    "labChecks": 7080,
+    "labProfiles": 12,
+    "backProfiles": 3
+  },
+  "site": {
+    "version": 65,
+    "source": "692a2e59aaef00ebc9dbea9628e7af228afbf0a5",
+    "path": "https://lumenfall-gameplay-test.xarib.chatgpt.site/adventures/?v=692a2e59"
+  },
+  "verified": {
+    "version": "0.2.267",
+    "code": 1000267,
+    "sha": "41e122193862661c5b337c3e1d938b34c4bba06a",
+    "run": "52426479294",
+    "release": "https://github.com/xariib/Lumenfall/releases/tag/android-1000267",
+    "sha256": "113b0ac23a1b38ad4393c6a2325b1a40700c02700bf19ff1744f752403ba4d0c",
+    "bytes": 16363726,
+    "package": "com.lumenfall.app",
+    "cert": "a91cbf3427d2ceb1cdbe07e5225f17d471b1829e52f7ab66497e754975ad3e21",
+    "assets": 76,
+    "game": "32c3cdba783ae4705d3460bc665da3bd6420f5f4b9ef1371fd60e6d60f8d279d",
+    "checked": "2026-12-29T01:48:42.189Z"
+  }
+}

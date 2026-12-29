@@ -75,3 +75,34 @@ repeat passed the in-page focus assertions but exceeded the Edge shutdown
 deadline under load. Repeated the full touch and update browser checks and
 regenerated the offline golden against the corrected HTML above. Only the
 source hash changed. Next check the corrected PR and exact merge commit.
+
+## Signed release on 29 December 2026
+
+[PR 133](https://github.com/xariib/Lumenfall/pull/133) at
+`64730ad0732b5306e02ba4554b8f8ef967ba98b5` passed 21 applicable checks, with two conditional
+Prism skips. Lab passed 7,080 checks across 12 profiles, Save Backup
+passed 12 profiles and the tutorial control regression passed locally.
+Merged as `41e122193862661c5b337c3e1d938b34c4bba06a` with an identical tree. PR 134 is
+separate Rift work and is outside this build.
+
+Rechecked source, native callback and migration tests, production updater
+browser, full audit and gameplay suites on main. Recreated the matching
+sparse touch evidence and rechecked context. The first main run failed
+the reduced-motion manual Ascension keyboard assertion. The same source
+passed the PR and local scenario and the unchanged failed-job rerun.
+All nine main workflows passed.
+
+[Build 267](https://github.com/xariib/Lumenfall/actions/runs/52426479294)
+published [0.2.267](https://github.com/xariib/Lumenfall/releases/tag/android-1000267).
+The installed Android test restored Ember focus and roster scroll, then
+confirmed Sound & visuals → Settings → Wisps with two system Back keys.
+The automated in-game update from 0.2.266 retained the UID and both save
+slots. Verified the public stable feed, downloaded the APK and matched the
+release commit, checksum, signing identity record, package, game source
+and 76 assets. [Delivery receipts](../qa/android-one-back-001/delivery.json).
+
+Physical phone acceptance remains open. Use Settings → App updates → Check
+for updates. Try both edge gestures and the Back button if available.
+Check Restore confirmation → Save Backup → Settings → the previous menu,
+Lab catalogue → Lab → Forge, and a rapid pair of presses from Sound &
+visuals. Confirm that leaving is possible from a main menu only.
