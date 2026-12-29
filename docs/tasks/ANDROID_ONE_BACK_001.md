@@ -47,14 +47,14 @@ Next is to finish the touch pass, integrate and verify the release.
 
 ## Candidate
 
-HTML SHA-256 `90088a02877804a81ce656397561bc6cbab7fd247d63c17b68a50cc4ff5b645e`. Only the source hash changed in the
+HTML SHA-256 `32c3cdba783ae4705d3460bc665da3bd6420f5f4b9ef1371fd60e6d60f8d279d`. Only the source hash changed in the
 offline Swift golden after regeneration. The repository migration tests
 accepted the complete receipt and rejected the missing Settings step. The
 sparse checkout needed four historical fixtures restored from pinned Git
 objects. No historical content changed.
 
 [Touch evidence](../qa/android-one-back-001/touch.json) covers the exact
-[private preview v63](https://lumenfall-gameplay-test.xarib.chatgpt.site/adventures/?v=17c5a569) files. All 105 taps
+[private preview v65](https://lumenfall-gameplay-test.xarib.chatgpt.site/adventures/?v=692a2e59) files. All 105 taps
 and 100 Back decisions passed at 320, 390 and 430 pixels with isolated
 profiles and test leaderboard data. A simulated next day covered both
 notices. The first test script read child geometry in a closed disclosure
@@ -62,3 +62,16 @@ and expected Training Arena to skip Training Dummy. Correcting those two
 test expectations and rerunning produced zero runtime or layout issues.
 Self-reviewed changes. Pending PR checks, exact main validation, signed
 upgrade and public feed verification. Physical phone testing remains open.
+
+## PR 133 correction
+
+The first PR run caught three control regressions. Escape left the inline
+Lab selector and reopened Settings from the tutorial. The on-screen Settings
+arrow stayed in Save Backup while confirmation was pending. Restored all
+three existing contracts. Only Android Back performs the new step out of
+tutorial and cancellation within Backup. Added coverage for Escape followed
+by Android Back in the same Lab. No checks were relaxed. The first local
+repeat passed the in-page focus assertions but exceeded the Edge shutdown
+deadline under load. Repeated the full touch and update browser checks and
+regenerated the offline golden against the corrected HTML above. Only the
+source hash changed. Next check the corrected PR and exact merge commit.

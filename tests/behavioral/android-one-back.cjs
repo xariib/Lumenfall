@@ -38,6 +38,9 @@ module.exports = function checkAndroidBack(){
   root('spirits');
   tap('#nav-workshop');
   tap('#nav-research');
+  el('#nav-research').focus();
+  document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+  if(document.activeElement!==el('#nav-research') || !visible('#tab-research'))throw Error('Escape left the Lab tab');
   back('lab',()=>visible('#tab-forge'));
   root('forge');
   tap('#nav-ascend');

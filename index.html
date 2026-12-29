@@ -11464,7 +11464,7 @@ var TUTORIAL_STEPS = [
   {title:'Return & keep a backup', body:'Offline combat and its automation run for up to 12 hours per absence. Lab research uses the full time away; queued levels continue while Lumen and Shards are available. Offline Lumen and Shard rewards start at 70%; Echoing Rest improves that rate. In Settings, Save Backup lets you copy progress before reinstalling or changing device. Restoring replaces the current save. You can replay this guide without resetting progress.'}
 ];
 
-function showTutorial(onComplete){
+function showTutorial(onComplete,onBack){
   var overlay = document.getElementById('tutorial-overlay');
   var dotsEl = document.getElementById('tut-dots');
   var titleEl = document.getElementById('tut-title');
@@ -11503,7 +11503,7 @@ function showTutorial(onComplete){
   renderStep();
   openOverlay(overlay,finish);
   overlayFocus.back=function(){
-    if(step===0){finish();return;}
+    if(step===0){finish();if(onBack)onBack();return;}
     step--;
     renderStep();
   };
@@ -11897,7 +11897,7 @@ function closeStudyCatalogue(){
   if(studySlotScroll!==null)document.querySelector('main').scrollTop=studySlotScroll;
   studySlotScroll=null;
 }
-function handleGameBack(){
+function handleGameBack(fromEscape){
   // The update gate and loading screen must never pass Back to Android.
   if(document.getElementById('app-update-dialog').open || document.hidden || resetInProgress || reloadInProgress)return true;
   if(startupIntroPlaying){if(startupIntroFinish)startupIntroFinish();return true;}
@@ -11907,14 +11907,15 @@ function handleGameBack(){
     else (overlayFocus.back || overlayFocus.dismiss)();
     return true;
   }
-  if(liveTabVisible('research')){
-    if(pendingStudyStart)closeStudyStartConfirmation();
-    else if(expandedStudySpeedSlot>=0)closeStudySpeedMenu();
-    else if(selectedStudySlot>=0)closeStudyCatalogue();
-    else returnToSection('forge','nav-forge');
-    return true;
-  }
   if(liveTabVisible('spirits') && managedWispId){closeWispManagement();return true;}
+  if(liveTabVisible('research')){
+    if(pendingStudyStart){closeStudyStartConfirmation();return true;}
+    if(expandedStudySpeedSlot>=0){closeStudySpeedMenu();return true;}
+    if(selectedStudySlot>=0){closeStudyCatalogue();return true;}
+  }
+  // Escape leaves inline keyboard controls in their current tab.
+  if(fromEscape)return false;
+  if(liveTabVisible('research')){returnToSection('forge','nav-forge');return true;}
   if(liveTabVisible('formation')){returnToSection('spirits','nav-wisp-roster');return true;}
   if(liveTabVisible('comets')){returnToSection('deeds','nav-deeds-milestones');return true;}
   if(liveTabVisible('deeds') && backFromLeaderboard && backFromLeaderboard())return true;
@@ -20727,7 +20728,7 @@ function init(){
     for(var i=0;i<group.length;i++)group[i].setAttribute('aria-pressed',String(group[i]===button));
   };
   document.getElementById('settings-close').addEventListener('click', closeSettings);
-  document.getElementById('settings-back').addEventListener('click', backFromSettings);
+  document.getElementById('settings-back').addEventListener('click', function(){ showSettingsView('home'); });
   document.getElementById('encyclopedia-btn').addEventListener('click', function(){ showSettingsView('encyclopedia'); });
   document.getElementById('save-history-btn').onclick=function(){showSettingsView('history');};
   document.getElementById('history-metric').onchange=function(){renderProgressHistory();};
@@ -20748,7 +20749,7 @@ function init(){
   document.getElementById('settings-overlay').addEventListener('click', function(e){ if(e.target===this) closeSettings(); });
   document.getElementById('howtoplay-btn').addEventListener('click', function(){
     closeSettings();
-    showTutorial(function(){openSettings();document.getElementById('howtoplay-btn').focus({preventScroll:true});});
+    showTutorial(null,function(){openSettings();document.getElementById('howtoplay-btn').focus({preventScroll:true});});
   });
   document.getElementById('reset-btn').addEventListener('click', function(){
     document.getElementById('reset-row').style.display = 'none';
@@ -20931,7 +20932,7 @@ function init(){
       if(startupIntroFinish) startupIntroFinish();
       return;
     }
-    if(e.key==='Escape' && !e.defaultPrevented && handleGameBack())e.preventDefault();
+    if(e.key==='Escape' && !e.defaultPrevented && handleGameBack(true))e.preventDefault();
   });
 }
 
