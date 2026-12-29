@@ -133,3 +133,13 @@ Run `node tests/behavioral/personal-journey.cjs` for the new mechanics and save 
 **Device settings.** Sound & visuals includes a battery saver that reduces decorative motion without changing combat timing or muting the game. Goals & rewards → Phone reminders lets Android players choose a local hour per category and quiet hours. Reminders remain opt-in. The next selected hour follows the event, and quiet time defers delivery until its end. Android can delay alarms. Local schedule choices stay on this device.
 
 Run `node tests/behavioral/living-kingdoms.cjs` and `node tests/tooling/app-update-policy.cjs` (JDK required) for campaign, saves, records and quiet time boundaries.
+
+## A Reason to Return · 0.2.266
+
+**Daily focus.** Open Adventures for one next action. Pinned goals and rewards take priority. A Daily Quest can lead directly to Deeds, where claims remain manual. New daily sets draw three different types of task. Quests already saved for today keep their progress and payouts. Daily Quest dates and login rewards use the local calendar. Adventure challenges keep their own UTC schedule.
+
+**Star journal.** Open it from Adventures or below Daily Quests in Deeds. The first Daily Quest you claim each local day earns one star. Light it when you like. Seven lit stars finish a constellation. Select a completed chart to decorate the journal shortcut or follow the current chart. Eight charts rotate and the completion total continues. Missed days keep saved stars. The separate seven-day login schedule displays the existing Comet and Prism rewards. A missed login restarts that streak. Next unlocks shows the required Rift, Lab and kill progress for the next Wisp and the next Abyss milestone.
+
+**Coming back.** Your chosen companion reacts to time away, earned stars and approaching battles. The recap includes offline gains, available rewards and recent progress. Opening it does not claim quests or spend stars.
+
+**Combat.** Watch the action bar above your squad. Amber warns you to hold a cast, red indicates a shield or heal and green marks an opening. The text names an available Wisp or gives the next cooldown. Attack patterns, timers and damage calculations are unchanged. Test a pattern in Training before retrying.

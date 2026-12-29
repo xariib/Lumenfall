@@ -41,10 +41,18 @@ async function run(){
    await ev('uiRegression.setDepth(1);uiRegression.setDepth(33)');check(await ev('document.querySelector("[data-tab=ascend]").classList.contains("has-attention")'),'new eligibility after reset notifies again');
   }
   if(selected!=='ascend')for(const restStop of [false,true])for(const input of ['touch','keyboard']){
-   const config=await ev('uiRegression.setup('+restStop+')');await tap('[data-tab="deeds"]');await pause(240);
+   const config=await ev('uiRegression.setup('+restStop+')');await tap('[data-tab="deeds"]');
+   // The panel restores its previous scroll position at animation end.
+   // Wait for that event before positioning the first claim after a resize.
+   await ev(`(async()=>{const panel=document.getElementById('tab-deeds');
+     await Promise.all(panel.getAnimations().map(a=>a.finished));
+     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+   })()`);
    check(await ev('!!document.querySelector("#leaderboard + #daily-card") && !document.querySelector("#light-puzzle") && !/puzzle/i.test(document.getElementById("daily-text").textContent)'),'daily quests follow leaderboard without a puzzle or reminder');
    for(let slot=0;slot<3;slot++){
     const sel='[data-quest-slot="'+slot+'"] [data-quest-claim]';await ev(`(()=>{var e=document.querySelector(${JSON.stringify(sel)});e.scrollIntoView({block:'center'});e.focus({preventScroll:true});})()`);await pause(40);
+    check(await ev(`(()=>{const e=document.querySelector(${JSON.stringify(sel)}),r=e.getBoundingClientRect();
+      return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));})()`),'claim target exposed before input');
     const before=await ev('({scroll:document.querySelector("main").scrollTop,state:uiRegression.get(),observedAt:Date.now()})');
     if(input==='touch'){const rect=await ev(`(()=>{var r=document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()`);await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[rect]});await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await pause(60);}else await key();
     const after=await ev('({scroll:document.querySelector("main").scrollTop,state:uiRegression.get(),observedAt:Date.now(),slot:document.activeElement.closest("[data-quest-slot]")?.dataset.questSlot,claimed:document.activeElement.closest("[data-quest-slot]")?.querySelector("[data-quest-claim]").disabled})');
@@ -68,6 +76,14 @@ async function run(){
     }
     protectedBefore.adventure.today.quest++;
     protectedBefore.adventure.week.quest++;
+    // The first manual claim banks one star on the local quest date.
+    // Further claims cannot light, duplicate or equip it.
+    const star={day:before.state.questDay,earned:1,lit:0,wear:0};
+    if(slot===0){
+      assert.equal(protectedBefore.adventure.sky,undefined);
+      protectedBefore.adventure.sky=star;
+    }
+    assert.deepEqual(protectedAfter.adventure.sky,star,'one unspent star across all three claims');
     assert.deepEqual(protectedAfter,protectedBefore,'quest claim preserves all other save/paid-value fields');
     assert.deepEqual(newClaims,{...oldClaims,[config.ids[slot]]:true},'only the requested quest becomes claimed');
     const slots=await ev('["lumenfall_save_v2","lumenfall_save_recovery_v1"].map(function(key){return JSON.parse(localStorage.getItem(key));})');

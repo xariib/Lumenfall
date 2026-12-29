@@ -3242,6 +3242,30 @@
 .lk-search{display:block;margin-bottom:12px;color:#ffdda0;font-weight:700}
 .lk-search input,.lk-clock select{font:inherit;background:#11162c;color:#f6f7ff;border:1px solid #6f7597;min-height:44px;border-radius:9px;padding:8px;margin-top:8px}
 .lk-search input{display:block;width:100%;box-sizing:border-box}
+.sky-voice{display:flex;align-items:center;gap:9px;margin:9px 0;color:#e3def6;line-height:1.4;font-size:14px;overflow-wrap:anywhere}
+.sky-voice b{color:#ffdc99}
+.sky-voice .adv-portrait{width:38px;height:38px;flex-shrink:0;margin-right:6px}
+.sky-chart{display:block;width:100%;height:auto;border-radius:12px;background:radial-gradient(ellipse at 68% 115%,#51518a,transparent 71%),linear-gradient(125deg,#142544,#100c26)}
+#adv-content .sky-link{display:flex;align-items:center;text-align:left;width:100%;margin:0 0 10px;padding:8px 11px;background:linear-gradient(115deg,#182847,#241d40);border:1px solid #546186;border-radius:14px;color:#ffe4ae}
+.sky-link .sky-chart{width:30%;max-width:126px;margin-right:11px}
+.sky-link span{min-width:0;flex:1}
+.sky-link strong{font-size:21px}
+.sky-link small,.sky-gallery small{display:block;font-size:12px;color:#ccdaee;margin-top:3px}
+.sky-panel{text-align:center;background:linear-gradient(160deg,#212f55,#131227)}
+.sky-panel .sky-voice{text-align:left}
+.sky-panel .sky-chart{margin:12px auto;max-width:380px}
+.sky-days,.sky-gallery{display:grid;grid-gap:4px;grid-template-columns:repeat(7,minmax(0,1fr));margin:12px 0}
+.sky-days>div{border:1px solid #485275;background:#131a34;border-radius:8px;text-align:center;padding:8px 0;color:#e0e6ff}
+.sky-days small{font-size:11px}
+.sky-days b{display:block;margin-top:4px}
+.sky-days [aria-current],#adv-content [data-adv=sky-wear][aria-pressed=true]{border-color:#f1ce7f;color:#ffe1a0;background:#37314e}
+.sky-gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:8px}
+.sky-gallery .sky-chart{margin-bottom:5px}
+@media(max-width:370px){.sky-days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#af-status{padding:7px 9px;border-left:3px solid #758ab7;border-radius:5px;background:#101b31;color:#cdddff;line-height:1.35;min-height:3.85em}
+#af-status[data-cue=warn]{color:#ffe09f;background:#312539;border-color:#ffc876}
+#af-status[data-cue=stop]{color:#ffd4d1;background:#361d32;border-color:#ff8f91}
+#af-status[data-cue=hit]{color:#bcf9df;background:#122d35;border-color:#88e8c3}
 .lk-entry[hidden],#welcome-adventure[hidden]{display:none!important}
 .lk-clock label{display:flex;justify-content:space-between;align-items:center;font-size:13px}
 .lk-clock select{max-width:49%}
@@ -4061,8 +4085,8 @@
 
     <section class="tab-panel" id="tab-formation">
       <div id="formation-presets"></div>
-      <section class="card formation-help" aria-labelledby="formation-help-title"><h3 id="formation-help-title">Formation Bonds</h3>
-        <div class="section-sub">Up to <span id="formation-capacity">5</span> Wisps can be Active at once. Pair specific powered Wisps to activate simple Formation Bonds for Push, Farm or Boss fights.</div>
+      <section class="card formation-help" aria-labelledby="formation-help-title"><h3 id="formation-help-title">Active Wisps</h3>
+        <div class="section-sub">Up to <span id="formation-capacity">5</span> Wisps can fight together. Choose a lineup for Push, Farm or Boss fights.</div>
         <div class="card bond-card" id="bond-card"></div>
       </section>
     </section>
@@ -4129,6 +4153,7 @@
           <span class="daily-streak" id="daily-streak-badge">Day 1 streak</span>
         </div>
         <div id="daily-quest-list"></div>
+        <button type="button" class="adv-shortcut" id="sky-deeds">Star journal</button>
       </div>
       <div class="section-label">Deeds</div>
       <div class="ach-grid" id="ach-list"></div>
@@ -6355,7 +6380,8 @@ function pickDailyQuests(dayStr,s){
   for(var i=0;i<3 && pool.length;i++){
     var idx = (seed + i*17) % pool.length;
     picked.push(pool[idx].id);
-    pool.splice(idx,1);
+    var metric=pool[idx].metric;
+    pool=pool.filter(function(q){return q.metric!==metric;});
   }
   return picked;
 }
@@ -11561,8 +11587,8 @@ function renderFormationPresets(){
   if(capacityNote) capacityNote.textContent=String(treeFormationCapacity());
   var activeName=FORMATION_PRESET_IDS.find(formationPresetIsActive);
   var html='<div class="card formation-preset-card">' +
-    '<div class="formation-preset-head"><div class="formation-preset-title">Current Formation · '+state.activeParty.length+'/'+treeFormationCapacity()+'</div>' +
-    '<div class="formation-preset-state">'+(activeName ? FORMATION_PRESET_LABELS[activeName] : 'Custom')+'</div></div>' +
+    '<div class="formation-preset-head"><div class="formation-preset-title">Current Formation</div>' +
+    '<div class="formation-preset-state">'+(activeName?'':'Custom · ')+state.activeParty.length+'/'+treeFormationCapacity()+'</div></div>' +
     '<div class="formation-lineup">'+state.activeParty.map(function(id){
       var sp=SPIRITS.find(function(item){return item.id===id;});
       return sp ? '<span class="formation-member" role="img" aria-label="'+sp.name+'" title="'+sp.name+'">'+wispPortrait(sp)+'<span>'+sp.shortName+'</span></span>' : '';
@@ -11610,7 +11636,7 @@ function renderFormationBonds(){
     }).join('');
     els['bond-card'].innerHTML =
       '<div class="bond-title">Formation Bonds</div>' +
-      '<div class="bond-help"><strong>'+formationRecommendationText()+'</strong>. Both Wisps in a Bond must be Active and above Lv.0. You have '+treeFormationCapacity()+' slots, so builds naturally trade one bonus for another.</div>' +
+      '<div class="bond-help"><strong>'+formationRecommendationText()+'</strong>. Both Wisps in a Bond must be Active and above Lv.0.</div>' +
       '<div class="bond-list">'+rows+'</div>';
   }
   renderBondSummary();
@@ -13071,6 +13097,13 @@ function renderDaily(force){
   els['daily-streak-badge'].textContent = 'Day ' + (state.loginStreak||1) + ' streak';
   var html = '';
   var hasReadyQuest = false;
+  var journal=document.getElementById('sky-deeds');
+  if(journal){
+    var saved=skyPending(state.adventure);
+    setLiveText(journal,saved?'Star journal · Light '+adventureCount(saved,'star')+' ›':
+      skyRead(state.adventure).day===todayStr()?'Star journal · Next star tomorrow ›':'Star journal · Claim a quest to earn a star ›');
+    journal.onclick=function(){openAdventures(['sky']);};
+  }
   var questViewport=captureControlViewport(els['daily-quest-list']);
   var previousQuest=document.activeElement && document.activeElement.closest ? document.activeElement.closest('[data-quest-slot]') : null;
   var refreshSlot=previousQuest && document.activeElement.hasAttribute('data-quest-refresh') ? Number(previousQuest.getAttribute('data-quest-slot')) : -1;
@@ -13132,6 +13165,7 @@ function claimQuest(id,day){
   if(!forgeCommitPaidMutation(function(){
     state.questClaimed[id]=true;
     recordJourney('quest');
+    skyBank(state.adventure);
     state.comets=creditAmount(state.comets,q.reward.comets||0);
     if(q.reward.prisms) state.prisms=creditAmount(state.prisms,q.reward.prisms);
   }))return false;
@@ -13151,7 +13185,8 @@ function showDailyOverlay(info,onDone){
   var reward = info.reward;
   var rewardText = '+'+formatNum(reward.comets||0)+' Comets'+(reward.prisms ? ' and +'+reward.prisms+' Prisms' : '');
   document.getElementById('daily-title').textContent = 'Day ' + info.streak + ' streak';
-  document.getElementById('daily-text').textContent = 'Welcome back — you earned ' + rewardText + ' for returning today. Come back tomorrow to keep your streak.';
+  var tomorrow=loginRewardFor(info.streak+1);
+  document.getElementById('daily-text').textContent = 'Today you earned '+rewardText+'. Tomorrow · '+tomorrow.comets+' Comets'+(tomorrow.prisms?' and '+tomorrow.prisms+' Prisms':'')+'.';
   var claimBtn = document.getElementById('daily-claim');
   function handler(){
     closeOverlay(overlay);
@@ -16587,7 +16622,7 @@ var adventureRoutes=[
   {name:'Moonlit Isle',hours:4,item:'Fragments',guides:['tide','aurora'],art:'rift-crystal'}
 ];
 var adventurePage='', adventureRoute=0, adventureParty=[], adventureBridge=null;
-var adventureLabels={kingdoms:'Lost Kingdoms',crown:'Kingdom battle',companions:'Companions',library:'Field guide',chorus:'Weekly finale',range:'Training arena',discovery:'Discoveries',trail:'My journey',tales:'Wisp stories',beyond:'Star atlas',map:'Abyss map',dummy:'Training dummy',trial:'Time trial',replay:'Rematch',profile:'Player profile',milestones:'Next milestones',town:'Sanctuary',collection:'Collection',journal:'Progress',event:'Living world',abyss:'Abyss descent',echo:'Star Eater',home:'Adventures',goals:'Goals & rewards',report:'Party damage',voyages:'Expeditions',daily:'Daily Boss',weekly:'Weekly Challenge',
+var adventureLabels={sky:'Star journal',kingdoms:'Lost Kingdoms',crown:'Kingdom battle',companions:'Companions',library:'Field guide',chorus:'Weekly finale',range:'Training arena',discovery:'Discoveries',trail:'My journey',tales:'Wisp stories',beyond:'Star atlas',map:'Abyss map',dummy:'Training dummy',trial:'Time trial',replay:'Rematch',profile:'Player profile',milestones:'Next milestones',town:'Sanctuary',collection:'Collection',journal:'Progress',event:'Living world',abyss:'Abyss descent',echo:'Star Eater',home:'Adventures',goals:'Goals & rewards',report:'Party damage',voyages:'Expeditions',daily:'Daily Boss',weekly:'Weekly Challenge',
   world:'World Boss',evolve:'Wisp Evolution',artifacts:'Artifacts',story:'Story'};
 function adventureNow(){return Math.max(Date.now(),state.offlineClockHighWaterMs||0);}
 function adventureDay(){return Math.floor(adventureNow()/86400000);}
@@ -16722,7 +16757,7 @@ function goalStep(a,p){
   if(!a.dailyWin)return ['daily','Win today for '+(sparks?'3 Sparks':'2 Fragments'),'Fight '+adventureDailyBoss()];
   if(sparks && a.worldBest<250)return ['world','Reach 250 damage for 1 Spark','Fight the Star Eater'];
   if(a.stage<20)return ['weekly','Each first clear gives 1 '+(sparks?'Spark':'Fragment'),'Play stage '+(a.stage+1)];
-  if(trips.length)return ['voyages','Your crew brings back '+(left-due)+' '+p.unit,'View expeditions'];
+  if(trips.length)return ['voyages','Your crew brings back '+(left-due)+' '+(left-due===1?p.unit.slice(0,-1):p.unit),'View expeditions'];
   return ['voyages','Send a crew to '+adventureRoutes[sparks?3:2].name,'Plan expedition'];
 }
 function waitText(ms){
@@ -16760,7 +16795,7 @@ function goalBanner(a){
     advButton('visit','evolve','Choose a Wisp')+advButton('visit','artifacts','Choose an artifact')+'</div></div>';
   return '<section class="adv-card goal-banner"><div class="adv-row">'+(p.id?adventurePortrait(p.id):'')+'<div><div class="adv-kicker">Pinned goal</div><div class="adv-title">'+p.name+'</div></div></div>'+
     '<div class="adv-row"><strong>'+p.have+' / '+p.cost+' '+p.unit+'</strong><span class="adv-chip">'+(target?target+' left':'Ready')+'</span></div>'+
-    goalMeter(p.have,p.cost)+trailForecast(a,p)+'<p class="adv-note" data-goal-step>'+step[1]+'</p><div class="adv-row">'+
+    goalMeter(p.have,p.cost)+(target?trailForecast(a,p,step)+'<p class="adv-note" data-goal-step>'+step[1]+'</p>':'')+'<div class="adv-row">'+
     advButton('lead','',step[2]+' ›','adv-primary')+goalPinButton(a,a.pin)+'</div></section>';
 }
 function journeyCard(a,weekly){
@@ -16831,15 +16866,16 @@ function teamReport(){
     var dmg=chipEffectivePower(id,buff),share=Amount.gt(total,0)?Math.min(100,Math.max(0,Amount.ratio(dmg,total)*100)):0;
     var cast=Amount.mul(abilityBurstDamage(sp,state.depth),currentWispDamageFactor(state.depth));
     var level=state.spirits[id],next=level<10000?Amount.mul(dmg,Amount.ratio(wispPower(sp,level+1),wispPower(sp,level))):null;
-    var lines=[];
-    if(Amount.gt(cast,0))lines.push(formatRiftNumber(cast)+' damage per cast');
+    var preview=trailEmpower(sp,dmg,next,cast),lines=[];
+    if(!preview)lines.push(formatRiftNumber(dmg)+' DPS'+(next===null?' · Max level':''));
+    if(!preview && Amount.gt(cast,0))lines.push(formatRiftNumber(cast)+' damage per cast');
     if(sp.abilityType==='support'){
       var effect=supportAbilityProfile(sp);
       lines.push('Support ×'+Number(effect.strength.toFixed(2))+' for '+(effect.durationMs/1000)+'s');
     }
-    if(!lines.length)lines.push(sp.abilityName);
+    if(!Amount.gt(cast,0) && sp.abilityType!=='support')lines.push(sp.abilityName);
     return '<div class="goal-stat"><div class="adv-row">'+adventurePortrait(id)+'<strong>'+sp.shortName+'</strong><b>'+share.toFixed(1)+'%</b></div>'+
-      goalMeter(share,100)+'<div class="adv-note">'+formatRiftNumber(dmg)+' DPS'+(next!==null?' → '+formatRiftNumber(next)+' with next Empower':' · Max level')+'<br>'+lines.join(' · ')+'</div>'+trailEmpower(sp,dmg,next,cast)+'</div>';
+      goalMeter(share,100)+(lines.length?'<div class="adv-note">'+lines.join(' · ')+'</div>':'')+preview+'</div>';
   }).join('');
   return '<div class="adv-card"><div class="adv-title">Rift '+formatNum(state.depth)+' · '+formatRiftNumber(total)+' DPS</div>'+
     '<p class="adv-note">Share of current passive damage. Abilities and Guardian taps are separate. Empower previews keep current effects fixed. Times estimate repeated current-Rift kills without spending. Change lights in Wisps → Upgrades.</p>'+html+'</div>';
@@ -16939,6 +16975,7 @@ function normalizeAdventure(raw){
   if(isPlainObject(raw.awake))a.awake=wakeNormalize(raw.awake,a);
   if(isPlainObject(raw.trail))a.trail=trailSave(raw.trail);
   if(isPlainObject(raw.kingdom))a.kingdom=lkParse(raw.kingdom);
+  if(isPlainObject(raw.sky))a.sky=skyParse(raw.sky);
   if(a.prizes.length || a.worldBest===1000){
     var r=worldWrite(a);
     if(a.worldBest===1000 && !r.seen.includes('world3'))r.seen.push('world3');
@@ -17251,8 +17288,7 @@ function adventureEvolutionPanel(sp) {
 }
 function adventureArtifactPanel(sp) {
   var a = state.adventure, equipped = adventureArtifact(a.equipped[sp.id]);
-  var html = '<div class="adv-card"><div class="adv-title">' + adventureFormName(sp.id) + ' · ' +
-    (equipped ? equipped.name : 'Empty slot') + '</div>' +
+  var html = '<div class="adv-card"><div class="adv-title">Recipes &amp; sets</div>' +
     '<div class="adv-note">Five recipes and one Abyss reward. ' +
     'Equip one per Wisp. Move freely between Wisps. Squad sets · Anchor + Bell give 12% passive, Star + Sandglass give 12% casts, Fang + Lens give 8% power.</div></div>';
   return wakeInventory(a,sp)+html + adventureArtifacts.filter(function(item){return !wakeBook||wakeBook===item.id;}).map(function(item){
@@ -17492,7 +17528,7 @@ function worldAction(action,id){
 }
 function worldTempering(a,item){
   var level=worldState(a).levels[item.id]||0,cost=4*(level+1);
-  return '<div class="realm-up'+(level===10?' adv-forge-complete':'')+'"><b>Temper '+level+'/10 · +'+(item.bonus+2*level)+'% '+item.effect+'</b>'+
+  return '<div class="realm-up'+(level===10?' adv-forge-complete':'')+'"><b>Temper '+level+'/10</b>'+
     '<p class="adv-note">5 · +8% passive damage &nbsp; 10 · +8% ability damage</p>'+
     (level===10?'Fully tempered':'<div class="adv-row">'+adventureForgePrice(a.fragments,cost,'Fragments')+
       advButton('realm-temper',item.id+'.'+level,'Raise to +'+(item.bonus+2*level+2)+'%','adv-primary',a.fragments<cost?'disabled':'')+'</div>')+'</div>';
@@ -17631,12 +17667,14 @@ function worldResult(f,next,won){
   }
   return true;
 }
-function worldRecap(f){
+function adventureCount(n,word){return n+' '+word+(n===1?'':'s');}
+function worldRecap(f,retry){
   var r=worldState(state.adventure),time=r.times[f.key];
   var tip=f.missed?'Hold a cast to interrupt the Queen.':f.armor?'Use fast casts to break armor early.':
     f.windows && !f.burst?'Save your strongest ability for the exposed window.':!f.cleared?'Try a new squad or temper an artifact.':'';
-  return '<p>'+f.casts+' casts · '+f.interrupts+' interrupts · '+f.missed+' heals missed · '+f.burst+' hits during openings</p>'+
-    '<p class="adv-note">'+(time?(f.record?'New best':'Best against this enemy')+' · '+(time/1000).toFixed(2)+'s · ':'')+tip+'</p>'+
+  if(retry)tip='';
+  return '<p>'+adventureCount(f.casts,'cast')+' · '+adventureCount(f.interrupts,'interrupt')+' · '+adventureCount(f.missed,'heal')+' missed · '+adventureCount(f.burst,'hit')+' during openings</p>'+
+    (time||tip?'<p class="adv-note">'+(time?(f.record?'New best':'Best against this enemy')+' · '+(time/1000).toFixed(2)+'s':'')+(time&&tip?' · ':'')+tip+'</p>':'')+
     (f.mode==='world' && (r.seen.includes('world3')||state.adventure.worldBest===1000)?advButton('visit','echo','Challenge form '+(r.echo+1)):'');
 }
 function worldLink(f,unit){
@@ -17699,23 +17737,21 @@ wakeTown(a,tier,scene,faces(home)||'Your Wisps are away')+'</section>'+
     a.trips.map(function(t){return '<div class="adv-row">'+faces(t.party)+advButton('visit','voyages',ready.includes(t)?'Arrived · Collect':adventureRoutes[t.route].name+' · Away')+'</div>';}).join('')+
     advButton('visit','voyages','Send a crew')+advButton('visit','collection','Open collection')+'</section>'+
     trailDistrict(a)+rrBuild(a)+
-    '<section class="adv-card"><b>Shared memories</b><p>Cast both Wisps within 3s of each other. Each combination recharges in 8s. Finish the battle to keep the memory.</p>'+
+    '<section class="adv-card"><b>Shared memories</b><p>Cast both Wisps within 3s to link them. Each pair recharges in 8s. Finish the battle to save the first memory. At 10 links each pair gains +25% link damage and awards 2 Fragments once.</p>'+
     worldPairs.map(function(p,i){
       return '<div class="realm-up"><div class="realm-thread">'+adventurePortrait(p[0])+'<i></i>'+adventurePortrait(p[1])+'<b>'+p[2]+' · '+r.bonds[i]+'</b></div><p>'+
         ['65 damage','30 damage and 4s Blessing','40 damage and recharge 2s sooner','35 damage and 8s Bloom'][i]+'</p>'+
-        (r.bonds[i]?'<p class="adv-memory">'+p[3]+'</p>':'<p>First link unlocks a memory</p>')+
-        (r.bonds[i]>=10?'<p>'+p[4]+' · +25% link damage</p>':'<small>10 links · +25% link damage and 2 Fragments once</small>')+'</div>';
+        (r.bonds[i]?'<p class="adv-memory">'+p[3]+'</p>':'')+
+        (r.bonds[i]>=10?'<p>'+p[4]+'</p>':'')+'</div>';
     }).join('')+'</section>';
 }
 function worldCollection(a,r){
-  var roster=adventurers();
   return trailWardrobe(a)+wakeBookPage(a)+rrWardrobe(a)+'<section class="adv-card"><b>Wardrobe · '+worldSkins[r.skin]+'</b><p>Choose a crest for your Wisps.</p>'+
     worldSkins.map(function(name,i){
       var open=worldSkinOpen(r,i);
       return advButton('realm-skin',i,name+(open?'':' · '+['','Floor 25','Floor 100','Emberfall','Frozen Eclipse','Ancients','Void','3,500 stars'][i]),r.skin===i?'adv-primary':'',open?'':'disabled');
-    }).join('')+'</section><section class="adv-card"><b>Wisps · '+roster.length+'/8</b>'+
-    SPIRITS.map(function(sp){return roster.includes(sp)?'<div class="adv-row">'+adventurePortrait(sp.id)+adventureFormName(sp.id)+'</div>':'<p>Unknown Wisp</p>';}).join('')+
-    '<b>Relics · '+a.artifacts.length+'/'+adventureArtifacts.length+'</b>'+
+    }).join('')+'</section><section class="adv-card">'+
+    '<b>Artifacts · '+a.artifacts.length+'/'+adventureArtifacts.length+'</b>'+
     adventureArtifacts.map(function(t){return '<p>'+(a.artifacts.includes(t.id)?'◆ '+t.name+' +'+(r.levels[t.id]||0):'◇ '+t.name+' · unowned')+'</p>';}).join('')+
     '</section><section class="adv-card"><b>Defeated foes · fastest clear by family</b>'+
     (r.seen.map(function(k){var i=Number(k.slice(-1));return '<p>'+adventureLabels[k.slice(0,-1)]+' · '+(k.indexOf('event')===0?worldSeasons.find(function(s){return s[6]===i;})[1]:advBosses[i][0])+(r.times[k]?' · '+(r.times[k]/1000).toFixed(2)+'s':'')+'</p>';}).join('')||'<p>Win a fight to reveal your first foe.</p>')+
@@ -17725,18 +17761,19 @@ function worldCollection(a,r){
 }
 function worldJournal(a,r){
   var now=historySnapshot(adventureNow()),points=state.saveHistory?state.saveHistory.points:[];
-  var wall=midgameBossPowerOption();
+  var wall=midgameBossPowerOption(),pending=[];
   return (wall?'<section class="adv-card"><b>'+wall.title+'</b><p>'+wall.detail+'</p></section>':'')+
-    '<section class="adv-card"><b>Your next milestones</b>'+
+    '<section class="adv-card"><b>Abyss milestones</b>'+
     [[10,'Night Fang'],[25,'Corrupted crest'],[50,'Wisp specializations'],[100,'Legendary crest and mastery']].map(function(row){
       return '<p>'+(r.floor>=row[0]?'◆ ':'◇ ')+'Floor '+row[0]+' · '+row[1]+'</p>';
     }).join('')+advButton('visit','abyss','Enter floor '+(r.floor+1))+'</section>'+
     [1,7,30].map(function(days){
       var at=now.at-days*86400000,then=points.filter(function(p){return p.at<=at;}).pop();
+      if(!then){pending.push(days===1?'24 hours':days+' days');return '';}
       return '<section class="adv-card"><b>'+(days===1?'24 hours':days+' days')+'</b>'+
-        (then?'<p class="adv-note">From '+new Date(then.at).toLocaleString()+'</p><p>'+historyStatChange('Highest Rift',then.rift,now.rift)+'</p><p>'+
-          historyStatChange('Base DPS',then.dps,now.dps)+'</p><p>'+historyStatChange('Kills',then.kills,now.kills)+'</p>':'<p>Collecting history…</p>')+'</section>';
-    }).join('');
+        '<p class="adv-note">From '+new Date(then.at).toLocaleString()+'</p><p>'+historyStatChange('Highest Rift',then.rift,now.rift)+'</p><p>'+
+          historyStatChange('Base DPS',then.dps,now.dps)+'</p><p>'+historyStatChange('Kills',then.kills,now.kills)+'</p></section>';
+    }).join('')+(pending.length?'<section class="adv-card"><b>Collecting history…</b><p>'+pending.join(' · ')+'</p></section>':'');
 }
 function worldPage(page){
   var a=state.adventure,r=worldState(a);
@@ -17753,13 +17790,10 @@ function worldReturn(offline){
     if(Amount.gt(now.dps,before.dps))lines.push(historyStatChange('Base DPS',before.dps,now.dps));
   }
   if(offline.bossKills)lines.push(formatNum(offline.bossKills)+' bosses defeated');
-  if(offline.elapsedSec>=86400 && adventurers().length){
-    var friend=a.kingdom&&a.kingdom.favorite?lkId(a):adventurers()[adventureDay()%adventurers().length].id;
-    lines.push(wakeName(friend)+' · '+(a.kingdom?lkFriends[wakeIds.indexOf(friend)][4]:wakeLines[wakeIds.indexOf(friend)][0]));
-  }
+  if(skyPending(a))lines.push('Star journal · '+adventureCount(skyPending(a),'star')+' waiting');
   if(a.kingdom&&lkReady(a.kingdom))lines.push('New visitor · '+lkMeet[a.kingdom.found%7][0]);
   if(r.near)lines.push('Abyss '+(r.floor+1)+' · '+r.near+'% HP left last time');
-  return trailReturn(offline)+(lines.length?'<p>'+lines.join(' · ')+'</p>':'')+
+  return skyVoice(a,offline.elapsedSec)+trailReturn(offline)+(lines.length?'<p>'+lines.join(' · ')+'</p>':'')+
     (trailReady(a)?'<button class="rr-pin" type="button" data-return="trail">My journey · Check your rewards and scout ›</button>':'')+rrReturn(a);
 }
 
@@ -17800,7 +17834,7 @@ function rrDest(a,k){
     if(owner)who=owner.id;
     if(k.now<k.goal){
       page=adventureReady(a).some(function(t){return adventureRoutes[t.route].item==='Fragments';})?'voyages':'abyss';
-      tip=page==='voyages'?'Collect your crew’s Fragments':'Earn '+(k.goal-k.now)+' more Fragments';
+      tip=page==='voyages'?'Collect your crew’s Fragments':'Earn '+(k.goal-k.now)+(k.goal-k.now===1?' more Fragment':' more Fragments');
     }else tip='Temper at the Forge';
   }else if(k.id==='floor')tip='Enter floor '+(k.now+1);
   else if(k.id.indexOf('pair')===0){page='abyss';tip=worldPairs[+k.id.slice(-1)].slice(0,2).map(wakeName).join(' + ')+' · cast within 3s';}
@@ -17816,7 +17850,7 @@ function rrPins(a){
     var list=wakeGoals(a);
     w.pins.forEach(function(id){
       var k=list.find(function(g){return g.id===id;});
-      if(!k)return;
+      if(!k || (p && p.id && id==='evo-'+p.id))return;
       out.push({name:k.name,now:k.now,goal:k.goal,unit:id.indexOf('gear-')===0?'Fragments':k.who?'Sparks':'',lead:rrDest(a,k)});
     });
   }
@@ -17910,23 +17944,26 @@ var rrTales=[
   ['Small things','I have carried mountains. Nobody ever let me hold a flower.','Thorn showed me how to cup my hands around a patch of earth without touching it.','There is a garden in the hollow of my palm. Today a bee fell asleep there.']
 ];
 function rrStories(a){
-  var r=worldState(a);
-  return '<p>Cast both Wisps within 3 seconds of each other and finish the battle. Rematches, races and practice do not count.</p>'+adventurers().map(function(sp){
-    var id=sp.id,t=rrTales[wakeIds.indexOf(id)],i=worldPairs.findIndex(function(p){return p[0]===id||p[1]===id;});
+  var r=worldState(a),roster=adventurers();
+  function pairIndex(sp){return worldPairs.findIndex(function(p){return p[0]===sp.id||p[1]===sp.id;});}
+  return '<p>Cast both Wisps within 3 seconds of each other and finish the battle. Rematches, races and practice do not count.</p>'+
+    (roster.some(function(sp){return r.bonds[pairIndex(sp)]<10;})?wakeGo('abyss','Link in battle'):'')+
+    roster.map(function(sp){
+    var id=sp.id,t=rrTales[wakeIds.indexOf(id)],i=pairIndex(sp);
     var pair=worldPairs[i],other=pair[pair[0]===id?1:0],links=r.bonds[i],close=links>=10 && a.forms[id]>=2;
     return '<section class="adv-card"><div class="rr-tale">'+adventurePortrait(id)+'<div><div class="adv-kicker">'+sp.shortName+'</div><h3>'+t[0]+'</h3></div></div>'+
       '<p class="aw-quote">“'+t[1]+'”</p><b>'+wakeName(other)+' · '+(links>=10?'Kindred':links>=3?'Friends':'Acquaintances')+'</b>'+
-      goalMeter(Math.min(10,links),10)+'<small>'+links+' links · '+pair[2]+'</small>'+
-      '<p>'+(links>=3?'“'+t[2]+'”':'Chapter II · '+(3-links)+' more links')+'</p>'+
+      goalMeter(Math.min(10,links),10)+'<small>'+adventureCount(links,'link')+' · '+pair[2]+'</small>'+
+      '<p>'+(links>=3?'“'+t[2]+'”':'Chapter II · '+(links===2?'1 more link':(3-links)+' more links'))+'</p>'+
       '<p>'+(close?'“'+t[3]+'”':'Chapter III · 10 links and form 3 ('+((a.forms[id]||0)+1)+'/5)')+'</p>'+
-      (close?'<b>Story complete</b>':links<10?wakeGo('abyss','Link in battle'):wakeButton('memory',id+'.'+(a.forms[id]||0),'View evolution'))+'</section>';
+      (close?'<b>Story complete</b>':links<10?'':wakeButton('memory',id+'.'+(a.forms[id]||0),'View evolution'))+'</section>';
   }).join('')+wakeGo('town','Back to Sanctuary');
 }
 function rrBuild(a){
   var r=worldState(a),tier=worldBuild(a),clues=adventureBellClues(a).filter(function(c){return c[1]>=c[2];}).length;
   var rows=[['Forge',a.artifacts.length,1,'artifact','artifacts'],['Garden',a.voyages,3,'voyages','voyages'],
     ['Bell Tower',clues,8,'clues','story'],['Skybridge',a.voyages,10,'voyages','voyages'],['Observatory',r.floor,25,'floors','abyss']];
-  return '<section class="adv-card"><div class="adv-kicker">Restoration works</div><h3>'+worldSites[Math.min(4,tier+1)]+'</h3>'+
+  return '<section class="adv-card"><div class="adv-kicker">Restoration works</div>'+(tier<4?'<h3>'+worldSites[tier+1]+'</h3>':'')+
     '<div class="rr-roofs" aria-hidden="true">'+[0,1,2,3,4].map(function(i){
       return '<i class="'+(i<=tier?'rr-built':'')+'" style="height:'+[29,40,55,40,29][i]+'px"></i>';
     }).join('')+'</div>'+
@@ -17935,7 +17972,7 @@ function rrBuild(a){
       var text=done?'✓':i===2 && n===8?'Solve now':n+' / '+row[2]+' '+row[3];
       return '<div class="rr-task">'+wakeGo(row[4],row[0]+' · '+text+' ›')+goalMeter(done?row[2]:n,row[2])+'</div>';
     }).join('')+
-    '<div class="aw-line">'+wakeGo('tales','Wisp stories')+wakeGo('beyond','Star atlas')+'</div></section>';
+    '<div class="aw-line">'+(tier===4 && r.floor>=200?'':wakeGo('beyond','Star atlas'))+'</div></section>';
 }
 // Each weekly score is comparable only within one floor and modifier.
 // Personal journeys use save-local receipts. All keepsakes are cosmetic.
@@ -18107,7 +18144,7 @@ function lkBanner(a){
     advButton('visit','discovery','<span><small>'+(k.ticket?'Finale ready':visit?'Rift discovery':'Tomorrow')+'</small>'+(k.ticket?'Bell Warden':lkMeet[k.found%7][0])+'</span>','lk-jump')+'</div>';
 }
 function lkTown(k){
-  return lkPanel(5,'lk-village',wakeGo('discovery','Dock')+wakeGo('companions','Belfry')+wakeGo('kingdoms','Sky pier'))+
+  return lkPanel(5,'lk-village',wakeGo('discovery','Dock')+wakeGo('companions','Belfry')+wakeGo('kingdoms','Kingdoms'))+
     lkWindow(k)+'<div class="adv-note">Tower seals · '+k.finals+' &nbsp; Kingdoms restored · '+Math.floor(k.step/3)+' / 5</div>';
 }
 function lkFriendsPage(a){
@@ -18162,7 +18199,7 @@ function lkBattle(f){
   var k=lkRead(state.adventure),i=Math.min(4,Math.floor(k.step/3)),guard=k.step%3===2;
   var finale=f.mode==='chorus',drill=f.mode==='range',land=lkLands[i];
   f.practice=true;f.king=true;f.step=k.step;f.ticket=k.ticket;f.region=finale?4:i;
-  f.label=drill?'Training arena':finale?'Weekly finale':land[0];
+  f.label=drill||finale?'':land[0];
   f.title=drill?['Shield drill','Healing drill','Burst drill'][lkDrill]:finale?'The Bell Warden':land[guard?2:1];
   f.face=drill?'effigy':finale?'behemoth':(guard?['crystalstag','reefdragon','runegolem','templemoth','revenant']:['warden','abyssmedusa','shade','gargoyle','watcher'])[i];
   var pick=k.route>>i&1,first=guard?[[2,1],[2,0],[1,2],[2,0],[0,1]][i][pick]:k.found?(k.last?0:2):i%3;
@@ -18172,7 +18209,7 @@ function lkBattle(f){
   f.armor=!drill&&(guard||finale)?2:0;f.armored=false;
   f.key=f.mode+i;
   f.condition=(drill?'Practice only · no progression':finale?'Win a tower seal':guard?'Win the '+land[11]:'Open the crossroads')+
-    (f.armor?' · Break two armor plates with casts':'')+'. At 10, 22, 34 and 46s · '+f.stances.map(function(j){return ['shield','heal','expose'][j];}).join(' → ')+'.';
+    (f.armor?' · Break two armor plates with casts':'')+'. At 10, 22, 34 and 46s · '+(drill?['shield','heal','expose'][lkDrill]:f.stances.map(function(j){return ['shield','heal','expose'][j];}).join(' → '))+'.';
 }
 function lkValid(k,f){
   if(f.mode==='range')return true;
@@ -18520,7 +18557,7 @@ function trailPage(a){
   return (waiting?trip:'')+'<section class="adv-card pj-banner"><div class="adv-kicker">Personal challenge · Week '+adventureISO(p.week)+'</div>'+
     '<div class="adv-row">'+adventurePortrait(p.id)+'<h3>'+wakeName(p.id)+' · '+p.count+' / '+p.goal+' casts</h3></div>'+goalMeter(p.count,p.goal)+
     '<p>Finish regular battles with '+wakeName(p.id)+'. Wins and losses count. Practice and trials do not. '+(p.count===p.goal?'':'Resets in '+journeyTimer('week')+'.')+'</p>'+
-    '<div class="aw-line">'+act+'</div><p class="adv-note">'+t.wins+' weeks earned · Ornaments for 1, 3 and 6 wins. '+(t.wins<6?'Next '+trailPrize(prize):'Set complete')+'</p></section>'+
+    '<div class="aw-line">'+act+'</div><p class="adv-note">'+adventureCount(t.wins,'week')+' won · Ornaments for 1, 3 and 6 wins. '+(t.wins<6?'Next '+trailPrize(prize):'Set complete')+'</p></section>'+
     '<section class="adv-card"><div class="adv-kicker">Seasonal collection · Every other Friday</div><h3>Moon crossing</h3>'+
     '<p>'+(sky.active?'Win a regular Adventure battle before '+adventureISO(sky.end)+' UTC. '+trailPrize(8+sky.season)+' is guaranteed.':'Next crossing · '+adventureISO(sky.next)+' UTC · 48 hours.')+'</p>'+
     worldSeasons.map(function(s,i){
@@ -18529,21 +18566,23 @@ function trailPage(a){
     }).join('')+'<p class="adv-note">Seasons return. Earned keepsakes wait for you.</p></section>'+
     (waiting?'':trip)+'<section class="adv-card"><h3>Personal milestones</h3>'+trailMilestones(a).map(function(m,i){
       return '<div class="pj-moon adv-row"><div>'+trailPrize(i)+'<br><small>'+m[0]+'</small></div>'+
-        (t.owned&(1<<i)?'Owned':m[1]?trailButton('medal',i,'Claim',true):wakeGo(m[2],'Go'))+'</div>';
+        (t.owned&(1<<i)?'Owned':m[1]?trailButton('medal',i,'Claim',true):wakeGo(m[2],m[2]==='abyss'?m[0].replace('Clear ',''):adventureLabels[m[2]]))+'</div>';
     }).join('')+wakeGo('collection','Wear keepsakes')+'</section>';
 }
 
 // Show a time only when the assumed resource source is visible.
-function trailForecast(a,p){
+function trailForecast(a,p,step){
   if(!p || p.have>=p.cost)return '';
   var need=p.cost-p.have,rest=need,now=adventureNow(),due=0,sparks=p.unit==='Sparks';
   var trips=a.trips.filter(function(t){return adventureRoutes[t.route].item===p.unit;})
     .sort(function(x,y){return adventureTripEnd(x)-adventureTripEnd(y);});
   for(var i=0;i<trips.length && rest>0;i++){rest-=trips[i].reward;due=adventureTripEnd(trips[i]);}
-  var text=need+' '+p.unit+' short · ';
+  var text=step?'':need+' '+(need===1?p.unit.slice(0,-1):p.unit)+' short · ';
+  if(step && step[0]==='voyages' && rest<=0)return '';
   if(rest<=0)text+=due>now?'Covered in '+waitText(due-now)+' after collection':'Collect your crew now';
   else{
     var wins=Math.ceil(need/(sparks?3:2)),days=wins-(a.dailyWin?0:1);
+    if(step && step[0]==='daily' && !days)return '';
     text+=days?wins+' Daily Boss win'+(wins===1?'':'s')+' · '+adventureISO(adventureDay()+days)+' UTC at one win a day':'One Daily Boss win today';
     if(trips.length)text+=' · '+(need-rest)+' coming from crews';
   }
@@ -18556,7 +18595,7 @@ function trailEmpower(sp,dmg,next,cast){
   var plan=getSpiritBuyPlan(sp),level=state.spirits[sp.id];
   if(!next || !plan.cost)return '';
   var cost=plan.cost,missing=Amount.max(0,Amount.sub(cost,state.lumen));
-  var text=plan.affordable?'Ready':formatNum(missing)+' Lumen short';
+  var text=plan.affordable?'Ready':!Amount.gt(state.lumen,0)?'0 available':formatNum(missing)+' Lumen short';
   if(plan.reason==='unaffordable'){
     var depth=state.depth,rate=sustainedCombatDps(depth),hp=enemyHpFor(depth);
     var seconds=isBoss(depth)?estimatedBossKillSeconds(depth):Amount.gt(rate,0)?Amount.ratio(hp,rate):Infinity;
@@ -18567,14 +18606,14 @@ function trailEmpower(sp,dmg,next,cast){
   }
   var hit=Amount.mul(abilityBurstDamage(sp,state.depth,level+1),currentWispDamageFactor(state.depth));
   return '<div class="pj-forecast"><b>Empower · '+formatNum(cost)+' Lumen</b><br>'+text+
-    '<br>Passive DPS · '+trailChangeText(dmg,next)+(Amount.gt(hit,0)?'<br>Cast · '+trailChangeText(cast,hit):'')+'</div>';
+    '<br>Passive DPS with next Empower · '+trailChangeText(dmg,next)+(Amount.gt(hit,0)?'<br>Damage per cast · '+trailChangeText(cast,hit):'')+'</div>';
 }
 function trailFormImpact(sp,rank){
   if(rank>=4)return '';
   var a=state.adventure,form=adventureForms[sp.id],unit=advUnit({size:3,mode:'daily',rule:-1},sp.id);
   function scale(v,f){return v*(100+(rank+1)*f)/(100+rank*f);}
   function pair(x,y){return x.toFixed(2)+' → '+y.toFixed(2);}
-  return '<div class="pj-impact"><b>Next form · squad of three</b><br>Passive DPS '+pair(unit.dps,scale(unit.dps,form.passive))+
+  return '<div class="pj-impact"><b>Squad of three</b><br>Passive DPS '+pair(unit.dps,scale(unit.dps,form.passive))+
     ' · Cast power '+pair(unit.hit,scale(unit.hit,form.ability))+'<br>Cooldown '+pair(unit.cooldown,unit.cooldown*(100+rank*form.charge)/(100+(rank+1)*form.charge))+
     's · Before squad and battle effects</div>'+trailForecast(a,pinPlan(a,'form-'+sp.id));
 }
@@ -18599,6 +18638,154 @@ function trailReturn(offline){
   return (names.length?'<p><b>New Wisps available</b> · '+names.join(', ')+'</p>':'')+
     (upgrades.length?'<p><b>Newly affordable</b> · '+upgrades.join(', ')+' · Visit Wisps</p>':'');
 }
+// A Reason to Return. One star per local quest day, earned inside the
+// existing manual quest transaction. Drawing the chart never spends a star.
+function skyParse(v){
+  var o=isPlainObject(v)?v:{},earned=Number.isSafeInteger(o.earned)&&o.earned>0&&o.earned<=4000000?o.earned:0;
+  if(!earned || typeof o.day!=='string' || !/^\d{4}-\d{2}-\d{2}$/.test(o.day))return {earned:0,lit:0,day:'',wear:0};
+  var lit=Number.isSafeInteger(o.lit)&&o.lit>=0&&o.lit<=earned?o.lit:0;
+  return {day:o.day,earned:earned,lit:lit,wear:Number.isInteger(o.wear)&&o.wear>0&&o.wear<=Math.min(8,Math.floor(lit/7))?o.wear:0};
+}
+function skyRead(a){return a&&a.sky||skyParse(null);}
+function skyBank(a){
+  var s=skyRead(a);
+  if(state.questDay!==todayStr() || state.questDay<=s.day || s.earned>=4000000)return;
+  s.earned++;s.day=state.questDay;a.sky=s;
+}
+// The day's claim can predate the update. Redeem it once, without replaying the quest.
+function skyOwed(s){
+  return state.questDay===todayStr() && state.questDay>s.day && s.earned<4000000 &&
+    (state.questIds||[]).some(function(id){return state.questClaimed[id];});
+}
+function skyPending(a){var s=skyRead(a);return s.earned-s.lit+Number(skyOwed(s));}
+function skyChange(key,id){
+  var message='';
+  var saved=commitAdventure(function(a){
+    var s=skyRead(a);
+    if(key==='light' && skyOwed(s)){skyBank(a);s=a.sky;}
+    if(key==='light' && id===String(s.lit) && s.lit<s.earned){
+      s.lit++;
+      message=s.lit%7?'Star '+(s.lit%7)+' of 7 lit':skyNames[skyIndex(s)]+' complete · Choose it below';
+    }else if(key==='wear' && /^[0-8]$/.test(id) && Number(id)*7<=s.lit && s.wear!==Number(id)){
+      s.wear=Number(id);message=s.wear?skyNames[s.wear-1]+' on display':'Showing current chart';
+    }else return false;
+  });
+  if(saved)showToast(message);
+  return saved;
+}
+var skyNames=['The Firebird','The Riverboat','The Sentinel','The Swift','The Seedling','The Eclipse','The Crown','The Mountain'];
+var skyPaths=[
+ [[18,24],[56,54],[95,46],[121,17],[149,48],[189,51],[222,17]],
+ [[20,62],[67,78],[170,78],[219,53],[119,53],[119,12],[71,43]],
+ [[64,18],[120,29],[176,18],[167,56],[120,82],[73,56],[65,32]],
+ [[22,58],[67,21],[114,50],[174,18],[212,49],[152,41],[110,74]],
+ [[120,82],[120,46],[81,53],[51,19],[109,32],[174,13],[156,43]],
+ [[86,16],[134,10],[163,34],[154,67],[110,82],[76,54],[119,43]],
+ [[25,20],[72,50],[120,12],[168,50],[215,20],[186,74],[54,74]],
+ [[14,74],[60,36],[83,56],[125,12],[168,60],[193,40],[224,74]]
+];
+function skyIndex(s){return Math.floor(Math.max(0,s.lit-1)/7)%8;}
+function skyChart(i,n){
+  var p=skyPaths[i];
+  return '<svg class="sky-chart" aria-hidden="true" viewBox="0 0 240 94" style="color:'+wakeTints[i]+'">'+
+    '<path d="M5 43h2m8-31h2m25 69h2m37-58h2m32 43h2m33-47h2m39 60h2m17-50h2m21 27h2" stroke="#fdf2d1" stroke-width="2"/>'+
+    '<polyline points="'+p.join(' ')+'" fill="none" stroke="#8194b8" stroke-dasharray="3 4"/>'+
+    (n>1?'<polyline points="'+p.slice(0,n).join(' ')+'" fill="none" stroke="currentColor" stroke-width="2"/>':'')+
+    p.map(function(x,j){return '<g transform="translate('+x.join(' ')+')">'+(j<n?
+      '<path d="M0 -9L2 -2L8 0L2 2L0 9L-2 2L-8 0L-2 -2Z" fill="#ffefb6" stroke="currentColor"/>':
+      '<circle r="4" fill="#111933" stroke="#d3ddff"/>')+'</g>';}).join('')+'</svg>';
+}
+function skyQuest(){
+  if(state.questDay!==todayStr())return null;
+  var best=null;
+  (state.questIds||[]).forEach(function(id){
+    var q=QUEST_POOL.find(function(v){return v.id===id;});
+    if(!q||state.questClaimed[id])return;
+    var have=Math.min(q.goal,state.dailyStats[q.metric]||0);
+    // Prefer a reward in hand, then the closest non-resetting objective.
+    var ratio=have/q.goal,score=ratio-(q.metric==='ascends'&&ratio<1?1:0);
+    if(!best||score>best.score)best={q:q,have:have,ratio:ratio,score:score};
+  });
+  return best;
+}
+function skyFocus(a,lead){
+  var s=skyRead(a),q=skyQuest(),priority=trailPriority(a);
+  if(priority)return priority;
+  if(skyPending(a))return ['sky','A star is waiting','Light your chart'];
+  if(q && (q.ratio===1 || s.day!==state.questDay)){
+    return ['deeds',q.q.desc+' · '+q.have+' / '+q.q.goal,q.ratio===1?'View quest reward':'View in Deeds'];
+  }
+  var k=lkRead(a);
+  if(k.ticket)return ['chorus','The Bell Warden','Play your finale'];
+  if(k.step<15 && k.step%3===1)return ['kingdoms',lkLands[Math.floor(k.step/3)][0],'Choose your path'];
+  if(lead[0]!=='daily' && !a.dailyWin)return lead;
+  if(!a.dailyWin)return ['daily',adventureDailyBoss(),'Win 3 Sparks + 2 Fragments'];
+  if(k.step<15)return ['kingdoms',lkLands[Math.floor(k.step/3)][0],'Continue chapter '+(k.step%3+1)];
+  return lead;
+}
+function skyVoice(a,away){
+  var id=lkId(a),i=wakeIds.indexOf(id),s=skyRead(a),k=lkRead(a),p=pinPlan(a,a.pin),q=skyQuest(),line;
+  if(away>=86400)line=lkFriends[i][4];
+  else if(skyPending(a))line=['A new spark for our sky.','Look at that star in the water.','One more stone for the sky.','Catch that star before I do!','Our sky has a new bud.','A small light in my dark.','I saved a colour for that star.','Climb up. You can reach it from here.'][i];
+  else if(p&&p.have>=p.cost)line='We have enough for '+p.name+'.';
+  else if(away)line=wakeLines[i][0];
+  else if(q&&q.ratio===1)line=['Another quest for the forge.','The tide brought your reward.','That last job is done.','Race you to the reward!','A little work bears fruit.','The quiet work paid off.','A bright little victory.','We earned a rest.'][i];
+  else if(k.ticket)line='Hear the bell? The Warden is waiting.';
+  else if(s.lit&&s.lit%7===0&&s.day===state.questDay)line='We drew '+skyNames[skyIndex(s)]+' together.';
+  else if(s.lit&&s.day===state.questDay)line=['There’s our first light.','Two stars make a path.','I can see the outline now.','More than halfway home.','Only two stars left.','One last star tomorrow.'][(s.lit-1)%7];
+  else if(a.dailyWin)line=wakeLines[i][1];
+  else if(k.step<15&&k.step%3===2)line=lkLands[Math.floor(k.step/3)][2]+' guards the road ahead.';
+  else line=lkFriends[i][5];
+  return '<span class="sky-voice">'+adventurePortrait(id)+'<span><b>'+wakeName(id)+'</b> “'+line+'”</span></span>';
+}
+function skyLink(a){
+  var s=skyRead(a),i=s.wear?s.wear-1:skyIndex(s),lit=s.lit?(s.lit-1)%7+1:0;
+  var label=skyPending(a)?'Light a star':lit===7?'Chart complete':lit+' / 7 stars';
+  return advButton('visit','sky',skyChart(i,s.wear?7:lit)+'<span><b>Star journal</b><small>'+label+' · Next unlocks</small></span><strong>›</strong>','sky-link');
+}
+function skyUnlocks(a){
+  var sp=SPIRITS.find(function(v){return !wispRecruitmentUnlocked(v);}),next=rrNext(a),floor=worldState(a).floor;
+  var html='<section class="adv-card"><h3>Next unlocks</h3>';
+  if(sp){
+    var g=ENDLESS_PROGRESSION.recruit[sp.id],depth=treeWispUnlockDepth(sp),lab=state.longStudyLevels.wispascend||0;
+    html+='<b>'+sp.shortName+'</b><p>Highest Rift · '+formatNum(Math.min(state.maxDepthEver,depth))+' / '+formatNum(depth)+
+      (g.lab?'<br>Wisp Ascendancy · '+Math.min(g.lab,lab)+' / '+g.lab:'')+
+      (g.kills?'<br>Enemies · '+formatNum(Amount.min(state.totalKills,g.kills))+' / '+formatNum(g.kills):'')+'</p>'+
+      advButton('activity',g.lab>lab?'research':'spirits',g.lab>lab?'Open Lab':'View Wisps');
+  }
+  return html+'<p><b>'+next[1]+'</b> · Abyss '+floor+' / '+next[0]+'</p>'+goalMeter(floor,next[0])+
+    wakeGo('abyss','Enter floor '+(floor+1))+'</section>';
+}
+function skyPage(a){
+  var s=skyRead(a),bank=skyPending(a),finished=s.lit>0&&s.lit%7===0;
+  var showNext=finished&&(bank>0||s.day<todayStr()),i=showNext?(skyIndex(s)+1)%8:skyIndex(s);
+  var lit=showNext||!s.lit?0:(s.lit-1)%7+1,q=skyQuest(),day=((state.loginStreak||1)-1)%7;
+  var next=skyNames[(i+1)%8];
+  var action=bank?advButton('sky-light',s.lit,'Light star '+(lit+1)+' · '+bank+' saved','adv-primary'):
+    s.day>=todayStr()?'<p>Next star in '+journeyTimer('local')+' · '+(finished?next:skyNames[i])+'</p>':
+    advButton('activity','deeds',q&&q.ratio===1?'View ready quest':'Open Daily Quests','adv-primary');
+  return '<section class="adv-card sky-panel"><div class="adv-kicker">Seven-day journey · '+lit+' / 7</div><h3>'+skyNames[i]+'</h3>'+
+    skyChart(i,lit)+'<p class="aw-quote">'+[
+      'A coal slipped through the roof and became a wing.',
+      'The ferryman follows a river only the night can see.',
+      'A shield of stars guards the sleeping town.',
+      'One paper bird leads the flock beyond the ridge.',
+      'From a cold seed, a whole sky of leaves.',
+      'In the darkest hour a silver ring appeared.',
+      'The first queen wore the colours of dawn.',
+      'The last peak is a giant carrying the world home.'
+    ][i]+'</p>'+'<p>Claim a Daily Quest in Deeds to earn a star once per local day. Missed days keep your stars. Light seven to display this constellation.</p>'+action+'</section>'+
+    '<section class="adv-card"><h3>Login rewards</h3><div class="sky-days">'+DAILY_LOGIN_REWARDS.map(function(r,j){
+      return '<div'+(j===day?' aria-current="date"':'')+'><small>'+(j===day?'Today':'Day '+(j+1))+'</small><b>'+r.comets+'</b></div>';
+    }).join('')+'</div><p class="adv-note">Comets each day · Day 7 also pays 3 Prisms. Login rewards repeat every seven days and restart after a missed day.</p></section>'+
+    skyUnlocks(a)+'<section class="adv-card"><h3>My sky · '+Math.floor(s.lit/7)+' charts completed</h3><p class="adv-note">Choose the art on your journal shortcut. Cosmetic only.</p>'+
+    advButton('sky-wear',0,'Current chart','adv-secondary','aria-pressed="'+(!s.wear)+'"')+
+    '<div class="sky-gallery">'+skyNames.map(function(name,j){
+      var open=s.lit>=7*(j+1);
+      return advButton('sky-wear',j+1,skyChart(j,open?7:0)+name+(open?'':'<small>'+((j+1)*7-s.lit)+' stars left</small>'),'adv-secondary',
+        'aria-pressed="'+(s.wear===j+1)+'"'+(open?'':' disabled'));
+    }).join('')+'</div></section>';
+}
 function trailPriority(a){
   var ready=adventureReady(a),c=trailChallenge(a),t=trailRead(a);
   var pin=pinPlan(a,a.pin);
@@ -18615,12 +18802,13 @@ function trailPriority(a){
 }
 var trailTab=0,trailStack=[];
 function trailHero(a,lead,art){
-  var p=trailPriority(a),pin=pinPlan(a,a.pin);
-  if(p && p[3]==='pin')return goalBanner(a);
+  var p=skyFocus(a,lead),pin=pinPlan(a,a.pin);
+  if(p && p[3]==='pin')return goalBanner(a)+skyVoice(a,0);
+  if(p && p[0]==='sky')return '<div class="adv-kicker">Daily focus · Light your chart</div>'+skyVoice(a,0);
   var rec=p||lead;
   return '<section class="adv-feature pj-hero" style="background-image:linear-gradient(90deg,#0c1024 0%,rgba(12,16,36,.88) 45%,rgba(12,16,36,.28)),url(branding/art/'+(art[rec[0]]||'rift-sanctuary')+'.webp)">'+
-    '<div class="adv-kicker">Up next · '+adventureLabels[rec[0]]+'</div><h3>'+rec[1]+'</h3>'+
-    (p?advButton('visit',rec[0],rec[2]+' ›','adv-primary'):advButton('lead','',lead[2]+' ›','adv-primary'))+'</section>'+
+    '<div class="adv-kicker">Daily focus · '+(rec[0]==='deeds'?'Deeds':adventureLabels[rec[0]])+'</div><h3>'+rec[1]+'</h3>'+
+    skyVoice(a,0)+(p!==lead?advButton('activity',rec[0],rec[2]+' ›','adv-primary'):advButton('lead','',lead[2]+' ›','adv-primary'))+'</section>'+
     (pin?'<details class="pj-pins"><summary>'+pin.name+' · '+pin.have+' / '+pin.cost+' '+pin.unit+'</summary>'+goalBanner(a)+'</details>':'');
 }
 function trailHome(a,lead,art,tile,count,ready,season,r){
@@ -18638,7 +18826,7 @@ function trailHome(a,lead,art,tile,count,ready,season,r){
     tile('story',a.mystery?'The bell rings again':'The silent bell tower')+tile('journal','24h · 7d · 30d')
   ];
   var scout=t.trip?(t.trip.at<=adventureNow()?'Scout waiting':'Scout · '+trailTimer(t.trip.at)):'Start a two-day expedition';
-  return trailHero(a,lead,art)+lkBanner(a)+
+  return trailHero(a,lead,art)+skyLink(a)+lkBanner(a)+
     advButton('visit','trail','<span><b>My journey</b><small>'+scout+'</small></span><strong>'+
       (trailReady(a)?'Ready':c && !c.claimed?c.count+' / '+c.goal:trailSky(adventureDay()).active?'Moon crossing':'Weekly')+' ›</strong>','pj-link')+
     wakeLanding()+(extra?'<details class="pj-pins"><summary>Other pins · '+rrPins(a).filter(function(k){return k.now>=k.goal;}).length+' ready across all goals</summary>'+extra+'</details>':'')+
@@ -18680,7 +18868,7 @@ function trailCity(open){
 function trailDistrict(a){
   var floor=worldState(a).floor;
   if(worldBuild(a)!==4)return '';
-  var sites=[['Quiet port',50,'trail','Send an echo'],['Hall of rivals',100,'map','Race a record'],['Sky pier',200,'beyond','Cross the stars']];
+  var sites=[['Quiet port',50,'trail','Send an echo'],['Hall of rivals',100,'map','Race a record'],['Sky pier',200,'beyond','Star atlas']];
   var open=sites.filter(function(s){return floor>=s[1];}).length;
   return '<section class="adv-card"><div class="adv-kicker">Upper Sanctuary · '+open+' / 3</div><h3>'+['The empty quay','Lantern docks','Constellation hall','The city above'][open]+'</h3>'+
     '<div class="aw-view pj-city">'+wakeLandscape([0,2,4,6][open],true)+
@@ -18815,14 +19003,12 @@ function rrPassSetup(f,i){
 }
 function rrRetry(f){
   if(f.hp<=0 || f.mode==='dummy' || f.mode==='world' || f.expired)return '';
-  var gap=Math.ceil(f.hp/Math.max(1,f.limit)),suggestion=f.missed?'Keep one cast ready to stop healing.':
-    f.armor?'Use '+f.armor+' more casts early to strip the remaining armor.':
-    f.windows && !f.burst?'Save your biggest hit until the wings open.':'';
+  var gap=Math.ceil(f.hp/Math.max(1,f.limit)),suggestion=skyRetry(f);
   var team=f.teams[f.team],pair=worldPairs.find(function(p){return team.includes(p[0])&&team.includes(p[1]);});
   if(!suggestion && pair)suggestion='Chain '+wakeName(pair[0])+' and '+wakeName(pair[1])+' within 3s for '+pair[2]+'.';
-  if(!suggestion)suggestion='Compare your equipped relics, then retry with a paired squad.';
+  if(!suggestion)suggestion=f.roster&&f.roster.length<2?'Cast as soon as your ability is ready between attacks.':'Try two Wisps who can link their casts.';
   return '<div class="rr-retry"><strong>Next attempt · '+Math.ceil(f.hp/f.max*100)+'% left</strong><p>About '+gap+' more net damage per second over '+f.limit+'s would close that gap.</p><p>'+suggestion+'</p>'+
-    wakeGo('dummy','Practice timing')+' '+wakeGo('artifacts','Compare relics')+'</div>';
+    wakeGo('dummy','Practice timing')+' '+wakeGo('artifacts','Compare artifacts')+'</div>';
 }
 
 
@@ -19006,7 +19192,7 @@ function wakeProfile(a){
     '<div class="aw-line">'+(w.stars.map(function(id){return adventurePortrait(id);}).join('')||'Choose your showcase below')+'</div>'+
     '<p>Highest Rift '+formatRiftNumber(state.maxDepthEver)+' · Abyss '+r.floor+'</p><p>'+historyDuration(state.saveHistory?state.saveHistory.activeMs:0)+' active · '+badges+' achievements</p>'+
     '<p>Highest passive power · '+(best?best.shortName:'Recruit a Wisp')+'</p>'+
-    '<p>'+count+'/40 forms · '+a.artifacts.length+'/6 relics · '+r.events.filter(function(n,i){return n===6||r.cycles[i];}).length+'/4 stories</p>'+
+    '<p>'+count+'/40 forms · '+a.artifacts.length+'/6 artifacts · '+r.events.filter(function(n,i){return n===6||r.cycles[i];}).length+'/4 stories</p>'+
     '<small>Profile levels track progress through Rifts, the Abyss, collections and achievements.</small></section>'+
     '<section class="adv-card"><b>Showcase · up to three</b><div class="aw-line">'+roster.map(function(sp){return wakeButton('star',sp.id,sp.shortName,w.stars.includes(sp.id),w.stars.length===3&&!w.stars.includes(sp.id));}).join('')+
     '</div><p>Title</p><div class="aw-line">'+wakeTitles.map(function(t,i){return wakeButton('title',i,t,w.title===i);}).join('')+'</div>'+
@@ -19033,11 +19219,11 @@ function wakeGoals(a){
 }
 function wakeMilestones(a,short){
   var w=waking(a),list=wakeGoals(a);
-  if(short)list=list.filter(function(k){return w.pins.includes(k.id);});
+  if(short)list=list.filter(function(k){return w.pins.includes(k.id) && !(k.who && a.pin==='form-'+k.who);});
   return list.map(function(k){
     var on=w.pins.includes(k.id);
     return '<div class="adv-card"><b>'+k.name+' · '+Math.min(k.now,k.goal)+' / '+k.goal+'</b>'+goalMeter(k.now,k.goal)+
-      '<p class="adv-note">'+k.detail+'</p><div class="adv-row">'+wakeButton('goal',k.id,'Open')+
+      '<p class="adv-note">'+((!short && k.who && a.pin==='form-'+k.who)?'Main goal · ':'')+k.detail+'</p><div class="adv-row">'+wakeButton('goal',k.id,'Open')+
       wakeButton('pin',k.id,on?'Unpin':'Pin',on,!on && w.pins.filter(function(id){return list.some(function(x){return x.id===id;});}).length>=3)+'</div></div>';
   }).join('');
 }
@@ -19058,10 +19244,13 @@ function wakeInventory(a,sp){
     (wakeBook?rrCompare(a,sp,adventureArtifact(wakeBook),gear)+wakeButton('item','','Show all recipes'):'')+'</section>';
 }
 function wakeBookPage(a){
-  var r=worldState(a);
-  return '<section class="adv-card"><div class="adv-kicker">Book of Wisps</div>'+adventurers().map(function(sp){
-    return '<h3>'+sp.shortName+'</h3><div class="aw-pages">'+adventureForms[sp.id].names.map(function(name,i){
-      return i<=a.forms[sp.id]?wakeButton('memory',sp.id+'.'+i,wakeFigure(sp.id,i)+'<small>'+name+'</small>'):'<span>◇ '+(i+1)+'</span>';
+  var roster=adventurers();
+  return '<section class="adv-card"><div class="adv-kicker">Book of Wisps · '+roster.length+'/'+SPIRITS.length+'</div>'+roster.map(function(sp){
+    return '<div class="adv-row">'+adventurePortrait(sp.id)+'<h3>'+sp.shortName+'</h3></div><div class="aw-pages">'+adventureForms[sp.id].names.map(function(name,i){
+      if(i>a.forms[sp.id])return '<span>◇ '+(i+1)+'</span>';
+      var current=i===a.forms[sp.id],label=(i?name:'Form 1')+(current?' · Current':'');
+      return advButton('wake-memory',sp.id+'.'+i,wakeFigure(sp.id,i)+'<small>'+label+'</small>','adv-secondary',
+        'aria-label="'+label+' · '+(i?'Form '+(i+1):name)+'"'+(current?' aria-current="true"':''));
     }).join('')+'</div>';
   }).join('')+'</section>';
 }
@@ -19123,7 +19312,7 @@ function wakeTrial(){return advRotation(Math.floor(adventureWeek()/7),3);}
 function wakePrepare(f){
   f.log={};f.linkPower=0;
   if(f.mode==='dummy'){
-    f.practice=true;f.title='Training dummy';f.label='Practice · 30s';f.limit=30;f.next=Infinity;
+    f.practice=true;f.title='Practice · 30s';f.limit=30;f.next=Infinity;
     f.hp=f.max=1000000000;f.boss=0;f.key='dummy';
   }
   if(f.mode==='replay'||f.mode==='trial'){
@@ -19150,7 +19339,7 @@ function wakeMap(a){
     '<p class="adv-note">◆ Cleared · ⬡ Guardian · tap a conquered floor to replay. Recent best times stay in the map.</p></section>';
   html+='<div class="adv-card"><b>Rematch rules</b><div class="aw-line">'+['Original'].concat(wakeMutators).map(function(name,i){return wakeButton('rule',i,name,wakeMod===i);}).join('')+
     '</div><p>Weekly trial · Floor '+race+' · '+wakeMutators[wakeTrial()]+'</p><p>'+
-    'Personal best for this race · '+rrTime(record)+' · '+w.weeks+' weeks won</p><p>'+
+    'Personal best for this race · '+rrTime(record)+' · '+adventureCount(w.weeks,'week')+' won</p><p>'+
     (w.trialWeek===adventureWeek()?'Best '+(w.trialTime/1000).toFixed(2)+'s · reward earned':'First win this week · 2 Sparks'+(w.weeks?'':' + Sunburst frame'))+'</p>'+
     (r.floor>=10?wakeGo('trial','Race the guardian'):'Clear floor 10 first')+
     '<p class="adv-note">Next rotation in '+journeyTimer('week')+' · Floor '+rrTrialFloor(a,adventureWeek()+7)+' with your current clears</p></div>';
@@ -19177,13 +19366,13 @@ function wakePracticeReady(f){
 function wakePracticePanel(f){
   if(f.king)return !wakePracticeReady(f)?'<p>Visit the map for your current encounter.</p>'+wakeGo('kingdoms','Map'):
     '<section class="adv-card">'+advFightHeader(f)+'<p>'+(f.mode==='range'?'60s':f.hp+' HP · 60s')+' · '+f.condition+'</p></section>';
-  if(f.mode==='dummy')return '<section class="adv-card">'+advFightHeader(f)+'<p>Test your squad for 30 seconds without rewards or progression. Try a 60s timing drill instead.</p><div class="aw-line">'+
+  if(f.mode==='dummy')return '<section class="adv-card">'+advFightHeader(f)+'<p>Test your squad without rewards or progression. Try a 60s timing drill instead.</p><div class="aw-line">'+
     ['Shield','Heal','Expose'].map(function(name,i){return lkBtn('drill',i,name);}).join('')+'</div></section>';
   if(!wakePracticeReady(f))return '<div class="adv-card">Clear this floor first.</div>';
-  return '<section class="adv-card">'+advFightHeader(f)+(f.rival?'<p class="pj-forecast">Race your best · '+rrTime(f.rival)+' · '+(f.ghost?'Recorded HP at each second.':'Follow the target pace.')+'</p>':'')+'<p>'+(f.mode==='dummy'?'Test a squad for 30 seconds. No shields, regeneration, rewards or progression.':
+  return '<section class="adv-card">'+advFightHeader(f)+(f.rival?'<p class="pj-forecast">Race your best · '+rrTime(f.rival)+' · '+(f.ghost?'Recorded HP at each second.':'Follow the target pace.')+'</p>':'')+'<p>'+
     f.condition+' · '+f.hp+' HP · '+f.limit+'s · '+advBosses[f.boss][2]+(f.armor?' Break '+f.armor+' armor plates.':'')+
     (f.vault!==undefined?' Win for the '+rrLands[f.vault][3]+' portrait frame. Best '+rrTime(waking(state.adventure).vaults[f.vault]):
-      f.mode==='trial'?' First win of the week earns 2 Sparks. Record · '+rrTime(waking(state.adventure).times[f.race]):' Practice only. Original rules can improve your floor record.'))+'</p></section>';
+      f.mode==='trial'?' First win of the week earns 2 Sparks. Record · '+rrTime(waking(state.adventure).times[f.race]):' Practice only. Original rules can improve your floor record.')+'</p></section>';
 }
 function wakeLog(f,id){
   return f.log[id]||(f.log[id]={casts:0,ability:0,passive:0});
@@ -19225,7 +19414,7 @@ function wakeReport(f){
   var rows=Object.keys(f.log),total=f.linkPower;
   var body=rows.map(function(id){
     var row=f.log[id];total+=row.passive+row.ability;
-    return '<p><b>'+wakeName(id)+'</b> · '+row.casts+' casts · '+Math.round(row.ability)+' active · '+Math.round(row.passive)+' passive</p>';
+    return '<p><b>'+wakeName(id)+'</b> · '+adventureCount(row.casts,'cast')+' · '+Math.round(row.ability)+' active · '+Math.round(row.passive)+' passive</p>';
   }).join('');
   return '<div class="aw-report"><b>'+Math.round(total)+' damage · '+(total/Math.max(.1,f.elapsed)).toFixed(1)+' DPS</b>'+
     body+'<small>Links · '+Math.round(f.linkPower)+' damage. Before regeneration and overkill.</small></div>';
@@ -19298,6 +19487,7 @@ function wakeTown(a,tier,scene,faces){
 function wakePages(page,a){
   var special=lkMenu(page,a);
   if(special)return (lkReceipt?'<div role="status" class="lk-prize">'+lkStamp(lkIndex(lkRead(a)))+lkReceipt+'</div>':'')+special;
+  if(page==='sky')return skyPage(a);
   if(page==='trail')return trailPage(a);
   if(page==='tales')return rrStories(a);
   if(page==='beyond')return rrAtlas(a);
@@ -19505,7 +19695,7 @@ function advAdvance(f,seconds){
     if(until===f.heal){
       f.hp=Math.min(f.max,f.hp+60);
       f.heal=0;
-      f.event='The Queen recovered 60 HP.';f.missed++;
+      f.event='Heal completed · up to 60 HP restored.';f.missed++;
     }
     if(until===f.next){
       if(f.stances){
@@ -19514,9 +19704,9 @@ function advAdvance(f,seconds){
       }else f.next+=15;
       f.windows++;
       f.lkAttack=until;
-      if(f.boss===1){f.heal=until+3;f.event='Healing! Cast to interrupt.';}
-      else if(f.boss===2){f.open=until+5;f.event='Wings open! Double damage.';}
-      else {f.shield=true;f.event='Shield up! Cast to break it.';}
+      if(f.boss===1){f.heal=until+3;f.event='Up to 60 HP at stake.';}
+      else if(f.boss===2){f.open=until+5;f.event='Wings open for 5s.';}
+      else {f.shield=true;f.event='Passive damage blocked.';}
     }
   }
 }
@@ -19532,9 +19722,9 @@ function advBossState(f){
   return f.shield?'shield':f.heal?'healing':f.open>f.elapsed?'exposed':'normal';
 }
 function advFightHeader(f){
-  var b=advBosses[f.boss],label=f.stage?'Stage '+f.stage+' / 20 · '+advRules[f.rule]:f.mode==='world'?'World boss':'Daily boss';
+  var b=advBosses[f.boss],label=f.stage?'Stage '+f.stage+' / 20 · '+advRules[f.rule]:f.label||'',title=f.title||b[0];
   return '<div class="af-head" id="af-head" data-state="'+advBossState(f)+'">'+wakeBossIcon(f)+
-    '<div><div class="adv-note">'+(f.label||label)+'</div><div class="adv-title">'+(f.title||b[0])+'</div></div></div>';
+    '<div>'+(label?'<div class="adv-note">'+label+'</div>':'')+'<div class="adv-title">'+title+'</div></div></div>';
 }
 function advTeamPicker(f,ids,team){
   return '<div class="adv-title">'+(f.rule===3?'Squad '+(team?'B':'A'):'Your squad')+' · '+ids.length+' / '+f.size+'</div>'+
@@ -19570,25 +19760,60 @@ function advFightSetup(f){
       '<p class="adv-note" role="status">Fill every slot'+(f.rule===3?' using '+Math.min(f.roster.length,6)+' different Wisps across both squads':'')+'.</p>')+
     '<div class="adv-note">Free retries · Tap abilities to attack</div></div>'+worldTeams(f);
 }
+// Advice uses the current squad and simulated clock. Never change its inputs.
+function skyCue(f){
+  if(f.shield||f.heal)return 'stop';
+  if(f.open>f.elapsed)return 'hit';
+  return f.next<f.limit && f.next-f.elapsed<=4?'warn':'calm';
+}
+function skyTactic(f){
+  var cue=skyCue(f),t=f.elapsed,next=f.stances?f.stances[f.windows]:f.boss;
+  if(cue==='calm'||!f.units||!f.units.length)return '';
+  var burst=cue==='hit'||(cue==='warn'&&next===2);
+  var end=cue==='warn'?f.next:cue==='hit'?f.open:f.heal||f.limit;
+  var best=null,soon=null;
+  f.units.forEach(function(u){
+    if(!soon||u.ready<soon.ready)soon=u;
+    if(u.ready<=t && (!best||(burst?u.hit>best.hit:u.cooldown<best.cooldown)))best=u;
+  });
+  if(!best){
+    if(soon.ready>=end && cue!=='warn')return 'No cast in time';
+    return wakeName(soon.id)+' ready in '+Math.ceil(soon.ready-t)+'s';
+  }
+  return (cue==='warn'?'Hold ':'Cast ')+wakeName(best.id)+(cue==='warn'?'':' now');
+}
+function skyRetry(f){
+  var team=f.units||[],fast=team.reduce(function(b,u){return !b||u.cooldown<b.cooldown?u:b;},null);
+  var power=team.reduce(function(b,u){return !b||u.hit>b.hit?u:b;},null);
+  var reserve=fast?wakeName(fast.id):'one cast';
+  if(f.missed)return 'Missed '+adventureCount(f.missed,'heal')+'. Hold '+reserve+' for the 3s interrupt window.';
+  if(f.shield)return 'The shield blocked passive damage. Break it with '+reserve+' as soon as it appears.';
+  if(f.armor)return 'Armor halved your damage. Use '+adventureCount(f.armor,'cast')+' to strip the remaining armor.';
+  if(f.windows&&!f.burst)return 'No hits during openings. Save '+(power?wakeName(power.id):'your strongest cast')+' for exposed targets.';
+  if(f.rule===2)return 'Passive damage is off. Start casting immediately and use each recharge.';
+  return '';
+}
 function advFightStatus(f){
-  if(f.mode==='dummy'||f.mode==='range')return 'Training · '+Math.round(f.max-f.hp)+' total damage';
+  if(f.mode==='dummy')return 'Training · '+Math.round(f.max-f.hp)+' total damage';
   var t=f.elapsed,info=[];
   if(f.stances)info.push('Phase '+(f.windows+1)+'/5');
   if(f.armor)info.push('Armor ×'+f.armor);
   if(f.enraged)info.push('Enraged +'+f.regen+' HP/s');
   function left(end){return Math.ceil(end-t)+'s';}
-  if(f.shield)info.push('Shield · cast now');
+  if(f.shield)info.push('Break shield');
   else if(f.heal)info.push('Interrupt heal · '+left(f.heal));
   else if(f.open>t)info.push((f.boss===2?'Double damage':'Exposed +50%')+' · '+left(f.open));
   else if(f.next<f.limit && f.stances)info.push(['Shield','Heal','Expose'][f.stances[f.windows]]+' in '+left(f.next));
   else if(f.next<f.limit)info.push((f.boss===1?'Heal':f.boss===2?'Wings open':'Shield')+' in '+left(f.next));
   else info.push('Final push');
+  var tactic=skyTactic(f);
+  if(tactic)info.push(tactic);
   if(f.boost>t)info.push('Blessing '+left(f.boost));
   if(f.bloom>t && f.dps)info.push('Bloom '+left(f.bloom));
   return info.join(' · ');
 }
 function advFightNumbers(f){
-  if(f.mode==='dummy'||f.mode==='range')return Math.ceil(f.limit-f.elapsed)+'s · '+((f.max-f.hp)/Math.max(.1,f.elapsed)).toFixed(1)+' DPS';
+  if(f.mode==='dummy'||f.mode==='range')return Math.ceil(f.limit-f.elapsed)+'s · '+(f.mode==='range'?Math.round(f.max-f.hp)+' dmg · ':'')+((f.max-f.hp)/Math.max(.1,f.elapsed)).toFixed(1)+' DPS';
   return Math.ceil(f.limit-f.elapsed)+'s · '+Math.ceil(f.hp)+' HP'+(f.mode==='world'?' · '+advFightScore(f)+' pts':'');
 }
 function worldTimeline(f){
@@ -19623,15 +19848,16 @@ function adventureBattlePage(mode){
     var label=f.expired?'New battle':f.deep && f.cleared?(f.mode==='event' && f.level===6?'Chapter complete':'Continue'):advanced?(f.stage===20?'Weekly results':'Next stage'):'Retry free';
     var finale=f.expired || f.mode==='dummy'?'':'<div aria-hidden="true" class="aw-outcome '+(f.hp<=0?'aw-win':'aw-loss')+'">'+
       f.units.map(function(u){return adventurePortrait(u.id);}).join('')+'</div>';
-    return html+finale+'<div class="adv-title" role="status">'+f.result+'</div><p>'+f.reward+'</p>'+trailResult(f)+(f.mode==='range'?'':rrRetry(f))+
+    var retry=f.mode==='range'?'':rrRetry(f);
+    return html+finale+'<div class="adv-title" role="status">'+f.result+'</div><p>'+f.reward+'</p>'+trailResult(f)+retry+
       (f.vault!==undefined?wakeGo('beyond','Return to Star atlas'):f.mode==='trial'?wakeGo('map','Race records'):'')+
-      (f.expired?'':(f.practice?'':worldRecap(f))+wakeReport(f)+lkAnalysis(f)+wakeQuote(f.units[0].id,f.hp===0||f.mode==='dummy'?1:2))+'<div class="adv-row">'+
+      (f.expired?'':(f.practice?'':worldRecap(f,retry))+wakeReport(f)+lkAnalysis(f)+wakeQuote(f.units[0].id,f.hp===0||f.mode==='dummy'?1:2))+'<div class="adv-row">'+
       (f.king&&f.cleared?wakeGo(f.mode==='chorus'?'discovery':'kingdoms','Continue'):advFightButton('retry',label,true))+advFightButton('home','Adventures')+'</div></div>'+
       (mode==='world' && !f.expired?adventureWorldPanel():'');
   }
   var paused=f.phase==='paused';
   return html+wakeField(f)+'<div id="af-score">'+advFightNumbers(f)+'</div><div class="adv-meter"><span id="af-hp" style="width:'+100*f.hp/f.max+'%"></span></div>'+
-    worldTimeline(f)+(f.rival?'<div id="pj-rival">'+trailPace(f)+'</div>':'')+'<strong id="af-status">'+advFightStatus(f)+'</strong><div id="af-event" class="adv-note" role="status">'+f.event+'</div>'+
+    worldTimeline(f)+(f.rival?'<div id="pj-rival">'+trailPace(f)+'</div>':'')+'<strong id="af-status" data-cue="'+skyCue(f)+'">'+advFightStatus(f)+'</strong><div id="af-event" class="adv-note" role="status">'+f.event+'</div>'+
     (paused?'<p>Battle paused</p>':'<div id="af-units" data-team="'+f.team+'">'+advFightUnits(f)+'</div>')+
     '<div class="adv-row">'+advFightButton(paused?'resume':'pause',paused?'Resume':'Pause',paused)+advFightButton('retry','Leave battle')+'</div></div>';
 }
@@ -19643,11 +19869,13 @@ function advPaintFight(f){
   setLiveAttribute(document.getElementById('af-head'),'data-state',advBossState(f));
   setLiveText(document.getElementById('af-score'),advFightNumbers(f));
   document.getElementById('af-hp').style.width=100*f.hp/f.max+'%';
+  setLiveAttribute(document.getElementById('af-status'),'data-cue',skyCue(f));
   setLiveText(document.getElementById('af-status'),advFightStatus(f));
   setLiveText(document.getElementById('af-event'),f.event);
   setLiveAttribute(document.getElementById('af-event'),'data-linked',f.event.indexOf('✧')>=0);
   document.querySelectorAll('.realm-timeline i').forEach(function(bar,i){
-    bar.style.width=Math.max(0,Math.min(100,(f.elapsed-i*15)*100/Math.min(15,f.limit-i*15)))+'%';
+    var start=f.stances?[0,10,22,34,46][i]:i*15,end=f.stances?[10,22,34,46,60][i]:Math.min(start+15,f.limit);
+    bar.style.width=Math.max(0,Math.min(100,(f.elapsed-start)*100/(end-start)))+'%';
   });
   if(el.getAttribute('data-team')!==String(f.team)){
     el.setAttribute('data-team',f.team);
@@ -19782,7 +20010,7 @@ function adventureHome(){
   }
   var r=worldState(a),season=seasonIndex(worldSeason());
   var count=Number(journeyObjectives(a,false).ready)+Number(journeyObjectives(a,true).ready);
-  art.tales='journal';art.trail='rift-sanctuary';
+  art.tales='journal';art.trail='rift-sanctuary';art.deeds='deeds';
   return trailHome(a,lead,art,tile,count,ready,season,r);
 }
 function adventureTripCard(t){
@@ -19920,18 +20148,25 @@ function adventureBadge(){
   var reward=a && a.dailyDay===adventureDay() && (journeyObjectives(a,false).ready || journeyObjectives(a,true).ready ||
     starPrizes.some(function(p){return !a.prizes.includes(p.at) && starProgress(a)>=p.at;}));
   var discovery=a&&(!a.kingdom||lkReady(a.kingdom)||a.kingdom.ticket);
-  var available=discovery || ready || reward || a && trailReady(a) || !a || a.dailyDay!==adventureDay() || !a.dailyWin;
+  var available=skyPending(a) || discovery || ready || reward || a && trailReady(a) || !a || a.dailyDay!==adventureDay() || !a.dailyWin;
   btn.classList.toggle('adv-ready',!!available);
-  btn.setAttribute('aria-label','Adventures'+(ready?', '+ready+' expeditions ready':reward?', reward ready':discovery?', discovery or finale ready':available?', daily boss available':''));
+  btn.setAttribute('aria-label','Adventures'+(ready?', '+ready+' expeditions ready':reward||skyPending(a)?', reward ready':discovery?', discovery or finale ready':available?', daily boss available':''));
 }
 function adventureShortcut(id,done){
   var btn=document.getElementById(id);
   if(!btn)return;
   var lead=adventureBattleActive()?[advFight.mode,'Battle paused','Return to battle']:adventureLead();
+  if(!adventureBattleActive() && state.adventure && !pinPlan(state.adventure,state.adventure.pin)){
+    var focus=skyFocus(state.adventure,lead);
+    if(focus[0]==='deeds')lead=['deeds','Daily focus',focus[1]];
+    else lead=focus;
+  }
   btn.textContent=lead[1]+' · '+lead[2]+' ›';
   btn.onclick=function(){
     done();
-    if(!overlayFocus || (overlayFocus.el.id==='adventure-overlay' && !adventureBattleActive()))openAdventures(lead);
+    if(!overlayFocus && lead[0]==='deeds'){
+      activateTab('deeds');document.getElementById('daily-quest-list').scrollIntoView({block:'center'});
+    }else if(lead[0]!=='deeds' && (!overlayFocus || (overlayFocus.el.id==='adventure-overlay' && !adventureBattleActive())))openAdventures(lead);
   };
 }
 var refreshAdventureClock=null;
@@ -19959,6 +20194,7 @@ function setupAdventures(){
         b.setAttribute('aria-pressed',String(i===trailTab));b.className=i===trailTab?'adv-primary':'adv-secondary';
       });
     }
+    else if(action==='sky-light'||action==='sky-wear')skyChange(action.slice(4),id);
     else if(action.indexOf('lk-')===0)lkAction(action.slice(3),id);
     else if(action==='trail-scout'){trailScout=id;refreshAdventures();}
     else if(action.indexOf('trail-')===0)trailChange(action.slice(6),id);
@@ -19990,7 +20226,10 @@ function setupAdventures(){
       if(phone){phone.focus();phone.scrollIntoView({block:'center'});}
     }
     else if(action==='activity'){
-      if(id==='deeds' || id==='research'){closeAdventures();activateTab(id);}
+      if(id==='deeds'||id==='research'||id==='spirits'){
+        closeAdventures();activateTab(id);
+        if(id==='deeds')document.getElementById('daily-quest-list').scrollIntoView({block:'center'});
+      }
       else visitAdventure(id);
     }
     else if(action==='scores' || action==='submit')adventureWorldRequest(action==='submit');
@@ -20010,7 +20249,7 @@ function setupAdventures(){
     nextAt=now+1000;
     var a=state.adventure;
     var scout=a && a.trail && a.trail.trip;
-    var key=adventureDay()+'-'+(a?adventureReady(a).length+'-'+a.dailyWin:'')+'-'+!!(scout && scout.at<=adventureNow());
+    var key=adventureDay()+'-'+state.questDay+'-'+(a?adventureReady(a).length+'-'+a.dailyWin:'')+'-'+!!(scout && scout.at<=adventureNow());
     if(adventurePage)el.querySelectorAll('[data-trail-at]').forEach(function(n){setLiveText(n,waitText(Number(n.dataset.trailAt)-adventureNow()));});
     if(adventurePage)el.querySelectorAll('[data-reset-clock]').forEach(function(n){setLiveText(n,journeyClock(n.dataset.resetClock));});
     if(adventurePage==='report'){
@@ -20026,6 +20265,13 @@ function setupAdventures(){
         if(tile)setLiveText(tile,a.trips.length+' away · '+waitText(adventureTripEnd(adventureNextTrip(a))-adventureNow())+' left');
         var action=el.querySelector('[data-adv=lead]');
         if(action && !step && lead[0]==='voyages')setLiveText(action,lead[2]+' ›');
+      }
+    }
+    if(adventurePage==='home' && previous===key && el.querySelector('.pj-hero [data-id=deeds]')){
+      var title=el.querySelector('.pj-hero h3'),focus=skyFocus(a,adventureLead());
+      if(title && focus[0]==='deeds'){
+        setLiveText(title,focus[1]);
+        setLiveText(el.querySelector('.pj-hero [data-id=deeds]'),focus[2]+' ›');
       }
     }
     if(previous!==key){
