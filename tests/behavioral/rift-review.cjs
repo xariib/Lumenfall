@@ -9,7 +9,7 @@ const engine=app(source.replace(marker,marker+`
   window.qa.review={
     init:ensureAdventureDate, prep:advPreparation, deploy:advDeploy, finish:advFinishFight, cast:advCast,
     tick:advAdvance, score:advFightScore, valid:advTeamsReady, saveTeam:(f,id)=>{advFight=f;worldAction('realm-team',id);advFight=null;},
-    realm:worldWrite, setup:advFightSetup, kit:worldCanLoad, page:adventureHome,
+    realm:worldWrite, setup:advFightSetup, kit:worldCanLoad, page:adventureHome, hint:lkGroup, link:advLinkCue, next:advFirstForm,
     atlas:i=>{rrPass=i;wakeRematch=rrWaypoints[i+4][0];return advPreparation('replay');}
   };`));
 const q=engine.q,j=q.review,data=()=>q.get().adventure;
@@ -92,5 +92,29 @@ check('outer atlas presents only the actual attack schedule',()=>{
   for(let i=4;i<8;i++){
     const html=j.setup(j.atlas(i));assert.match(html,/10, 22, 34 and 46s/);assert(!html.includes('Every 15s'));
   }
+});
+check('first fight yields to earned quests and links to a manual choice',()=>{
+  q.get().questIds=['q_kill_small'];q.get().dailyStats.kills=0;
+  assert.match(j.page(),/Your first victory.*3 Sparks.*2 Fragments.*data-id="daily"/);
+  q.get().dailyStats.kills=100;
+  assert.match(j.page(),/data-id="deeds"[^>]*>View quest reward/);
+  const f=fight('daily');assert.equal(j.next(f),'');f.hp=0;f.elapsed=23;j.finish(f);
+  assert.match(j.next(f),/data-id="evolve".*3 Sparks/);
+  assert.equal(data().sparks,3);assert.equal(data().forms.ember,0);
+  assert(!j.page().includes('Your first victory'));
+  data().forms.ember=1;assert.equal(j.next(f),'');
+});
+check('live link prompt follows the correct squad, cooldown and timing',()=>{
+  const f=fight('daily',['ember','tide','stone']);
+  assert.match(j.hint(f),/Tidal Fortress/);
+  assert.equal(j.link(f),'');j.cast(f,'tide');
+  const before=clone(f);assert.match(j.link(f),/Tidal Fortress · Cast Stone · 3s left/);
+  assert.deepEqual(clone(f),before);f.phase='paused';assert.equal(j.link(f),'');f.phase='running';j.tick(f,2.1);
+  assert.match(j.link(f),/1s left/);j.cast(f,'stone');
+  assert.equal(f.links[1],1);assert.equal(j.link(f),'');
+  const g=fight('daily',['ember','tide','stone']);j.cast(g,'stone');j.tick(g,3.01);
+  assert.equal(j.link(g),'');
+  const solo=fight('daily',['ember']);solo.roster=solo.roster.filter(sp=>sp.id==='ember');
+  assert.match(j.hint(solo),/Tap a Wisp/);assert.doesNotMatch(j.hint(solo),/Gale|Stone/);
 });
 console.log(JSON.stringify({passed:checks.length,checks}));
