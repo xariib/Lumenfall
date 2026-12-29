@@ -18,6 +18,7 @@ function verify(file,apk,version){
  }
  const back=r.installedAndroidBack;assert.equal(back?.status,'PASS');
  assert.equal(back.systemBack.roster,true);assert.equal(back.systemBack.focused,'ember');
+ assert.deepEqual(back.nestedBack,['Settings','Wisps'],'Installed system Back must return one level per press');
  assert.equal(back.gameSelection,'none');assert.equal(back.backupSelection,'text');
  return r;
 }
