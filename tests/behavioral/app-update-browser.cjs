@@ -24,7 +24,7 @@ function prelude(save){
       addListener:(name,fn)=>{window.updateTestProgress=fn;return {remove:()=>{}};},
       download:()=>new Promise(resolve=>{window.updateTestFinish=()=>{updateTestInfo.ready=true;resolve({...updateTestInfo});};}),
       cancel:()=>Promise.resolve(),install:()=>{updateTestInstallCalls++;return Promise.resolve({status:'cancelled'});}};
-    window.Capacitor={isNativePlatform:()=>true,isPluginAvailable:()=>true,Plugins:{AppUpdater:updateTestPlugin}};`;
+    window.Capacitor={getPlatform:()=>'android',isNativePlatform:()=>true,isPluginAvailable:()=>true,Plugins:{AppUpdater:updateTestPlugin}};`;
 }
 async function main(){
   fs.mkdirSync(out,{recursive:true});server=await serve(process.cwd());
@@ -45,7 +45,7 @@ async function main(){
     if(fresh){
       await until(()=>evaluate("document.getElementById('startup-intro')?.classList.contains('is-visible')"));
       assert.deepEqual(await evaluate('updateTestChecks'),[],'No update check during the first-run intro');
-      await evaluate("document.getElementById('startup-skip').click()");
+      assert.equal(await evaluate('window.lumenfallHandleBack()'),true,'Back skips the intro without leaving');
     }
     await until(()=>evaluate("typeof resolveUpdateCheck==='function'"));
     const launchChecks=await evaluate('updateTestChecks');
@@ -63,6 +63,7 @@ async function main(){
     }
     await until(()=>evaluate("document.getElementById('app-update-action')?.textContent==='Download & install'&&!document.getElementById('app-update-action').disabled"));
     assert(await evaluate("document.getElementById('app-update-dialog').open && document.activeElement.textContent==='Update required'"),'Confirmed update opens the focused mandatory prompt');
+    assert(await evaluate("window.lumenfallHandleBack() && document.getElementById('app-update-dialog').open"),'Back cannot leave or bypass the update gate');
     await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
     assert(await evaluate("document.getElementById('app-update-dialog').open && (document.getElementById('settings-btn').focus(),document.activeElement!==document.getElementById('settings-btn'))"),'Escape and keyboard focus cannot bypass the prompt');
     await evaluate(`document.documentElement.style.fontSize='${16*scale}px';document.getElementById('app-update-action').scrollIntoView({block:'center'});`);
@@ -88,7 +89,9 @@ async function main(){
     await evaluate("updateTestInfo.available=false;updateTestInfo.ready=false;document.getElementById('app-update-check').click()");
     await until(()=>evaluate("!document.getElementById('app-update-dialog').open && document.querySelector('[data-wisp-card]')!==null"));
     assert(await evaluate("document.getElementById('app-update-home').contains(document.getElementById('app-update-action'))"),'Current release starts normal gameplay and restores Settings controls');
-    records.push({width,height,scale,layout,launchChecks,fresh,progress:true,installerRetry:true,lateCancelPreventsInstaller:true});
+    const navigation=await evaluate('('+require('./android-one-back.cjs')+')()');
+    assert.deepEqual(await evaluate('updateTestErrors'),[],'No errors during Back navigation');
+    records.push({width,height,scale,layout,launchChecks,fresh,navigation,progress:true,installerRetry:true,lateCancelPreventsInstaller:true});
     await send('Target.disposeBrowserContext',{browserContextId:context.browserContextId},null);session=null;
   }
   fs.writeFileSync(path.join(out,'receipt.json'),JSON.stringify({status:'PASS',sourceSha256:require('node:crypto').createHash('sha256').update(fs.readFileSync('index.html')).digest('hex'),browser:version.Browser,nativeBoundary:'test double',records},null,2)+'\n');

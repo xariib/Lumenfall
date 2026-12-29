@@ -28,6 +28,11 @@ try {
   const command=name=>bin ? path.join(bin,name+(process.platform==='win32'?'.exe':'')) : name;
   cp.execFileSync(command('javac'),['-d',temp,'mobile/native/UpdatePolicy.java','tests/tooling/UpdatePolicyTest.java'],{stdio:'inherit'});
   cp.execFileSync(command('java'),['-cp',temp,'com.lumenfall.app.UpdatePolicyTest'],{stdio:'inherit'});
+  // Compile the installed callback against lightweight Android test doubles.
+  const back=fs.readFileSync(path.join(java,'GameBackNavigation.java'),'utf8');
+  fs.writeFileSync(path.join(temp,'GameBackNavigation.java'),back.replace(/^import .*;$/gm,''));
+  cp.execFileSync(command('javac'),['-d',temp,path.join(temp,'GameBackNavigation.java'),'tests/tooling/GameBackNavigationTest.java'],{stdio:'inherit'});
+  cp.execFileSync(command('java'),['-ea','-cp',temp,'com.lumenfall.app.GameBackNavigationTest'],{stdio:'inherit'});
   // Exercise the plugin's actual Calendar arithmetic without the Android runtime.
   const reminders=fs.readFileSync(path.join(java,'JourneyReminders.java'),'utf8');
   const quiet=reminders.match(/static long afterQuiet\([^]*?\n    \}/);

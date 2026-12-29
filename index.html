@@ -11491,7 +11491,7 @@ var TUTORIAL_STEPS = [
   {title:'Return & keep a backup', body:'Offline combat and its automation run for up to 12 hours per absence. Lab research uses the full time away; queued levels continue while Lumen and Shards are available. Offline Lumen and Shard rewards start at 70%; Echoing Rest improves that rate. In Settings, Save Backup lets you copy progress before reinstalling or changing device. Restoring replaces the current save. You can replay this guide without resetting progress.'}
 ];
 
-function showTutorial(onComplete){
+function showTutorial(onComplete,onBack){
   var overlay = document.getElementById('tutorial-overlay');
   var dotsEl = document.getElementById('tut-dots');
   var titleEl = document.getElementById('tut-title');
@@ -11529,6 +11529,11 @@ function showTutorial(onComplete){
   step = 0;
   renderStep();
   openOverlay(overlay,finish);
+  overlayFocus.back=function(){
+    if(step===0){finish();if(onBack)onBack();return;}
+    step--;
+    renderStep();
+  };
 }
 
 function renderBondSummary(){
@@ -11919,21 +11924,34 @@ function closeStudyCatalogue(){
   if(studySlotScroll!==null)document.querySelector('main').scrollTop=studySlotScroll;
   studySlotScroll=null;
 }
-function handleGameBack(){
-  if(overlayFocus && overlayFocus.el.id==='farm-options'){closeFarmOptions();return true;}
-  if(document.getElementById('app-update-dialog').open)return false;
-  if(startupIntroPlaying)return false;
-  if(overlayFocus && overlayFocus.el.id==='adventure-overlay'){trailBack();return true;}
-  if(document.getElementById('settings-overlay').style.display!=='none'){
-    if(settingsView==='home')closeSettings();else showSettingsView('home');
+function handleGameBack(fromEscape){
+  // The update gate and loading screen must never pass Back to Android.
+  if(document.getElementById('app-update-dialog').open || document.hidden || resetInProgress || reloadInProgress)return true;
+  if(startupIntroPlaying){if(startupIntroFinish)startupIntroFinish();return true;}
+  if(resumeFlowBusy || document.documentElement.classList.contains('startup-pending'))return true;
+  if(overlayFocus){
+    if(overlayFocus.el.id==='settings-overlay')backFromSettings();
+    else (overlayFocus.back || overlayFocus.dismiss)();
     return true;
   }
-  if(pendingStudyStart){closeStudyStartConfirmation();return true;}
-  if(expandedStudySpeedSlot>=0 && liveTabVisible('research')){closeStudySpeedMenu();return true;}
-  if(selectedStudySlot>=0 && liveTabVisible('research')){closeStudyCatalogue();return true;}
-  if(!managedWispId || !document.getElementById('tab-spirits').classList.contains('active'))return false;
-  closeWispManagement();
-  return true;
+  if(liveTabVisible('spirits') && managedWispId){closeWispManagement();return true;}
+  if(liveTabVisible('research')){
+    if(pendingStudyStart){closeStudyStartConfirmation();return true;}
+    if(expandedStudySpeedSlot>=0){closeStudySpeedMenu();return true;}
+    if(selectedStudySlot>=0){closeStudyCatalogue();return true;}
+  }
+  // Escape leaves inline keyboard controls in their current tab.
+  if(fromEscape)return false;
+  if(liveTabVisible('research')){returnToSection('forge','nav-forge');return true;}
+  if(liveTabVisible('formation')){returnToSection('spirits','nav-wisp-roster');return true;}
+  if(liveTabVisible('comets')){returnToSection('deeds','nav-deeds-milestones');return true;}
+  if(liveTabVisible('deeds') && backFromLeaderboard && backFromLeaderboard())return true;
+  // Only a known main menu can release this press to the system.
+  return !['battle','spirits','forge','ascend','deeds'].some(liveTabVisible);
+}
+function returnToSection(tab,button){
+  activateTab(tab,true);
+  document.getElementById(button).focus({preventScroll:true});
 }
 function arrangeWispCards(){
   var list=els['spirit-list'],selected=SPIRITS.find(function(sp){return sp.id===managedWispId;});
@@ -13340,6 +13358,12 @@ function showSettingsView(view){
     (isHome ? document.getElementById(previousView==='media' ? 'sound-visuals-btn' : previousView==='backup' ? 'save-backup-btn' : previousView==='history'?'save-history-btn':'encyclopedia-btn') : back).focus();
   }
   if(view==='history'||view==='media')home.parentNode.scrollTop=0;
+}
+function backFromSettings(){
+  if(settingsView==='backup' && pendingSaveRestoreCode!==null)document.getElementById('save-restore-cancel').click();
+  else if(settingsView!=='home')showSettingsView('home');
+  else if(document.getElementById('reset-confirm-row').style.display==='block')document.getElementById('reset-cancel-btn').click();
+  else closeSettings();
 }
 function openSettings(){
   showSettingsView('home');
@@ -18888,11 +18912,14 @@ function trailHome(a,lead,art,tile,count,ready,season,r){
 }
 function trailBack(){
   if(advFight && advFight.phase==='running'){pauseAdventureBattle();return;}
-  if(adventurePage==='home'){closeAdventures();return;}
+  if(wakeCelebration){wakeAction('skip','');return;}
+  if(wakeBook){wakeAction('item','');return;}
+  // Shortcuts such as Deeds → Star journal can open without an Adventures parent.
   var old=trailStack.pop();
-  if(old){adventureForgeWisp=old.wisp;wakeRematch=old.rematch;rrPass=old.pass;}
-  visitAdventure(old?old.page:'home',true);
-  if(old)document.getElementById('adv-content').scrollTop=old.top;
+  if(!old){closeAdventures();return;}
+  adventureForgeWisp=old.wisp;wakeRematch=old.rematch;rrPass=old.pass;
+  visitAdventure(old.page,true);
+  document.getElementById('adv-content').scrollTop=old.top;
 }
 function trailCity(open){
   var towers='';
@@ -20174,7 +20201,7 @@ function refreshAdventures(){
   document.getElementById('adv-balance').textContent=a.sparks+(a.sparks===1?' Spark':' Sparks')+'  ·  '+a.fragments+(a.fragments===1?' Fragment':' Fragments');
   var back=document.getElementById('adv-back'),previous=trailStack[trailStack.length-1];
   back.hidden=p==='home';
-  back.setAttribute('aria-label',advFight && advFight.phase==='running'?'Pause battle':'Back to '+adventureLabels[previous?previous.page:'home']);
+  back.setAttribute('aria-label',advFight && advFight.phase==='running'?'Pause battle':wakeCelebration?'Continue':wakeBook?'Show all recipes':previous?'Back to '+adventureLabels[previous.page]:'Close Adventures');
   box.classList.toggle('realm-still',!!worldState(a).still||!!(a.kingdom&&a.kingdom.saver));
   box.dataset.rate=waking(a).fps;box.dataset.detail=a.kingdom&&a.kingdom.saver?0:waking(a).quality;
   wakeMix();
@@ -20196,7 +20223,6 @@ function visitAdventure(page,returning){
   if(page==='home')trailStack=[];
   else if(!returning && adventurePage && page!==adventurePage){
     trailStack.push({page:adventurePage,top:document.getElementById('adv-content').scrollTop,wisp:adventureForgeWisp,rematch:wakeRematch,pass:rrPass});
-    if(trailStack.length>12)trailStack.shift();
   }
   stopAdventureBattle();
   adventurePage=page;
@@ -20223,7 +20249,7 @@ function openAdventures(lead){
   if(!cometMutationOpen())return;
   if(lead && lead[3])adventureForgeWisp=lead[3];
   visitAdventure(lead?lead[0]:'home');
-  openOverlay(document.getElementById('adventure-overlay'),trailBack,document.getElementById('adventure-btn'));
+  openOverlay(document.getElementById('adventure-overlay'),trailBack,lead && document.activeElement!==document.body?document.activeElement:document.getElementById('adventure-btn'));
 }
 function adventureBadge(){
   var btn=document.getElementById('adventure-btn'),a=state.adventure;
@@ -20397,7 +20423,7 @@ function leaderboardSnapshot(){
   return {score:Math.max(0,previousRift(state.maxDepthEver),state.ascendRewardedDepth||0,clearedProgressionRift()),build:build};
 }
 
-var refreshBoardRank;
+var refreshBoardRank,backFromLeaderboard;
 function setupLeaderboard(){
   var root=document.getElementById('leaderboard');
   if(!root)return;
@@ -20545,6 +20571,17 @@ function setupLeaderboard(){
     view=next;selected='';offset=0;refresh();
   }
   function openProfile(id){selected=id;refresh(true);}
+  backFromLeaderboard=function(){
+    if(!root.open)return false;
+    var removal=el('removal'),keep=el('profile').querySelector('[data-keep-profile]');
+    if(removal.open && !removal.hidden){removal.open=false;removal.querySelector('summary').focus();}
+    else if(keep)keep.click();
+    else if(selected){selected='';refresh(true);}
+    else if(view==='requests')selectView('friends');
+    else if(view==='friends')selectView('all');
+    else {root.open=false;root.querySelector('summary').focus({preventScroll:true});}
+    return true;
+  };
   function renderRows(page){
     var rows=el('rows');rows.textContent='';
     el('caption').textContent=view==='requests'?'Incoming friend requests.':view==='friends'?'Friends, ordered by global rank.':'Ranked by highest Rift cleared.';
@@ -20577,7 +20614,7 @@ function setupLeaderboard(){
     if(p.relation==='self'){
       action(tools,'Leave leaderboard',function(){
         tools.textContent='Leaving removes this profile and its friendships. ';
-        action(tools,'Keep profile',function(){renderProfile(p,false);});
+        action(tools,'Keep profile',function(){renderProfile(p,false);}).setAttribute('data-keep-profile','');
         action(tools,'Leave',leaveBoard);
       });
     }else{
@@ -20799,7 +20836,10 @@ function init(){
   });
   document.getElementById('save-restore-confirm-btn').addEventListener('click', confirmSaveRestore);
   document.getElementById('settings-overlay').addEventListener('click', function(e){ if(e.target===this) closeSettings(); });
-  document.getElementById('howtoplay-btn').addEventListener('click', function(){ closeSettings(); showTutorial(); });
+  document.getElementById('howtoplay-btn').addEventListener('click', function(){
+    closeSettings();
+    showTutorial(null,function(){openSettings();document.getElementById('howtoplay-btn').focus({preventScroll:true});});
+  });
   document.getElementById('reset-btn').addEventListener('click', function(){
     document.getElementById('reset-row').style.display = 'none';
     document.getElementById('reset-confirm-row').style.display = 'block';
@@ -20981,7 +21021,7 @@ function init(){
       if(startupIntroFinish) startupIntroFinish();
       return;
     }
-    if(e.key==='Escape' && !e.defaultPrevented && handleGameBack())e.preventDefault();
+    if(e.key==='Escape' && !e.defaultPrevented && handleGameBack(true))e.preventDefault();
   });
 }
 
