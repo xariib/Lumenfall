@@ -105,4 +105,48 @@ const earned=clone(k());q.load();assert.deepEqual(k(),earned);
 assert.deepEqual(q.accept(q.decode(q.export())).adventure.kingdom,earned);
 const before=q.get().ascendCount;q.ascend(false);assert.equal(q.get().ascendCount,before+1);
 assert.deepEqual(k(),earned);
+// Capture the original Rift presenter before the simulation harness stubs it.
+// Only DOM, motion query and audio playback are fakes.
+function motionBoot(mode){
+  const {q}=app(source.replace(marker,'var combatView=emitCombatVfx;'+marker+`
+    var clips=[], enemy={moves:0,animate:function(){this.moves++;}};
+    var Audio=function(path){this.play=function(){clips.push(path);};this.pause=function(){};};
+    var card={setAttribute:function(key,value){this[key]=value;}};
+    document.getElementById=function(){return {classList:{contains:function(){return true;}}};};
+    document.querySelector=function(){return card;};
+    els['enemy-stage']={closest:function(){throw Error('Unexpected combat layout read');}};
+    window.matchMedia=function(){return {matches:${mode==='os'}};};
+    window.qa.feedback={clips:clips,enemy:enemy,card:card,paint:lkPaint,motion:lkMotion,
+      cast:function(){rrStarted=true;combatView('support','#fff','tide');},
+      setup:function(){ensureAdventureDate();adventurePage='range';},
+      option:setGameOption,mute:function(){gameMuted=true;}};
+  `));
+  const ui=q.feedback;
+  assert.equal(!!ui.motion(),mode!=='os','fresh Rift before Adventures');
+  ui.setup();
+  if(mode==='low')assert(ui.option('quality',0));
+  if(mode==='still'||mode==='saver')assert(ui.option(mode,1));
+  return ui;
+}
+for(const mode of ['os','low','still','saver','normal']){
+  const ui=motionBoot(mode),silentMotion=mode!=='normal';
+  assert.equal(!!ui.motion(),!silentMotion);
+  if(silentMotion){
+    ui.cast();
+    assert(+ui.card['data-cast-until']>0);
+    assert.equal(ui.clips.length,1,'Rift support still audible');
+  }
+  const field=()=>({querySelector:()=>ui.enemy,getAttribute(key){return this[key];},setAttribute(key,v){this[key]=v;}});
+  const node=field(),fight=Object.seal({windows:0,next:10,elapsed:6,limit:60,boss:1});
+  ui.paint(node,fight);
+  assert.equal(node['data-warn'],'yes','four-second warning with '+mode);
+  fight.windows=1;fight.elapsed=10;fight.next=22;
+  ui.paint(node,fight);ui.paint(node,fight);ui.paint(field(),fight);
+  assert.equal(node['data-warn'],'no');
+  assert.equal(node['data-round'],'1');
+  assert.equal(ui.clips.filter(c=>c.endsWith('cast6.mp3')).length,1,'one phase cue across resume');
+  assert.equal(ui.enemy.moves,silentMotion?0:1);
+  ui.mute();fight.windows++;ui.paint(node,fight);
+  assert.equal(ui.clips.filter(c=>c.endsWith('cast6.mp3')).length,1,'device mute wins');
+}
 console.log('PASS five kingdoms, both branches, weekly finale, companions, drills, records, reminders and saves · guardian times ms',ms);

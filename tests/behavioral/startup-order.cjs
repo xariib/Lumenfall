@@ -65,6 +65,14 @@ for(const thrown of [false,true]){
  eq(a.events.filter(Array.isArray),[['return',{elapsedSec:120,earned:50,shardEarned:6,sigilsEarned:0,motesEarned:4,ascends:0,completedStudies:['A','B'],closedStudies:[],retreated:true,endDepth:19,pushDepth:20},false]],'return shows both committed windows once');
 }
 {
+ const a=app(false,true);
+ const part={elapsedSec:60,effectiveSec:60,kills:5,bossKills:1,studyMotesSpent:4,retreated:true,endDepth:9,pushDepth:10,completedStudies:[],closedStudies:[]};
+ a.beginReturn(false);a.offlineDone({...part},null);
+ a.clock+=10000;a.document.hidden=false;a.visibility();
+ a.offlineDone({...part,retreated:false,endDepth:11,pushDepth:11},null);
+ eq(a.events.filter(Array.isArray),[['return',{...part,elapsedSec:120,effectiveSec:120,kills:10,bossKills:2,studyMotesSpent:8,endDepth:11,pushDepth:11},false]],'retained recap sums combat and Lab spend and follows resumed Push');
+}
+{
  const a=app(false,true);a.beginReturn(false);a.offlineDone(null,null);
  eq(a.events.includes('render'),false,'hidden recent start defers the initial render');
  a.clock+=500;a.document.hidden=false;a.visibility();

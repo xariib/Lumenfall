@@ -9,6 +9,13 @@ q.set(q.fresh());const before=clone(q.get());let checks=0;
 function ok(v,m){checks++;assert(v,m);}
 const short={elapsedSec:17,earned:558.6,shardEarned:106.4,sigilsEarned:0,motesEarned:0,ascends:0,completedStudies:[],closedStudies:[]};
 const shortHtml=q.endless.message(short);
+ok(!shortHtml.includes('homecoming'),'quick visits stay compact');
+const stalled={...short,earned:0,shardEarned:0,studyMotesSpent:0};
+ok(!q.endless.meaningful(stalled),'no empty recap');
+ok(q.endless.meaningful({...stalled,studyMotesSpent:4}),'paid renewal alone opens a receipt');
+const longHtml=q.endless.message({...short,elapsedSec:86400,effectiveSec:43200,kills:32,bossKills:1,studyMotesSpent:8});
+ok(longHtml.includes('homecoming.webp')&&longHtml.includes('24h 0m · 12h 0m of combat'),'separate combat and wall time');
+ok(longHtml.includes('32 enemies defeated · 1 boss<')&&longHtml.includes('Lab speed boosts used 8 Motes'),'total includes boss, gross earnings distinguished from purchases');
 ok(shortHtml.includes('Away for 17s'),'actual time away');
 ok(shortHtml.includes('<dt>Lumen</dt><dd>+558.6</dd>')&&shortHtml.includes('<dt>Shards</dt><dd>+106.4</dd>'),'separate exact resource rows');
 ok(!shortHtml.includes('<details')&&!shortHtml.includes('Sigils')&&!shortHtml.includes('Motes')&&!shortHtml.includes('Auto Ascend'),'omit absent results');

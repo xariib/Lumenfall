@@ -7,6 +7,7 @@ const source=fs.readFileSync(require.resolve('../../index.html'),'utf8');
 const marker="if(document.readyState==='loading'){";
 const engine=app(source.replace(marker,marker+`
   window.qa.review={
+    dom:document, guide:TUTORIAL_STEPS, badge:adventureBadge, swap:advSwapSquad,
     init:ensureAdventureDate, prep:advPreparation, deploy:advDeploy, finish:advFinishFight, cast:advCast,
     tick:advAdvance, score:advFightScore, valid:advTeamsReady, saveTeam:(f,id)=>{advFight=f;worldAction('realm-team',id);advFight=null;},
     realm:worldWrite, setup:advFightSetup, kit:worldCanLoad, page:adventureHome, hint:lkGroup, link:advLinkCue, next:advFirstForm,
@@ -34,6 +35,42 @@ function check(name,run){
 check('intro hides after focus transfer',()=>{
   const src=source.slice(source.indexOf('function playStartupIntro'),source.indexOf('function hasMeaningfulOfflineProgress'));
   assert(src.indexOf('closeOverlay(intro)')>=0 && src.indexOf("intro.setAttribute('aria-hidden','true')")>src.indexOf('closeOverlay(intro)'));
+});
+check('guide announces steps and connects the first fight and quest to their rewards',()=>{
+  const intro=j.guide.slice(0,3).map(s=>s.body).join(' ');
+  assert.match(intro,/Adventures.*Daily Boss.*3 Sparks.*evolution/);
+  assert.match(intro,/Deeds.*Daily Quest.*Star journal/);
+  const modal=source.slice(source.indexOf('id="tutorial-overlay"'),source.indexOf('id="tut-next"'));
+  assert.match(modal,/aria-live="polite" aria-atomic="true"[\s\S]*id="tut-step"[\s\S]*id="tut-title"[\s\S]*id="tut-body"/);
+});
+check('a ready journey does not announce a defeated Daily Boss',()=>{
+  const a=data(),lookup=j.dom.getElementById;
+  j.realm(a).floor=0;a.dailyWin=true;a.kingdom={found:1,day:a.dailyDay};
+  let label,ready;
+  const btn={setAttribute(k,v){if(k==='aria-label')label=v;},classList:{toggle(k,v){ready=v;}}};
+  try{
+    j.dom.getElementById=id=>id==='adventure-btn'?btn:lookup(id);
+    j.badge();assert.equal(ready,false);assert.equal(label,'Adventures');
+    a.forms.ember=1;
+    j.badge();assert.equal(ready,true);assert.equal(label,'Adventures, My journey ready');
+    a.forms.ember=0;a.dailyWin=false;
+    j.badge();assert.equal(label,'Adventures, daily boss available');
+  }finally{j.dom.getElementById=lookup;}
+});
+check('squad swap keeps the focused cast position without stealing outside focus',()=>{
+  const f=fight('weekly',['ember','void','thorn']);
+  f.rule=3;f.teams[1]=['tide','stone'];f.team=1;j.deploy(f);
+  const old=[{},{},{}],outside={},active=j.dom.activeElement;
+  const next=f.units.map(()=>({focus(options){assert(options.preventScroll);j.dom.activeElement=this;}}));
+  try{
+    for(const [from,to] of [[old[0],next[0]],[old[2],next[1]],[outside,outside]]){
+      j.dom.activeElement=from;
+      const el={buttons:old,querySelectorAll(){return this.buttons;},setAttribute(){},
+        set innerHTML(html){assert.match(html,/fight-cast/);this.buttons=next;}};
+      j.swap(el,f);
+      assert.equal(j.dom.activeElement,to);
+    }
+  }finally{j.dom.activeElement=active;}
 });
 for(const mode of ['dummy','crown','range','daily','world']){
   check(mode+' saves both squads and selects A after reload',()=>{

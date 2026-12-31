@@ -4,9 +4,15 @@ Open **Adventures** in the top bar. The Rift continues while you play. Your firs
 
 ## Returning to the game
 
+After an hour away, a painted sunrise marks your return. Compare time away with time in combat when you exceed the 12-hour combat limit. Your receipt includes enemies defeated, bosses and any Motes used for Lab speed boosts. Lab research can continue beyond 12 hours while resources last. Continue plays a short harp cue if effects are enabled.
+
 The welcome screen offers a shortcut to a waiting reward, an affordable upgrade or a challenge. If there is a daily login reward, the shortcut appears on that card. The compass lights up for a new daily encounter or an expedition waiting to be collected.
 
 ### Plan your next visit
+
+In Settings → How to Play, steps 2 and 3 explain the first evolution and the Star journal. Claim a Daily Quest in Deeds to earn the day's star. Saved stars wait for you. Form 2 evolves a Wisp. Form 3 awakens its additional ability.
+
+Before a fight, fill the squad and open **Compare & save squads**. The signed differences compare each saved squad with your selection. Passive damage per second and the sum of one base cast per Wisp include gear sets. The live Hold and Cast hints also account for the opening and Wisp traits. A gold line warns of a phase change. The text remains visible with motion and sound off.
 
 Open **Goals & rewards** and choose a Wisp form or an unlocked artifact recipe. Tap **Pin as goal**. The compass screen and welcome summary show what you have, what you need and how to get there. With 5 of 8 Sparks for Infernal Ember, a crew carrying 6 Sparks home in six hours makes that evolution possible tonight. Collect its reward and choose Evolve. Purchases and light changes remain manual.
 

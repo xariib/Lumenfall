@@ -685,7 +685,9 @@
   @keyframes skipIn{to{opacity:1;}}
 
   /* ---------- Tutorial ---------- */
-  .tut-dots{display:flex;gap:6px;justify-content:center;margin-bottom:14px;}
+  .tut-dots{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;}
+  #tutorial-overlay div.tut-dots{margin-bottom:14px;}
+  #tut-step{font-size:.875rem;color:var(--lumen);margin-right:6px;}
   .tut-dot{width:6px;height:6px;border-radius:50%;background:var(--line);}
   .tut-dot.on{background:var(--lumen);}
   .tut-icon{width:44px;height:44px;margin:0 auto 14px;border-radius:12px;}
@@ -1429,6 +1431,8 @@
     --milestone-accent:var(--prism);
     position:absolute;z-index:20;left:50%;top:46%;transform:translate(-50%,-50%);
     width:min(86%,310px);padding:10px 13px;border-radius:13px;text-align:center;
+    background:var(--bg-elev);
+    border:1px solid var(--milestone-accent);
     background:linear-gradient(145deg,color-mix(in srgb,var(--bg-elev) 92%,transparent),color-mix(in srgb,var(--milestone-accent) 10%,var(--bg-elev)));
     border:1px solid color-mix(in srgb,var(--milestone-accent) 46%,var(--line));
     box-shadow:0 16px 45px -22px rgba(0,0,0,.72),0 0 30px -16px var(--milestone-accent),var(--inner-highlight);
@@ -2231,7 +2235,9 @@
   #welcome-overlay .modal{display:flex;flex-direction:column;box-sizing:border-box;max-height:calc(100vh - var(--safe-top) - var(--safe-bottom) - 48px);max-height:calc(100dvh - var(--safe-top) - var(--safe-bottom) - 48px);overflow:hidden;}
   #welcome-title,#welcome-claim{flex-shrink:0;}
   #welcome-text{min-height:0;overflow-y:auto;text-align:left;overflow-wrap:break-word;font-size:.875rem;line-height:1.5;}
-  #welcome-text .welcome-away{text-align:center;color:var(--ink-dim);margin:0 0 16px;font-size:.875rem;}
+  #welcome-text .welcome-away{text-align:center;color:var(--ink-dim);margin:0 0 12px;font-size:.875rem;}
+  .welcome-dawn{display:block;width:100%;height:9vh;max-height:84px;object-fit:cover;border-radius:10px;margin-bottom:10px;}
+  #welcome-text .welcome-hunt{margin:0 0 12px;text-align:center;color:var(--ink);font-weight:700;}
   .welcome-rewards{margin:0 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);}
   .welcome-reward{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;column-gap:12px;}
   .welcome-reward + .welcome-reward{margin-top:6px;}
@@ -2979,6 +2985,10 @@
 .rr-sky .rr-starscape{stroke-dasharray:2 4}
 #tab-battle .stage[data-zone-theme="3"] .rr-sky:before{background:repeating-radial-gradient(ellipse at 32% 120%,transparent 0,transparent 26px,currentColor 28px,transparent 29px);opacity:.28}
 .stage[data-sky="still"] .rr-sky{display:none}
+.stage[data-sky="still"] .combat-vfx,.stage[data-sky="still"] .float-num{display:none}
+#tab-battle .stage[data-sky="still"],.stage[data-sky="still"] *,.stage[data-sky="still"] *:before,.stage[data-sky="still"] *:after{
+  animation:none!important;transition:none!important
+}
 @keyframes rr-drift{0%{transform:translate(-3%,9%)}100%{transform:translate(3%,-6%)}}
 @keyframes rr-breeze{from{transform:translateY(-3%);opacity:.54}to{transform:translateY(4%);opacity:1}}
 @keyframes rr-wheel{from{transform:rotate(177deg) translateX(4%)}to{transform:rotate(189deg) translateX(-6%)}}
@@ -3034,7 +3044,8 @@
 @media(max-width:365px){#adv-content{padding:9px}.adv-card{padding:10px}.adv-grid{grid-gap:7px}.adv-tile span{padding-left:7px;padding-right:4px}.adv-tile strong{font-size:13px}.adv-tile small{font-size:11px}#adv-heading{font-size:16px}.adv-member .adv-portrait{width:39px;height:39px}}
 @media(max-height:500px){.adv-head{padding:3px 10px}#adv-heading{font-size:14px}#adv-balance{font-size:12px;margin-top:0}#adv-window{max-width:730px}#adv-content{padding:6px 8px}.adv-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .af-head{display:flex;align-items:center;margin-bottom:8px}
-.af-head svg{width:72px;height:72px;flex-shrink:0;margin-right:10px;--creature-color:#bf97ff;--creature-rim:#d6b7ff;--creature-eye:#ffddb4;background:radial-gradient(closest-side,rgba(191,151,255,.32),transparent)}
+.af-head svg,.aw-enemy{--creature-color:#bf97ff;--creature-rim:#d6b7ff;--creature-eye:#ffddb4}
+.af-head svg{width:72px;height:72px;flex-shrink:0;margin-right:10px;background:radial-gradient(closest-side,rgba(191,151,255,.32),transparent)}
 .af-picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));grid-gap:6px;margin:8px 0 12px}
 .af-picks button,#af-units button{border:1px solid var(--line);border-radius:11px;color:var(--ink);background:rgba(6,13,35,.6);padding:7px;line-height:1.35;min-width:0;cursor:pointer;touch-action:manipulation}
 .af-picks button{display:flex;align-items:center;flex-direction:column;font-size:12px}
@@ -3281,6 +3292,7 @@
   .af-live .af-head{margin-bottom:4px}
   .af-live .af-head svg,#adv-content .af-live .af-head .aw-foe{width:40px;height:40px}
   #adv-content .af-live #aw-field{height:68px}
+  .af-live .aw-fight-art{width:60px;height:60px;top:3px}
   .af-live .realm-timeline{margin-top:3px}
   .af-live #af-units{display:flex;align-items:stretch;margin:6px -2px;flex-wrap:wrap}
   #af-units>strong{width:100%;margin-bottom:4px}
@@ -3307,7 +3319,11 @@
 .lk-ascent{height:94px}.lk-whisper{font-size:12px;margin-top:9px;color:#ffe0a1}
 .lk-medal{display:inline-block;font-size:28px;vertical-align:middle;line-height:32px;text-shadow:0 2px 5px #000;margin-right:10px}
 .lk-finish .lk-medal{margin:0;font-size:54px;border:2px solid #f9d896;background:#0d132ade;border-radius:50%;width:78px;text-align:center;line-height:74px}
-#aw-field[data-warn=yes]:after{content:"";position:absolute;right:4%;bottom:2px;width:32%;border-bottom:3px solid #ffcd80}
+#aw-field:after{content:"";position:absolute;right:4%;bottom:2px;width:32%;box-shadow:0 1px 3px #090e23}
+#aw-field[data-warn=yes]:after{border-bottom:3px solid #ffcd80}
+#aw-field[data-stance=heal]:after{border-bottom:3px solid #90e7ba}
+#aw-field[data-stance=shield]:after{border-bottom:4px double #b8dfff}
+#aw-field[data-stance=open]:after{border-bottom:3px dashed #ffdf97}
 #aw-field[data-round="2"] .aw-enemy,#aw-field[data-round="3"] .aw-enemy,#aw-field[data-round="4"] .aw-enemy{filter:hue-rotate(35deg) saturate(1.45) drop-shadow(0 3px 3px #000)}
 #aw-field[data-round="4"] .aw-enemy{transform:scale(1.11)}
 #adventure-btn.lk-favorite>svg{display:none}
@@ -4366,10 +4382,12 @@
   </div>
 </div>
 <div class="overlay" id="tutorial-overlay" style="display:none;">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tut-title" tabindex="-1">
-    <div class="tut-dots" id="tut-dots"></div>
-    <h2 id="tut-title">How to Play</h2>
-    <p id="tut-body"></p>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tut-title" aria-describedby="tut-step tut-body" tabindex="-1">
+    <div aria-live="polite" aria-atomic="true">
+      <div class="tut-dots"><span id="tut-step"></span><span class="tut-dots" id="tut-dots" aria-hidden="true"></span></div>
+      <h2 id="tut-title">How to Play</h2>
+      <p id="tut-body"></p>
+    </div>
     <button class="primary-btn" id="tut-next">Next</button>
     <button class="ghost-btn" id="tut-skip">Skip tutorial</button>
   </div>
@@ -9185,7 +9203,7 @@ function emitCombatVfx(type,color,wispId){
     var card=document.querySelector('[data-rift-wisp="'+wispId+'"]');
     if(card && type!=='shot') card.setAttribute('data-cast-until',String(simulationWorkNow()+650));
   }
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if(!lkMotion()) return;
   var arena=stageEl.closest('.battle-row');
   // Bound decoration count; effects never create damage or alter ability timing.
   if(arena.querySelectorAll('.combat-vfx').length>=12) return;
@@ -9216,14 +9234,16 @@ function emitCombatVfx(type,color,wispId){
 // Sample the continuous passive-damage stream; this creates no damage event.
 var passiveFxAt=-Infinity,passiveFxIndex=0;
 function presentPassiveWispAttack(){
-  if(document.hidden || overlayFocus || !els['enemy-stage'] || !document.getElementById('tab-battle').classList.contains('active') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var now=simulationWorkNow();if(now-passiveFxAt<350)return;
+  if(document.hidden || overlayFocus || !els['enemy-stage'] || !document.getElementById('tab-battle').classList.contains('active')) return;
+  var now=simulationWorkNow();
+  if(now-passiveFxAt<(waking(state.adventure).fps===30?700:350) || !lkMotion())return;
   var ids=poweredActiveIds();if(!ids.length)return;
   var id=ids[passiveFxIndex%ids.length],sp=SPIRITS.find(function(x){return x.id===id;});
   passiveFxAt=now;passiveFxIndex=(passiveFxIndex+1)%ids.length;
   emitCombatVfx('shot',sp.color,id);
 }
 function flashBattleStage(kind){
+  if(!lkMotion())return;
   var stage = document.querySelector('#tab-battle .stage');
   if(!stage) return;
   var cls = 'impact-'+kind;
@@ -9527,8 +9547,10 @@ function doTap(stageEl){
   forgeTapCharge();
   spawnFloatNum(dmg ? formatNum(dmg) : 'Immune', stageEl,'damage');
   emitCombatVfx('tap',riftZoneFor(state.depth).accent);
-  stageEl.classList.add('hit');
-  setTimeout(function(){ stageEl.classList.remove('hit'); }, 90);
+  if(lkMotion()){
+    stageEl.classList.add('hit');
+    setTimeout(function(){ stageEl.classList.remove('hit'); }, 90);
+  }
   dealDamage(dmg);
   updateBattleFast();
   renderDaily();
@@ -11466,6 +11488,7 @@ function updateBattleFast(live){
 
 
 function spawnFloatNum(text, stageEl, tone){
+  if(!lkMotion())return;
   var span = document.createElement('span');
   span.className = 'float-num'+(tone ? ' float-'+tone : '');
   span.textContent = text;
@@ -11484,6 +11507,8 @@ function showToast(msg){
 
 var TUTORIAL_STEPS = [
   {title:'Fight & recruit', body:'Ember starts fighting for you. Tap the enemy for extra Guardian damage. In Wisps, spend Lumen to Recruit new Wisps or Empower their levels as you reach their Rift unlocks. Active Wisps use their abilities automatically.'},
+  {title:'Earn your first evolution', body:'Open Adventures in the top bar and find the Daily Boss under Today. Your first win earns 3 Sparks. Spend them on a Wisp evolution for Adventure battles. Your Rift keeps running.'},
+  {title:'Light your first star', body:'In Deeds, choose Claim on a completed Daily Quest. Your first claim each day earns a star. Open the Star journal below the quests to light it. Seven stars complete a constellation. Saved stars stay with you if you miss a day.'},
   {title:'Choose your Formation', body:'Only recruited Active Wisps fight. Choose pairs to activate Formation Bonds, and save separate Push, Farm and Boss lineups. If a boss stops you, switch Rift to Farm for resources; Push returns you to your saved Rift.'},
   {title:'Upgrade your Wisps', body:'Rarity Up costs Lumen and Shards and requires the shown Wisp level. Upgrade Ability increases burst damage. Upgrade Shards, Upgrade Lumen and Upgrade Motes increase those currency rewards. These permanent upgrades are called Modules. At Mythic Rarity, Sigils buy that Wisp’s Ultimate. These upgrades stay after Ascend.'},
   {title:'Use Forge & Lab', body:'Workshop contains Rift Forge for immediate upgrades and Research Lab for timed projects. Lab bonuses apply when a level completes. Queue ON permits automatic spending when affordable. Choose Lab speed and 8, 12 or 24 hours, then activate the boost for its shown Mote price. One payment covers that Lab slot across projects and levels until the timer expires, including while offline.'},
@@ -11505,6 +11530,7 @@ function showTutorial(onComplete,onBack){
 
   function renderStep(){
     var s = TUTORIAL_STEPS[step];
+    document.getElementById('tut-step').textContent='Step '+(step+1)+' of '+TUTORIAL_STEPS.length;
     titleEl.textContent = s.title;
     bodyEl.textContent = s.body;
     dots.forEach(function(d,i){ d.classList.toggle('on', i===step); });
@@ -15996,8 +16022,7 @@ function presentLiveRiftResult(before,sim){
   }
   if(!milestone && !sim.bossKills) return;
   liveRiftFeedbackAt = now;
-  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(sim.bossKills && !reduced){
+  if(sim.bossKills){
     emitCombatVfx('boss-death','#ef5b6b');
     flashBattleStage('victory');
   }
@@ -16385,7 +16410,7 @@ function* offlineProgressSteps(now,lastSeen,elapsedSec,effectiveSec,processingSt
     var processing = yield* advanceAuthoritativeTime((completedMs-processedMs)/1000,{
       kind:'live',visual:false,clockStartMs:now+processedMs,resumable:true
     });
-    ['lumenGained','shardGained','sigilsGained','motesGained','studySpeedPurchases','studyMotesSpent','ascends','kills','iterations','fastForwardedKills'].forEach(function(key){
+    ['lumenGained','shardGained','sigilsGained','motesGained','studySpeedPurchases','studyMotesSpent','ascends','kills','bossKills','iterations','fastForwardedKills'].forEach(function(key){
       sim[key]=Amount.add(sim[key],processing[key]);
     });
     sim.completedStudies = sim.completedStudies.concat(processing.completedStudies);
@@ -16572,10 +16597,17 @@ function playStartupIntro(done){
 }
 
 function hasMeaningfulOfflineProgress(offline){
-  return !!(offline && (offline.earned>1 || offline.completedStudies.length || offline.closedStudies.length || offline.ascends>0 || offline.shardEarned>1 || offline.sigilsEarned>0 || offline.motesEarned>0));
+  return !!(offline && (offline.earned>1 || offline.completedStudies.length || offline.closedStudies.length || offline.ascends>0 || offline.shardEarned>1 || offline.sigilsEarned>0 || offline.motesEarned>0 || offline.studyMotesSpent>0));
 }
 function offlineReturnMessage(offline){
-  var html = '<p class="welcome-away">Away for ' + fmtDuration(offline.elapsedSec) + '</p>';
+  var html = offline.elapsedSec>=3600?'<img class="welcome-dawn" src="branding/art/homecoming.webp" alt="">':'';
+  html += '<p class="welcome-away">Away for ' + fmtDuration(offline.elapsedSec);
+  if(offline.effectiveSec<offline.elapsedSec)html+=' · '+fmtDuration(offline.effectiveSec)+' of combat';
+  html+='</p>';
+  if(offline.kills>0){
+    html+='<p class="welcome-hunt">'+formatNum(offline.kills)+(offline.kills===1?' enemy':' enemies')+' defeated'+
+      (offline.bossKills?' · '+formatNum(offline.bossKills)+(offline.bossKills===1?' boss':' bosses'):'')+'</p>';
+  }
   html += '<dl class="welcome-rewards" aria-label="Resources gathered">';
   function reward(label,value){
     html += '<div class="welcome-reward"><dt>' + label + '</dt><dd>+' + formatNum(value) + '</dd></div>';
@@ -16585,6 +16617,7 @@ function offlineReturnMessage(offline){
   if(offline.sigilsEarned>0) reward('Sigils',offline.sigilsEarned);
   if(offline.motesEarned>0) reward('Motes',offline.motesEarned);
   html += '</dl>';
+  if(offline.studyMotesSpent>0)html+='<p>Lab speed boosts used '+formatNum(offline.studyMotesSpent)+(offline.studyMotesSpent===1?' Mote':' Motes')+'. Rewards above show earnings before spending.</p>';
   if(offline.ascends>0 || offline.retreated){
     html += '<ul class="welcome-progress">';
     if(offline.ascends>0) html += '<li>Auto Ascend: ' + (Amount.wide(offline.ascends)?formatNum(offline.ascends):offline.ascends) + ' time' + (offline.ascends===1?'':'s') + '</li>';
@@ -16642,10 +16675,11 @@ function showReturnFlow(offline,dailyWasRolled){
     if(pendingDailyReward || adventureBattleActive()){
       Array.from(welcomeText.querySelectorAll('[data-return]')).forEach(function(button){button.disabled=true;});
     }
-    document.getElementById('welcome-claim').onclick = function(){
+    document.getElementById('welcome-claim').onclick = function(event){
       closeOverlay(welcomeOverlay);
       renderAll();
       maybeShowDaily();
+      if(event && event.isTrusted && offline.elapsedSec>=3600)wakeSound('homecoming',true);
     };
     var nextAdventure=document.getElementById('welcome-adventure');
     if(nextAdventure)nextAdventure.hidden=!!pendingDailyReward||!!(state.adventure&&rrPins(state.adventure).length);
@@ -17617,13 +17651,19 @@ function worldCanLoad(f,team){
     return team.indexOf(id)===i && !!advSpirit(f,id);
   });
 }
-function worldLineup(f,team){
-  var units=team.map(function(id){return advUnit(f,id);});
-  var passive=units.reduce(function(n,u){return n+u.dps;},0),burst=units.reduce(function(n,u){return n+u.hit;},0);
+function advSquadSummary(squad,current){
+  function delta(n,places){
+    var value=Number(n.toFixed(places));
+    return value?' ('+(value>0?'+':'')+value+')':'';
+  }
+  var dps=squad.dps.toFixed(1),casts=Math.round(squad.casts);
+  return dps+' passive DPS'+(current?delta(dps-current.dps.toFixed(1),1):'')+
+    ' · '+casts+' base cast total'+(current?delta(casts-Math.round(current.casts),0):'')+
+    (squad.set?' · '+squad.set:'');
+}
+function worldLineup(f,team,squad,current){
   var combo=worldPairs.find(function(p){return team.includes(p[0])&&team.includes(p[1]);});
-  var set=worldSet(team);
-  return team.map(function(id){return advSpirit(f,id).shortName;}).join(' · ')+'<br>'+passive.toFixed(1)+' base DPS · '+Math.round(burst)+' base cast total'+
-    (set?' · '+set:'')+(combo?' · '+combo[2]:'');
+  return team.map(function(id){return advSpirit(f,id).shortName;}).join(' · ')+'<br>'+advSquadSummary(squad,current)+(combo?' · '+combo[2]:'');
 }
 function worldSet(ids){
   var a=state.adventure,items=ids.map(function(id){return (a.equipped||{})[id];});
@@ -17634,12 +17674,12 @@ function worldSet(ids){
 }
 function worldTeams(f){
   if(f.rule===3)return '';
-  var r=worldState(state.adventure);
-  return '<details class="adv-card" '+(f.compare?'open':'')+'><summary>Compare & save squads</summary><p>Squad A starts against this enemy next time.</p><p>'+
-    worldLineup(f,f.teams[0])+'</p>'+['A','B'].map(function(slot){
+  var r=worldState(state.adventure),current=advTeamsReady(f)?advSquad(f,f.teams[0]):null;
+  return '<details class="adv-card" '+(f.compare?'open':'')+'><summary>Compare & save squads</summary><p>Squad A starts against this enemy next time. Cast totals count one hit per Wisp with gear sets, before battle effects.</p>'+
+    (current?'<p><b>Selected</b> · '+worldLineup(f,f.teams[0],current)+'</p><p class="adv-note">Numbers in brackets show changes from your selection.</p>':'<p>Fill every slot to compare.</p>')+['A','B'].map(function(slot){
       var ids=r.teams[f.key+slot],valid=worldCanLoad(f,ids);
-      return '<div class="adv-row">'+advButton('realm-team',slot,(ids?'Replace ':'Save ')+slot,'',advTeamsReady(f)?'':'disabled')+
-        advButton('realm-load',slot,'Use '+slot,'',valid?'':'disabled')+'</div><p>'+(valid?worldLineup(f,ids):ids?'Different squad size or roster':'Empty')+'</p>';
+      return '<div class="adv-row">'+advButton('realm-team',slot,(ids?'Replace ':'Save ')+slot,'',current?'':'disabled')+
+        advButton('realm-load',slot,'Use '+slot,'',valid?'':'disabled')+'</div><p>'+(valid?worldLineup(f,ids,advSquad(f,ids),current):ids?'Different squad size or roster':'Empty')+'</p>';
     }).join('')+'</details>';
 }
 function worldEncounter(f,level){
@@ -17850,7 +17890,6 @@ function worldReturn(offline){
     if(Amount.gt(now.rift,before.rift))lines.push(historyStatChange('Highest Rift',before.rift,now.rift));
     if(Amount.gt(now.dps,before.dps))lines.push(historyStatChange('Base DPS',before.dps,now.dps));
   }
-  if(offline.bossKills)lines.push(formatNum(offline.bossKills)+' bosses defeated');
   if(skyPending(a))lines.push('Star journal · '+adventureCount(skyPending(a),'star')+' waiting');
   if(a.kingdom&&lkReady(a.kingdom))lines.push('New visitor · '+lkMeet[a.kingdom.found%7][0]);
   if(r.near)lines.push('Abyss '+(r.floor+1)+' · '+r.near+'% HP left last time');
@@ -17957,14 +17996,14 @@ function rrCue(type,id){
 }
 function rrSky(stage,boss){
   if(!stage)return;
-  var a=state.adventure,w=waking(a),motion=!!w.quality && !(a && (worldState(a).still||a.kingdom&&a.kingdom.saver)) && !document.hidden && !overlayFocus;
+  var w=waking(state.adventure),motion=!overlayFocus && lkMotion();
   var mode=motion?(w.fps===30?'slow':'full'):'still';
   setLiveAttribute(stage,'data-sky',mode);
   trailScene(stage,motion);
   var key=boss?String(state.depth):'';
   if(stage._arrival!==key && (!key || motion)){
     stage._arrival=key;
-    if(boss && motion && stage.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    if(boss && motion && stage.animate){
       var ring=stage.querySelector('.rr-gate>g');
       if(ring && ring.animate)ring.animate([{opacity:0,transform:'scale(.42) rotate(-35deg)'},{opacity:.83,offset:.46},{opacity:0,transform:'scale(1.22) rotate(25deg)'}],{duration:1250,easing:'ease-out'});
     }
@@ -18384,21 +18423,28 @@ function lkPortrait(a,btn){
   var key=[id,a.forms[id],a.kingdom.bonds[id].wear,worldState(a).skin,waking(a).frame,a.equipped[id],a.trail&&a.trail.worn].join('/');
   if(icon.dataset.id!==key){icon.innerHTML=adventurePortrait(id);icon.dataset.id=key;}
 }
+var motionPreference;
 function lkMotion(){
   var a=state.adventure;
-  return !document.hidden&&!(a&&a.kingdom&&a.kingdom.saver)&&!worldState(a).still&&waking(a).quality&&
-    !(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if(document.hidden||!waking(a).quality||a&&(worldState(a).still||a.kingdom&&a.kingdom.saver))return false;
+  // The same live query follows OS changes without allocating one per combat frame.
+  if(!motionPreference && window.matchMedia)motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
+  return !(motionPreference&&motionPreference.matches);
 }
+var lastPhaseCue=new WeakMap();
 function lkPaint(field,f){
   var enemy=field.querySelector('.aw-enemy,.aw-fight-art');
-  if(!enemy||!lkMotion())return;
-  if(field.dataset.round!==String(f.windows)){
-    field.dataset.round=f.windows;
-    if(f.windows&&enemy.animate)enemy.animate([{transform:'scale(1)'},{transform:'translateX(-22%) scale(1.14)'},{transform:'scale(1)'}],{duration:540});
-    if(f.windows)wakeSound(f.boss===1?6:f.boss===2?5:2);
+  if(!enemy)return;
+  // A paused battle can rebuild its DOM. Cue each phase once per fight.
+  var entered=f.windows && lastPhaseCue.get(f)!==f.windows;
+  if(entered){
+    lastPhaseCue.set(f,f.windows);
+    wakeSound(f.boss===1?6:f.boss===2?5:2);
   }
-  setLiveAttribute(field,'data-warn',f.next-f.elapsed<=2&&f.next<f.limit?'yes':'no');
+  setLiveAttribute(field,'data-warn',skyCue(f)==='warn'?'yes':'no');
   setLiveAttribute(field,'data-round',f.windows);
+  if(!lkMotion())return;
+  if(entered&&enemy.animate)enemy.animate([{transform:'scale(1)'},{transform:'translateX(-22%) scale(1.14)'},{transform:'scale(1)'}],{duration:540});
   if(f.shot){
     field.setAttribute('data-strike',f.shot.id);
     field.style.setProperty('--lk-tone',wakeTints[wakeIds.indexOf(f.shot.id)]);
@@ -19220,7 +19266,7 @@ function wakeSound(i,rift){
   var value=waking(state.adventure).effects;
   if(!value)return;
   if(wakeFX.length>=3)wakeFX.shift().pause();
-  var clip=new Audio('branding/audio/cast'+i+'.mp3');
+  var clip=new Audio('branding/audio/'+(i==='homecoming'?i:'cast'+i)+'.mp3');
   clip.volume=(rift ? .052 : .12)*value;wakeFX.push(clip);
   var play=clip.play();if(play)play.catch(function(){});
 }
@@ -19577,7 +19623,7 @@ function wakePages(page,a){
 function wakeCeremony(id){
   if(!id)return '';
   var rank=state.adventure.forms[id];
-  return '<section class="adv-card aw-ceremony"><div class="adv-kicker">Form '+(rank+1)+' · Awakened</div>'+
+  return '<section class="adv-card aw-ceremony"><div class="adv-kicker">Form '+(rank+1)+' · '+(rank>=2?'Awakened':'Evolved')+'</div>'+
     lkPanel(Math.min(rank,4),'lk-ritual',wakeFigure(id,rank-1)+wakeFigure(id,rank))+'<h3>'+adventureFormName(id)+'</h3>'+wakeButton('skip','','Continue')+'</section>';
 }
 function wakeLanding(){
@@ -19665,16 +19711,22 @@ function advUnit(f,id){
   return {id:id,path:path,ready:0,awakened:stats.awakened,first:true,cooldown:advSpells[id][1]/stats.charge,
     hit:advSpells[id][0]*scale*stats.ability,dps:f.rule===2?0:2*scale*stats.passive*(path===1?passive[id]||1:1)};
 }
-function advDeploy(f){
-  f.units=f.teams[f.team].map(function(id){return advUnit(f,id);});
-  f.previous=null;
-  var set=worldSet(f.teams[f.team]);
-  f.units.forEach(function(u){
+// Preview and battle share the same artifact set and squad-size calculations.
+function advSquad(f,ids){
+  var units=ids.map(function(id){return advUnit(f,id);}),set=worldSet(ids);
+  units.forEach(function(u){
     if(set.indexOf('Dawn')===0)u.dps*=1.12;
     if(set.indexOf('Orbit')===0)u.hit*=1.12;
     if(set.indexOf('Deep')===0){u.hit*=1.08;u.dps*=1.08;}
   });
-  f.dps=f.units.reduce(function(total,u){return total+u.dps;},0);
+  return {units:units,set:set,dps:units.reduce(function(total,u){return total+u.dps;},0),
+    casts:units.reduce(function(total,u){return total+u.hit;},0)};
+}
+function advDeploy(f){
+  var squad=advSquad(f,f.teams[f.team]);
+  f.units=squad.units;
+  f.previous=null;
+  f.dps=squad.dps;
   lkPoint(f);
 }
 function advMultiplier(f){
@@ -19814,9 +19866,11 @@ function advFightHeader(f){
     '<div>'+(label?'<div class="adv-note">'+label+'</div>':'')+'<div class="adv-title">'+title+'</div></div></div>';
 }
 function advTeamPicker(f,ids,team){
+  var squad=advSquad(f,ids);
   return '<div class="adv-title">'+(f.rule===3?'Squad '+(team?'B':'A'):'Your squad')+' · '+ids.length+' / '+f.size+'</div>'+
+    (ids.length===f.size?'<div class="adv-note">'+advSquadSummary(squad)+'</div>':'')+
     '<div class="af-picks">'+f.roster.map(function(s){
-      var u=advUnit(f,s.id);
+      var u=squad.units[ids.indexOf(s.id)]||advUnit(f,s.id);
       return '<button type="button" data-adv="fight-pick" data-id="'+team+'-'+s.id+'" aria-pressed="'+(ids.indexOf(s.id)>=0)+'">'+
         adventurePortrait(s.id)+'<strong>'+s.shortName+'</strong><span>'+Math.round(u.hit)+' dmg · '+(+u.cooldown.toFixed(1))+'s</span>'+
         '<span>'+(u.awakened?advAwakenings[s.id]:advSpells[s.id][2])+'</span></button>';
@@ -19841,7 +19895,7 @@ function advFightSetup(f){
   if(f.mode==='abyss')html='<div class="aw-view">'+wakeLandscape(wakeZone(f.level),true)+'<b>'+wakeRealms[wakeZone(f.level)]+'</b></div>'+html+wakeGo('map','Map & rematches');
   if(world)html+=adventureWorldPanel();
   if(!f.size)return html+'<div class="adv-card">Recruit a Wisp to start.</div>';
-  return html+'<div class="adv-card"><p class="adv-note">Tap to swap Wisps. Squad power is scaled to size. Evolution and artifacts still count.</p>'+
+  return html+'<div class="adv-card">'+(f.roster.length>1?'<p class="adv-note">Tap to add or remove a Wisp. Full squads swap the last pick. Damage scales with squad size, evolution and gear.</p>':'')+
     f.teams.map(function(ids,i){return advTeamPicker(f,ids,i);}).join('')+lkGroup(f)+
     (ready?advFightButton('start',f.stage?'Start stage '+f.stage:'Start battle',true):
       '<p class="adv-note" role="status">Fill every slot'+(f.rule===3?' using '+Math.min(f.roster.length,6)+' different Wisps across both squads':'')+'.</p>')+
@@ -19857,11 +19911,12 @@ function skyTactic(f){
   var cue=skyCue(f),t=f.elapsed,next=f.stances?f.stances[f.windows]:f.boss;
   if(cue==='calm'||!f.units||!f.units.length)return '';
   var burst=cue==='hit'||(cue==='warn'&&next===2);
+  var target=burst&&cue==='warn'?Object.assign({},f,{elapsed:f.next,open:f.next+5,boss:2}):f;
   var end=cue==='warn'?f.next:cue==='hit'?f.open:f.heal||f.limit;
   var best=null,soon=null;
   f.units.forEach(function(u){
     if(!soon||u.ready<soon.ready)soon=u;
-    if(u.ready<=t && (!best||(burst?u.hit>best.hit:u.cooldown<best.cooldown)))best=u;
+    if(u.ready<=t && (!best||(burst?advCastPower(target,u)>advCastPower(target,best):u.cooldown<best.cooldown)))best=u;
   });
   if(!best){
     if(soon.ready>=end && cue!=='warn')return 'No cast in time';
@@ -19969,6 +20024,15 @@ function adventureBattlePage(mode){
     '<div class="adv-row">'+advFightButton(paused?'resume':'pause',paused?'Resume':'Pause',paused)+advFightButton('retry','Leave battle')+'</div>'+
     '<div id="af-link" class="af-link">'+advLinkCue(f)+'</div><div id="af-event" class="adv-note" role="status">'+f.event+'</div></div>';
 }
+function advSwapSquad(el,f){
+  var slot=Array.prototype.indexOf.call(el.querySelectorAll('button'),document.activeElement);
+  el.setAttribute('data-team',f.team);
+  el.innerHTML=advFightUnits(f);
+  if(slot>=0){
+    var casts=el.querySelectorAll('button');
+    if(casts.length)casts[Math.min(slot,casts.length-1)].focus({preventScroll:true});
+  }
+}
 function advPaintFight(f){
   var el=document.getElementById('af-units');
   if(!el)return;
@@ -19986,10 +20050,7 @@ function advPaintFight(f){
     var start=f.stances?[0,10,22,34,46][i]:i*15,end=f.stances?[10,22,34,46,60][i]:Math.min(start+15,f.limit);
     bar.style.width=Math.max(0,Math.min(100,(f.elapsed-start)*100/(end-start)))+'%';
   });
-  if(el.getAttribute('data-team')!==String(f.team)){
-    el.setAttribute('data-team',f.team);
-    el.innerHTML=advFightUnits(f);
-  }
+  if(el.getAttribute('data-team')!==String(f.team))advSwapSquad(el,f);
   var buttons=el.querySelectorAll('button');
   f.units.forEach(function(u,i){
     setLiveAttribute(buttons[i],'aria-disabled',u.ready>f.elapsed);
@@ -20259,9 +20320,10 @@ function adventureBadge(){
   var reward=a && a.dailyDay===adventureDay() && (journeyObjectives(a,false).ready || journeyObjectives(a,true).ready ||
     starPrizes.some(function(p){return !a.prizes.includes(p.at) && starProgress(a)>=p.at;}));
   var discovery=a&&(!a.kingdom||lkReady(a.kingdom)||a.kingdom.ticket);
-  var available=skyPending(a) || discovery || ready || reward || a && trailReady(a) || !a || a.dailyDay!==adventureDay() || !a.dailyWin;
+  var journey=a && trailReady(a);
+  var available=skyPending(a) || discovery || ready || reward || journey || !a || a.dailyDay!==adventureDay() || !a.dailyWin;
   btn.classList.toggle('adv-ready',!!available);
-  btn.setAttribute('aria-label','Adventures'+(ready?', '+ready+' expeditions ready':reward||skyPending(a)?', reward ready':discovery?', discovery or finale ready':available?', daily boss available':''));
+  btn.setAttribute('aria-label','Adventures'+(ready?', '+ready+' expeditions ready':reward||skyPending(a)?', reward ready':discovery?', discovery or finale ready':journey?', My journey ready':available?', daily boss available':''));
 }
 function adventureShortcut(id,done){
   var btn=document.getElementById(id);
@@ -20868,14 +20930,15 @@ function init(){
   function retainOfflineRecap(offline){
     if(!pendingOfflineRecap){pendingOfflineRecap=offline;return;}
     var recap=pendingOfflineRecap;
-    ['elapsedSec','earned','shardEarned','sigilsEarned','motesEarned','ascends'].forEach(function(key){
-      recap[key]=Amount.add(recap[key],offline[key]);
+    ['elapsedSec','effectiveSec','earned','shardEarned','sigilsEarned','motesEarned','ascends',
+      'kills','bossKills','studyMotesSpent','studySpeedPurchases'].forEach(function(key){
+      if(offline[key]!=null)recap[key]=Amount.add(recap[key]||0,offline[key]);
     });
     recap.completedStudies=recap.completedStudies.concat(offline.completedStudies);
     recap.closedStudies=recap.closedStudies.concat(offline.closedStudies);
-    if(offline.retreated){
-      recap.retreated=true;recap.endDepth=offline.endDepth;recap.pushDepth=offline.pushDepth;
-    }
+    if(offline.retreated)recap.retreated=true;
+    if(offline.endDepth!=null)recap.endDepth=offline.endDepth;
+    if(offline.pushDepth!=null)recap.pushDepth=offline.pushDepth;
   }
   function finishReturn(dailyWasRolled,error,generation){
     if(generation!==returnFlowGeneration) return;
