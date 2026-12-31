@@ -1,5 +1,7 @@
 # Lumenfall — current delivery status
 
+[Quality pass](tasks/QUALITY_PASS_001.md) in validation. The candidate improves squad comparisons, openings, first evolution, phase cues, guide access and offline receipts. See the [art and timing guide](project/ART_DIRECTION.md). The published feed remains on 0.2.268 pending integrated validation.
+
 [Android 0.2.268](https://github.com/xariib/Lumenfall/releases/tag/android-1000268) is live through Settings → App updates → Check for updates. Adventures now guides new players from their first Daily Boss to a manual evolution, shows timed Wisp links and keeps casts together on small screens. Saved squads, slow-frame scoring, repeated battle rewards, intro focus and Star atlas timing are fixed. The automated upgrade from 0.2.267 retained both save slots. Physical phone feedback remains open. [Guide](project/ADVENTURES.md) · [Task](tasks/RIFT_REVIEW_001.md) · [Verification](qa/rift-review-001/delivery.json)
 
 [Android 0.2.267](https://github.com/xariib/Lumenfall/releases/tag/android-1000267) is live through Settings → App updates → Check for updates. System Back returns one level at a time. Only the five main menus can hand Back to Android. The installed test returned from Sound & visuals to Settings and then Wisps. Both save slots survived the automated upgrade from 0.2.266. Physical phone testing remains open. [Task](tasks/ANDROID_ONE_BACK_001.md) · [Verification](qa/android-one-back-001/delivery.json)

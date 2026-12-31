@@ -153,6 +153,7 @@ function audioBoot(storage){
       return id==='sound-switch'?button:id==='sound-state'?label:get(id);
     };
     window.qa.audio={setup:setupGameSound,button:button,clips:clips,option:setGameOption,
+      welcome:function(){wakeSound('homecoming',true);},
       start:function(){rrStarted=true;wakeMix();},
       run:function(hidden){
         document.hidden=hidden;adventurePage='home';wakeMix();wakeSound(1);
@@ -171,7 +172,10 @@ assert(media.option('ambience',0));
 assert(media.clips.find(c=>c.src.endsWith('grove.mp3')).paused);
 assert(media.option('effects',3));
 assert(media.clips.some(c=>c.src.endsWith('cast9.mp3')&&!c.paused));
+media.welcome();
+assert(media.clips.some(c=>c.src.endsWith('homecoming.mp3')&&!c.paused&&c.volume===.052*3));
 media.button.onclick();
+media.welcome();
 assert(media.option('effects',4));
 assert(media.clips.every(c=>c.paused));
 assert(media.option('still',1));
