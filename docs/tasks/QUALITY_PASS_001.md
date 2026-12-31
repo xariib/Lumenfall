@@ -25,3 +25,9 @@ The [guide](../qa/quality-pass-001/after320guide.png) explains the first purchas
 Next complete the oracle comparison, PR and integrated checks, then verify the signed update.
 
 The independent one-second oracle on the final HTML reproduced all four eight-hour full state hashes and 378, 657, 616 and 626 kills with zero Ascensions. Only the golden source binding changed. The 53 receipt checks, 73 startup checks, 18 Rift checks and squad comparison cases passed. PR validation next.
+
+## Validation and release dependency repair
+
+[PR 135](https://github.com/xariib/Lumenfall/pull/135) first head 4f8014c. [Private Site v67](https://lumenfall-gameplay-test.xarib.chatgpt.site/adventures/?v=7aa99473) deployed from 7aa99473f3b273b6c39eb4a98691e8f7b4dfbd6e. Audience custom, policy revision 1 unchanged. The source previews use disposable storage. No user save accessed. Final game passed the 427-check audit with negative controls and 129 receipt layout checks including 200% text, plus Adventure, rollback, startup and WebView compatibility simulations.
+
+The pre-existing mobile build lock failed both [production security](https://github.com/xariib/Lumenfall/actions/runs/53055496021/job/164287740431) and [Play candidate](https://github.com/xariib/Lumenfall/actions/runs/53055496068/job/164287739868) audits. npm 12.2.3 reproduced five findings including high severity tar. Updated build-only tar 8.2.3 and rimraf glob 15.0.20 overrides and lock in mobile, added lock checks in tests/tooling/apk-security.cjs. Clean install of 143 packages, Capacitor 6.2.2, glob/rimraf/tar smoke tests, security tests and both lock and installed audits passed with zero findings. Historical lockfiles unchanged. No gate changed. Next check refreshed PR and exact integration.

@@ -4,6 +4,14 @@ const {parseManifest,inspect}=require('../../scripts/ci/verify_apk_security.cjs'
 const {hasVisibleGameControls}=require('../../scripts/lib/android-live-ui.cjs');
 // The Android asset generator uses selector parsing only at build time.
 const assetTools=require('../../mobile/package-lock.json').packages;
+// Exercise the build-only override chain even when the audit service is offline.
+for(const name of ['tar','glob','minimatch','@isaacs/nonrecursive-glob-match']){
+  const entry=assetTools['node_modules/'+name];
+  assert(entry && entry.dev && entry.integrity, name+' is locked to the Android build toolchain');
+}
+const overrides=require('../../mobile/package.json').overrides;
+assert.equal(assetTools['node_modules/tar'].version,overrides.tar);
+assert.equal(assetTools['node_modules/glob'].version,overrides['rimraf@4.4.1'].glob);
 const selectorParsers=Object.keys(assetTools).filter(k=>k.endsWith('node_modules/css-what'));
 assert(selectorParsers.length);
 for(const key of selectorParsers){
