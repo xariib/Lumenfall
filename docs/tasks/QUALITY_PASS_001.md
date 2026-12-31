@@ -23,3 +23,5 @@ HTML e5ecc4a6901490ea7b1ef7091b9c294259d7d5cedc27c166a2ff4e66e0f2033e. Chrome fo
 The [guide](../qa/quality-pass-001/after320guide.png) explains the first purchase with Sparks, [opening](../qa/quality-pass-001/release-320-warning.png) recommends Ember, and [return](../qa/quality-pass-001/after320return86400.png) separates 24h away from 12h combat. The [comparison](../qa/quality-pass-001/release-390-comparison.png) shows +33 base cast damage. The [first evolution](../qa/quality-pass-001/release-320-evolution.png) spends 3 Sparks. No human participants. Motivation, physical phone, direct TalkBack, exact WebView 60 and measured device energy remain unverified.
 
 Next complete the oracle comparison, PR and integrated checks, then verify the signed update.
+
+The independent one-second oracle on the final HTML reproduced all four eight-hour full state hashes and 378, 657, 616 and 626 kills with zero Ascensions. Only the golden source binding changed. The 53 receipt checks, 73 startup checks, 18 Rift checks and squad comparison cases passed. PR validation next.
