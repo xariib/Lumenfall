@@ -1,6 +1,6 @@
 # Lumenfall — current delivery status
 
-[Ekspeditionsplanlægning](tasks/EXPEDITION_PLANNING_001.md) er under kontrol på privat Sites v69. Nye forslag til rute og besætning samt samlet afhentning bruger de eksisterende belønninger.
+[Android 0.2.271](https://github.com/xariib/Lumenfall/releases/tag/android-1000271) er udgivet via **Settings → App updates → Check for updates**. [Ekspeditioner](tasks/EXPEDITION_PLANNING_001.md) vælger en relevant ledig rute til fastgjorte mål. Sammenlign besætninger, fortryd et forslag eller hent flere hjemvendte holds belønninger på én gang. Opgradering fra 0.2.270 bevarede begge saves og betalt fremgang i Android-testen. [PR 137](https://github.com/xariib/Lumenfall/pull/137) · [Verifikation](qa/expedition-planning-001/delivery.json). Menneskelig spiltest og fysisk telefon afventer fortsat.
 
 [Android 0.2.270](https://github.com/xariib/Lumenfall/releases/tag/android-1000270) er udgivet via **Settings → App updates → Check for updates**. [PR 136](https://github.com/xariib/Lumenfall/pull/136) blev integreret som 0b9bad3. Spillet viser prisen på første opgradering, samler daglige og ugentlige mål, forbinder Wisp-fortællinger med holdvalg og tilbyder fire blandede kampøvelser. Den automatiserede opgradering fra 0.2.269 bevarede begge saves og betalt fremgang. [Test og udgivelse](tasks/QUALITY_PASS_002.md) · [Verifikation](qa/quality-pass-002/delivery.json) · [Langtidsanalyse](project/LONG_JOURNEY.md). Fysisk telefon, TalkBack, præcis WebView 60, energiforbrug og menneskelig spiltest står åbne.
 

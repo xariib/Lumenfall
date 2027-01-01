@@ -1,0 +1,227 @@
+{
+  "pr": "https://github.com/xariib/Lumenfall/pull/137",
+  "head": "215bf169fac020c1c144162dc6ded245ff2fcd81",
+  "main": "290265888a3a79f8506890b6aadd4dd8dde45768",
+  "prChecks": [
+    [
+      "Prism feature validation",
+      53069568009,
+      "skipped"
+    ],
+    [
+      "Prism mobile engine and economy acceptance",
+      53069567935,
+      "skipped"
+    ],
+    [
+      "Permanent progression and direct cards validation",
+      53069567930,
+      "success"
+    ],
+    [
+      "Build Google Play candidate (unsigned)",
+      53069567937,
+      "success"
+    ],
+    [
+      "Rift Forge expansion validation",
+      53069567939,
+      "success"
+    ],
+    [
+      "Research Lab expansion validation",
+      53069567916,
+      "success"
+    ],
+    [
+      "Comet shop and Deeds validation",
+      53069567942,
+      "success"
+    ],
+    [
+      "Wisp scroll validation",
+      53069567927,
+      "success"
+    ],
+    [
+      "Ascension Tree focused validation",
+      53069568217,
+      "success"
+    ],
+    [
+      "Shared UI layout validation",
+      53069567964,
+      "success"
+    ],
+    [
+      "Pre-merge validation",
+      53069568008,
+      "success"
+    ]
+  ],
+  "integrated": [
+    [
+      "Wisp scroll validation",
+      53072555055,
+      "success"
+    ],
+    [
+      "Migration focused regressions",
+      53072552573,
+      "success"
+    ],
+    [
+      "Permanent progression and direct cards validation",
+      53072549953,
+      "success"
+    ],
+    [
+      "Comet shop and Deeds validation",
+      53072546948,
+      "success"
+    ],
+    [
+      "Research Lab expansion validation",
+      53072544247,
+      "success"
+    ],
+    [
+      "Ascension Tree focused validation",
+      53072541595,
+      "success"
+    ],
+    [
+      "Rift Forge expansion validation",
+      53072538921,
+      "success"
+    ],
+    [
+      "Shared UI layout validation",
+      53072536302,
+      "success"
+    ],
+    [
+      "Pre-merge validation",
+      53072533395,
+      "success"
+    ]
+  ],
+  "releaseRun": 53074914329,
+  "releaseWorkflow": "https://github.com/xariib/Lumenfall/actions/runs/53074914329",
+  "sites": {
+    "version": 69,
+    "commit": "95216b3dad017d68e7fd357450f82abeaa800022",
+    "baseline": 68,
+    "policyRevision": 1,
+    "scope": "custom"
+  },
+  "retries": {
+    "reason": "CDP deadline Browser.getVersion before any gameplay checks. Unmodified jobs passed on rerun.",
+    "failed": [
+      164333644919,
+      164333647462,
+      164343132305
+    ],
+    "successful": [
+      164334692466,
+      164338709810,
+      164347156995
+    ],
+    "localChecks": {
+      "wisp": 61,
+      "lab": 1182,
+      "stationary": 520
+    }
+  },
+  "apk": {
+    "version": "0.2.271",
+    "code": 1000271,
+    "sha": "290265888a3a79f8506890b6aadd4dd8dde45768",
+    "run": "53074914329",
+    "release": "https://github.com/xariib/Lumenfall/releases/tag/android-1000271",
+    "sha256": "48e66c9fb419266c020c5e7e3258d33ab3dde843ca07d8a0ec9f037c380574aa",
+    "bytes": 16824486,
+    "package": "com.lumenfall.app",
+    "cert": "A91CBF3427D2CEB1CDBE07E5225F17D471B1829E52F7AB66497E754975AD3E21",
+    "assets": 83,
+    "game": "76a9add5959e6f32f6a5d2244cd147f49e8b67bc0fb3250cfaf3928cee2752a0",
+    "upgrade": {
+      "published": {
+        "uid": "10145",
+        "versionCode": 1000270
+      },
+      "candidate": {
+        "uid": "10145",
+        "versionCode": 1000271
+      },
+      "before": {
+        "origin": "https://localhost",
+        "sentinel": "retain-both-saves",
+        "slots": [
+          {
+            "paidResearch": 4,
+            "emberRarity": 5
+          },
+          {
+            "paidResearch": 4,
+            "emberRarity": 5
+          }
+        ]
+      },
+      "after": {
+        "origin": "https://localhost",
+        "sentinel": "retain-both-saves",
+        "slots": [
+          {
+            "paidResearch": 4,
+            "emberRarity": 5
+          },
+          {
+            "paidResearch": 4,
+            "emberRarity": 5
+          }
+        ]
+      }
+    },
+    "dependencyFindings": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "checked": "2027-01-01T02:30:09.464Z"
+  },
+  "local": {
+    "audit": 427,
+    "mobile-feedback": 42,
+    "mobile-recap": 129,
+    "rollback": 14,
+    "offline-12h-webview60": "pass"
+  },
+  "checks": {
+    "security": "PASS",
+    "emulator": "google/sdk_gphone64_x86_64/emulator64_x86_64_arm64:12/SE1A.220826.008/10564458:userdebug/dev-keys",
+    "androidWebView": "Current WebView package (name, version): (com.google.android.webview, 91.0.4472.114)",
+    "upgrade": "PASS",
+    "uid": true,
+    "bothSlots": true,
+    "paid": true,
+    "legacyComets": true,
+    "updater": "PASS",
+    "physicalDevice": false,
+    "priorVersion": 1000270,
+    "downloadCancellation": true,
+    "permissionRefusal": true,
+    "installerCancellation": true,
+    "restart": true,
+    "tamperRejection": true,
+    "install": true
+  },
+  "limits": [
+    "Physical Android phone, TalkBack and battery draw",
+    "Exact WebView 60",
+    "Human playtest"
+  ]
+}
