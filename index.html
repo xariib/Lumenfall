@@ -9986,8 +9986,7 @@ function buyNode(node){
   // purchase target across both refreshes, including a disabled button's fallback.
   var purchaseViewport=captureControlViewport(els['node-list']);
   renderNodes();
-  renderAscendSummary();
-  restoreControlViewport(purchaseViewport);
+  renderAscendSummary(purchaseViewport);
   updateBattleFast();
   if(TREE_BY_ID[node.id]) renderSpirits();
   return true;
@@ -13000,10 +12999,10 @@ function renderAscendChoice(quote,eligible){
     }
   }
 }
-function renderAscendSummary(){
+function renderAscendSummary(purchaseViewport){
   var autoRoot=els['auto-ascend-controls'];
   var editingAuto=autoRoot && autoRoot.contains(document.activeElement);
-  var treeViewport=captureControlViewport(els['node-list']);
+  var treeViewport=purchaseViewport || captureControlViewport(els['node-list']);
   var main=editingAuto ? document.querySelector('main') : null;
   var scroll=main ? main.scrollTop : 0;
   var cleared = clearedProgressionRift();
