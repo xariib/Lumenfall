@@ -40,7 +40,7 @@ function assert(v,m){if(!v)throw Error(m);}
 // again without any intervening focus/scroll correction, and pause for capture.
 async function advance(ms=350){await evaluate('window.__lumenfallQaBridge.uiMeasurementPause(false)');await new Promise(r=>setTimeout(r,ms));await evaluate('window.__lumenfallQaBridge.uiMeasurementPause(true)');}
 
-async function key(key){const spec=key==='Space'?{key:' ',code:'Space',windowsVirtualKeyCode:32}:{key,code:key,windowsVirtualKeyCode:{ArrowDown:40,ArrowUp:38,Home:36,End:35,Tab:9,Enter:13,Escape:27}[key]};await send('Input.dispatchKeyEvent',{type:'rawKeyDown',...spec});await send('Input.dispatchKeyEvent',{type:'keyUp',...spec});}
+async function key(key){const spec=key==='Space'?{key:' ',code:'Space',windowsVirtualKeyCode:32}:{key,code:key,windowsVirtualKeyCode:{ArrowDown:40,ArrowUp:38,Home:36,End:35,Tab:9,Enter:13,Escape:27}[key]};await send('Input.dispatchKeyEvent',{type:key==='Enter'?'keyDown':'rawKeyDown',...spec,...(key==='Enter'?{text:'\r',unmodifiedText:'\r'}:{})});await send('Input.dispatchKeyEvent',{type:'keyUp',...spec});}
 async function snapshot(){return evaluate(`(()=>{const b=window.__lumenfallQaBridge,s=document.querySelector('[data-autoascend-target]'),r=s.getBoundingClientRect();return {observation:autoTargetObservation(b),value:s.value,count:(s.options||s.parentNode.querySelector('datalist').options).length,identity:s===window.nativeTargetSelect,focused:document.activeElement===s,scroll:document.querySelector('main').scrollTop,rect:{x:r.x,y:r.y,width:r.width,height:r.height},fit:(s.tagName==='INPUT'||s.scrollWidth<=s.clientWidth)&&r.left>=0&&r.right<=innerWidth&&document.documentElement.scrollWidth<=innerWidth,textScroll:s.scrollLeft,runtimeErrors:window.__lumenfallQaContext.errors};})()`);}
 async function run(){
  const motion=scenario.includes('reduced')?'reduce':'no-preference';
@@ -72,7 +72,7 @@ async function run(){
   const repeatGain=await evaluate('window.__lumenfallQaBridge.ascendBreakdown().gain');
   await evaluate('document.getElementById("ascend-btn").focus({preventScroll:true})');await key('Enter');
   const repeatAfter=await evaluate('autoTargetObservation(window.__lumenfallQaBridge)');
-  assert(repeatAfter.state.ascendRewardedDepth===44&&repeatAfter.state.prisms===repeatBefore.state.prisms+repeatGain&&repeatGain<=Math.floor(gain/10)&&repeatAfter.primary===repeatAfter.recovery,'native repeat commits capped payout and preserves record');
+  assert(repeatAfter.state.ascendRewardedDepth===44&&repeatAfter.state.prisms===repeatBefore.state.prisms+repeatGain&&repeatGain===Math.max(1,Math.floor(gain/10))&&repeatAfter.primary===repeatAfter.recovery,'native repeat commits capped payout and preserves record');
   await evaluate('(()=>{var b=window.__lumenfallQaBridge,s=b.getState();s.depth=s.enemyDepth=46;s.enemyHp=s.enemyMaxHp=b.enemyHpFor(46);b.setState(s);b.renderLayout();document.getElementById("ascend-btn").scrollIntoView({block:"center"});document.getElementById("ascend-btn").focus({preventScroll:true});})()');
   const next=await evaluate('autoTargetObservation(window.__lumenfallQaBridge)'),nextGain=await evaluate('window.__lumenfallQaBridge.ascendBreakdown().gain');await key('Space');
   const chosen=await evaluate('autoTargetObservation(window.__lumenfallQaBridge)');assert(chosen.state.ascendCount===next.state.ascendCount+1&&chosen.state.prisms===next.state.prisms+nextGain&&chosen.state.ascendRewardedDepth===45,'trusted keyboard commits next manual record');

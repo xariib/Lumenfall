@@ -17,7 +17,7 @@ function app(saved){
  renderAll=renderHud=renderAchievements=renderShop=renderSpirits=renderSideStats=renderDaily=updateBattleFast=renderCosmetics=renderNodes=renderAscendSummary=renderResearch=renderLongStudies=showAscendFlash=function(){};
  showToast=spawnFloatNum=emitCombatVfx=function(){};
  window.qa={fresh:freshState,get:()=>state,set:s=>state=acceptPersistedState(s),load:()=>state=loadState(),accept:acceptPersistedState,
- preview:ascendPrismBreakdown,manual:()=>doAscend(false),auto:checkAutoAscend,advance:advanceAuthoritativeTime,
+ preview:ascendPrismBreakdown,manual:()=>doAscend(false),restart:()=>commitManualRun(true),goal:nextAscensionGoal,offer:nextPrismPurchase,start:nextRunStart,auto:checkAutoAscend,advance:advanceAuthoritativeTime,
  save:saveState,export:currentSaveBackup,decode:decodeSaveBackup,restore:restoreSaveBackup,offline:applyOfflineProgress,
  buy:()=>buyNode(NODES.find(n=>n.id==='swift')),cost:()=>nodeCost(NODES.find(n=>n.id==='swift')),
  blocked:()=>persistenceBlocked,flags:()=>({busy:!!offlineCatchup,pending:offlinePending,reload:reloadInProgress})};
@@ -64,7 +64,7 @@ for(const c of [14,15,16,19,20,25,50,119,250])for(const benchmark of [0,15,c,500
    s.depth=s.enemyDepth=clear+1;s.maxDepthEver=Math.max(s.maxDepthEver,s.depth);
    if(clear===30){s.riftMode='farm';s.farmDepth=s.depth=s.enemyDepth=1;s.farmReturnDepth=31;}
    b.set(s);const want=clear>=15?3:0;eq(b.preview().gain,want,'flat repeat '+clear);
-   eq(b.manual(),true,'restart at '+clear);eq(b.get().prisms,wallet+want,'actual repeat wallet');
+   eq(b.manual(),want>0,'paid route at '+clear);if(!want)eq(b.restart(),true,'separate restart at '+clear);eq(b.get().prisms,wallet+want,'actual repeat wallet');
    eq(b.get().ascendCount,count+(clear>=15?1:0),'empty resets cannot advance milestones');
    eq(b.get().ascendRewardedDepth,100,'repeat preserves record');
    eq(app(x.storage).b.get().ascendRecordPrisms,30,'cold load preserves receipt');
@@ -98,5 +98,40 @@ for(const [c,benchmark,tree,lab] of [[20,100,7,0],[25,0,10,10],[50,20,9,5],[119,
   eq(restarted.b.get().prisms,1000,'offline cold restart keeps wallet');
   restarted.b.manual();eq(restarted.b.get().prisms,1000+want,'manual choice after return credits exact eligible reward');
  }
+}
+// A reset without a reward always requires the separate confirmation path.
+{
+ const x=app(),b=x.b;
+ for(let c=0;c<15;c++){
+  const s=seed(x,c,15,0,0);s.ascendRecordPrisms=7;b.set(s);
+  eq(b.goal(b.preview()),{clear:15,gain:1},'minimum only after clear 15');
+  eq(b.manual(),false,'no early paid action');
+  eq(b.restart(),true,'confirmed early restart');
+  eq([b.get().depth,b.get().prisms,b.get().ascendCount,b.get().ascendRecordPrisms],[1,1000,0,7],'no short restart farming');
+ }
+ for(const receipt of [undefined,0,1,7,9,10,19,20,30]){
+  const s=seed(x,15,1000,0,0);s.ascendRecordPrisms=receipt;b.set(s);
+  const gain=receipt?Math.max(1,Math.floor(receipt/10)):0;
+  eq(b.preview().gain,gain,'repeat against saved reward '+receipt);
+  eq(b.manual(),!!gain,'receipt gate');
+  if(!gain)eq(b.restart(),true,'explicit older save restart');
+  eq([b.get().prisms,b.get().ascendRewardedDepth,b.get().ascendRecordPrisms,b.get().ascendCount],[1000+gain,1000,receipt,1],'receipt and milestone');
+ }
+ const s=seed(x,15,0,0,0);s.prisms=0;s.nodes.riftstep=.5;s.nodes.veteranrecruits=.5;s.nodes.lumenmemory=1;s.lumen=200;b.set(s);
+ const before=clone(b.get()),offer=b.offer(7);
+ eq(b.preview().gain,7,'first clear');eq(b.goal(b.preview()),{clear:16,gain:8},'first next goal');
+ eq([offer.node.name,offer.cost],['Echoing Rest',1],'cheapest newly affordable Tree rank');
+ eq(b.get(),before,'forecast never mutates wallet or ranks');
+ eq(b.restart(),false,'stale restart rejected');eq(b.get().depth,16,'preserve newly earned reward');
+ const start=b.start(15);eq(b.manual(),true,'first Ascension');eq(b.manual(),false,'duplicate activation');
+ eq([b.get().depth,b.get().spirits.ember,b.get().lumen],[start.rift,start.level,start.lumen],'preview matches odd-run bonuses');
+ eq([start.rift,start.level,start.lumen],[2,2,10],'actual carry and half ranks');
+ for(let i=1;i<=50;i++){
+  const repeat=clone(b.get());repeat.depth=repeat.enemyDepth=16;b.set(repeat);
+  eq(b.goal(b.preview()),{clear:16,gain:2},'new record incentive');
+  eq(b.manual(),true,'earned repeat');eq(b.manual(),false,'no instant second reward');
+  eq([b.get().prisms,b.get().ascendRecordPrisms,b.get().ascendRewardedDepth],[7+i,7,15],'minimum never compounds');
+ }
+ for(const k of [P,R])eq(JSON.parse(x.storage.get(k)).prisms,57,'both wallets after 50 qualifying runs');
 }
 console.log(JSON.stringify({status:'pass',source_sha256:crypto.createHash('sha256').update(source).digest('hex'),checks,payoutCases:records.length,routes:['actual manual handler','live/offline authoritative auto','cold load','actual backup restore','primary corruption/recovery','failed write/retry','real Swift purchase','atomic offline failure/rollback/retry'],scope:'full game logic with DOM presentation stubbed; not browser layout or Android acceptance'}));

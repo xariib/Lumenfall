@@ -674,8 +674,8 @@ function unsafeRunCases(html,a) {
   unsafeRepeatCase(html,a);
 }
 function unsafeRepeatCase(html,a){
-  const {q}=app(html);prepareUnsafeRun(q,'manual');q.get().ascendRewardedDepth=20;const before=clone(q.get());
-  a.eq(q.ascend(),true,'unsafe previously rewarded clear can reset');a.eq(q.get().prisms,before.prisms,'small repeat cannot replay its record payout');a.eq(q.get().ascendRewardedDepth,20,'wide counter retains record');
+  const {q}=app(html);prepareUnsafeRun(q,'manual');q.get().ascendRewardedDepth=20;q.get().ascendRecordPrisms=7;const before=clone(q.get());
+  a.eq(q.ascend(),true,'unsafe previously rewarded clear can reset');a.eq(q.get().prisms,before.prisms+1,'small repeat pays only one Prism');a.eq(q.get().ascendRewardedDepth,20,'wide counter retains record');
 }
 function oldRunGuards(source,passiveOnly) {
   const changes=passiveOnly?[

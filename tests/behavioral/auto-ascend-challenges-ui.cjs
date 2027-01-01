@@ -18,9 +18,9 @@ async function retired({evaluate,send,assert,screenshot,touch,width,textScale,mo
     await touch('#ascend-btn');
     assert(await evaluate('(()=>{const b=window.__lumenfallQaBridge,s=b.getState();return s.ascendCount===1&&s.ascendRewardedDepth===15&&s.prisms==='+JSON.stringify(first.state.prisms+first.gain)+'&&JSON.stringify(s.activeStudies)==='+JSON.stringify(JSON.stringify(first.state.activeStudies))+'&&b.rawSave()===b.rawRecovery();})()'),'native touch pays first clear15 exactly and preserves paid work in both slots');
     await evaluate('(()=>{const b=window.__lumenfallQaBridge,s=b.getState();s.depth=s.enemyDepth=16;s.maxDepthEver=16;s.enemyHp=s.enemyMaxHp=1e100;b.setState(s);b.comet.render();b.save();})()');
-    assert(await evaluate('!document.getElementById("ascend-btn").disabled&&window.__lumenfallQaBridge.ascendBreakdown().gain===0'),'small record allows reset for zero Prisms');
+    assert(await evaluate('!document.getElementById("ascend-btn").disabled&&window.__lumenfallQaBridge.ascendBreakdown().gain===1'),'small record grants the one-Prism minimum');
     await touch('#ascend-btn');
-    assert(await evaluate('(()=>{const b=window.__lumenfallQaBridge,s=b.getState();return s.depth===1&&s.ascendCount===2&&s.ascendRewardedDepth===15&&s.prisms==='+JSON.stringify(first.state.prisms+first.gain)+'&&b.rawSave()===b.rawRecovery();})()'),'tie commits reset without paying the record twice');
+    assert(await evaluate('(()=>{const b=window.__lumenfallQaBridge,s=b.getState();return s.depth===1&&s.ascendCount===2&&s.ascendRewardedDepth===15&&s.prisms==='+JSON.stringify(first.state.prisms+first.gain+1)+'&&b.rawSave()===b.rawRecovery();})()'),'tie commits reset without paying the record twice');
     await evaluate('(()=>{const b=window.__lumenfallQaBridge,s=b.getState();s.depth=s.enemyDepth=17;s.maxDepthEver=17;s.enemyHp=s.enemyMaxHp=1e100;b.setState(s);b.comet.render();document.getElementById("ascend-btn").scrollIntoView({block:"center"});document.getElementById("ascend-btn").focus({preventScroll:true});})()');
     const next=await evaluate('(()=>{const b=window.__lumenfallQaBridge;return {count:b.getState().ascendCount,prisms:b.getState().prisms,gain:b.ascendBreakdown().gain,enabled:!document.getElementById("ascend-btn").disabled};})()');
     assert(next.enabled&&next.gain>0,'strictly higher clear16 enables next manual reward');

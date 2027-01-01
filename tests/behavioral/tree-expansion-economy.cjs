@@ -268,7 +268,8 @@ function rewards(source,a) {
         if(!extra)a.eq(preview,old,'complete old breakdown retained when no new milestone');
         q.set(s);previews++;
         if(previews%29===0 || (cleared===100 && benchmark===0 && swift===0 && rank===5)) {
-          a.eq(q.ascend(),true,'actual sampled eligibility');
+          a.eq(q.ascend(),want>0,'actual sampled eligibility');
+          if(!want)a.eq(q.restart(),true,'explicit unrewarded restart');
           a.eq(q.get().prisms,1000+want,'actual sampled Prism wallet');
           a.eq(q.get().motes,100+dust(want,rank),'actual sampled Mote wallet');
           a.eq(q.get().ascendRewardedDepth,cleared>=15?Math.max(cleared,benchmark):benchmark,'advance benchmark once');
