@@ -4,6 +4,10 @@ Open **Adventures** in the top bar. The Rift continues while you play. Your firs
 
 ## Choosing the next visit
 
+Open **Today → Expeditions** with an unfinished pinned form or artifact to select an available route for Sparks or Fragments. Each Wisp shows its contribution including guide, form and gear bonuses. **Use best crew** previews the highest rounded payout for that route. **Use fewer Wisps** offers the same haul with a smaller team when possible. **Undo crew change** restores your previous selection. Only **Depart** sends the crew and remembers the selection.
+
+When at least two crews have returned, **Collect all** shows their locked rewards and credits them together. The crews stay free. Individual collection and **Collect & send again** remain available. A crew that is still away continues its expedition.
+
 Under **Today → Goals & rewards**, each activity has one destination. Its daily and weekly counters can advance together. Claim each reward separately. A pinned Wisp form or artifact accounts for returning crews in the Daily Boss estimate. **Preview crew** selects a route and shows the actual yield of the available or remembered crew. Review the lineup before sending it. A completed expedition waits for collection.
 
 Under **Wisps → Wisp stories**, open the story from an evolution or browse the pairs. A missing partner shows the Rift and any other requirements. Preparing the pair opens an editable Abyss squad. Cast the partners consecutively within three seconds. All links share an eight-second recharge. Finish the battle to save the links. At three links read the next chapter. At ten links and form three read each Wisp’s ending. Completing both reveals the shared afterword.

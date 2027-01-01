@@ -10,7 +10,10 @@ const engine = app(source.replace(marker, marker + `
     send:function(i,ids){adventureRoute=i;adventureParty=ids;launchAdventure();},
     end:adventureTripEnd, claim:claimAdventure, finish:finishAdventureBattle,
     week:adventureWeek, day:adventureDay, ready:adventureReady,
-    page:adventureExpeditions, home:adventureHome
+    page:adventureExpeditions, home:adventureHome, plan:adventurePlanRoute,
+    suggest:adventureSuggestion, toggle:toggleCrewSuggestion, prepare:adventurePrepare,
+    crew:function(){return adventureParty.slice();}, edit:worldWrite, collect:claimReadyCrews,
+    batch:function(){return readyCrews(state.adventure).map(tripKey).join(',');}
   };`));
 const q = engine.q, api = q.adventures;
 const data = () => q.get().adventure;
@@ -134,4 +137,94 @@ assert.deepEqual(data().trips,[t]);
 assert.equal(data().forms.ember,4);
 assert.deepEqual(data().artifacts,['anvil']);
 assert.deepEqual(data().equipped,{ember:'anvil'});
-console.log('PASS Expeditions, backups, party locks, return goals, rewards, storage failure, UTC reset and replay guards');
+// Compare all legal combinations. The suggested crew must leave as many Wisps free as possible.
+engine.clock(monday+5*24*hr);
+q.set(clone(original));api.init();
+data().pin='form-ember';data().dailyWin=true;data().worldBest=250;data().stage=20;
+assert.match(api.lead()[2],/Ancient Sanctuary/);
+assert.equal(api.plan(data()),3);
+data().pin='item-anvil';
+assert.equal(api.plan(data()),2);
+data().forms.ember=2;data().artifacts=['star','hourglass'];
+data().equipped={ember:'hourglass',stone:'star'};
+api.edit(data()).levels.star=7;
+function compareCrews(route){
+  const pool=api.free().map(w=>w.id),picks=[];
+  function add(ids,start){
+    if(ids.length)picks.push({ids,reward:api.quote(route,ids).reward});
+    if(ids.length<3)for(let i=start;i<pool.length;i++)add(ids.concat(pool[i]),i+1);
+  }
+  add([],0);
+  const best=api.suggest(route,[]);
+  assert(picks.some(p=>p.ids.length===best.ids.length && p.reward===best.reward));
+  assert(best.ids.every(id=>pool.includes(id)));
+  assert.equal(new Set(best.ids).size,best.ids.length);
+  assert.equal(api.quote(route,best.ids).reward,best.reward);
+  assert(picks.every(p=>p.reward<best.reward || p.reward===best.reward && p.ids.length>=best.ids.length));
+}
+for(let route=0;route<5;route++)compareCrews(route);
+data().pin='form-ember';data().crews[3]=['tide'];
+const pending=clone(q.get());
+api.prepare(3);assert.deepEqual(api.crew(),['tide']);
+api.toggle();assert.equal(api.crew().length,2);
+assert.match(api.page(),/Undo crew change/);
+api.toggle();assert.deepEqual(api.crew(),['tide']);
+assert.deepEqual(clone(q.get()),pending);
+api.send(3,['aurora','titan']);
+for(const route of [0,1,2,4])compareCrews(route);
+api.send(2,['void']);api.send(4,['tide']);
+const [long,medium,short]=clone(data().trips);
+engine.clock(api.end(short));assert.doesNotMatch(api.page(),/data-adv="collect-ready"/);
+engine.clock(api.end(medium));const pairKey=api.batch();
+assert.match(api.page(),/Collect all · 2 crews/);
+const pairSave=clone(q.get());
+engine.fail(true,false);assert.equal(api.collect(pairKey),false);
+assert.deepEqual(data(),pairSave.adventure);
+engine.fail(false,false);assert(api.collect(pairKey));
+assert.deepEqual(data().trips,[long]);
+assert.equal(data().fragments,medium.reward+short.reward);
+assert.equal(data().week.trip,2);
+assert.equal(api.collect(pairKey),false);
+assert.equal(data().voyages,2);
+q.load();assert.deepEqual(data().trips,[long]);
+
+// Old receipt cannot take an extra return, including a weekend route after the weekend ends.
+q.set(clone(pairSave));engine.clock(api.end(long)+90*24*hr);api.init();
+assert.equal(api.collect(pairKey),false);assert.equal(data().trips.length,3);
+const fullKey=api.batch(),fullSave=clone(q.get());
+assert(api.collect(fullKey));
+assert.equal(data().today.trip,3);assert.equal(data().week.trip,3);
+assert.equal(data().sparks,long.reward);assert.equal(data().voyages,3);
+assert.deepEqual(data().crews[3],long.party);
+const collected=clone(data());
+q.load();assert.deepEqual(data(),collected);
+assert.deepEqual(q.accept(q.decode(q.export())).adventure,collected);
+q.set(clone(fullSave));
+for(const trip of [short,medium,long])api.claim(key(trip));
+assert.deepEqual(data(),collected,'Batch exactly preserves single claims, including journal order');
+for(const currency of ['sparks','fragments','voyages']){
+  const extreme=clone(fullSave);
+  extreme.adventure[currency]=Number.MAX_SAFE_INTEGER-1;
+  q.set(extreme);
+  const before=clone(data());
+  assert.equal(api.collect(fullKey),false);
+  assert.deepEqual(data(),before,'Unsafe '+currency+' rolls back the entire batch');
+  if(currency==='sparks'){
+    api.claim(key(long));
+    assert.deepEqual(data(),before,'Unsafe single collection keeps the reward pending too');
+  }
+}
+q.set(clone(fullSave));
+data().trips=[ruins,cave,long];
+const mixed=clone(q.get()),mixedKey=api.batch();
+engine.fail(true,false);
+assert.equal(api.collect(mixedKey),false);
+assert.deepEqual(data(),mixed.adventure);
+assert.equal(q.get().shards,mixed.shards);assert.equal(q.get().motes,mixed.motes);
+engine.fail(false,false);
+assert(api.collect(mixedKey));q.load();
+assert.equal(q.get().shards,mixed.shards+ruins.reward);
+assert.equal(q.get().motes,mixed.motes+cave.reward);
+assert.deepEqual(q.get().activeParty,mixed.activeParty);
+assert.equal(api.collect(mixedKey),false);
+console.log('PASS Expeditions, optimal crews, atomic returns, backups, party locks, goals, storage failure, UTC reset and replay guards');

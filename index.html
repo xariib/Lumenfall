@@ -3047,6 +3047,14 @@
 .adv-crew{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:6px}
 .adv-member{font-size:12px;padding:7px 1px;align-items:center;text-align:center}
 .adv-member small{color:#ffdc9b}
+.adv-plan,.adv-returns,.adv-receipt{padding:12px;border:1px solid #536387;border-radius:12px;background:#11182e;margin:10px 0;overflow-wrap:break-word}
+.adv-plan .adv-row{justify-content:space-between;margin:0}
+.adv-plan .adv-note,.adv-returns .adv-note{margin:6px 0}
+.adv-plan strong,.adv-returns strong{color:#ffde9e}
+.adv-plan button,.adv-returns button{width:100%;min-height:44px;margin-top:6px;white-space:normal}
+.adv-receipt{border-color:#468984;color:#a6f1dc}
+.adv-member strong,.adv-route strong{max-width:100%;overflow-wrap:break-word}
+@media(max-width:359px){.adv-crew{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:365px){#adv-content{padding:9px}.adv-card{padding:10px}.adv-grid{grid-gap:7px}.adv-tile span{padding-left:7px;padding-right:4px}.adv-tile strong{font-size:13px}.adv-tile small{font-size:11px}#adv-heading{font-size:16px}.adv-member .adv-portrait{width:39px;height:39px}}
 @media(max-height:500px){.adv-head{padding:3px 10px}#adv-heading{font-size:14px}#adv-balance{font-size:12px;margin-top:0}#adv-window{max-width:730px}#adv-content{padding:6px 8px}.adv-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .af-head{display:flex;align-items:center;margin-bottom:8px}
@@ -16743,7 +16751,7 @@ var adventureRoutes=[
   {name:'Ancient Sanctuary',hours:24,item:'Sparks',guides:['aurora','titan'],art:'rift-sanctuary'},
   {name:'Moonlit Isle',hours:4,item:'Fragments',guides:['tide','aurora'],art:'rift-crystal'}
 ];
-var adventurePage='', adventureRoute=0, adventureParty=[], adventureBridge=null;
+var adventurePage='', adventureRoute=0, adventureParty=[], adventureBridge=null, voyageReceipt='', priorCrew=null;
 var adventureLabels={sky:'Star journal',kingdoms:'Lost Kingdoms',crown:'Kingdom battle',companions:'Companions',library:'Field guide',chorus:'Weekly finale',range:'Training arena',discovery:'Discoveries',trail:'My journey',tales:'Wisp stories',beyond:'Star atlas',map:'Abyss map',dummy:'Training dummy',trial:'Time trial',replay:'Rematch',profile:'Player profile',milestones:'Next milestones',town:'Sanctuary',collection:'Collection',journal:'Progress',event:'Living world',abyss:'Abyss descent',echo:'Star Eater',home:'Adventures',goals:'Goals & rewards',report:'Party damage',voyages:'Expeditions',daily:'Daily Boss',weekly:'Weekly Challenge',
   world:'World Boss',evolve:'Wisp Evolution',artifacts:'Artifacts',story:'Story'};
 function adventureNow(){return Math.max(Date.now(),state.offlineClockHighWaterMs||0);}
@@ -16880,6 +16888,9 @@ function goalStep(a,p){
   if(sparks && a.worldBest<250)return ['world','Reach 250 damage for 1 Spark','Fight the Star Eater'];
   if(a.stage<20)return ['weekly','Each first clear gives 1 '+(sparks?'Spark':'Fragment'),'Play stage '+(a.stage+1)];
   if(trips.length)return ['voyages','Your crew brings back '+(left-due)+' '+(left-due===1?p.unit.slice(0,-1):p.unit),'View expeditions'];
+  if(a.trips.length && (a.trips.length>=3 || !adventureFree().length)){
+    return ['voyages',adventureReady(a).length?'Collect a reward to free a crew':'Next crew in '+waitText(adventureTripEnd(adventureNextTrip(a))-now),'View expeditions'];
+  }
   return ['voyages','Send a crew to '+adventureRoutes[sparks?3:2].name,'Plan expedition'];
 }
 function waitText(ms){
@@ -17241,16 +17252,66 @@ function adventureCrew(route){
 function adventurePrepare(route){
   adventureRoute=route;
   adventureParty=adventureCrew(route);
+  priorCrew=null;
+}
+function adventurePlanRoute(a){
+  var pin=pinPlan(a,a.pin);
+  function available(r,i){return routeOpen(i) && !a.trips.some(function(t){return t.route===i;});}
+  if(pin && pin.have<pin.cost){
+    var match=adventureRoutes.findIndex(function(r,i){return r.item===pin.unit && available(r,i);});
+    if(match>=0)return match;
+  }
+  return Math.max(0,adventureRoutes.findIndex(available));
+}
+function adventureContribution(route,id){
+  var stats=adventureStats(id);
+  return 10+(adventureRoutes[route].guides.includes(id)?25:0)+Math.round((stats.power+stats.passive+stats.ability+stats.charge-4)*20);
 }
 function adventureYield(route,party){
-  var r=adventureRoutes[route],bonus=0;
-  party.forEach(function(id){
-    var stats=adventureStats(id);
-    bonus+=10+(r.guides.includes(id)?25:0)+Math.round((stats.power+stats.passive+stats.ability+stats.charge-4)*20);
-  });
+  var bonus=0;
+  party.forEach(function(id){bonus+=adventureContribution(route,id);});
   var base=route===0 ? Amount.mul(120,Amount.max(1,shardRewardFor(state.maxDepthEver,false))) :
     route===1 ? 12*motesDropFor(state.maxDepthEver) : route===2 ? 4 : route===4 ? 2 : 5;
   return {bonus:bonus,reward:Amount.round(Amount.mul(base,1+bonus/100),'round')};
+}
+// Bonuses add before rounding. Take the smallest prefix earning the full payout.
+function adventureSuggestion(route,party){
+  var ranked=adventureFree().map(function(sp,i){
+    return {id:sp.id,bonus:adventureContribution(route,sp.id),chosen:party.includes(sp.id),order:i};
+  }).sort(function(x,y){return y.bonus-x.bonus || Number(y.chosen)-Number(x.chosen) || x.order-y.order;});
+  var ids=ranked.slice(0,3).map(function(x){return x.id;});
+  if(!ids.length)return null;
+  var best=adventureYield(route,ids).reward;
+  while(ids.length>1 && Amount.ge(adventureYield(route,ids.slice(0,-1)).reward,best))ids.pop();
+  return {ids:ids,reward:best};
+}
+function toggleCrewSuggestion(){
+  if(priorCrew){
+    adventureParty=priorCrew;
+    priorCrew=null;
+  }else{
+    var suggestion=adventureSuggestion(adventureRoute,adventureParty);
+    if(!suggestion)return;
+    priorCrew=adventureParty.slice();
+    adventureParty=suggestion.ids;
+  }
+}
+function adventurePlan(a,route,party){
+  var item=adventureRoutes[route].item,gain=adventureYield(route,party),best=adventureSuggestion(route,party);
+  var pin=pinPlan(a,a.pin),goal='',choice='';
+  if(party.length && pin && pin.unit===item && pin.have<pin.cost){
+    var rest=Math.max(0,pin.cost-pin.have-gain.reward);
+    goal='<p class="adv-note">'+pin.name+' · '+(rest?rest+' '+item+' still needed':'Enough to '+(pin.id?'evolve':'craft'))+' after collection</p>';
+  }
+  if(priorCrew){
+    choice='<p class="adv-note">'+party.map(wakeName).join(' + ')+'</p>'+
+      advButton('suggest-crew',route,'Undo crew change');
+  }else if(best && (!party.length || Amount.gt(best.reward,gain.reward) || best.ids.length<party.length)){
+    choice='<p class="adv-note">'+best.ids.map(wakeName).join(' + ')+'</p>'+
+      advButton('suggest-crew',route,(party.length && Amount.ge(gain.reward,best.reward)?'Use fewer Wisps':'Use best crew')+' · '+formatNum(best.reward)+' '+item);
+  }
+  return '<div class="adv-plan"><div role="status" aria-atomic="true"><div class="adv-row"><strong>'+
+    (party.length?formatNum(gain.reward)+' '+item:'No crew selected')+'</strong><span class="adv-chip">+'+gain.bonus+'%</span></div>'+goal+'</div>'+choice+'</div>';
 }
 function launchAdventure(){
   var party=adventureParty.slice(), route=adventureRoute;
@@ -17262,29 +17323,57 @@ function launchAdventure(){
     a.trips.push({route:route,start:adventureNow(),party:party,reward:adventureYield(route,party).reward});
   }))showToast('Expedition started · '+adventureRoutes[route].name);
 }
+function tripKey(t){return t.start+'-'+t.route;}
+function tripAward(t){return '+'+formatNum(t.reward)+' '+adventureRoutes[t.route].item;}
+function collectTrip(a,trip){
+  var r=adventureRoutes[trip.route];
+  // An unsafe count would be discarded when the save is normalized.
+  if(!Number.isSafeInteger(a.voyages+1) ||
+     (r.item==='Fragments' && !Number.isSafeInteger(a.fragments+trip.reward)) ||
+     (r.item==='Sparks' && !Number.isSafeInteger(a.sparks+trip.reward)))return false;
+  a.trips.splice(a.trips.indexOf(trip),1);
+  var journal=wakeEdit(a).notes;
+  journal.unshift({wisp:trip.party[0],route:trip.route,day:adventureDay()});
+  if(journal.length>5)journal.pop();
+  if(trip.route===0)state.shards=creditAmount(state.shards,trip.reward);
+  if(trip.route===1)state.motes=creditAmount(state.motes,trip.reward);
+  if(r.item==='Fragments')a.fragments+=trip.reward;
+  if(trip.route===3)a.sparks+=trip.reward;
+  a.voyages++;
+  a.crews[trip.route]=trip.party.slice();
+  recordJourney('trip');
+  return true;
+}
 function claimAdventure(id,again){
   var result='';
   if(commitAdventure(function(a){
-    var i=a.trips.findIndex(function(t){return String(t.start)+'-'+t.route===id;});
-    if(i<0 || adventureTripEnd(a.trips[i])>adventureNow())return false;
-    var trip=a.trips.splice(i,1)[0],r=adventureRoutes[trip.route];
-    var journal=wakeEdit(a).notes;
-    journal.unshift({wisp:trip.party[0],route:trip.route,day:adventureDay()});
-    if(journal.length>5)journal.pop();
-    if(trip.route===0)state.shards=creditAmount(state.shards,trip.reward);
-    if(trip.route===1)state.motes=creditAmount(state.motes,trip.reward);
-    if(r.item==='Fragments')a.fragments+=trip.reward;
-    if(trip.route===3)a.sparks+=trip.reward;
-    a.voyages++;
-    a.crews[trip.route]=trip.party.slice();
-    recordJourney('trip');
+    var trip=a.trips.find(function(t){return tripKey(t)===id;});
+    if(!trip || adventureTripEnd(trip)>adventureNow())return false;
+    if(!collectTrip(a,trip))return false;
     if(again){
       var free=adventureFree();
       if(!routeOpen(trip.route) || !trip.party.every(function(id){return free.some(function(sp){return sp.id===id;});}))return false;
       a.trips.push({start:adventureNow(),route:trip.route,party:trip.party.slice(),reward:adventureYield(trip.route,trip.party).reward});
     }
-    result='+'+formatNum(trip.reward)+' '+r.item+' · '+r.name+(again?' · Sent again':'');
+    result=tripAward(trip)+' · '+adventureRoutes[trip.route].name+(again?' · Sent again':'');
   }))showToast(result);
+}
+function readyCrews(a){
+  return adventureReady(a).sort(function(x,y){return adventureTripEnd(x)-adventureTripEnd(y) || x.route-y.route;});
+}
+function claimReadyCrews(id){
+  // Commit only the rewards shown together. A stale button cannot take a later arrival.
+  var receipt='';
+  var saved=adventureWrite(function(a){
+    var ready=readyCrews(a);
+    if(ready.length<2 || ready.map(tripKey).join(',')!==id)return false;
+    receipt=ready.map(tripAward).join(' · ');
+    return ready.every(function(trip){return collectTrip(a,trip);});
+  });
+  voyageReceipt=saved?'Collected · '+receipt:'';
+  if(!saved)showToast('No change saved. Check the crews and storage, then retry.');
+  refreshAdventures();
+  return saved;
 }
 
 /* Adventure forms, artifacts and the bell tower archive. */
@@ -20374,21 +20463,25 @@ function adventureTripCard(t){
   var r=adventureRoutes[t.route],left=adventureTripEnd(t)-adventureNow();
   return '<div class="adv-card"><div class="adv-title">'+r.name+'</div><div class="adv-row">'+
     t.party.map(adventurePortrait).join('')+'<strong>+'+formatNum(t.reward)+' '+r.item+'</strong></div>'+
-    (left<=0?advButton('claim',t.start+'-'+t.route,'Collect reward','adv-primary')+
-      (routeOpen(t.route)?'<div class="adv-row">'+advButton('again',t.start+'-'+t.route,'Collect & send again')+
+    (left<=0?advButton('claim',tripKey(t),'Collect reward','adv-primary','aria-label="Collect reward · '+r.name+' · '+tripAward(t)+'"')+
+      (routeOpen(t.route)?'<div class="adv-row">'+advButton('again',tripKey(t),'Collect & send again','adv-secondary','aria-label="Collect & send again · '+r.name+'"')+
         '<small>'+r.hours+'h · Next +'+formatNum(adventureYield(t.route,t.party).reward)+' '+r.item+'</small></div>':''):
       '<div class="adv-meter"><span style="width:'+Math.max(0,100-left/(36000*r.hours))+'%"></span></div><div class="adv-note" data-adv-until="'+adventureTripEnd(t)+'">Returns in '+waitText(left)+'</div>')+'</div>';
 }
 function adventureExpeditions(){
   var a=state.adventure,free=adventureFree();
-  var html=wakeGo('trail','Two-day expedition · Scout routes')+a.trips.slice().sort(function(x,y){return adventureTripEnd(x)-adventureTripEnd(y);}).map(adventureTripCard).join('');
+  var ready=readyCrews(a);
+  var html=voyageReceipt?'<div role="status" class="adv-receipt">'+voyageReceipt+'</div>':'';
+  if(ready.length>1)html+='<section class="adv-returns"><strong>'+ready.map(tripAward).join(' · ')+'</strong>'+
+    advButton('collect-ready',ready.map(tripKey).join(','),'Collect all · '+ready.length+' crews','adv-primary')+
+    '<div class="adv-note">Leaves crews free. To send a crew again, choose it below.</div></section>';
+  html+=wakeGo('trail','Two-day expedition · Scout routes')+a.trips.slice().sort(function(x,y){return adventureTripEnd(x)-adventureTripEnd(y);}).map(adventureTripCard).join('');
   if(!free.length || a.trips.length>=3)return html+'<div class="adv-note">All '+(!free.length?'available Wisps':'three teams')+' are out exploring. Rewards wait until collected. You can still fight with these Wisps.</div>';
   function taken(i){return a.trips.some(function(t){return t.route===i;});}
   if(!routeOpen(adventureRoute)||taken(adventureRoute)||!adventureParty.every(function(id){return free.some(function(sp){return sp.id===id;});})){
-    adventurePrepare(adventureRoutes.findIndex(function(r,i){return routeOpen(i) && !taken(i);}));
+    adventurePrepare(adventurePlanRoute(a));
   }
   var route=adventureRoutes[adventureRoute];
-  var gain=adventureYield(adventureRoute,adventureParty);
   return html+'<div class="adv-card"><div class="adv-title">Choose a route</div><div class="adv-note">Moonlit Isle opens on weekends (UTC) · 4h for Fragments</div><div class="adv-routes">'+
     adventureRoutes.map(function(r,i){
       return taken(i) || !routeOpen(i)?'':advButton('route',i,'<strong>'+r.name+'</strong><small>'+r.hours+'h · '+r.item+'</small>',
@@ -20397,9 +20490,9 @@ function adventureExpeditions(){
     '<p class="adv-note">Each Wisp adds 10%. Guides add another 25%. Forms and artifacts improve the haul.</p>'+
     '<div class="adv-crew">'+free.map(function(sp){
       var guide=route.guides.includes(sp.id);
-      return advButton('crew',sp.id,adventurePortrait(sp.id)+'<strong>'+sp.shortName+'</strong>'+(guide?'<small>Guide</small>':''),'adv-member',
+      return advButton('crew',sp.id,adventurePortrait(sp.id)+'<strong>'+sp.shortName+'</strong><small>+'+adventureContribution(adventureRoute,sp.id)+'%</small>'+(guide?'<small>Guide</small>':''),'adv-member',
         'aria-pressed="'+adventureParty.includes(sp.id)+'"'+(adventureParty.length>=3 && !adventureParty.includes(sp.id)?' disabled':''));
-    }).join('')+'</div><div class="adv-row"><strong>'+formatNum(gain.reward)+' '+route.item+'</strong><span class="adv-chip">+'+gain.bonus+'%</span></div>'+
+    }).join('')+'</div>'+adventurePlan(a,adventureRoute,adventureParty)+
     advButton('send','',adventureParty.length?'Depart · '+route.hours+'h':'Select a Wisp','adv-primary',adventureParty.length?'':'disabled')+
     '<p class="adv-note">Rewards lock in at departure and wait until you collect them. Your crew can still fight in the Rift and Adventures.</p></div>';
 }
@@ -20475,7 +20568,8 @@ function visitAdventure(page,returning){
   if(page==='kingdoms'&&!returning)lkView=-1;
   wakeCelebration='';wakeBook='';wakeMapStart=0;
   var a=ensureAdventureDate();
-  if(page==='voyages')adventurePrepare(Math.max(0,adventureRoutes.findIndex(function(r,i){return !a.trips.some(function(t){return t.route===i;});})));
+  voyageReceipt='';
+  if(page==='voyages')adventurePrepare(adventurePlanRoute(a));
   refreshAdventures();
   var box=document.getElementById('adv-content');
   box.scrollTop=0;
@@ -20542,6 +20636,7 @@ function setupAdventures(){
     var button=e.target.closest('button[data-adv]');
     if(!button || button.disabled || !cometMutationOpen())return;
     var action=button.dataset.adv,id=button.dataset.id||'';
+    voyageReceipt='';
     if(action==='close')closeAdventures();
     else if(action==='trail-back')trailBack();
     else if(action==='trail-tab' && /^[0-3]$/.test(id)){
@@ -20575,7 +20670,13 @@ function setupAdventures(){
         var claim=el.querySelector('[data-adv=milestone]:not(:disabled)');
         if(claim){claim.focus();claim.scrollIntoView({block:'center'});}
       }
+    }else if(action==='suggest-crew' && adventurePage==='voyages' && id===String(adventureRoute)){
+      toggleCrewSuggestion();
+      refreshAdventures();
+    }else if(action==='collect-ready' && adventurePage==='voyages'){
+      if(claimReadyCrews(id))document.getElementById('adv-content').scrollTop=0;
     }else if(action==='crew'){
+      priorCrew=null;
       var i=adventureParty.indexOf(id);
       if(i>=0)adventureParty.splice(i,1);
       else if(adventureParty.length<3 && adventureFree().some(function(sp){return sp.id===id;}))adventureParty.push(id);
