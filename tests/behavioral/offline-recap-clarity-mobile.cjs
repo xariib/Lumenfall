@@ -6,6 +6,8 @@ const root=path.resolve(__dirname,'../..'),out=path.resolve(process.argv[2]||'va
 const source=fs.readFileSync(path.join(root,'index.html'),'utf8'),sourceSha256=crypto.createHash('sha256').update(source).digest('hex');
 const marker="if(document.readyState==='loading'){";assert.equal(source.split(marker).length,2);
 const hook=`window.recapQa={ready:function(){return !!els.toast;},saved:function(){return JSON.stringify({state:state,primary:localStorage.getItem(SAVE_KEY),recovery:localStorage.getItem(RECOVERY_SAVE_KEY)});},
+ farm:function(){state=freshState();state.depth=state.farmDepth=9;state.farmReturnDepth=state.maxDepthEver=10;state.riftMode='farm';state.lumen=0;spawnEnemy(false);},
+ level:function(){state.spirits.ember=6;checkAffordability(false,true);},
  present:function(receipt,daily){document.querySelectorAll('.overlay').forEach(function(el){closeOverlay(el);});pendingDailyReward=daily?{streak:3,reward:{comets:9}}:null;pendingDailyRewardQueue=[];showReturnFlow(receipt,false);}};`;
 const prelude='<script>window.recapErrors=[];addEventListener("error",e=>recapErrors.push(e.message));addEventListener("unhandledrejection",e=>recapErrors.push(String(e.reason)));window.setInterval=function(){return 0;};Object.defineProperty(performance,"now",{configurable:true,value:function(){return 0;}});</script>';
 const short={elapsedSec:17,earned:558.6,shardEarned:106.4,sigilsEarned:0,motesEarned:0,ascends:0,completedStudies:[],closedStudies:[]};
@@ -71,6 +73,22 @@ async function run(){
   await key('Escape');ok(await ev('document.getElementById("daily-overlay").style.display!=="none" && document.getElementById("daily-title").textContent==="Day 3 streak"'),'Escape continues to the queued daily reward');
   await key('Escape');ok(await ev('document.getElementById("daily-overlay").style.display==="none"'),'daily dismisses once');
   records.push({width,height,scale,expanded:g});
+ }
+ for(const [width,height] of [[320,568],[390,844],[430,932]])for(const scale of [1,2]){
+  await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});
+  await ev("document.documentElement.style.fontSize='"+scale*100+"%';recapQa.farm();recapQa.present("+JSON.stringify(short)+",false)");
+  const saved=await ev('recapQa.saved()');
+  await ev('document.getElementById("welcome-farm").scrollIntoView()');
+  await touch('#welcome-farm');
+  ok(await ev("document.activeElement.dataset.farmWisp==='ember' && document.getElementById('farm-plan').innerText.includes('72 Lumen')"),'direct review focuses the first Wisp and shows the total');
+  ok(await ev("Array.from(document.querySelectorAll('#farm-options .modal,#farm-plan,#farm-options button')).every(e=>e.scrollWidth<=e.clientWidth+1&&e.clientHeight>=42)"),'Farm controls fit at '+width+' and '+scale);
+  assert.equal(await ev('recapQa.saved()'),saved,'review preserves state and both saves');checks++;
+  await ev('recapQa.level()');
+  ok(await ev("document.activeElement.dataset.farmWisp==='ember' && document.getElementById('farm-plan').innerText.includes('Ready to retry')"),'level changes refresh the estimate without losing focus');
+  await key('Escape');ok(await ev("document.activeElement.id==='rift-farm-btn'"),'Farm returns focus to Rift');
+  await ev('recapQa.present('+JSON.stringify(short)+',true)');
+  ok(await ev("!document.getElementById('welcome-farm')"),'daily takes priority over the shortcut');
+  await key('Escape');await key('Escape');
  }
  ok((await ev('recapErrors')).length===0,'no browser runtime errors');
  return {status:'PASS',sourceSha256,checks,profiles:records,version};

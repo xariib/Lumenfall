@@ -2689,6 +2689,19 @@
   }
   body.battle-covered #toast{z-index:41;}
   #farm-options{z-index:42;}
+  #farm-options .modal{overflow-wrap:break-word;overflow-y:auto;max-height:100%;}
+  #farm-options button,#welcome-farm{min-height:44px;white-space:normal;}
+  #farm-options-status{margin-bottom:8px;}
+  #farm-plan,#welcome-farm{border:1px solid var(--line);border-radius:12px;background:rgba(78,170,170,.08);text-align:left;padding:12px;margin:0 0 12px;}
+  #welcome-farm{width:100%;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;}
+  #farm-plan{font-size:.85rem;line-height:1.45;}
+  #farm-plan strong,#farm-plan b{color:var(--lumen);}
+  #farm-plan p{margin:4px 0 0;}
+  #farm-plan button{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;width:100%;margin-top:7px;padding:7px 10px;background:var(--bg-elev);color:var(--ink);font:inherit;text-align:left;border:1px solid var(--line);border-radius:9px;cursor:pointer;}
+  #farm-plan button>*{min-width:0;}
+  #farm-plan button b{margin-right:6px;}
+  #farm-plan small{display:block;width:100%;font-size:.8rem;color:var(--ink-dim);}
+  #farm-plan .farm-max{border-color:var(--lumen);}
   .save-times{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.5rem,1fr));margin:0 0 8px;border:1px solid var(--line);border-radius:12px;background:#111b2c;text-align:center;}
   .save-times>div{min-width:0;padding:10px 4px;}.save-times dt{font-size:.82rem;color:var(--ink-dim);}
   .save-times dd{margin:4px 0 0;font-weight:700;color:var(--lumen);overflow-wrap:break-word;}
@@ -4411,7 +4424,8 @@
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="farm-options-title" tabindex="-1">
     <h2 id="farm-options-title">Farming</h2>
     <p id="farm-options-status"></p>
-    <p>Auto Farm retries your saved Push while away when your Wisps are strong enough. Stay here keeps farming this Rift until you choose Push.</p>
+    <div id="farm-plan"></div>
+    <p>Auto Farm retries eligible fights while away. Stay here waits for you to choose Push.</p>
     <button class="primary-btn" id="farm-change" type="button"></button>
     <button class="ghost-btn" id="farm-cancel" type="button">Cancel</button>
   </div>
@@ -8128,12 +8142,86 @@ function selectFarmDepth(depth,autoRetry){
 }
 function enterFarmMode(autoRetry){if(state.riftMode==='farm'||!canFarmCurrentProgress())return false;return selectFarmDepth(highestFarmableDepth(progressionDepth()),autoRetry);}
 function closeFarmOptions(){closeOverlay(document.getElementById('farm-options'));}
+function farmEmpowerPreview(sp,depth,findTarget){
+  var plan=getSpiritBuyPlan(sp);
+  if(!plan.levels)return plan;
+  // Only the chosen level changes. Keep this line-up and all balances intact.
+  var live=state;
+  try{
+    state=Object.assign({},live,{spirits:Object.assign({},live.spirits)});
+    state.spirits[sp.id]=Amount.add(plan.level,plan.levels);
+    plan.dps=sustainedCombatDps(depth);
+    // Bound the lookahead to ten single-level quotes on simple regen bosses.
+    if(findTarget){
+      var total=plan.cost;
+      for(var i=1;i<=10;i++){
+        if(farmRetryVerdict(depth)==='sustained'){
+          plan.target={level:state.spirits[sp.id],cost:total};
+          break;
+        }
+        if(i===10)break;
+        var next=getSpiritBuyPlan(sp);
+        if(!next.levels)break;
+        total=Amount.add(total,next.cost);
+        state.spirits[sp.id]=Amount.add(next.level,next.levels);
+      }
+    }
+  }finally{state=live;}
+  return plan;
+}
+function farmPlanMarkup(depth){
+  var verdict=farmRetryVerdict(depth),boss=isBoss(depth);
+  var manual=!boss && !(enemyMoveFor(depth,state)||[]).some(function(move){return move.heal;});
+  var heading=manual?'Choose Push on the Rift to continue':
+    verdict==='sustained'?'Ready to retry · choose Push now':
+    verdict==='wall'?'Healing outpaces your party':'Timing matters · try Push manually';
+  var current=sustainedCombatDps(depth);
+  var html='<strong>'+heading+'</strong><p>Estimated party damage/s: '+formatRiftNumber(current);
+  if(boss)html+='<br>Boss healing/s: '+formatRiftNumber(Amount.mul(enemyHpFor(depth),bossRegenRate(depth)));
+  else if(!manual)html+='<br>Damage must beat each healing cycle.';
+  html+='</p>';
+  if(manual)return html+'<p>Auto Farm only retries bosses and healing enemies.</p>';
+  var ids=poweredActiveIds();
+  if(ids.length)html+='<p>Party damage gained per Empower</p>';
+  var findTarget=boss && verdict==='wall' && !forgeBossPolicyActive();
+  ids.forEach(function(id){
+    var sp=SPIRITS.find(function(item){return item.id===id;}),plan=farmEmpowerPreview(sp,depth,findTarget);
+    if(plan.reason==='locked'){html+='<p>'+sp.shortName+' · '+wispRecruitmentRequirementText(sp)+'</p>';return;}
+    var maxed=plan.reason==='maxed',detail=maxed?'Maxed':'Price unavailable';
+    if(plan.levels){
+      var delta=Amount.physicalSub(plan.dps,current);
+      detail='+'+(Amount.gt(delta,0)&&Amount.lt(delta,.1)?'&lt;0.1':formatRiftNumber(delta))+'/s · '+purchasePriceMarkup('lumen',plan.cost,'',false,true);
+    }
+    html+='<button type="button" data-farm-wisp="'+id+'" class="'+(maxed?'farm-max':'')+'"><b>View '+sp.shortName+'</b><span>'+detail+'</span>';
+    if(plan.target)html+='<small>Retry at level '+plan.target.level+' · '+purchasePriceMarkup('lumen',plan.target.cost,'',false,true)+' total</small>';
+    html+='</button>';
+  });
+  return html;
+}
+function refreshFarmPlan(opening){
+  var plan=document.getElementById('farm-plan');
+  var key=JSON.stringify([state.farmReturnDepth,state.activeParty,state.spirits,state.research]);
+  if(!opening && key===plan.dataset.preview){
+    updatePurchasePriceColors(plan);
+    return;
+  }
+  plan.dataset.preview=key;
+  replaceControlMarkup(plan,farmPlanMarkup(state.farmReturnDepth));
+  plan.querySelectorAll('[data-farm-wisp]').forEach(function(button){
+    button.onclick=function(){
+      closeFarmOptions();
+      openWispManagement(button.dataset.farmWisp,true);
+    };
+  });
+}
 function handleFarmButton(){
   if(state.riftMode!=='farm'){enterFarmMode(true);return;}
   if(state.riftLimitCleared)return;
   var depth=state.farmDepth,enable=!state.farmAutoResume;
   document.getElementById('farm-options-title').textContent='Farm Rift '+formatRiftNumber(depth);
   document.getElementById('farm-options-status').textContent=(enable?'Staying here':'Auto Farm on')+' · Push saved at Rift '+formatRiftNumber(state.farmReturnDepth);
+  refreshFarmPlan(true);
+  document.getElementById('farm-plan').parentNode.scrollTop=0;
   var change=document.getElementById('farm-change');
   change.textContent=enable?'Enable Auto Farm':'Stay here';
   change.onclick=function(){
@@ -14516,12 +14604,15 @@ function simulationMaybeRetreatFromBoss(policy,summary,nowMs){
   summary.retreats++;
   return true;
 }
+function farmRetryVerdict(depth){
+  if(!isBoss(depth))return healingWallVerdict(depth);
+  if(forgeBossPolicyActive())return forgeBossAssessment(depth).verdict;
+  return isFinite(estimatedBossKillSeconds(depth))?'sustained':'wall';
+}
 function simulationMaybeRetryBoss(policy,summary){
   if(!policy.allowBossRetreat || state.riftMode!=='farm' || !state.farmAutoResume || !state.farmReturnDepth) return false;
   var retryDepth = state.farmReturnDepth;
-  if(!isBoss(retryDepth)){if(healingWallVerdict(retryDepth)!=='sustained')return false;}
-  else if(forgeBossPolicyActive()){if(forgeBossAssessment(retryDepth).verdict!=='sustained') return false;}
-  else if(!isFinite(estimatedBossKillSeconds(retryDepth))) return false;
+  if(farmRetryVerdict(retryDepth)!=='sustained')return false;
   state.depth = retryDepth;
   state.riftMode = 'push';
   state.farmDepth = 0;
@@ -16271,6 +16362,7 @@ function checkAffordability(visibleOnly,force){
   var now = Date.now();
   if(!force && now>=lastAffordabilityAt && now-lastAffordabilityAt<AFFORDABILITY_REFRESH_MS) return;
   lastAffordabilityAt = now;
+  if(overlayFocus && overlayFocus.el.id==='farm-options')refreshFarmPlan(false);
   function refresh(tab){return !visibleOnly || liveTabVisible(tab);}
   renderLabCapacityBadge();
   if(refresh('spirits')){
@@ -16642,7 +16734,7 @@ function playStartupIntro(done){
 function hasMeaningfulOfflineProgress(offline){
   return !!(offline && (offline.earned>1 || offline.completedStudies.length || offline.closedStudies.length || offline.ascends>0 || offline.shardEarned>1 || offline.sigilsEarned>0 || offline.motesEarned>0 || offline.studyMotesSpent>0));
 }
-function offlineReturnMessage(offline){
+function offlineReturnMessage(offline,deferFarm){
   var html = offline.elapsedSec>=3600?'<img class="welcome-dawn" src="branding/art/homecoming.webp" alt="">':'';
   html += '<p class="welcome-away">Away for ' + fmtDuration(offline.elapsedSec);
   if(offline.effectiveSec<offline.elapsedSec)html+=' · '+fmtDuration(offline.effectiveSec)+' of combat';
@@ -16661,6 +16753,11 @@ function offlineReturnMessage(offline){
   if(offline.motesEarned>0) reward('Motes',offline.motesEarned);
   html += '</dl>';
   if(offline.studyMotesSpent>0)html+='<p>Lab speed boosts used '+formatNum(offline.studyMotesSpent)+(offline.studyMotesSpent===1?' Mote':' Motes')+'. Rewards above show earnings before spending.</p>';
+  if(state.riftMode==='farm' && state.farmReturnDepth && !state.riftLimitCleared){
+    var route='Farm '+formatRiftNumber(state.farmDepth)+' · Push '+formatRiftNumber(state.farmReturnDepth);
+    html+=deferFarm?'<p>'+route+' · Open Farm on the Rift to review your next fight.</p>':
+      '<button type="button" id="welcome-farm">'+route+' · Review next fight ›</button>';
+  }
   if(offline.ascends>0 || offline.retreated){
     html += '<ul class="welcome-progress">';
     if(offline.ascends>0) html += '<li>Auto Ascend: ' + (Amount.wide(offline.ascends)?formatNum(offline.ascends):offline.ascends) + ' time' + (offline.ascends===1?'':'s') + '</li>';
@@ -16713,7 +16810,16 @@ function showReturnFlow(offline,dailyWasRolled){
   if(hasMeaningfulOfflineProgress(offline)){
     var welcomeOverlay = document.getElementById('welcome-overlay');
     var welcomeText = document.getElementById('welcome-text');
-    welcomeText.innerHTML = offlineReturnMessage(offline)+worldReturn(offline);
+    welcomeText.innerHTML = offlineReturnMessage(offline,pendingDailyReward || resumePage || adventureBattleActive())+worldReturn(offline);
+    var review=document.getElementById('welcome-farm');
+    if(review)review.onclick=function(event){
+      event.stopPropagation();
+      document.getElementById('welcome-claim').click();
+      if(!overlayFocus && state.riftMode==='farm' && !state.riftLimitCleared){
+        activateTab('battle');
+        handleFarmButton();
+      }
+    };
     welcomeText.onclick=rrResume;
     if(pendingDailyReward || adventureBattleActive()){
       Array.from(welcomeText.querySelectorAll('[data-return]')).forEach(function(button){button.disabled=true;});

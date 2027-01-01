@@ -54,4 +54,53 @@ ok(four.html.includes('Away for 4m')&&four.html.includes('Farm at Rift 9')&&four
 ok(four.html.includes('1 minute.')&&!four.html.includes('5 minutes'),'receipt no longer claims a five-minute wait during a four-minute absence');
 const partial=observedRetreat(5,1,270);
 ok(partial.receipt.retreated&&partial.html.includes('Your offline retreat delay is 4.5 minutes.'),'one purchased rank uses the real half-minute step');
+const planSource=source.replace(marker,`window.endlessQa={
+  message:offlineReturnMessage,markup:farmPlanMarkup,verdict:farmRetryVerdict,dps:sustainedCombatDps,
+  preview:function(id,depth){return farmEmpowerPreview(SPIRITS.find(function(sp){return sp.id===id;}),depth,true);},
+  retry:function(){return simulationMaybeRetryBoss({allowBossRetreat:true},{retries:0});}
+};`+marker);
+function farmWorld(goal,ids=['ember'],level=1){
+ const x=app(planSource,undefined,{clockDate:true}),e=x.q,s=e.fresh();
+ Object.assign(s,{depth:goal-1,farmDepth:goal-1,farmReturnDepth:goal,maxDepthEver:goal,riftMode:'farm',farmAutoResume:true,lumen:4000,lastSeen:CLOCK,questDay:e.day()});
+ s.formationPresets.push=s.formationPresets.farm=s.formationPresets.boss=s.activeParty=ids;
+ for(const id of ids)s.spirits[id]=level;
+ e.set(s);e.restoreEnemy();return e;
+}
+{
+ const e=farmWorld(10),p=e.endless,original=clone(e.get()),plan=p.preview('ember',10);
+ ok(p.message(short).includes('id="welcome-farm"'),'a repeat visit can inspect a saved fight without another retreat');
+ ok(!p.message(short,true).includes('id="welcome-farm"')&&p.message(short,true).includes('Open Farm'),'queued daily or paused encounter keeps priority');
+ ok(p.markup(10).includes('Retry at level 6')&&plan.target.cost===72,'first boss goal has a total price');
+ assert.deepEqual(e.get(),original,'comparing levels is read-only');checks++;
+ const start=e.get().lumen;
+ while(e.get().spirits.ember<plan.target.level){
+   ok(!p.retry(),'actual Auto Farm waits below the projected level');
+   ok(e.empower('ember'),'real paid Empower');
+   if(e.get().spirits.ember===2)ok(p.dps(10)===plan.dps,'next-level forecast matches actual party damage');
+ }
+ ok(start-e.get().lumen===plan.target.cost,'sum of exact debits matches the estimate');
+ ok(p.markup(10).includes('Ready to retry'),'previews the saved boss after buying');
+ e.get().farmAutoResume=false;ok(!p.retry(),'Stay ignores a ready verdict');
+ e.get().farmAutoResume=true;ok(p.retry()&&e.get().depth===10&&e.get().riftMode==='push','Auto retries at the projected level');
+ ok(!p.message(short).includes('welcome-farm'),'Push hides the shortcut');
+}
+{
+ const e=farmWorld(30,['ember','tide','stone'],3),p=e.endless;
+ e.get().research.battletempering=1;e.get().spirits.gale=2;e.get().lumen=0;
+ const prior=clone(e.get()),html=p.markup(30);
+ ok((html.match(/data-farm-wisp/g)||[]).length===3&&!html.includes('View Gale'),'only active upgrades');
+ ok(html.includes('var(--danger)')&&!html.includes('Retry at level'),'Forge policy and insufficient funds');
+ assert.deepEqual(e.get(),prior,'multi-Wisp preview preserves paid research and wallet');checks++;
+ e.get().lumen=4000;
+ const estimate=p.preview('tide',30);ok(e.empower('tide')&&p.dps(30)===estimate.dps,'support Wisp forecast with Forge');
+ e.get().spirits.ember=10000;
+ ok(p.markup(30).includes('farm-max')&&p.markup(30).includes('Maxed'),'cap has gold treatment and no price');
+ e.get().riftLimitCleared=true;ok(!p.message(short).includes('welcome-farm'),'final Rift has no retry action');
+}
+{
+ const e=farmWorld(14,['tide'],2),p=e.endless;
+ ok(p.markup(14).includes('healing cycle')&&!p.retry(),'a healer wall is distinct from boss regeneration');
+ const m=farmWorld(9);
+ ok(m.endless.markup(9).includes('Choose Push')&&!m.endless.retry(),'ordinary fights require manual Push');
+}
 console.log(JSON.stringify({status:'PASS',checks,sourceSha256:crypto.createHash('sha256').update(source).digest('hex')}));
