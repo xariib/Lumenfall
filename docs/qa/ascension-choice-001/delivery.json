@@ -1,0 +1,208 @@
+{
+  "pr": 140,
+  "head": "c204bab1253db4fffd54b47af4f70d2a9725e0d7",
+  "integration": "231da09fe1906184d0915984090faf667b7057be",
+  "prRuns": [
+    [
+      "Wisp scroll validation",
+      53146976355,
+      "success"
+    ],
+    [
+      "Build Google Play candidate (unsigned)",
+      53146954981,
+      "success"
+    ],
+    [
+      "Permanent progression and direct cards validation",
+      53146954964,
+      "success"
+    ],
+    [
+      "Prism mobile engine and economy acceptance",
+      53146955054,
+      "skipped"
+    ],
+    [
+      "Prism feature validation",
+      53146954910,
+      "skipped"
+    ],
+    [
+      "Ascension Tree focused validation",
+      53146954953,
+      "success"
+    ],
+    [
+      "Rift Forge expansion validation",
+      53146955027,
+      "success"
+    ],
+    [
+      "Pre-merge validation",
+      53146955078,
+      "success"
+    ],
+    [
+      "Comet shop and Deeds validation",
+      53146955158,
+      "success"
+    ],
+    [
+      "Research Lab expansion validation",
+      53146954916,
+      "success"
+    ],
+    [
+      "Shared UI layout validation",
+      53146954929,
+      "success"
+    ]
+  ],
+  "integratedRuns": [
+    [
+      "Wisp scroll validation",
+      53148799165,
+      "success"
+    ],
+    [
+      "Migration focused regressions",
+      53148795860,
+      "success"
+    ],
+    [
+      "Permanent progression and direct cards validation",
+      53148792685,
+      "success"
+    ],
+    [
+      "Comet shop and Deeds validation",
+      53148789608,
+      "success"
+    ],
+    [
+      "Research Lab expansion validation",
+      53148786613,
+      "success"
+    ],
+    [
+      "Ascension Tree focused validation",
+      53148783453,
+      "success"
+    ],
+    [
+      "Rift Forge expansion validation",
+      53148780249,
+      "success"
+    ],
+    [
+      "Shared UI layout validation",
+      53148776608,
+      "success"
+    ],
+    [
+      "Pre-merge validation",
+      53148773547,
+      "success"
+    ]
+  ],
+  "androidRun": 53150749140,
+  "sites": {
+    "version": 73,
+    "commit": "e85d488338771bba1308a72e78821148c0f94571",
+    "deployment": "appgdep_6b37adc0dcac8191bdd30ce2098e64c5",
+    "accessRevision": 1
+  },
+  "limitations": [
+    "Physical phone",
+    "TalkBack",
+    "Exact Android WebView 60",
+    "Human playtesting"
+  ],
+  "release": {
+    "version": "0.2.273",
+    "code": 1000273,
+    "sha": "231da09fe1906184d0915984090faf667b7057be",
+    "run": "53150749140",
+    "release": "https://github.com/xariib/Lumenfall/releases/tag/android-1000273",
+    "sha256": "644a8625466d9dd92adcbeb8310460144a14844ebe418058d69d4069fdafc1f0",
+    "bytes": 16829094,
+    "package": "com.lumenfall.app",
+    "cert": "A91CBF3427D2CEB1CDBE07E5225F17D471B1829E52F7AB66497E754975AD3E21",
+    "assets": 83,
+    "game": "d9878fcfa6b0ba7bdf0f4a1db996243bf19ddff4cb557097a447eddd449c1991",
+    "upgrade": {
+      "published": {
+        "uid": "10145",
+        "versionCode": 1000272
+      },
+      "candidate": {
+        "uid": "10145",
+        "versionCode": 1000273
+      },
+      "before": {
+        "origin": "https://localhost",
+        "sentinel": "retain-both-saves",
+        "slots": [
+          {
+            "paidResearch": 4,
+            "emberRarity": 5
+          },
+          {
+            "paidResearch": 4,
+            "emberRarity": 5
+          }
+        ]
+      },
+      "after": {
+        "origin": "https://localhost",
+        "sentinel": "retain-both-saves",
+        "slots": [
+          {
+            "paidResearch": 4,
+            "emberRarity": 5
+          },
+          {
+            "paidResearch": 4,
+            "emberRarity": 5
+          }
+        ]
+      }
+    },
+    "dependencyFindings": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "checked": "2027-01-01T14:29:39.479Z"
+  },
+  "updater": {
+    "permissionRefusal": true,
+    "verifiedDownloadSurvivesRestart": true,
+    "tamperedDownloadRejected": true,
+    "installerCancellation": true,
+    "systemApprovedInstall": true,
+    "installerOpenLaunch": true,
+    "downloadCancellation": true
+  },
+  "device": {
+    "device": "google/sdk_gphone64_x86_64/emulator64_x86_64_arm64:12/SE1A.220826.008/10564458:userdebug/dev-keys",
+    "webview": "Current WebView Update Service state\n  Multiprocess enabled: true\n  Current WebView package (name, version): (com.google.android.webview, 91.0.4472.114)\n  Minimum targetSdkVersion: 31\n  Minimum WebView version code: 447211487\n  Number of relros started: 1\n  Number of relros finished: 1\n  WebView package dirty: false\n  Any WebView package installed: true\n  Preferred WebView package (name, version): (com.google.android.webview, 91.0.4472.114)\n  WebView packages:\n    Valid package com.google.android.webview (versionName: 91.0.4472.114, versionCode: 447211487, targetSdkVersion: 31) is  installed/enabled for all users\n    com.google.android.webview.beta is NOT installed.\n    com.google.android.webview.dev is NOT installed.\n    com.google.android.webview.canary is NOT installed.\n    com.google.android.webview.debug is NOT installed.\n    com.android.webview is NOT installed.\n",
+    "uidRetained": true,
+    "bothSaveSlotsRetained": true,
+    "progressAndPaidStudyRetained": true,
+    "legacyCometEntitlementsRetained": true
+  },
+  "checks": {
+    "prism-earning": 341654,
+    "prism-earning-state": 5038,
+    "prism-acceptance": 600,
+    "team-progression": 2156,
+    "purchase-rollback": 14,
+    "tree-expansion-mobile": 25010,
+    "stationary-purchases": 520
+  }
+}
