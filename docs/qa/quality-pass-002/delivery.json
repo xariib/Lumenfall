@@ -1,0 +1,447 @@
+{
+  "pr": "https://github.com/xariib/Lumenfall/pull/136",
+  "head": "3918c77055d56b590b2ef5b5dc97d1ea4584efbf",
+  "main": "0b9bad3d62610e3ff225e020e1aec0034602cf83",
+  "prChecks": [
+    [
+      "Prism feature validation",
+      53063653661,
+      "skipped"
+    ],
+    [
+      "Prism mobile engine and economy acceptance",
+      53063653587,
+      "skipped"
+    ],
+    [
+      "Build Google Play candidate (unsigned)",
+      53063653601,
+      "success"
+    ],
+    [
+      "Permanent progression and direct cards validation",
+      53063653596,
+      "success"
+    ],
+    [
+      "Research Lab expansion validation",
+      53063653569,
+      "success"
+    ],
+    [
+      "Comet shop and Deeds validation",
+      53063653563,
+      "success"
+    ],
+    [
+      "Wisp scroll validation",
+      53063653561,
+      "success"
+    ],
+    [
+      "Rift Forge expansion validation",
+      53063653555,
+      "success"
+    ],
+    [
+      "Shared UI layout validation",
+      53063653614,
+      "success"
+    ],
+    [
+      "Pre-merge validation",
+      53063653554,
+      "success"
+    ],
+    [
+      "Ascension Tree focused validation",
+      53063653571,
+      "success"
+    ]
+  ],
+  "integrated": [
+    [
+      "Wisp scroll validation",
+      53065590667,
+      "success"
+    ],
+    [
+      "Migration focused regressions",
+      53065586280,
+      "success"
+    ],
+    [
+      "Permanent progression and direct cards validation",
+      53065582804,
+      "success"
+    ],
+    [
+      "Comet shop and Deeds validation",
+      53065579309,
+      "success"
+    ],
+    [
+      "Research Lab expansion validation",
+      53065576049,
+      "success"
+    ],
+    [
+      "Ascension Tree focused validation",
+      53065573092,
+      "success"
+    ],
+    [
+      "Rift Forge expansion validation",
+      53065569819,
+      "success"
+    ],
+    [
+      "Shared UI layout validation",
+      53065565415,
+      "success"
+    ],
+    [
+      "Pre-merge validation",
+      53065561051,
+      "success"
+    ]
+  ],
+  "releaseWorkflow": "https://github.com/xariib/Lumenfall/actions/runs/53067066383",
+  "prFirstAttempt": {
+    "run": 53063653571,
+    "job": 164314405133,
+    "scenario": "ascend-prisms-contract",
+    "elapsedSeconds": 25.029575285,
+    "timedOut": true,
+    "qaResults": 0,
+    "rerunJob": 164317679517,
+    "conclusion": "success"
+  },
+  "releaseRun": 53067066383,
+  "prismCI": [
+    {
+      "scenario": "ascend-prisms-contract",
+      "negative": false,
+      "accepted": true,
+      "exitcode": 0,
+      "reason": ""
+    },
+    {
+      "scenario": "ascend-prisms-save-reload",
+      "negative": false,
+      "accepted": true,
+      "exitcode": 0,
+      "reason": ""
+    },
+    {
+      "scenario": "ascend-prisms-backup-restore",
+      "negative": false,
+      "accepted": true,
+      "exitcode": 0,
+      "reason": ""
+    },
+    {
+      "scenario": "ascend-prisms-recovery",
+      "negative": false,
+      "accepted": true,
+      "exitcode": 0,
+      "reason": ""
+    },
+    {
+      "scenario": "self-test-ascend-prisms-tree",
+      "negative": true,
+      "accepted": true,
+      "exitcode": 1,
+      "reason": "completed in-page assertion caught defect"
+    },
+    {
+      "scenario": "self-test-ascend-prisms-lab",
+      "negative": true,
+      "accepted": true,
+      "exitcode": 1,
+      "reason": "completed in-page assertion caught defect"
+    },
+    {
+      "scenario": "self-test-ascend-prisms-payout",
+      "negative": true,
+      "accepted": true,
+      "exitcode": 1,
+      "reason": "completed in-page assertion caught defect"
+    },
+    {
+      "scenario": "self-test-ascend-prisms-repeat",
+      "negative": true,
+      "accepted": true,
+      "exitcode": 1,
+      "reason": "completed in-page assertion caught defect"
+    },
+    {
+      "scenario": "self-test-ascend-prisms-rounding",
+      "negative": true,
+      "accepted": true,
+      "exitcode": 1,
+      "reason": "completed in-page assertion caught defect"
+    }
+  ],
+  "sites": {
+    "version": 68,
+    "source": "f2aafebc990e99b92e19bfd71b2dc99d97d59880",
+    "audience": "custom",
+    "revision": 1,
+    "baseline": 67
+  },
+  "apk": {
+    "version": "0.2.270",
+    "code": 1000270,
+    "sha": "0b9bad3d62610e3ff225e020e1aec0034602cf83",
+    "run": "53067066383",
+    "release": "https://github.com/xariib/Lumenfall/releases/tag/android-1000270",
+    "sha256": "6f1e8aa13a9a4ccea314f4f93e2112c1d36344dd8402fdd50094589bc610fee9",
+    "bytes": 16822948,
+    "package": "com.lumenfall.app",
+    "cert": "A91CBF3427D2CEB1CDBE07E5225F17D471B1829E52F7AB66497E754975AD3E21",
+    "assets": 83,
+    "game": "e8dc3820cc555dec658a9a5ca8110939ff079b77cd0761636e94f1ffcc040fbd",
+    "upgrade": {
+      "published": {
+        "uid": "10145",
+        "versionCode": 1000269
+      },
+      "candidate": {
+        "uid": "10145",
+        "versionCode": 1000270
+      },
+      "before": {
+        "origin": "https://localhost",
+        "sentinel": "retain-both-saves",
+        "slots": [
+          {
+            "paidResearch": 4,
+            "emberRarity": 5
+          },
+          {
+            "paidResearch": 4,
+            "emberRarity": 5
+          }
+        ]
+      },
+      "after": {
+        "origin": "https://localhost",
+        "sentinel": "retain-both-saves",
+        "slots": [
+          {
+            "paidResearch": 4,
+            "emberRarity": 5
+          },
+          {
+            "paidResearch": 4,
+            "emberRarity": 5
+          }
+        ]
+      }
+    },
+    "dependencyFindings": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "checked": "2027-01-01T01:19:47.416Z"
+  },
+  "keyboardAndAccessibilityTree": {
+    "width": 390,
+    "goals": "- text: Choose your activities\n- paragraph: Finish any 2 today and any 3 this week. A single action can count for both.\n- button \"Win the Daily Boss Today 1 / 1 ✓ Week 1 / 3\"\n- button \"Collect expeditions Today 0 / 1 Week 0 / 4\"\n- button \"Claim Daily Quests Today 0 / 1 Week 0 / 3\"\n- button \"Buy a Forge level or begin Lab work Today 0 / 1 Week 0 / 2\"\n- button \"Clear Weekly stages Week 0 / 5\"",
+    "report": "- paragraph: 10s · Shield Perfect\n- paragraph: 22s · Expose Missed\n- paragraph: 34s · Heal Missed\n- paragraph: 46s · Expose Missed",
+    "crewFocus": [
+      "route",
+      "3",
+      true,
+      "2px",
+      315,
+      399
+    ],
+    "pairFocus": [
+      "adv-content",
+      null,
+      true,
+      "3px",
+      89,
+      821
+    ],
+    "names": [
+      "Link in battle · Ancient Colossus",
+      "Prepare Firestorm",
+      "Prepare Tidal Fortress",
+      "Prepare Eclipse"
+    ],
+    "touch": [
+      43,
+      43,
+      43,
+      43
+    ],
+    "notice": [
+      "Shield incoming. Keep a cast ready."
+    ],
+    "pass": true,
+    "browser": "159.0.8154.112",
+    "method": "Disposable preview with Chromium keyboard events, focus outlines, accessibility tree and live-region mutations. Not a recording of TalkBack."
+  },
+  "serialPerformance": {
+    "before": {
+      "browser": "159.0.8154.112",
+      "note": "390x844 disposable Sites preview. Software rendering on shared Windows host. JS heap snapshots after forced collection. No device energy measurement.",
+      "samples": [
+        {
+          "name": "normal",
+          "sky": "full",
+          "frames": 106,
+          "p50": 50,
+          "p95": 67,
+          "shots": 14,
+          "animations": 10,
+          "heap": 3550816
+        },
+        {
+          "name": "saver",
+          "sky": "still",
+          "frames": 294,
+          "p50": 17,
+          "p95": 33,
+          "shots": 0,
+          "animations": 0,
+          "heap": 3843132
+        },
+        {
+          "name": "low",
+          "sky": "still",
+          "frames": 307,
+          "p50": 17,
+          "p95": 17,
+          "shots": 0,
+          "animations": 0,
+          "heap": 3906028
+        },
+        {
+          "name": "still",
+          "sky": "still",
+          "frames": 313,
+          "p50": 17,
+          "p95": 17,
+          "shots": 0,
+          "animations": 0,
+          "heap": 4121776
+        },
+        {
+          "name": "restored",
+          "sky": "full",
+          "frames": 115,
+          "p50": 50,
+          "p95": 50,
+          "shots": 14,
+          "animations": 10,
+          "heap": 4167764
+        }
+      ],
+      "source": "e5ecc4a6901490ea7b1ef7091b9c294259d7d5cedc27c166a2ff4e66e0f2033e"
+    },
+    "after": {
+      "browser": "159.0.8154.112",
+      "note": "390x844 disposable Sites preview. Software rendering on shared Windows host. JS heap snapshots after forced collection. No device energy measurement.",
+      "samples": [
+        {
+          "name": "normal",
+          "sky": "full",
+          "frames": 115,
+          "p50": 50,
+          "p95": 67,
+          "shots": 14,
+          "animations": 11,
+          "heap": 3968260
+        },
+        {
+          "name": "saver",
+          "sky": "still",
+          "frames": 310,
+          "p50": 17,
+          "p95": 17,
+          "shots": 0,
+          "animations": 0,
+          "heap": 3758400
+        },
+        {
+          "name": "low",
+          "sky": "still",
+          "frames": 313,
+          "p50": 17,
+          "p95": 17,
+          "shots": 0,
+          "animations": 0,
+          "heap": 3965864
+        },
+        {
+          "name": "still",
+          "sky": "still",
+          "frames": 306,
+          "p50": 17,
+          "p95": 17,
+          "shots": 0,
+          "animations": 0,
+          "heap": 4106296
+        },
+        {
+          "name": "restored",
+          "sky": "full",
+          "frames": 114,
+          "p50": 50,
+          "p95": 50,
+          "shots": 14,
+          "animations": 11,
+          "heap": 4134016
+        }
+      ],
+      "source": "e8dc3820cc555dec658a9a5ca8110939ff079b77cd0761636e94f1ffcc040fbd"
+    },
+    "units": "Frame deltas in ms, JS heap in bytes after collection. Separate 5.2 second samples, one browser at a time."
+  },
+  "limitations": [
+    "Physical phone and TalkBack",
+    "Exact Android WebView 60",
+    "Battery draw and thermal conditions on hardware",
+    "Observed human motivation and repeat visits"
+  ],
+  "localPrism": {
+    "sameSourceBeforeIntegration": "pass",
+    "defaultWindowsRepeat": "Chrome --dump-dom timed out at 25s, plus intermittent EPERM during temporary profile deletion. No completed failed game assertion. Original CI driver passed all nine on integrated main.",
+    "transport": "LUMENFALL_QA_DOM_TRANSPORT=pipe",
+    "integrated": "pass"
+  },
+  "releaseChecks": {
+    "emulator": "google/sdk_gphone64_x86_64/emulator64_x86_64_arm64:12/SE1A.220826.008/10564458:userdebug/dev-keys",
+    "androidWebView": "Current WebView package (name, version): (com.google.android.webview, 91.0.4472.114)",
+    "upgrade": "PASS",
+    "uid": true,
+    "bothSlots": true,
+    "paid": true,
+    "legacyComets": true,
+    "security": "PASS",
+    "updater": "PASS",
+    "physicalDevice": false,
+    "priorVersion": 1000269,
+    "downloadCancellation": true,
+    "permissionRefusal": true,
+    "installerCancellation": true,
+    "restart": true,
+    "tamperRejection": true,
+    "install": true
+  },
+  "integratedLocal": {
+    "audit": 427,
+    "rollback": 14,
+    "mobile-feedback": 42,
+    "mobile-recap": 129,
+    "offline-12h-webview60": "pass"
+  }
+}
