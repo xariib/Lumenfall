@@ -2,6 +2,7 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
+const { warnArchivedDependencies } = require('./dependency_warning.cjs');
 const { parseArgs, resolvePath, inside, checkHash, json, emptyDestination, main } = require('../lib/cli.cjs');
 const ROOT = resolvePath(path.join(__dirname, '../..'));
 function readPayload(repositoryPath) {
@@ -34,6 +35,7 @@ function restore(argv) {
     checkHash(data, row, row.original_path);
     return [target, data];
   });
+  warnArchivedDependencies(matches[0].payloads);
   fs.mkdirSync(destination, { recursive: true });
   for (const [target, data] of payloads) {
     fs.mkdirSync(path.dirname(target), { recursive: true });

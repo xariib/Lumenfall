@@ -115,6 +115,12 @@ Do not create review chats/subagents or use message tools without a user request
 
 ## Arkiver og adgangsgrænser
 
+Fem historiske kopier af `package-lock.json` indeholder kendte sårbarheder.
+Ved gendannelse viser værktøjerne de berørte stier. Undgå at installere
+afhængigheder fra disse kopier. Kildegennemgang og integritetskontrol kræver
+ingen npm-installation i arkivet. Android-builds bruger `mobile/` fra den
+aktuelle kilde. [Analyse af Dependabot-fund](../tasks/DEPENDABOT_ARCHIVES_001.md).
+
 Lead: `docs/recovery/2026-10-07/`. Core-originaler/reproduktion:
 `docs/handoffs/01_06/2026-10-07/`. Nyeste Gameplay: `docs/handoffs/02_08/2026-10-07/`.
 Original Gameplay-ZIP ligger også i hashkontrollerede dele i `archive/`.

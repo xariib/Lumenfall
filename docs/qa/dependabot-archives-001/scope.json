@@ -1,0 +1,161 @@
+{
+  "base": "e0c1edac3a9bafad9a792e29fcf1c41f5a328046",
+  "release": "54443e8aabb9bac9ba4de6884583819e8015e3df",
+  "collected": "2027-01-01T11:12:05.502Z",
+  "open": 215,
+  "severity": {
+    "low": 25,
+    "medium": 70,
+    "high": 110,
+    "critical": 10
+  },
+  "distinct": 43,
+  "paths": [
+    "docs/handoffs/01_06/2026-10-07/latest-review/RUNTIME_SOURCES/package-lock.json",
+    "docs/handoffs/02_08/2026-10-07/RUNTIME_BASELINE/package-lock.json",
+    "docs/handoffs/02_08/2026-10-07/SOURCE/mobile/package-lock.json",
+    "docs/recovery/2026-10-07/runtime/CORE_01_06/RUNTIME_SOURCES/package-lock.json",
+    "docs/recovery/2026-10-07/runtime/RUNTIME/QA_04_05/BASE_SOURCES/mobile/package-lock.json"
+  ],
+  "archiveSha256": "d7809aa6d3528884fae3c250614b2d339cc3808d8c4363e7f127e746aacc3174",
+  "activePath": "mobile/package-lock.json",
+  "activeSha256": "5d78998ba21bc590a1d6c260d1ed5c404c39ec3557dcb885add6752a9c1a6cb6",
+  "matchingActiveRanges": 0,
+  "semver": "7.8.6",
+  "packages": {
+    "tar": {
+      "archive": [
+        "6.2.1"
+      ],
+      "current": [
+        "8.2.3"
+      ],
+      "advisories": 28
+    },
+    "domutils": {
+      "archive": [
+        "2.8.0"
+      ],
+      "current": [
+        "4.1.2"
+      ],
+      "advisories": 2
+    },
+    "css-what": {
+      "archive": [
+        "6.2.2"
+      ],
+      "current": [
+        "8.1.0"
+      ],
+      "advisories": 1
+    },
+    "minimatch": {
+      "archive": [
+        "8.0.7"
+      ],
+      "current": [
+        "11.0.33"
+      ],
+      "advisories": 2
+    },
+    "sharp": {
+      "archive": [
+        "0.32.6"
+      ],
+      "current": [
+        "0.35.5"
+      ],
+      "advisories": 3
+    },
+    "cross-spawn": {
+      "archive": [
+        "7.0.6"
+      ],
+      "current": [
+        "7.1.2"
+      ],
+      "advisories": 3
+    },
+    "brace-expansion": {
+      "archive": [
+        "2.1.4"
+      ],
+      "current": [
+        "5.1.6"
+      ],
+      "advisories": 1
+    },
+    "@capacitor/android": {
+      "archive": [
+        "6.2.1"
+      ],
+      "current": [
+        "6.2.2"
+      ],
+      "advisories": 1
+    },
+    "glob": {
+      "archive": [
+        "9.3.5"
+      ],
+      "current": [
+        "15.0.20"
+      ],
+      "advisories": 1
+    },
+    "uuid": {
+      "archive": [
+        "7.0.3"
+      ],
+      "current": [],
+      "advisories": 1
+    }
+  },
+  "columns": ["GHSA","npm","severity","affected ranges","alert numbers in paths order"],
+  "items": [
+    ["GHSA-2h56-6pjq-xv8m","tar","low",["<= 8.1.5"],[292,289,293,291,290]],
+    ["GHSA-343g-5v7x-x325","tar","high",["< 8.0.0"],[193,199,205,211,217]],
+    ["GHSA-34x7-hfp2-rc4v","tar","high",["< 7.5.7"],[3,25,47,69,91]],
+    ["GHSA-42h4-gpjh-8xhf","domutils","high",[">= 1.3.0, <= 4.0.2"],[264,261,265,263,262]],
+    ["GHSA-4x64-245j-54h4","css-what","medium",[">= 3.0.0, < 8.1.0"],[221,224,227,230,233]],
+    ["GHSA-5mp5-f8vr-fwgg","tar","medium",["<= 8.0.3"],[307,304,308,306,305]],
+    ["GHSA-5qxq-cgm8-6j7r","tar","high",["< 8.0.0"],[194,200,206,212,218]],
+    ["GHSA-7c32-79xj-j3jp","tar","high",["< 8.0.2"],[142,152,162,172,182]],
+    ["GHSA-8282-h5g3-523j","tar","medium",["<= 8.0.4"],[317,314,318,316,315]],
+    ["GHSA-83g3-92jg-28cx","tar","high",["< 7.5.8"],[4,26,48,70,92]],
+    ["GHSA-844h-fxvq-x544","tar","medium",["<= 8.0.4"],[302,299,303,301,300]],
+    ["GHSA-8qq5-rm4j-mr97","tar","high",["<= 7.5.2"],[1,23,45,67,89]],
+    ["GHSA-9pfw-68pj-348w","tar","low",["<= 8.1.2"],[287,284,288,286,285]],
+    ["GHSA-9ppj-qmqm-q256","tar","high",["<= 7.5.10"],[6,28,50,72,94]],
+    ["GHSA-c859-jr93-m5j4","minimatch","medium",[">= 7.4.0, <= 11.0.7"],[125,126,127,128,129]],
+    ["GHSA-f88m-g3jw-g9cj","sharp","high",["< 0.35.0"],[13,35,57,79,101]],
+    ["GHSA-ffhw-4r4q-5cwv","tar","high",["< 8.0.0"],[143,153,163,173,183]],
+    ["GHSA-fv35-hr65-fh5c","tar","medium",[">= 4.4.18, < 5.0.0",">= 5.0.10, < 6.0.0",">= 6.1.9, < 8.0.0"],[327,324,328,326,325]],
+    ["GHSA-g3hv-75wg-m249","minimatch","medium",[">= 7.0.0, < 11.0.1"],[22,44,66,88,110]],
+    ["GHSA-ghv9-86vm-4v8m","cross-spawn","critical",[">= 7.0.0, < 7.1.0","< 6.0.7"],[115,117,119,121,123]],
+    ["GHSA-gvrf-jx37-rjv5","tar","high",["< 8.0.0"],[139,149,159,169,179]],
+    ["GHSA-hjrx-998g-jwmr","tar","low",["< 8.1.1"],[297,294,298,296,295]],
+    ["GHSA-hqgx-p3r3-2cfg","tar","high",["< 8.0.0"],[140,150,160,170,180]],
+    ["GHSA-m6qr-m48x-3xhh","cross-spawn","high",[">= 7.0.4, < 7.1.0","= 6.0.6"],[189,195,201,207,213]],
+    ["GHSA-mhqm-9wj8-w7r4","tar","high",["< 8.0.0"],[141,151,161,171,181]],
+    ["GHSA-mpg7-vg3p-wc3m","tar","high",["< 8.0.0"],[144,154,164,174,184]],
+    ["GHSA-p4w4-63wp-74wq","tar","medium",["<= 8.0.4"],[312,309,313,311,310]],
+    ["GHSA-pvqx-4ghw-x6gp","domutils","medium",[">= 1.5.0, <= 4.0.2"],[258,255,259,257,256]],
+    ["GHSA-q2hr-2g5m-vwhr","brace-expansion","medium",[">= 4.0.0, < 5.0.12",">= 3.0.0, < 3.0.9",">= 2.0.0, < 2.1.7","< 1.1.21"],[18,40,62,84,106]],
+    ["GHSA-q375-c72j-q2hj","tar","low",["<= 8.2.0"],[332,329,333,331,330]],
+    ["GHSA-qffp-2rhf-9h96","tar","high",["<= 7.5.9"],[5,27,49,71,93]],
+    ["GHSA-qm2x-gh7j-rqqf","tar","medium",["<= 8.0.2"],[322,319,323,321,320]],
+    ["GHSA-qv2w-fc3h-pm27","tar","high",["< 8.0.0"],[145,155,165,175,185]],
+    ["GHSA-r6q2-hw4h-h46w","tar","high",["<= 7.5.3"],[2,24,46,68,90]],
+    ["GHSA-rgj7-g3m4-5g8c","sharp","high",["< 0.35.4"],[15,37,59,81,103]],
+    ["GHSA-rvm3-566m-v7fv","@capacitor/android","critical",[">= 6.0.0, < 6.2.2",">= 7.0.0, < 7.6.9",">= 8.5.0, < 8.5.1",">= 8.3.5, < 8.4.3",">= 8.0.0, <= 8.3.4"],[19,41,63,85,107]],
+    ["GHSA-vmf3-w455-68vh","tar","medium",["<= 7.5.15"],[8,30,52,74,96]],
+    ["GHSA-w3gc-668g-rf8f","cross-spawn","high",[">= 7.0.0, < 7.1.1","< 6.0.8"],[190,196,202,208,214]],
+    ["GHSA-w4g8-mp59-hhc3","glob","low",[">= 9.2.0, < 15.0.14"],[338,339,340,341,342]],
+    ["GHSA-w5hq-g745-h8pq","uuid","medium",[">= 12.0.0, < 12.0.1",">= 13.0.0, < 13.0.1","< 11.1.1"],[7,29,51,73,95]],
+    ["GHSA-w8wr-v893-vjvp","tar","medium",["<= 7.5.17"],[12,34,56,78,100]],
+    ["GHSA-wpwg-r92p-fjjh","tar","high",["< 8.0.0"],[146,156,166,176,186]],
+    ["GHSA-wq5f-xc86-pv6w","sharp","high",["< 0.35.5"],[20,42,64,86,108]]
+  ]
+}

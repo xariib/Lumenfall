@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
 const zlib = require('node:zlib');
+const { spawnSync } = require('node:child_process');
 const { main, inside, checkHash, hash } = require('../../scripts/lib/cli.cjs');
 const { crc32, verifyZip } = require('../../scripts/lib/zip.cjs');
 const { serve } = require('../../scripts/lib/static-server.cjs');
@@ -16,6 +17,17 @@ const { validate } = require('../../scripts/ci/validate_source.cjs');
 const { installGuard, checkSmoke } = require('../../scripts/ci/smoke.cjs');
 const { checkStartup } = require('../../scripts/codex/check_context.cjs');
 const ROOT = path.resolve(__dirname, '../..');
+function restoreViaCli(script, args, lockPath) {
+  const tool = path.join(ROOT, 'scripts/recovery', script);
+  const result = spawnSync(process.execPath, [tool, ...args], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  if (lockPath) {
+    assert(result.stderr.includes(lockPath), 'Identify the affected archived lockfile');
+    assert.match(result.stderr, /npm ci.*mobile\/package-lock\.json/);
+  } else {
+    assert.equal(result.stderr, '', 'Unrelated packages have no dependency warning');
+  }
+}
 function zipPayload(payload, compressed) {
   const packed = compressed ? zlib.deflateRawSync(payload) : payload, name = Buffer.from('fixture');
   const local = Buffer.alloc(30); local.writeUInt32LE(0x04034b50); local.writeUInt16LE(compressed ? 8 : 0, 8);
@@ -48,7 +60,7 @@ async function run() {
     }
     console.log('PASS archive integrity: stored/deflated ZIP CRC, truncation, hash and symlink escape controls');
     const destination = path.join(temporary, 'candidate');
-    restoreCandidate([destination]);
+    restoreViaCli('restore_candidate.cjs', [destination], 'mobile/package-lock.json');
     const { manifest, payloads } = verifiedSources();
     for (const [row, data] of payloads) {
       const target = path.join(destination, row.path);
@@ -61,10 +73,15 @@ async function run() {
     console.log('PASS candidate recovery: 96 exact files/modes, tree ' + manifest.tree + ', overwrite and overlap rejection');
     const coverage = require('../../docs/recovery/2026-10-07/ARCHIVE_COVERAGE.json');
     const archive = coverage.find(row => row.payloads.length === 66), packageDestination = path.join(temporary, 'package');
-    restorePackage([archive.archive, packageDestination]);
+    restoreViaCli('restore_package.cjs', [archive.archive, packageDestination]);
     for (const row of archive.payloads) checkHash(fs.readFileSync(path.join(packageDestination, row.original_path)), row, row.original_path);
     assert.throws(() => restorePackage([archive.archive, packageDestination]), /new or empty/);
     console.log('PASS package recovery: ' + archive.payloads.length + ' byte-identical logical payloads');
+    const lockPath = 'RUNTIME_SOURCES/package-lock.json';
+    const core = coverage.find(row => row.payloads.some(p => p.original_path === lockPath));
+    const coreDestination = path.join(temporary, 'core');
+    restoreViaCli('restore_package.cjs', [core.archive, coreDestination], lockPath);
+    for (const row of core.payloads) checkHash(fs.readFileSync(path.join(coreDestination, row.original_path)), row, row.original_path);
     const apk = path.join(temporary, 'test.apk'); fs.writeFileSync(apk, zipPayload(Buffer.from('fixture'), true));
     const aapt = path.join(temporary, 'aapt'), signer = path.join(temporary, 'apksigner');
     const cert = 'A9:1C:BF:34:27:D2:CE:B1:CD:BE:07:E5:22:5F:17:D4:71:B1:82:9E:52:F7:AB:66:49:7E:75:49:75:AD:3E:21';
