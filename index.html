@@ -9982,8 +9982,12 @@ function buyNode(node){
     state.nodes[node.id] = (plan.level+1)*(node.rankStep||1);
   })) return false;
 
+  // A new recommendation can reflow the summary. Preserve the original
+  // purchase target across both refreshes, including a disabled button's fallback.
+  var purchaseViewport=captureControlViewport(els['node-list']);
   renderNodes();
   renderAscendSummary();
+  restoreControlViewport(purchaseViewport);
   updateBattleFast();
   if(TREE_BY_ID[node.id]) renderSpirits();
   return true;
