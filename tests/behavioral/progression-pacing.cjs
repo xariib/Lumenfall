@@ -102,7 +102,8 @@ for(const step of [5,15,30,60,100,150,300]){
     const {q}=game(),s=q.fresh();
     Object.assign(s,{depth,maxDepthEver:depth,enemyDepth:depth,lumen:999,shards:4321,motes:151,sigils:12,prisms:8,comets:111});
     q.set(s);q.restoreEnemy();
-    const before=F.clone(q.get());ok(q.ascend(),'manual restart');
+    const before=F.clone(q.get());eq(q.ascend(),depth>15,'paid Ascension requires a cleared Rift 15');
+    if(depth<=15)ok(q.restart(),'explicit manual restart');
     eq(q.get().ascendCount,before.ascendCount+(depth>15?1:0),'milestone credit');
     eq(q.get().lumen,0,'no Lumen Memory');
     for(const k of ['shards','motes','sigils'])eq(q.get()[k],before[k],'Ascend keeps '+k);

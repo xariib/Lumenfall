@@ -65,7 +65,7 @@ function app(source, saved) {
     prismPreview:ascendPrismBreakdown,prismBreakdown:ascendPrismBreakdown,prismGain:ascendPrismGain,prismMult:prismMult,costReduction:costReduction,
     offlineRate:offlineRate,offlineCap:offlineCapHours,policy:simulationPolicy,
     save:saveState,export:currentSaveBackup,encode:encodeSaveBackup,decode:decodeSaveBackup,restore:restoreSaveBackup,
-    ascend:function(){return doAscend(false);},runToken:function(){return ascendRunToken;},advance:advanceAuthoritativeTime,offline:applyOfflineProgress,
+    ascend:function(){return doAscend(false);},restart:function(){return commitManualRun(true);},runToken:function(){return ascendRunToken;},advance:advanceAuthoritativeTime,offline:applyOfflineProgress,
     autoReady:autoAscendReady,checkAuto:function(){return checkAutoAscend();},queueTrial:queueCometTrial,cancelTrial:cancelCometTrial,
     spawn:spawnEnemy,manualKill:defeatEnemy,
     kill:function(kind){var summary=simulationSummary(0);simulationDefeatEnemy(simulationPolicy(kind||'live'),summary);return summary;},

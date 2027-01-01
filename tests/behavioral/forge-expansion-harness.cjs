@@ -89,7 +89,7 @@ function app(source, saved, options) {
     spawn:spawnEnemy,manualKill:defeatEnemy,
     kill:function(kind){var summary=simulationSummary(0);simulationDefeatEnemy(simulationPolicy(kind||'live'),summary);return summary;},
     passiveStep:function(seconds,kind){var summary=simulationSummary(seconds);simulationApplyPushPassive(seconds,simulationPassiveDps(Date.now()),simulationPolicy(kind||'live'),summary);return summary;},
-    ascend:function(){return doAscend(false);},prismPreview:ascendPrismBreakdown,
+    ascend:function(){return doAscend(false);},restart:function(){return commitManualRun(true);},prismPreview:ascendPrismBreakdown,
     save:saveState,export:currentSaveBackup,encode:encodeSaveBackup,decode:decodeSaveBackup,restore:restoreSaveBackup,
     resonate:function(id){return useSigilResonance(qaSpirit(id));},resonanceCost:sigilResonanceCost,
     ultimate:function(id){return buyUltimate(qaSpirit(id));},ultimateText:function(id){return ultimateEffectText(qaSpirit(id));},

@@ -12,7 +12,7 @@ function expectedPower(sp,level){
 function world(html){
  assert.equal(html.split(marker).length,2);
  const w=app(html.replace(marker,`window.endlessQa={
-   eligible:ascendEligible,next:nextAscendClearedRift,base:wispBaseDps,
+   restart:()=>commitManualRun(true),eligible:ascendEligible,next:nextAscendClearedRift,base:wispBaseDps,
    cycle:supportCycleSeconds,shop:function(){return SHOP;},plan:getCometBuyPlan,
    auto:checkAutoAscend,toggle:toggleAutoAscend,target:setAutoAscendClearedTarget,
    automatic:function(){return doAscend(true);},autoReady:autoAscendReady,
@@ -48,25 +48,32 @@ function verify(html){
  const before=clone(q.get());eq(t.toggle(),false,'retired toggle unavailable');eq(t.target('15'),false,'retired target unavailable');eq(t.automatic(),false,'direct automatic Ascend rejected');eq(q.get(),before,'retired actions are pure');
  // Forward-only eligibility, exact preview, Farm return depth and actual paid
  // reset. Old lifetime Ascend count never imposes an impossible migration gate.
- eq(t.next(),280,'user next rewarded clear is280, not9046 or record reset');eq(t.eligible(),true,'Farm allows manual reset at clear279');eq(q.prismPreview().gain,0,'user previously rewarded clear grantszero');
+ eq(t.next(),280,'user next rewarded clear is280, not9046 or record reset');eq(t.eligible(),false,'Farm without a record receipt requires the restart path');eq(q.prismPreview().gain,0,'user previously rewarded clear grantszero');
  for(const benchmark of [0,15,279,1000])for(const clear of [0,14,15,16,279,280,1001])for(const farm of [false,true]){
   const s=q.fresh();s.maxDepthEver=Math.max(clear,benchmark)+2;s.ascendRewardedDepth=benchmark;s.ascendCount=benchmark?9045:0;s.prisms=1000;s.lastSeen=CLOCK;s.questDay=q.day();
   s.depth=farm?1:clear+1;s.riftMode=farm?'farm':'push';s.farmDepth=farm?1:0;s.farmReturnDepth=farm?clear+1:0;s.enemyDepth=s.depth;s.enemyHp=s.enemyMaxHp=1e100;
   s.activeStudies=[{id:'wispascend',slot:0,remainingSec:123,totalDurationSec:1000,speedMult:1}];
   q.set(s);const initial=clone(q.get()),gain=q.prismPreview().gain;
-  eq(t.eligible(),true,'anytime reset '+benchmark+'/'+clear+'/'+farm);
+  eq(t.eligible(),gain>0,'reward eligibility '+benchmark+'/'+clear+'/'+farm);
   const expected=require('./prism-earning-reference.cjs').reward(clear,benchmark,0,0);
-  eq(gain,expected,'independent payout for cleared Rift');eq(q.ascend(),true,'actual manual reset');
+  eq(gain,expected,'independent payout for cleared Rift');eq(q.ascend(),gain>0,'actual Ascend requires a reward');if(!gain){eq(q.get(),initial,'no free reset through Ascend');eq(t.restart(),true,'confirmed restart');}
   eq(q.get().prisms,1000+gain,'quoted manual credit');
   eq(q.get().ascendRewardedDepth,clear>=15?Math.max(clear,benchmark):benchmark,'record only advances');
   eq(q.get().ascendCount,initial.ascendCount+(clear>=15?1:0),'milestone requires clear 15');
   eq(q.get().activeStudies,initial.activeStudies,'reset preserves paid work');
  }
+ for(const [record,paid,expected] of [[15,7,1],[25,10,1],[100,20,2]]){
+  const s=q.fresh();s.depth=s.enemyDepth=16;s.maxDepthEver=record+1;s.ascendRewardedDepth=record;s.ascendRecordPrisms=paid;q.set(s);
+  eq(q.prismPreview().gain,expected,'flat repeat uses a real receipt with a one-Prism floor');
+  eq(t.eligible(),true,'paid repeat is available');
+  eq(t.restart(),false,'cannot discard a paid reward');
+  eq(q.ascend(),true,'paid repeat commits');eq(q.get().prisms,expected,'paid repeat grants the quote once');
+ }
  for(const record of [Math.pow(2,53),1e30]){
   const s=q.fresh();s.depth=record+1;s.maxDepthEver=record*2;s.ascendRewardedDepth=record;q.set(s);const initial=clone(q.get());
-  ok(t.next()>record,'legacy-wide record shows a strictly higher representable next Rift');eq(t.eligible(),true,'wide repeat allows reset');
+  ok(t.next()>record,'legacy-wide record shows a strictly higher representable next Rift');eq(t.eligible(),false,'wide repeat without receipt locks Ascend');
   const quote=q.prismPreview().gain;ok(quote<=Math.sqrt(record)/5,'wide repeat stays capped');
-  eq(q.ascend(),true,'wide repeat commits');eq(q.get().ascendRewardedDepth,record,'wide record retained');
+  eq(t.restart(),true,'wide zero-reward restart commits');eq(q.get().ascendRewardedDepth,record,'wide record retained');
  }
  // Hostile imported ON state, plus hostile in-memory toggle, cannot create
  // online/offline resets or Prism rewards at a once-farmable tiny target.

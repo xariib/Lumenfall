@@ -1,5 +1,7 @@
 # Lumenfall — current delivery status
 
+[Ascension](tasks/ASCENSION_CHOICE_001.md) er under validering. Ved nul vises en særskilt bekræftet genstart. Fra gennemført Rift 15 giver en gentagelse med tidligere registreret gevinst mindst 1 Prism.
+
 [Dependabot-gennemgang](tasks/DEPENDABOT_ARCHIVES_001.md) 1. januar 2027 fandt de samme 43 sikkerhedsmeddelelser i fem historiske kopier. Ingen ramte den aktive låsefil eller udgivelsen 0.2.272. Gendannelsesværktøjerne advarer ved den berørte fil. Arkiver og app er uændrede.
 
 [Android 0.2.272](https://github.com/xariib/Lumenfall/releases/tag/android-1000272) er udgivet via **Settings → App updates → Check for updates**. [Farm og Push](tasks/FARM_RETRY_001.md) blev integreret i [PR 138](https://github.com/xariib/Lumenfall/pull/138) som 54443e8. Fra Farm kan spilleren se, hvad der holder holdet tilbage, sammenligne næste Empower og åbne den valgte Wisp. Android-testen fra 0.2.271 bevarede begge saves og betalt fremgang. [Mobiltest](qa/farm-retry-001/preview.json) · [Verifikation](qa/farm-retry-001/delivery.json). Menneskelig spiltest, fysisk telefon, TalkBack og præcis WebView 60 afventer.

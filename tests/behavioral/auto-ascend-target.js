@@ -41,12 +41,12 @@ window.runAutoTargetContract=function(b,ctx,assert,parity){
   same(after.activeStudies,paid.activeStudies,'manual reset preserves every paid work receipt');
   same(after.autoAscendRefund,paid.autoAscendRefund,'manual reset cannot refund twice');
   var repeat=copy(after);repeat.depth=repeat.enemyDepth=clear+1;repeat.enemyHp=repeat.enemyMaxHp=b.enemyHpFor(clear+1);b.setState(repeat);var before=autoTargetObservation(b);
-  var repeatGain=b.ascendBreakdown().gain;ok(repeatGain<=Math.floor(quote/10)&&b.ascendEligibility().eligible,'same record pays at most one tenth');
+  var repeatGain=b.ascendBreakdown().gain;ok(repeatGain===Math.max(1,Math.floor(quote/10))&&b.ascendEligibility().eligible,'same record pays one tenth with minimum one');
   ok(b.autoTarget.manual(),'same record can reset');ok(b.getState().prisms===before.state.prisms+repeatGain&&b.getState().ascendRewardedDepth===clear,'repeat credits preview and keeps record');
   repeat.depth=repeat.enemyDepth=clear+2;repeat.maxDepthEver=Math.max(repeat.maxDepthEver,clear+2);repeat.enemyHp=repeat.enemyMaxHp=b.enemyHpFor(clear+2);b.setState(repeat);ok(b.autoTarget.manual()===true,'next higher clear unlocks manual reset');
   records.push({clear:clear,firstReward:quote,nextRecord:b.getState().ascendRewardedDepth});
  });
- [14,15].forEach(function(clear){var s=autoTargetSeed(b,clear,true);s.depth=s.enemyDepth=clear+1;s.maxDepthEver=10000;b.setState(s);ok(b.ascendEligibility().eligible&&(b.ascendBreakdown().gain>0)===(clear===15),'first clear15 boundary uses current run');});
+ [14,15].forEach(function(clear){var s=autoTargetSeed(b,clear,true);s.depth=s.enemyDepth=clear+1;s.maxDepthEver=10000;b.setState(s);ok(b.ascendEligibility().eligible===(clear===15)&&(b.ascendBreakdown().gain>0)===(clear===15),'first clear15 boundary uses current run');});
  var s=autoTargetSeed(b,43,true);s.depth=s.enemyDepth=43;s.enemyHp=1;s.enemyMaxHp=b.enemyHpFor(43);s.spirits.ember=100;s.heroResource.ember=100;b.setState(s);var r=b.simulateTimeline(0,'offline',b.clockNow());ok(r.summary.kills===1&&r.summary.ascends===0,'actual target kill stays in current run');
  ok(b.getState().depth===44&&b.getState().autoAscendTargetDepth===44,'actual kill retains new run progress/history');
  return {checks:checks,records:records,windows:windows,policy:'manual higher-record Ascension; retired automatic actions unavailable'};
