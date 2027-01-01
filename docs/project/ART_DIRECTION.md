@@ -26,3 +26,11 @@ These are presentation timings from [the game](../../index.html). Simulation tim
 | Return after an hour | A fixed dawn panorama above the receipt. A direct Continue gesture plays a 3.2 s harp phrase through Effects. | Time away, combat and rewards |
 
 Low detail, battery saver and reduced motion suppress decorative battle motion. Phase audio follows sound settings independently. Check the same fight muted and still. Keep Show hint and Claim rewards free of flashes, with keyboard focus visible.
+
+## Friendships and combat practice
+
+The four painted story settings belong to pairs. Follow Ember and Gale’s ribbon to the beacon, Tide and Stone’s ferry under the bridge, Void and Aurora’s stars out of the box and Thorn’s flower in Titan’s hand. Each 864 × 209 WebP sits above the pair’s name. Keep the existing portraits next to their words. The landscape carries no required text. A shared afterword appears once both stories are complete.
+
+During Adventure casts, the wave under the party lasts 540 ms. An interruption replaces the wave or projectile with a 420 ms falling shield. The hit changes opacity for 280 ms without moving the layout. The text reports the action and remaining effects. Announce an incoming phase once, with the countdown kept visual. The drill meter tracks time, and the report lists each response even when motion and sound are off.
+
+On victory, the medal rises for 480 ms after a 500 ms delay. A 2.6 s original harp and bell cadence plays through Effects for a successfully recorded regular win. A drill uses the short practice feedback instead. Keep the text receipt and retry action independent of playback, including when a write fails.
