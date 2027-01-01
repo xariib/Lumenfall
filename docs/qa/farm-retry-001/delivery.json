@@ -1,0 +1,262 @@
+{
+  "pr": 138,
+  "head": "2c27ef84d2b6b35758a9778bd89adbefcf0d743b",
+  "main": "54443e8aabb9bac9ba4de6884583819e8015e3df",
+  "prChecks": [
+    [
+      "Comet shop and Deeds validation",
+      53107805921,
+      "success"
+    ],
+    [
+      "Research Lab expansion validation",
+      53107805959,
+      "success"
+    ],
+    [
+      "Ascension Tree focused validation",
+      53107805888,
+      "success"
+    ],
+    [
+      "Prism mobile engine and economy acceptance",
+      53107805865,
+      "skipped"
+    ],
+    [
+      "Prism feature validation",
+      53107805882,
+      "skipped"
+    ],
+    [
+      "Build Google Play candidate (unsigned)",
+      53107805907,
+      "success"
+    ],
+    [
+      "Permanent progression and direct cards validation",
+      53107805929,
+      "success"
+    ],
+    [
+      "Wisp scroll validation",
+      53107805861,
+      "success"
+    ],
+    [
+      "Rift Forge expansion validation",
+      53107805885,
+      "success"
+    ],
+    [
+      "Pre-merge validation",
+      53107805879,
+      "success"
+    ],
+    [
+      "Shared UI layout validation",
+      53107805873,
+      "success"
+    ]
+  ],
+  "integrated": [
+    [
+      "Wisp scroll validation",
+      53109084855,
+      "success"
+    ],
+    [
+      "Migration focused regressions",
+      53109082194,
+      "success"
+    ],
+    [
+      "Permanent progression and direct cards validation",
+      53109078918,
+      "success"
+    ],
+    [
+      "Comet shop and Deeds validation",
+      53109075911,
+      "success"
+    ],
+    [
+      "Research Lab expansion validation",
+      53109073326,
+      "success"
+    ],
+    [
+      "Ascension Tree focused validation",
+      53109070295,
+      "success"
+    ],
+    [
+      "Rift Forge expansion validation",
+      53109067608,
+      "success"
+    ],
+    [
+      "Shared UI layout validation",
+      53109065151,
+      "success"
+    ],
+    [
+      "Pre-merge validation",
+      53109062633,
+      "success"
+    ]
+  ],
+  "releaseRun": 53110349419,
+  "releaseWorkflow": "success",
+  "sites": {
+    "version": 70,
+    "source": "a7c9ae00c3602066e116ffc75dce0362e3b1b230",
+    "scope": "custom",
+    "revision": 1,
+    "deployment": "appgdep_6b37573ec280819183de8ff9d58101ca",
+    "test": "Isolated browser profiles on the private Sites source, no shared storage"
+  },
+  "limits": "Automated checks and owner review. Physical phone, TalkBack, exact WebView 60 and player motivation not directly verified.",
+  "apk": {
+    "version": "0.2.272",
+    "code": 1000272,
+    "sha": "54443e8aabb9bac9ba4de6884583819e8015e3df",
+    "run": "53110349419",
+    "release": "https://github.com/xariib/Lumenfall/releases/tag/android-1000272",
+    "sha256": "c341f52fb626659d0060c654140e4a7f18a9d4bb77225f5fba796e5b03fc564f",
+    "bytes": 16826099,
+    "package": "com.lumenfall.app",
+    "cert": "A91CBF3427D2CEB1CDBE07E5225F17D471B1829E52F7AB66497E754975AD3E21",
+    "assets": 83,
+    "game": "5e7a04871564dea73ce8e793bcb7a172a6dea7dd15ef71acf87bb90fb3a7506e",
+    "upgrade": {
+      "published": {
+        "uid": "10145",
+        "versionCode": 1000271
+      },
+      "candidate": {
+        "uid": "10145",
+        "versionCode": 1000272
+      },
+      "before": {
+        "origin": "https://localhost",
+        "sentinel": "retain-both-saves",
+        "slots": [
+          {
+            "paidResearch": 4,
+            "emberRarity": 5
+          },
+          {
+            "paidResearch": 4,
+            "emberRarity": 5
+          }
+        ]
+      },
+      "after": {
+        "origin": "https://localhost",
+        "sentinel": "retain-both-saves",
+        "slots": [
+          {
+            "paidResearch": 4,
+            "emberRarity": 5
+          },
+          {
+            "paidResearch": 4,
+            "emberRarity": 5
+          }
+        ]
+      }
+    },
+    "dependencyFindings": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "checked": "2027-01-01T08:12:31.948Z"
+  },
+  "local": [
+    "adventure-battles",
+    "adventure-forge",
+    "adventures",
+    "app-updates",
+    "audit",
+    "awakening",
+    "battle-tactics",
+    "copy-review",
+    "goals-rewards",
+    "illustrated-journey",
+    "living-kingdoms",
+    "living-world",
+    "long-journey",
+    "mobile-feedback",
+    "mobile-recap",
+    "offline-12h-webview60",
+    "offline-recap-clarity",
+    "personal-journey",
+    "progression-pacing",
+    "purchase-rollback",
+    "reason-to-return",
+    "return-goals",
+    "return-rift",
+    "rift-enemy-light-types",
+    "rift-review",
+    "rollback",
+    "squad-preview",
+    "startup-order",
+    "validate",
+    "world"
+  ],
+  "checks": {
+    "mobile-recap": 165,
+    "progression-pacing": 583,
+    "rollback": 14,
+    "audit": 427,
+    "rift-enemy-light-types": 11414,
+    "offline-recap-clarity": 81
+  },
+  "firstDay": {
+    "browser": "159.0.8154.112",
+    "sha": "5e7a04871564dea73ce8e793bcb7a172a6dea7dd15ef71acf87bb90fb3a7506e",
+    "runs": [
+      {
+        "width": 390,
+        "errors": [],
+        "welcome": "Away for 24h 0m · 12h 0m of combat\n\n446 enemies defeated\n\nLumen\n+4.03K\nShards\n+621.6\nMotes\n+26\nFarm 9 · Push 10 · Review next fight ›\nSwitched to Farm at Rift 9 after the boss stopped your party. Push saved at Rift 10. Your offline retreat delay is 5 minutes.\nNext up\n1 Daily Quest reward in Deeds · 16h 24m left\n\nUp to 12 hours of combat rewards and automation. Lab research continues while resources last.\n\nNew Wisps available · Tide\n\nNewly affordable · Ember, Tide · Visit Wisps",
+        "direct": true,
+        "modal": "Farm Rift 9\n\nAuto Farm on · Push saved at Rift 10\n\nHealing outpaces your party\n\nEstimated party damage/s: 1.8\nBoss healing/s: 10.8\n\nParty damage gained per Empower\n\nView Ember\n+1.9/s · 11 Lumen\nRetry at level 6 · 72 Lumen total\n\nAuto Farm retries eligible fights while away. Stay here waits for you to choose Push.\n\nStay here Cancel",
+        "overflow": 0,
+        "saves": [
+          [
+            2,
+            "farm",
+            10,
+            true
+          ],
+          [
+            2,
+            "farm",
+            10,
+            true
+          ]
+        ],
+        "after": "Farm Rift 9\n\nAuto Farm on · Push saved at Rift 10\n\nReady to retry · choose Push now\n\nEstimated party damage/s: 11.3\nBoss healing/s: 10.8\n\nParty damage gained per Empower\n\nView Ember\n+2/s · 21 Lumen\n\nAuto Farm retries eligible fights while away. Stay here waits for you to choose Push.\n\nStay here Cancel",
+        "push": "push"
+      }
+    ]
+  },
+  "updater": {
+    "status": "PASS",
+    "officialVersionCode": 1000271,
+    "verifiedDownloadSurvivesRestart": true,
+    "tamperedDownloadRejected": true,
+    "installerCancellation": true,
+    "permissionRefusal": true,
+    "systemApprovedInstall": true,
+    "installerOpenLaunch": true,
+    "physicalDevice": false,
+    "cancelledDownloadPreventsInstall": true
+  }
+}
