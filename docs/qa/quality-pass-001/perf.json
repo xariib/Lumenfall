@@ -1,0 +1,56 @@
+{
+  "browser": "159.0.8154.112",
+  "note": "390x844 disposable Sites preview. Software rendering on shared Windows host. JS heap snapshots after forced collection. No device energy measurement.",
+  "samples": [
+    {
+      "name": "normal",
+      "sky": "full",
+      "frames": 72,
+      "p50": 67,
+      "p95": 83,
+      "shots": 14,
+      "animations": 10,
+      "heap": 3626404
+    },
+    {
+      "name": "saver",
+      "sky": "still",
+      "frames": 240,
+      "p50": 17,
+      "p95": 50,
+      "shots": 0,
+      "animations": 0,
+      "heap": 3754108
+    },
+    {
+      "name": "low",
+      "sky": "still",
+      "frames": 245,
+      "p50": 17,
+      "p95": 50,
+      "shots": 0,
+      "animations": 0,
+      "heap": 4036080
+    },
+    {
+      "name": "still",
+      "sky": "still",
+      "frames": 221,
+      "p50": 17,
+      "p95": 50,
+      "shots": 0,
+      "animations": 0,
+      "heap": 4155572
+    },
+    {
+      "name": "restored",
+      "sky": "full",
+      "frames": 63,
+      "p50": 83,
+      "p95": 133,
+      "shots": 14,
+      "animations": 11,
+      "heap": 4091692
+    }
+  ]
+}

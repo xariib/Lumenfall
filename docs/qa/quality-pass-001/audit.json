@@ -1,0 +1,77 @@
+{
+  "status": "pass",
+  "checks": 427,
+  "sourceSha256": "e5ecc4a6901490ea7b1ef7091b9c294259d7d5cedc27c166a2ff4e66e0f2033e",
+  "records": [
+    {
+      "name": "module-recruitment-and-canonical-price",
+      "status": "pass",
+      "checks": 5
+    },
+    {
+      "name": "module-payment-cap-and-storage-failures",
+      "status": "pass",
+      "checks": 52
+    },
+    {
+      "name": "quest-claim-durable-and-once",
+      "status": "pass",
+      "checks": 32
+    },
+    {
+      "name": "all daily goals, shared metrics and unpaid old saves",
+      "status": "pass",
+      "checks": 86
+    },
+    {
+      "name": "0.2.242 saves retain daily progress and receipts without puzzle scores",
+      "status": "pass",
+      "checks": 16
+    },
+    {
+      "name": "workshop-catalogue-and-cap-boundaries",
+      "status": "pass",
+      "checks": 236
+    }
+  ],
+  "controls": [
+    {
+      "id": "recruitment",
+      "status": "killed",
+      "failures": [
+        {
+          "name": "module-recruitment-and-canonical-price",
+          "error": "unrecruited Wisp cannot buy ability upgrades\n\ntrue !== false\n"
+        }
+      ]
+    },
+    {
+      "id": "canonical",
+      "status": "killed",
+      "failures": [
+        {
+          "name": "module-recruitment-and-canonical-price",
+          "error": "forged Wisp cannot substitute a free price\n\ntrue !== false\n"
+        }
+      ]
+    },
+    {
+      "id": "quest",
+      "status": "killed",
+      "failures": [
+        {
+          "name": "quest-claim-durable-and-once",
+          "error": "claim survives immediate cold reload\n+ actual - expected\n\n+ undefined\n- true\n"
+        },
+        {
+          "name": "all daily goals, shared metrics and unpaid old saves",
+          "error": "repeat rejected\n\ntrue !== false\n"
+        },
+        {
+          "name": "0.2.242 saves retain daily progress and receipts without puzzle scores",
+          "error": "partial Empower remains unclaimed\n+ actual - expected\n\n  {\n-   q_kill_big: true,\n    q_luminous: true\n  }\n"
+        }
+      ]
+    }
+  ]
+}
