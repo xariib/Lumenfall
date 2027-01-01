@@ -2,6 +2,7 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
+const { warnArchivedDependencies } = require('./dependency_warning.cjs');
 const { parseArgs, resolvePath, isInside, inside, hash, checkHash, json, emptyDestination, main } = require('../lib/cli.cjs');
 const ROOT = resolvePath(path.join(__dirname, '../..'));
 const SNAPSHOT = path.join(ROOT, 'docs/handoffs/02_08/2026-10-07');
@@ -69,6 +70,7 @@ function restore(argv) {
       originals.push([name, data]);
     }
   }
+  warnArchivedDependencies(manifest.source);
   fs.mkdirSync(destination, { recursive: true });
   for (const [row, data] of payloads) {
     const target = inside(destination, row.path);

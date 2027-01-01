@@ -1,5 +1,7 @@
 # Lumenfall — current delivery status
 
+[Dependabot-gennemgang](tasks/DEPENDABOT_ARCHIVES_001.md) 1. januar 2027 fandt de samme 43 sikkerhedsmeddelelser i fem historiske kopier. Ingen ramte den aktive låsefil eller udgivelsen 0.2.272. Gendannelsesværktøjerne advarer ved den berørte fil. Arkiver og app er uændrede.
+
 [Android 0.2.272](https://github.com/xariib/Lumenfall/releases/tag/android-1000272) er udgivet via **Settings → App updates → Check for updates**. [Farm og Push](tasks/FARM_RETRY_001.md) blev integreret i [PR 138](https://github.com/xariib/Lumenfall/pull/138) som 54443e8. Fra Farm kan spilleren se, hvad der holder holdet tilbage, sammenligne næste Empower og åbne den valgte Wisp. Android-testen fra 0.2.271 bevarede begge saves og betalt fremgang. [Mobiltest](qa/farm-retry-001/preview.json) · [Verifikation](qa/farm-retry-001/delivery.json). Menneskelig spiltest, fysisk telefon, TalkBack og præcis WebView 60 afventer.
 
 [Android 0.2.271](https://github.com/xariib/Lumenfall/releases/tag/android-1000271) er udgivet via **Settings → App updates → Check for updates**. [Ekspeditioner](tasks/EXPEDITION_PLANNING_001.md) vælger en relevant ledig rute til fastgjorte mål. Sammenlign besætninger, fortryd et forslag eller hent flere hjemvendte holds belønninger på én gang. Opgradering fra 0.2.270 bevarede begge saves og betalt fremgang i Android-testen. [PR 137](https://github.com/xariib/Lumenfall/pull/137) · [Verifikation](qa/expedition-planning-001/delivery.json). Menneskelig spiltest og fysisk telefon afventer fortsat.
