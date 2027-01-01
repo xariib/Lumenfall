@@ -1,6 +1,6 @@
 # Lumenfall — current delivery status
 
-[Celestial Motion](tasks/CELESTIAL_MOTION_001.md) er under kontrol. De tre roterende bosser viser deres aktive faser. Alle otte Wisps har egne bevægelser. [Se Glass Moth](qa/celestial-motion-001/after320phase.png).
+[Android 0.2.275](https://github.com/xariib/Lumenfall/releases/tag/android-1000275) er udgivet via **Settings → App updates → Check for updates**. [Celestial Motion](tasks/CELESTIAL_MOTION_001.md) giver alle otte Wisps egne bevægelser. [Glass Moth](qa/celestial-motion-001/after320phase.png) åbner vingerne ved dobbelt skade, Hollow King løfter skjoldet, og Briar Queen viser sin heling. Opgradering fra 0.2.273 bevarede begge saves og betalt fremgang i Android-testen. [Verifikation](qa/celestial-motion-001/delivery.json). Fysisk telefon, TalkBack, præcis WebView 60 og batterimåling afventer.
 
 [Android 0.2.273](https://github.com/xariib/Lumenfall/releases/tag/android-1000273) er udgivet via **Settings → App updates → Check for updates**. [Ascension](tasks/ASCENSION_CHOICE_001.md) blev integreret i [PR 140](https://github.com/xariib/Lumenfall/pull/140) som 231da09. Ved nul kræver genstart særskilt bekræftelse. Fra gennemført Rift 15 giver en gentagelse med registreret gevinst mindst 1 Prism. Android-testen fra 0.2.272 bevarede begge saves og betalt fremgang. [Mobiltest](qa/ascension-choice-001/after.json) · [Verifikation](qa/ascension-choice-001/delivery.json). Menneskelig spiltest, fysisk telefon, TalkBack og præcis WebView 60 afventer.
 
