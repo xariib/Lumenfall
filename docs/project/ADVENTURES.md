@@ -2,6 +2,14 @@
 
 Open **Adventures** in the top bar. The Rift continues while you play. Your first Daily Boss win pays for an evolution. One Weekly Challenge stage after that gives you enough Fragments for an Iron Anchor. Send a crew to the Forgotten Ruins before closing the game.
 
+## Choosing the next visit
+
+Under **Today → Goals & rewards**, each activity has one destination. Its daily and weekly counters can advance together. Claim each reward separately. A pinned Wisp form or artifact accounts for returning crews in the Daily Boss estimate. **Preview crew** selects a route and shows the actual yield of the available or remembered crew. Review the lineup before sending it. A completed expedition waits for collection.
+
+Under **Wisps → Wisp stories**, open the story from an evolution or browse the pairs. A missing partner shows the Rift and any other requirements. Preparing the pair opens an editable Abyss squad. Cast the partners consecutively within three seconds. All links share an eight-second recharge. Finish the battle to save the links. At three links read the next chapter. At ten links and form three read each Wisp’s ending. Completing both reveals the shared afterword.
+
+Under **Combat → Practice & drills**, try one mechanic or expand **Star atlas · mixed drills**. Each of the four patterns follows the corresponding guardian, with phases at 10, 22, 34 and 46 seconds. Cast in the first second for Perfect. The report offers practice for the first missed phase. Training is free and does not award links or loot.
+
 ## Returning to the game
 
 After an hour away, a painted sunrise marks your return. Compare time away with time in combat when you exceed the 12-hour combat limit. Your receipt includes enemies defeated, bosses and any Motes used for Lab speed boosts. Lab research can continue beyond 12 hours while resources last. Continue plays a short harp cue if effects are enabled.
