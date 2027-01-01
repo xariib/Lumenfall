@@ -7,7 +7,7 @@ const marker="if(document.readyState==='loading'){";
 const {q}=app(source.replace(marker,marker+`
   window.qa.preview={init:ensureAdventureDate,realm:worldWrite,prep:advPreparation,unit:advUnit,
     deploy:advDeploy,setup:advFightSetup,compare:worldTeams,pick:advTeamPicker,
-    tactic:skyTactic,advance:advAdvance,cast:advCast,power:advCastPower,ceremony:wakeCeremony};`));
+    tactic:skyTactic,advance:advAdvance,cast:advCast,power:advCastPower,ceremony:wakeCeremony,field:wakeField,icon:wakeBossIcon,rite:skyRite};`));
 const j=q.preview,s=q.fresh();
 s.lastSeen=CLOCK;s.questDay=q.day();s.depth=s.enemyDepth=s.maxDepthEver=40;
 for(const sp of q.spiritDefs())s.spirits[sp.id]=2;
@@ -42,6 +42,23 @@ const solo=prepare();
 solo.roster=solo.roster.slice(0,1);solo.teams=[[solo.roster[0].id]];solo.size=1;
 assert.doesNotMatch(j.setup(solo),/Full squads swap the last pick/);
 assert.match(source,/\.af-head svg,\.aw-enemy\{--creature-color:/,'field and header share the creature palette');
+// Paused encounters rebuild the art without running a frame or another combat tick.
+for(const mode of ['daily','weekly']){
+  for(const [boss,part,stance] of [[0,'sky-shield','shield'],[1,'sky-briar','heal'],[2,'sky-wings','open']]){
+    const fight=j.prep(mode);
+    fight.boss=boss;j.deploy(fight);
+    fight[stance]=stance==='open'?fight.elapsed+5:true;
+    const before=JSON.stringify([q.get(),fight]);
+    const art=j.field(fight);
+    assert.ok(art.includes('data-stance="'+stance+'"') && art.includes(part),mode+' '+part);
+    assert.ok(art.includes('data-art-motion="off"') && j.icon(fight).includes(part));
+    assert.equal(JSON.stringify([q.get(),fight]),before,'art must not change combat or saves');
+  }
+}
+assert.doesNotMatch(j.icon({mode:'event',index:1}),/sky-wings/);
+assert.match(j.rite(true),/sky-prism/);
+assert.doesNotMatch(j.rite(false),/sky-prism/);
+for(const sp of q.spiritDefs())assert.ok(source.includes('@keyframes sky-'+sp.id+'{'),sp.id);
 r.teams[f.key+'B']=['ember','stone','titan'];
 assert.match(j.compare(f),/127 base cast total \(\+30\)/);
 f.teams[0]=r.teams[f.key+'B'].slice();

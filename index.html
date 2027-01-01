@@ -3261,21 +3261,70 @@
 .stage[data-horizon=dawn] .pj-constellation .pj-upper,.stage:not([data-horizon=eclipse]) .pj-constellation .pj-crown{display:none}
 @keyframes pj-fall{to{transform:translateY(70px)}}
 @keyframes pj-sway{to{transform:translateX(12%) scale(1.15)}}
-@keyframes pj-float{to{transform:translateY(-2px) rotate(4deg)}}
-@keyframes pj-rock{to{transform:rotate(-6deg)}}
-@keyframes pj-breathe{to{transform:scale(.94)}}
 @media(prefers-reduced-motion:no-preference){
  .stage[data-motion=on] .pj-weather:before{height:calc(100% + 70px);margin-top:-70px;animation:pj-fall 6s linear infinite}
  .stage[data-weather=mist][data-motion=on] .pj-weather:before{animation:pj-sway 9s ease-in-out infinite alternate}
  .stage[data-weather=rain][data-motion=on] .pj-weather:before{animation-duration:1.3s}
  .stage[data-weather=snow][data-motion=on] .pj-weather:before{animation-duration:9s}
  .stage[data-weather=embers][data-motion=on] .pj-weather:before{animation-direction:reverse}
- .stage[data-motion=on] .rift-wisp:not(.is-attacking) .wisp-portrait{animation:pj-float 2.8s ease-in-out infinite alternate}
- .stage[data-motion=on] .rift-wisp[data-rift-wisp=tide]:not(.is-attacking) .wisp-portrait,
- .stage[data-motion=on] .rift-wisp[data-rift-wisp=gale]:not(.is-attacking) .wisp-portrait{animation-name:pj-rock;animation-duration:1.7s}
- .stage[data-motion=on] .rift-wisp[data-rift-wisp=stone]:not(.is-attacking) .wisp-portrait,
- .stage[data-motion=on] .rift-wisp[data-rift-wisp=titan]:not(.is-attacking) .wisp-portrait{animation-name:pj-breathe;animation-duration:3.4s}
- .stage[data-motion=on] .rift-wisp:nth-child(even) .wisp-portrait{animation-delay:-1s}
+ /* Idle poses sampled with docs/qa/celestial-motion-001/motion.cjs */
+@keyframes sky-ember{
+  25%{transform:translate(-0.088px,-0.293px) rotate(-0.732deg) scale(0.99,1.012)}
+  50%{transform:translate(-0.3px,-1px) rotate(-2.5deg) scale(0.965,1.04)}
+  75%{transform:translate(-0.512px,-1.707px) rotate(-4.268deg) scale(0.94,1.068)}
+  100%{transform:translate(-0.6px,-2px) rotate(-5deg) scale(0.93,1.08)}
+}
+.stage[data-motion=on] .rift-wisp[data-rift-wisp=ember]:not(.is-attacking) .wisp-portrait{animation:sky-ember 1.55s linear infinite alternate}
+@keyframes sky-tide{
+  25%{transform:translate(0.205px,-0.146px) rotate(1.318deg) scale(1.006,0.997)}
+  50%{transform:translate(0.7px,-0.5px) rotate(4.5deg) scale(1.02,0.99)}
+  75%{transform:translate(1.195px,-0.854px) rotate(7.682deg) scale(1.034,0.983)}
+  100%{transform:translate(1.4px,-1px) rotate(9deg) scale(1.04,0.98)}
+}
+.stage[data-motion=on] .rift-wisp[data-rift-wisp=tide]:not(.is-attacking) .wisp-portrait{animation:sky-tide 2.35s linear infinite alternate}
+@keyframes sky-stone{
+  25%{transform:translate(0px,0.05px) rotate(-0.125deg) scale(1.003,0.996)}
+  50%{transform:translate(0px,0.4px) rotate(-1deg) scale(1.023,0.97)}
+  75%{transform:translate(0px,0.75px) rotate(-1.875deg) scale(1.042,0.944)}
+  100%{transform:translate(0px,0.8px) rotate(-2deg) scale(1.045,0.94)}
+}
+.stage[data-motion=on] .rift-wisp[data-rift-wisp=stone]:not(.is-attacking) .wisp-portrait{animation:sky-stone 3.4s linear infinite alternate}
+@keyframes sky-gale{
+  25%{transform:translate(0.656px,-0.744px) rotate(-4.375deg) scale(1.022,1)}
+  50%{transform:translate(1.125px,-1.275px) rotate(-7.5deg) scale(1.038,1)}
+  75%{transform:translate(1.406px,-1.594px) rotate(-9.375deg) scale(1.047,1)}
+  100%{transform:translate(1.5px,-1.7px) rotate(-10deg) scale(1.05,1)}
+}
+.stage[data-motion=on] .rift-wisp[data-rift-wisp=gale]:not(.is-attacking) .wisp-portrait{animation:sky-gale 1.7s linear infinite alternate}
+@keyframes sky-thorn{
+  25%{transform:translate(-0.176px,-0.146px) rotate(-1.025deg) scale(1,1.007)}
+  50%{transform:translate(-0.6px,-0.5px) rotate(-3.5deg) scale(1,1.025)}
+  75%{transform:translate(-1.024px,-0.854px) rotate(-5.975deg) scale(1,1.043)}
+  100%{transform:translate(-1.2px,-1px) rotate(-7deg) scale(1,1.05)}
+}
+.stage[data-motion=on] .rift-wisp[data-rift-wisp=thorn]:not(.is-attacking) .wisp-portrait{animation:sky-thorn 2.7s linear infinite alternate}
+@keyframes sky-void{
+  25%{transform:translate(0px,-0.162px) rotate(1.875deg) scale(0.991,0.991)}
+  50%{transform:translate(0px,-0.65px) rotate(7.5deg) scale(0.965,0.965)}
+  75%{transform:translate(0px,-1.137px) rotate(13.125deg) scale(0.939,0.939)}
+  100%{transform:translate(0px,-1.3px) rotate(15deg) scale(0.93,0.93)}
+}
+.stage[data-motion=on] .rift-wisp[data-rift-wisp=void]:not(.is-attacking) .wisp-portrait{animation:sky-void 3.1s linear infinite alternate}
+@keyframes sky-aurora{
+  25%{transform:translate(0.383px,-0.804px) rotate(1.913deg) scale(1.023,1.015)}
+  50%{transform:translate(0.707px,-1.485px) rotate(3.536deg) scale(1.042,1.028)}
+  75%{transform:translate(0.924px,-1.94px) rotate(4.619deg) scale(1.055,1.037)}
+  100%{transform:translate(1px,-2.1px) rotate(5deg) scale(1.06,1.04)}
+}
+.stage[data-motion=on] .rift-wisp[data-rift-wisp=aurora]:not(.is-attacking) .wisp-portrait{animation:sky-aurora 2.5s linear infinite alternate}
+@keyframes sky-titan{
+  25%{transform:translate(0px,-0.05px) rotate(0deg) scale(1.002,1.002)}
+  50%{transform:translate(0px,-0.8px) rotate(0deg) scale(1.03,1.03)}
+  75%{transform:translate(0px,-1.55px) rotate(0deg) scale(1.058,1.058)}
+  100%{transform:translate(0px,-1.6px) rotate(0deg) scale(1.06,1.06)}
+}
+.stage[data-motion=on] .rift-wisp[data-rift-wisp=titan]:not(.is-attacking) .wisp-portrait{animation:sky-titan 3.9s linear infinite alternate}
+ .stage[data-motion=on] .rift-wisp[data-rift-wisp]:nth-child(even):not(.is-attacking) .wisp-portrait{animation-delay:-1s}
 }
 #aw-field[data-stance=heal] .aw-fight-art{border-bottom:3px solid #90e7ba}
 #aw-field[data-stance=shield] .aw-fight-art{border:3px double #b8dfff}
@@ -3429,6 +3478,39 @@
  #adv-content:not(.realm-still):not([data-detail="0"]) .lk-foe{animation:lk-fall .57s ease-in both}
  #adv-content:not(.realm-still):not([data-detail="0"]) .lk-finish .lk-medal{animation:af-medal .48s .5s ease-out both}
 }
+/* Celestial Motion. Keep the seal and figure behind status and damage cues. */
+.sky-vault,.sky-rite{position:absolute;pointer-events:none}
+.sky-vault{width:128%;height:128%;left:-14%;top:-14%;z-index:-1;color:var(--rift-light);opacity:.52}
+.enemy-glyph.boss .sky-vault,.enemy-glyph.luminous .sky-vault{color:#ffdc89;opacity:.8}
+.sky-rite{height:100%;width:100%;top:0;left:0;color:#ffdd91}
+.lk-ritual .adv-portrait{position:relative}
+.sky-boss{color:#eab874}
+.sky-warden{--creature-color:#445882;--creature-rim:#92daff;--creature-eye:#ffe18f}
+.sky-hydra{--creature-color:#198c7a;--creature-rim:#aff4a5;--creature-eye:#ffb871}
+.sky-shield{display:none}
+[data-stance=shield] .sky-shield,.af-head[data-state=shield] .sky-shield{display:inline}
+[data-stance=heal] .sky-briar,.af-head[data-state=healing] .sky-briar{filter:drop-shadow(0 0 5px #76ff9e)}
+.sky-wings{transform-origin:80px 80px;transform:scaleX(.68)}
+[data-stance=open] .sky-wings,.af-head[data-state=exposed] .sky-wings{transform:none}
+[data-stance=open] .sky-boss,[data-state=exposed] .sky-boss{color:#fff3af}
+#aw-field .aw-backdrop:after{content:"";position:absolute;left:0;right:0;top:0;bottom:0;background:linear-gradient(90deg,#0b102b85,transparent 46%,#10123670)}
+.stage .combat-vfx.vfx-shot .sky-tail{position:absolute;pointer-events:none;width:24px;height:40px;left:50%;top:50%;transform:translate(-50%,0) rotate(var(--bearing));transform-origin:50% 0;color:var(--vfx-color)}
+.stage .combat-vfx.vfx-shot.shot-void,.stage .combat-vfx.vfx-shot.shot-aurora{clip-path:none;background:transparent;box-shadow:none}
+.stage .vfx-shot.shot-void:after,.stage .vfx-shot.shot-aurora:after{background:var(--vfx-color);clip-path:polygon(50% 0,63% 35%,100% 50%,63% 65%,50% 100%,37% 65%,0 50%,37% 35%)}
+@keyframes sky-turn{to{transform:rotate(360deg)}}
+@keyframes sky-lift{50%{transform:translateY(-3px)}}
+@keyframes sky-gem{from{transform:translateY(15px) scale(.5)}60%{transform:translateY(-3px) scale(1.04)}}
+@keyframes sky-sail{from{transform:translate(-2px,0) scale(1.05)}to{transform:translate(2px,-2px) scale(1.05)}}
+@media(prefers-reduced-motion:no-preference){
+ .stage[data-sky=full] .sky-vault .sky-dial{animation:sky-turn 48s linear infinite}
+ #aw-field[data-art-motion=on] .sky-boss{animation:sky-lift 3.2s ease-in-out infinite}
+ #aw-field[data-art-motion=on] .aw-backdrop{animation:sky-sail 12s ease-in-out infinite alternate}
+ #aw-field[data-art-motion=on] .sky-wings{transition:transform .35s ease-out}
+ #aw-field[data-art-motion=on][data-stance=idle][data-warn=yes] .sky-wings{transform:scaleX(.83)}
+ #aw-field[data-art-motion=on] .sky-dial{animation:sky-turn 22s linear infinite}
+ .lk-rise .sky-gem{animation:sky-gem 1.15s ease-out}
+ .lk-rise .sky-dial,#adv-content:not(.realm-still):not([data-detail="0"]) .sky-rite .sky-dial{animation:sky-turn 5s ease-out}
+}
 </style>
 <link rel="stylesheet" href="branding/art/gallery.css">
 </head>
@@ -3439,6 +3521,48 @@
 <svg class="art-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 
 
+<!-- Original enamel inlays. Shared paths keep the boss silhouettes identical at both scales. -->
+<linearGradient id="sky-brass" x2=".28" y2="1"><stop stop-color="#fff5be"/><stop offset=".45" stop-color="#efac55"/><stop offset=".73" stop-color="#99543d"/><stop offset="1" stop-color="#ffe4a3"/></linearGradient>
+<linearGradient id="sky-glass" x2=".4" y2="1"><stop stop-color="#dfffff"/><stop offset=".24" stop-color="#75ebfa"/><stop offset=".59" stop-color="#8e7af7"/><stop offset="1" stop-color="#442378"/></linearGradient>
+<radialGradient id="sky-moon"><stop stop-color="#fff3c1"/><stop offset=".19" stop-color="#f8a5ee"/><stop offset=".6" stop-color="#b24ddc"/><stop offset="1" stop-color="#3c2379"/></radialGradient>
+<g id="sky-wing" stroke-linejoin="round">
+ <path d="M78 77Q54 26 5 17Q1 73 43 90Q1 107 29 148L38 133Q62 142 79 96Z" fill="#231945" stroke="#181030" stroke-width="8"/>
+ <path d="M78 77Q54 26 5 17Q1 73 43 90Q1 107 29 148L38 133Q62 142 79 96Z" fill="#301b5a" stroke="url(#sky-brass)" stroke-width="3"/>
+ <path fill="url(#sky-glass)" d="M11 24L44 43 71 76 41 59ZM12 32L35 59 20 64ZM22 69L40 63 67 82 44 85ZM35 100L70 95 51 115 30 119ZM31 134L33 123 48 120Z"/>
+ <path fill="#f3defe" d="M11 24L44 43 33 42ZM40 63L67 82 44 72ZM35 100L70 95 47 102Z"/>
+ <path d="M25 51L39 49 51 64 35 65Z" fill="url(#sky-moon)" stroke="#ffe8b1" stroke-width="2"/>
+ <path d="M44 86L63 88 71 84 73 90 44 93Z" fill="#ffb5eb"/>
+ <circle cx="49" cy="111" r="7" stroke="#ffe5ae" stroke-width="2" fill="#321749"/><path fill="#fff3ad" d="M49 105L52 111 49 117 46 111Z"/>
+</g>
+<g id="sky-thorax">
+ <path d="M77 56Q64 25 46 25M83 56Q96 25 114 25" stroke="#1b1234" stroke-width="7" fill="none"/>
+ <path d="M77 56Q64 25 46 25M83 56Q96 25 114 25" stroke="#ffe7ad" stroke-width="3" fill="none"/>
+ <path d="M80 40L93 62 88 102 80 127 72 102 67 62Z" fill="#22143c" stroke="url(#sky-brass)" stroke-width="4"/>
+ <path fill="#fff6bd" d="M80 51L88 65 80 78 72 65ZM80 90L85 98 80 112 75 98Z"/>
+ <path d="M80 60L84 65 80 71 76 65Z" fill="#ff72d8"/>
+</g>
+<g id="sky-star"><path fill="currentColor" d="M0 -9L2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2Z"/></g>
+<g id="sky-orbit" fill="none" stroke="currentColor">
+ <circle r="71" stroke-width=".7" stroke-dasharray="31 4 1 4"/>
+ <circle r="65" opacity=".6" stroke-dasharray=".9 5.48" stroke-width="2.7"/>
+ <path d="M-59 -23L-41 -48 -10 -72 0 -78 10 -72 41 -48 59 -23M-59 23L-41 48 -10 72 0 78 10 72 41 48 59 23" opacity=".55"/>
+ <path d="M0 -60L-5 -71 0 -81 5 -71ZM0 60L-5 71 0 81 5 71Z" fill="#191f40"/>
+ <use href="#sky-star" y="-71"/><use href="#sky-star" y="71"/><use href="#sky-star" x="71"/><use href="#sky-star" x="-71"/>
+</g>
+<g id="sky-laurel">
+ <path d="M45 145Q-7 116 11 57Q5 113 45 131L54 138Z" fill="#436d68" stroke="#adf4bc" stroke-width="2"/>
+ <path d="M22 116Q3 111 1 86Q21 94 22 116M33 126Q13 112 29 90Q37 102 33 126M20 79Q10 59 29 42Q30 65 20 79M47 140Q24 149 12 126Z" fill="#8fe49f" stroke="#1c3744" stroke-width="2"/>
+ <path d="M19 97Q3 85 11 73Q25 72 19 97M34 132Q25 118 42 113Q51 120 34 132" fill="#ff7999" stroke="#ffd19e" stroke-width="2"/>
+</g>
+<g id="sky-crown">
+ <path d="M43 9L63 24 80 1 97 24 117 9 107 38 80 32 53 38Z" fill="url(#sky-brass)" stroke="#231833" stroke-width="4"/>
+ <path d="M80 10L88 23 80 31 72 23Z" fill="#8cdfff" stroke="#fff9cc" stroke-width="2"/>
+</g>
+<g id="sky-prism">
+ <path d="M0 -34L23 -6 0 34 -23 -6Z" fill="url(#sky-glass)" stroke="#fff2bb" stroke-width="1.6"/>
+ <path d="M0 -34L-7 -5 0 34 9 -6Z" fill="#fcdeff"/><path d="M-23 -6L-7 -5 0 34ZM9 -6L23 -6 0 -34Z" fill="#884fd3"/>
+ <path d="M-23 -6L0 0 23 -6" fill="none" stroke="#fff9df" stroke-width="1.5"/>
+</g>
  <radialGradient id="chapter-halo"><stop stop-color="currentColor" stop-opacity=".32"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
  <linearGradient id="chapter-metal" x2=".8" y2="1"><stop stop-color="#f0c693"/><stop offset=".45" stop-color="#8a6554"/><stop offset=".5" stop-color="#433c46"/><stop offset="1" stop-color="#292d3e"/></linearGradient>
  <linearGradient id="chapter-crystal" x2="1" y2="1"><stop stop-color="#f3e7ff"/><stop offset=".42" stop-color="#ba9bff"/><stop offset="1" stop-color="#4b4a95"/></linearGradient>
@@ -4155,7 +4279,11 @@
                 <g class="cosmetic-pattern cosmetic-solar"><use href="#rift-ring-solar"/></g>
                 <g class="cosmetic-pattern cosmetic-radiant"><use href="#rift-ring-radiant"/></g>
               </svg>
-              <div class="enemy-glyph" id="enemy-glyph"><svg class="creature-art" viewBox="0 0 160 160" aria-hidden="true"><use href="#creature-prowler"/></svg><svg class="boss-regalia" viewBox="0 0 160 160" aria-hidden="true" fill="var(--creature-color)" stroke="var(--creature-rim)" stroke-width="1.5">
+              <div class="enemy-glyph" id="enemy-glyph"><svg class="sky-vault" viewBox="-90 -90 180 180" aria-hidden="true" focusable="false">
+                <use href="#sky-orbit" class="sky-dial"/>
+                <path d="M-65 -20L-41 -50 -17 -41 2 -56 32 -44 56 -34 64 -6M-63 25L-50 37 -23 52 13 47 33 55 56 33" stroke="currentColor" fill="none" stroke-width=".6" opacity=".55"/>
+                <g fill="#ffefc4"><circle cx="-41" cy="-50" r="1.5"/><circle cx="32" cy="-44" r="1.3"/><circle cx="-23" cy="52" r="1.4"/><circle cx="56" cy="33" r="1.5"/></g>
+              </svg><svg class="creature-art" viewBox="0 0 160 160" aria-hidden="true"><use href="#creature-prowler"/></svg><svg class="boss-regalia" viewBox="0 0 160 160" aria-hidden="true" fill="var(--creature-color)" stroke="var(--creature-rim)" stroke-width="1.5">
                 <g class="boss-crest boss-crest-regrowth"><path d="M80 29Q54 29 48 14Q67 11 76 23Q68 11 80 4Q92 11 84 23Q93 11 112 14Q106 29 80 29Z" fill="#774525" stroke="#ffda81"/><path d="M80 11 85 18 80 24 75 18Z" fill="#fff1ba" stroke="#cf8737"/><path d="M18 116Q3 90 11 61 M142 116Q157 90 149 61"/><path d="M10 78Q1 70 8 60Q17 69 10 78Z M11 99Q4 90 17 84Q20 94 11 99Z M150 78Q159 70 152 60Q143 69 150 78Z M149 99Q156 90 143 84Q140 94 149 99Z" fill="var(--creature-rim)" stroke="var(--creature-eye)"/></g>
                 <g class="boss-crest boss-crest-fractured"><path d="M80 4 90 17 80 29 70 17ZM56 12 66 16 70 28 59 24ZM104 12 94 16 90 28 101 24Z" fill="#774525" stroke="#ffda81"/><path d="M80 11 85 18 80 24 75 18Z" fill="#fff1ba" stroke="#cf8737"/><path d="M11 52 17 62 11 72 5 62Z M8 83 14 93 8 103 2 93Z M149 52 155 62 149 72 143 62Z M152 83 158 93 152 103 146 93Z" fill="var(--creature-color)"/><path d="M11 58V66 M8 89V97 M149 58V66 M152 89V97" stroke="var(--creature-eye)"/></g>
                 <g class="boss-crest boss-crest-guardian"><path d="M52 11 67 19 80 4 93 19 108 11 98 29 62 29Z" fill="#774525" stroke="#ffda81"/><path d="M80 11 85 18 80 24 75 18Z" fill="#fff1ba" stroke="#cf8737"/><path d="M21 55H9V72 M9 91V110L21 118 M139 55H151V72 M151 91V110L139 118"/><path d="M5 77H15V86H5Z M145 77H155V86H145Z" fill="var(--creature-rim)" stroke="var(--creature-eye)"/></g>
@@ -9395,6 +9523,12 @@ function emitCombatVfx(type,color,wispId){
   if(type==='shot' && card){
     fx.classList.add('shot-'+wispId);
     var from=card.querySelector('.wisp-portrait').getBoundingClientRect(),to=els['enemy-glyph'].getBoundingClientRect(),area=layer.getBoundingClientRect();
+    // A single tapered trail shares the shot's lifetime and points back to its caster.
+    if(arena.closest('.stage[data-sky=full]')){
+      var dx=to.x+to.width/2-from.x-from.width/2,dy=to.y+to.height/2-from.y-from.height/2;
+      fx.style.setProperty('--bearing',Math.atan2(dx,-dy)+'rad');
+      fx.innerHTML='<svg class="sky-tail" aria-hidden="true" viewBox="0 0 24 40"><path fill="currentColor" opacity=".64" d="M7 0L12 39 17 0Z"/><path fill="#fff5c9" d="M10 0L12 21 14 0ZM3 12L4 16 3 19 2 16ZM20 21L21 23 20 26 19 23Z"/></svg>';
+    }
     fx.style.setProperty('--from-x',(from.x-area.x+from.width/2-5)+'px');
     fx.style.setProperty('--from-y',(from.y-area.y+from.height/2-5)+'px');
     fx.style.setProperty('--to-x',(to.x-area.x+to.width/2-5)+'px');
@@ -10837,7 +10971,7 @@ function showAscendFlash(gain,auto,count){
     '<strong></strong><small></small>';
   if(!auto&&state.adventure){
     var buddy=lkId(state.adventure);
-    flash.innerHTML=lkPanel(4,'lk-ascent','')+flash.innerHTML+'<div class="lk-whisper">'+wakeName(buddy)+' · “'+
+    flash.innerHTML=lkPanel(4,'lk-ascent',skyRite(true))+flash.innerHTML+'<div class="lk-whisper">'+wakeName(buddy)+' · “'+
       ['I kept the first fire for us.','Even the tide comes back.','We made it home.','One more lap?','The roots survived.','A clean sky.','Here comes our morning.','I remember the road back.'][wakeIds.indexOf(buddy)]+'”</div>';
     if(lkMotion())flash.classList.add('lk-rise');
   }
@@ -18934,7 +19068,9 @@ function lkPaint(field,f){
   }
   setLiveAttribute(field,'data-warn',skyCue(f)==='warn'?'yes':'no');
   setLiveAttribute(field,'data-round',f.windows);
-  if(!lkMotion())return;
+  var motion=lkMotion();
+  setLiveAttribute(field,'data-art-motion',motion?'on':'off');
+  if(!motion)return;
   if(entered&&enemy.animate)enemy.animate([{transform:'scale(1)'},{transform:'translateX(-22%) scale(1.14)'},{transform:'scale(1)'}],{duration:540});
   if(f.shot){
     field.setAttribute('data-strike',f.shot.stop?'break':f.shot.id);
@@ -19690,10 +19826,38 @@ function wakeBossTile(f){
   if(f.level===100)return 3;
   return f.level && f.level%10===0?[8,0,2][f.level/10%3]:-1;
 }
+// The same figure is used by the battle scene, paused view and header.
+// Every pose is driven by encounter state. Decoration keeps no clock of its own.
+function skyBoss(f,face){
+  if((f.mode!=='daily' && f.mode!=='weekly') || f.face || f.vault!==undefined)return '';
+  var art='';
+  if(face==='templemoth'){
+    art='<g class="sky-wings"><use href="#sky-wing"/><use href="#sky-wing" transform="translate(160 0) scale(-1 1)"/></g><use href="#sky-thorax"/>';
+  }else if(face==='warden'){
+    art='<use href="#creature-warden" x="9" y="12" width="142" height="142"/><use href="#sky-crown"/>'+
+      '<path class="sky-shield" d="M80 36L137 53Q137 124 80 153Q23 124 23 53Z" fill="#6acfff" fill-opacity=".29" stroke="#abfaff" stroke-width="5"/>';
+  }else if(face==='hydra'){
+    art='<use href="#creature-hydra" x="9" y="6" width="142" height="142"/>'+
+      '<g class="sky-briar"><use href="#sky-laurel"/><use href="#sky-laurel" transform="translate(160 0) scale(-1 1)"/></g>';
+  }else return '';
+  return '<g class="sky-boss sky-'+face+'"><circle cx="80" cy="80" r="73" fill="#100f2b" fill-opacity=".65"/>'+
+    '<g transform="translate(80 80)"><use href="#sky-orbit" class="sky-dial"/></g>'+art+'</g>';
+}
+function skyStance(f){
+  return f.shield?'shield':f.heal?'heal':f.open>f.elapsed?'open':'idle';
+}
+function skyRite(prism){
+  return '<svg class="sky-rite" aria-hidden="true" focusable="false" viewBox="-145 -62 290 124">'+
+    '<path d="M-145 0L-56 -2 0 -18 56 -2 145 0 56 2 0 18 -56 2Z" fill="#fadb96" fill-opacity=".3"/>'+
+    '<g transform="scale(.74)"><use href="#sky-orbit" class="sky-dial"/></g>'+
+    '<use href="#sky-star" x="-76"/><use href="#sky-star" x="76"/>'+
+    (prism?'<use href="#sky-prism" class="sky-gem"/>':'')+'</svg>';
+}
 function wakeBossIcon(f){
   var tile=wakeBossTile(f);
-  return tile>=0 && waking(state.adventure).quality?'<span class="aw-foe" style="'+wakeSheet(4,4,4,tile)+'"></span>':
-    '<svg viewBox="0 0 160 160" aria-hidden="true"><use href="#creature-'+(f.mode==='dummy'?'effigy':worldEnemy(f))+'"/></svg>';
+  if(tile>=0 && waking(state.adventure).quality)return '<span class="aw-foe" style="'+wakeSheet(4,4,4,tile)+'"></span>';
+  var face=f.mode==='dummy'?'effigy':worldEnemy(f);
+  return '<svg viewBox="0 0 160 160" aria-hidden="true">'+(skyBoss(f,face)||'<use href="#creature-'+face+'"/>')+'</svg>';
 }
 
 // Forms and equipment decorate the same Wisp seen in the Rift and roster.
@@ -20050,15 +20214,16 @@ function wakeEnemy(f){
   var tile=wakeBossTile(f);
   if(tile>=0&&waking(state.adventure).quality)return '<span class="aw-fight-art" style="'+wakeSheet(4,4,4,tile)+'"><svg viewBox="0 0 100 100"><path class="aw-plate" d="M12 52L50 64 88 52 72 87 50 97 28 87Z" fill="#262b52" stroke="#ffe0a6" stroke-width="3"/><path class="aw-crack" d="M51 64L43 76H56L48 97" fill="none" stroke="#ffd99e" stroke-width="3"/></svg></span>';
   var face=f.mode==='dummy'?'effigy':worldEnemy(f),horns=f.enraged||f.mode==='echo'||(f.level&&f.level%10===0);
+  var bossArt=skyBoss(f,face);
   return '<svg class="aw-enemy" viewBox="0 0 180 180" aria-hidden="true">'+
     (horns?'<path d="M75 85Q14 71 5 9Q32 47 64 34L88 67 119 35Q146 48 175 9Q164 76 105 85" fill="#72385c" stroke="#ffd681" stroke-width="4"/>':'')+
-    '<use href="#creature-'+face+'" x="10" y="12" width="160" height="160"/>'+
+    (bossArt?'<g transform="translate(10 10)">'+bossArt+'</g>':'<use href="#creature-'+face+'" x="10" y="12" width="160" height="160"/>')+
     '<path class="aw-plate" d="M50 86L90 99 130 86 122 131 90 155 58 131Z" fill="#37446b" stroke="#ffe0a6" stroke-width="4"/>'+
     '<path class="aw-crack" d="M89 98L80 116 96 114 87 152" stroke="#10162f" stroke-width="6" fill="none"/></svg>';
 }
 function wakeField(f){
   var z=f.vault!==undefined?rrLands[f.vault][5]:f.mode==='event'?[5,1,2,4][f.index]:f.level?wakeZone(f.level):f.boss;
-  return '<div id="aw-field" class="aw-view" aria-hidden="true" data-armor="'+(f.armor||0)+'" data-rage="'+!!f.enraged+'">'+(f.king?lkPanel(f.region,'lk-bg',''):wakeLandscape(z,true))+
+  return '<div id="aw-field" class="aw-view" aria-hidden="true" data-art-motion="off" data-stance="'+skyStance(f)+'" data-armor="'+(f.armor||0)+'" data-rage="'+!!f.enraged+'">'+(f.king?lkPanel(f.region,'lk-bg',''):wakeLandscape(z,true))+
     (f.mode==='event'?wakeWeather():'')+'<div class="aw-party">'+f.units.map(function(u){return adventurePortrait(u.id);}).join('')+'</div>'+
     wakeEnemy(f)+'<div class="lk-arc"></div><div class="aw-shot"></div></div>';
 }
@@ -20068,7 +20233,7 @@ function wakePaint(f){
   setLiveAttribute(field,'data-armor',f.armor||0);
   setLiveAttribute(field,'data-rage',!!f.enraged);
   setLiveAttribute(field,'data-heal',!!f.heal);
-  setLiveAttribute(field,'data-stance',f.shield?'shield':f.heal?'heal':f.open>f.elapsed?'open':'idle');
+  setLiveAttribute(field,'data-stance',skyStance(f));
   if(field.dataset.team!==String(f.team)){
     field.dataset.team=String(f.team);
     field.querySelector('.aw-party').innerHTML=f.units.map(function(u){return adventurePortrait(u.id);}).join('');
@@ -20123,7 +20288,7 @@ function wakeCeremony(id){
   if(!id)return '';
   var rank=state.adventure.forms[id];
   return '<section class="adv-card aw-ceremony"><div class="adv-kicker">Form '+(rank+1)+' · '+(rank>=2?'Awakened':'Evolved')+'</div>'+
-    lkPanel(Math.min(rank,4),'lk-ritual',wakeFigure(id,rank-1)+wakeFigure(id,rank))+'<h3>'+adventureFormName(id)+'</h3>'+wakeButton('skip','','Continue')+'</section>';
+    lkPanel(Math.min(rank,4),'lk-ritual',skyRite(false)+wakeFigure(id,rank-1)+wakeFigure(id,rank))+'<h3>'+adventureFormName(id)+'</h3>'+wakeButton('skip','','Continue')+'</section>';
 }
 function wakeLanding(){
   return '<nav class="aw-line aw-nav" aria-label="Adventure shortcuts">'+wakeGo('map','Map')+wakeGo('milestones','Pins')+wakeGo('profile','Profile')+wakeGo('companions','Bonds')+wakeGo('library','Guide')+'</nav>';
