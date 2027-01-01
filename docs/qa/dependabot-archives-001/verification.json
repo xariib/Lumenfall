@@ -1,0 +1,120 @@
+{
+  "pr": 139,
+  "head": "bc0ae368fe5537ba52606a6b93708a863067a0f6",
+  "integration": "4975bf6f1080a87a7363055e75a312462b78ac47",
+  "prWorkflows": [
+    [
+      "Shared UI layout validation",
+      53130718209,
+      "success"
+    ],
+    [
+      "Pre-merge validation",
+      53130718261,
+      "success"
+    ],
+    [
+      "Prism mobile engine and economy acceptance",
+      53130718113,
+      "skipped"
+    ],
+    [
+      "Prism feature validation",
+      53130718105,
+      "skipped"
+    ],
+    [
+      "Wisp scroll validation",
+      53130718116,
+      "success"
+    ],
+    [
+      "Permanent progression and direct cards validation",
+      53130718085,
+      "success"
+    ],
+    [
+      "Research Lab expansion validation",
+      53130718120,
+      "success"
+    ],
+    [
+      "Comet shop and Deeds validation",
+      53130718127,
+      "success"
+    ],
+    [
+      "Ascension Tree focused validation",
+      53130718089,
+      "success"
+    ],
+    [
+      "Rift Forge expansion validation",
+      53130718109,
+      "success"
+    ]
+  ],
+  "integratedWorkflows": [
+    [
+      "Wisp scroll validation",
+      53132027792,
+      "success"
+    ],
+    [
+      "Migration focused regressions",
+      53132024488,
+      "success"
+    ],
+    [
+      "Permanent progression and direct cards validation",
+      53132021993,
+      "success"
+    ],
+    [
+      "Comet shop and Deeds validation",
+      53132019396,
+      "success"
+    ],
+    [
+      "Research Lab expansion validation",
+      53132016861,
+      "success"
+    ],
+    [
+      "Ascension Tree focused validation",
+      53132013840,
+      "success"
+    ],
+    [
+      "Rift Forge expansion validation",
+      53132011268,
+      "success"
+    ],
+    [
+      "Shared UI layout validation",
+      53132008528,
+      "success"
+    ],
+    [
+      "Pre-merge validation",
+      53132005787,
+      "success"
+    ]
+  ],
+  "retry": {
+    "scenario": "auto-ascend-target-reduced-motion",
+    "failedJob": 164530452817,
+    "assertion": "trusted keyboard commits next manual record",
+    "localRepeats": 5,
+    "profilesPerRepeat": 10,
+    "successfulJob": 164535294528,
+    "scenariosPassed": 47,
+    "cause": "unknown"
+  },
+  "unchangedRelease": "android-1000272",
+  "archiveWarning": {
+    "candidateFiles": 96,
+    "coreFiles": 93,
+    "unaffectedControlFiles": 66
+  }
+}
