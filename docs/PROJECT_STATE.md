@@ -1,5 +1,7 @@
 # Lumenfall — current delivery status
 
+Projektarbejdet kan foregå på dansk. [Sprogvalg og kontrol af opdateringer i Android-appen](tasks/DANISH_UPDATE_001.md) er dokumenteret 1. januar 2027.
+
 [Android 0.2.269](https://github.com/xariib/Lumenfall/releases/tag/android-1000269) is live through Settings → App updates → Check for updates. Compare squads with artifact bonuses, time casts against enemy openings and see what your Wisps earned and spent while away. Settings → How to Play explains the first evolution and star. The automated upgrade from 0.2.268 retained both saves and paid progression. Human play, physical phone, TalkBack and exact WebView 60 observations remain open. [Task](tasks/QUALITY_PASS_001.md) · [Verification](qa/quality-pass-001/delivery.json) · [Art and timing](project/ART_DIRECTION.md)
 
 [Android 0.2.268](https://github.com/xariib/Lumenfall/releases/tag/android-1000268) is live through Settings → App updates → Check for updates. Adventures now guides new players from their first Daily Boss to a manual evolution, shows timed Wisp links and keeps casts together on small screens. Saved squads, slow-frame scoring, repeated battle rewards, intro focus and Star atlas timing are fixed. The automated upgrade from 0.2.267 retained both save slots. Physical phone feedback remains open. [Guide](project/ADVENTURES.md) · [Task](tasks/RIFT_REVIEW_001.md) · [Verification](qa/rift-review-001/delivery.json)

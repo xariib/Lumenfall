@@ -1,7 +1,7 @@
 # Lumenfall — project rules
 
-Repository: `xariib/Lumenfall`. Communicate in English. Codex loads this file
-from the checkout. With GitHub-tool-only access, fetch it explicitly.
+Repository: `xariib/Lumenfall`. Codex loads this file from the checkout.
+With GitHub-tool-only access, fetch it explicitly.
 
 ## Start or continue work
 

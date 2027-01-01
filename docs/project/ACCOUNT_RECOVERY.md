@@ -42,7 +42,7 @@ or handoff. Resume from that checkpoint; do not guess or repeat completed work.
 Leave chats open after delivery. Archive a chat only when I explicitly ask you to archive it.
 Tell me before applying a new rule. Use JavaScript/Node.js where technically
 possible; preserve archived originals. Do not create/rename other chats or use
-subagents/message tools without my request. Communicate in English.
+subagents/message tools without my request.
 My feature/task: [insert one goal or a path in docs/tasks/].
 ```
 
